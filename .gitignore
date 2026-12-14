@@ -1,0 +1,101 @@
+# Local files and environments
+.DS_Store
+*.log
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+conda-meta/
+.pypirc
+node_modules/
+
+# Python and packaging
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+__pypackages__/
+
+# Tests, coverage and code quality
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.lcov
+.hypothesis/
+.pytest_cache/
+cover/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Documentation and notebooks
+docs/_build/
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Personal imports and generated files
+*.[gG][eE][dD]
+*.[gG][eE][dD][cC][oO][mM]
+*.[gG][dD][zZ]
+!/examples/demo.ged
+/local/
+/media/
+/output/
+
+# Private directories at any depth, including hidden and suffixed variants
+[pP][rR][iI][vV]/
+[pP][rR][iI][vV][-_. ]*/
+[pP][rR][iI][vV][aA][tT]*/
+.[pP][rR][iI][vV]/
+.[pP][rR][iI][vV][-_. ]*/
+.[pP][rR][iI][vV][aA][tT]*/
+_[pP][rR][iI][vV]/
+_[pP][rR][iI][vV][-_. ]*/
+_[pP][rR][iI][vV][aA][tT]*/
+
+# Media, exports and archives
+*.[pP][dD][fF]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[hH][eE][iI][cC]
+*.[sS][vV][gG]
+*.[hH][tT][mM][lL]
+!/index.html
+*.zip

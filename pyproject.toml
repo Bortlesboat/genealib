@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genealib"
+dynamic = ["version"]
+description = "A family tree viewer for GEDCOM files"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+docs = [
+    "sphinx>=7.2",
+    "furo>=2023.9.10",
+    "myst-nb>=1.0",
+    "sphinx-copybutton>=0.5",
+    "sphinx-design>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["genealib*"]
+
+[tool.setuptools_scm]
