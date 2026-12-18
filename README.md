@@ -153,12 +153,14 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 
 | Demo | People | Families | Try it |
 | --- | ---: | ---: | --- |
-| [British monarchy](examples/royals/britain.ged) | 759 | 419 | Compare Empress Matilda with Alfred the Great to see how she descends from him through both parents. |
-| [Spanish monarchy](examples/royals/spain.ged) | 741 | 408 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
-| [Romanov dynasty](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
-| [Kennedy family](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
-| [Greek Mythology](examples/mythology/mythology.ged) | 101 | 43 | Compare Zeus and Hera to see how they are both siblings and spouses. |
-| [Fictional Bellmere family](examples/demo.ged) | 8 | 3 | Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. |
+| [British monarchy](https://genealib.com/en/?demo=britain) · [GEDCOM](examples/royals/britain.ged) | 759 | 419 | Compare Empress Matilda with Alfred the Great to see how she descends from him through both parents. |
+| [Spanish monarchy](https://genealib.com/en/?demo=spain) · [GEDCOM](examples/royals/spain.ged) | 741 | 408 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
+| [Romanov dynasty](https://genealib.com/en/?demo=romanov) · [GEDCOM](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
+| [Kennedy family](https://genealib.com/en/?demo=kennedy) · [GEDCOM](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
+| [Greek Mythology](https://genealib.com/en/?demo=mythology) · [GEDCOM](examples/mythology/mythology.ged) | 101 | 43 | Compare Zeus and Hera to see how they are both siblings and spouses. |
+| [Fictional Bellmere family](https://genealib.com/en/?demo=sample) · [GEDCOM](examples/demo.ged) | 8 | 3 | Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. |
+
+To share a sample tree, open it on genealib.com, choose the language and copy the browser address. The link opens that example with its default view.
 
 Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,481 people, 718 family groups and 724 images.
 

@@ -88,6 +88,10 @@ test('language selection updates the shareable URL without losing the current pa
   page.updateLanguageLink('ru', publicUrl);
   assert.equal(page.location.href, 'https://genealib.com/ru/?from=mail#open');
   assert.equal(publicUrl.content, 'https://genealib.com/ru/');
+  page.updateLanguageLink('el', publicUrl, 'mythology');
+  assert.equal(page.location.href, 'https://genealib.com/el/?from=mail&demo=mythology');
+  page.updateLanguageLink('es', publicUrl);
+  assert.equal(page.location.href, 'https://genealib.com/es/?from=mail&demo=mythology');
   page.location = new URL('file:///family.html');
   page.updateLanguageLink('es');
   assert.equal(page.location.href, 'file:///family.html');
@@ -127,9 +131,13 @@ test('the home page and all READMEs link to the manual and each README opens its
   ]);
   for (const [language,guide] of Object.entries(vm.runInContext('treeGuide', ru))) {
     const file = guide.split('#')[0];
-    const intro = read('../' + file).split('<details>')[0];
+    const guideText = read('../' + file);
+    const intro = guideText.split('<details>')[0];
     assert.ok(intro.includes('](' + manual + ')'), file);
     assert.ok(intro.includes('](https://genealib.com/' + language + '/)'), file);
+    for (const demo of ['britain','spain','romanov','kennedy','mythology','sample']) {
+      assert.ok(guideText.includes('](https://genealib.com/' + language + '/?demo=' + demo + ')'), file);
+    }
   }
 });
 

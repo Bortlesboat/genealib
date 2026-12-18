@@ -184,6 +184,32 @@ test('renumbering the Spanish file leaves the bilingual matches and merged famil
     ['Constantine I of Greece','Prince Andrew of Greece and Denmark']);
 });
 
+test('links open only bundled demos and never override an embedded tree or the home screen', async () => {
+  const sources = ['britain','spain','romanov','kennedy','mythology','sample'];
+  const script = read('scripts/open.js');
+  async function visit(path, preload = null) {
+    const nodes = {preload:{textContent:JSON.stringify(preload)},portraits:{textContent:'{}'},
+      welcome:{querySelectorAll:()=>[]}, combine:{querySelectorAll:()=>[]}, 'tree-forward':{after(){}}};
+    for (const key of sources) nodes[key] = {textContent:JSON.stringify(key)};
+    let opened;
+    const context = vm.createContext({
+      location:new URL(path,'https://genealib.com'), URLSearchParams,
+      document:{getElementById:id => nodes[id] ??= {}, querySelectorAll:()=>[], querySelector:()=>({})},
+      window:{addEventListener(){},scrollTo(){}}, wireLanguage(){}, ui:s=>s,
+      readGedcom:([key])=>({key,people:[],families:[],collections:[]}), viewerModel:tree=>tree,
+      mountViewer:async tree=>{opened=tree.key;}
+    });
+    await vm.runInContext(script,context);
+    return opened;
+  }
+  for (const lang of languages) {
+    for (const source of sources) assert.equal(await visit('/'+lang+'/?demo='+source),source);
+  }
+  assert.equal(await visit('/?demo=constructor'),undefined);
+  assert.equal(await visit('/?demo=mythology#open'),undefined);
+  assert.equal(await visit('/?demo=mythology',{key:'export'}),'export');
+});
+
 test('the opening controls keep all sample trees and combinations searchable', async () => {
   const page = read('index.html');
   // Narrow windows must start with the same tools available as wide ones.
@@ -222,6 +248,7 @@ test('the opening controls keep all sample trees and combinations searchable', a
     const main = {};
     let model,edition;
     const view = runtime({
+      location:new URL('https://genealib.com/en/'), URLSearchParams,
       Option:class {constructor(_,value) {this.value=value;this.dataset={};}},
       Image:class {
         async decode() {

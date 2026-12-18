@@ -179,12 +179,16 @@ function startingLanguage(initial, supported, search = '', pathname = '') {
   return 'en';
 }
 
-function updateLanguageLink(code, publicUrl) {
+function updateLanguageLink(code, publicUrl, demo) {
   if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
   const url = new URL(location.href);
   if (publicUrl) {
     url.pathname = '/'+code+'/';
     url.searchParams.delete('lang');
+    if (demo) {
+      url.searchParams.set('demo',demo);
+      url.hash = '';
+    }
     publicUrl.content = new URL(url.pathname,publicUrl.content).href;
   } else {
     url.searchParams.set('lang',code);
@@ -249,4 +253,5 @@ function wireLanguage(onChange,initialLanguage) {
   });
   apply();
   document.getElementById('welcome').removeAttribute('aria-busy');
+  return publicUrl;
 }

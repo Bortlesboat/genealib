@@ -153,12 +153,14 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 
 | Exemple | Persones | Famílies | Què pots provar |
 | --- | ---: | ---: | --- |
-| [Monarquia britànica](../examples/royals/britain.ged) | 759 | 419 | Compara l’emperadriu Matilde amb Alfred el Gran per veure com en descendeix tant per part de pare com de mare. |
-| [Monarquia espanyola](../examples/royals/spain.ged) | 741 | 408 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
-| [Dinastia Romànov](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
-| [Família Kennedy](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
-| [Mitologia grega](../examples/mythology/mythology.ged) | 101 | 43 | Compara Zeus i Hera, germans i esposos. |
-| [Família Bellmere (fictícia)](../examples/demo.ged) | 8 | 3 | Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. |
+| [Monarquia britànica](https://genealib.com/ca/?demo=britain) · [GEDCOM](../examples/royals/britain.ged) | 759 | 419 | Compara l’emperadriu Matilde amb Alfred el Gran per veure com en descendeix tant per part de pare com de mare. |
+| [Monarquia espanyola](https://genealib.com/ca/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
+| [Dinastia Romànov](https://genealib.com/ca/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
+| [Família Kennedy](https://genealib.com/ca/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
+| [Mitologia grega](https://genealib.com/ca/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 101 | 43 | Compara Zeus i Hera, germans i esposos. |
+| [Família Bellmere (fictícia)](https://genealib.com/ca/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. |
+
+Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i copia l’adreça del navegador. L’enllaç obre l’exemple amb la vista predeterminada.
 
 Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1481 persones, 718 grups familiars i 724 imatges.
 

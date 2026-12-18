@@ -153,12 +153,14 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 
 | Ejemplo | Personas | Familias | Qué puedes probar |
 | --- | ---: | ---: | --- |
-| [Monarquía británica](../examples/royals/britain.ged) | 759 | 419 | Compara a la emperatriz Matilde con Alfredo el Grande para ver cómo desciende de él tanto por parte de padre como de madre. |
-| [Monarquía española](../examples/royals/spain.ged) | 741 | 408 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
-| [Dinastía Románov](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
-| [Familia Kennedy](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
-| [Mitología griega](../examples/mythology/mythology.ged) | 101 | 43 | Compara a Zeus y Hera, hermanos y esposos. |
-| [Familia Bellmere (ficticia)](../examples/demo.ged) | 8 | 3 | Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. |
+| [Monarquía británica](https://genealib.com/es/?demo=britain) · [GEDCOM](../examples/royals/britain.ged) | 759 | 419 | Compara a la emperatriz Matilde con Alfredo el Grande para ver cómo desciende de él tanto por parte de padre como de madre. |
+| [Monarquía española](https://genealib.com/es/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
+| [Dinastía Románov](https://genealib.com/es/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
+| [Familia Kennedy](https://genealib.com/es/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
+| [Mitología griega](https://genealib.com/es/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 101 | 43 | Compara a Zeus y Hera, hermanos y esposos. |
+| [Familia Bellmere (ficticia)](https://genealib.com/es/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. |
+
+Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y copia la dirección del navegador. El enlace abre el ejemplo con su vista predeterminada.
 
 Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1481 personas, 718 grupos familiares y 724 imágenes.
 

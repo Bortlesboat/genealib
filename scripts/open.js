@@ -153,7 +153,7 @@ function startImporter() {
     message.textContent = (errorFile ? errorFile + ' | ' : '') + importErrorText(errorMessage);
   }
   const language = get('language'), languageButton = get('language-button');
-  wireLanguage(() => {
+  const publicUrl = wireLanguage(() => {
     if (refreshViewer) refreshViewer();
     else if (errorMessage) showError();
   },preload?.preset?.language || preload?.initialMap?.language);
@@ -227,6 +227,9 @@ function startImporter() {
       main.hidden = false;
       get('tree-forward').after(language);
       refreshViewer = await mountViewer(model, edition, source, template, tour);
+      if (publicUrl && examples?.length === 1 && !tour && !preload) {
+        updateLanguageLink(viewerLanguage,publicUrl,examples[0].source);
+      }
       message.textContent = '';
       window.scrollTo(0,0);
     } catch (error) {
@@ -260,15 +263,18 @@ function startImporter() {
     };
   }
   if (!('webkitdirectory' in get('folder'))) get('choose-folder').hidden = true;
-  get('demo').onclick = () => open([], [{source:'sample', label:'Fictional example'}]);
   const demos = [
+    {source:'sample', label:'Fictional example'},
     {source:'britain', label:'British monarchy', focus:'Elizabeth II', royal:true},
     {source:'spain', label:'Spanish monarchy', focus:'Juan Carlos I', royal:true},
     {source:'romanov', label:'Romanov dynasty', focus:'Николай II', royal:true},
     {source:'kennedy', label:'Kennedy family', focus:'John F. Kennedy'},
     {source:'mythology', label:'Greek Mythology', focus:'Zeus'}
   ];
-  for (const demo of demos) get('demo-'+demo.source).onclick = () => open([], [demo]);
+  for (const demo of demos) {
+    const button = get(demo.source === 'sample' ? 'demo' : 'demo-'+demo.source);
+    button.onclick = () => open([], [demo]);
+  }
   if (!preload?.selectionOnly) {
     get('start-tour').onclick = () => open([], [demos.find(d => d.source === 'kennedy')], null, true);
   }
@@ -279,7 +285,17 @@ function startImporter() {
   get('combine').onchange();
   combined.onclick = () => open([],selected());
   // Reloading discards all in-memory cards, object URLs and navigation history.
-  get('close-tree').onclick = () => { location.replace(location.href.split('#')[0]+'#open'); location.reload(); };
+  get('close-tree').onclick = () => {
+    const url = new URL(location.href);
+    if (url.searchParams.has('demo')) {
+      url.searchParams.delete('demo');
+      url.hash = preload ? 'open' : '';
+      location.replace(url);
+    } else {
+      if (preload) location.replace(location.href.split('#')[0]+'#open');
+      location.reload();
+    }
+  };
   window.addEventListener('dragover',e => {
     e.preventDefault();
     if (!welcome.hidden) drop.classList.add('active');
@@ -290,7 +306,11 @@ function startImporter() {
     drop.classList.remove('active');
     if (e.dataTransfer.files.length) open(Array.from(e.dataTransfer.files));
   });
-  if (preload && location.hash !== '#open') open([],null,preload);
+  if (location.hash === '#open') return;
+  if (preload) return open([],null,preload);
+  const requested = new URLSearchParams(location.search).get('demo');
+  const demo = demos.find(item => item.source === requested);
+  if (demo) return open([], [demo]);
 }
 
 startImporter();
