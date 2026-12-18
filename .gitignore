@@ -266,6 +266,10 @@ _[pP][rR][iI][vV][aA][tT]*/
 !/docs/screenshots/alexei-lineages.ca.svg
 !/docs/screenshots/alexei-lineages.es.svg
 !/docs/screenshots/alexei-lineages.ru.svg
+!/scripts/brand/favicon.svg
+!/scripts/brand/favicon.png
+!/scripts/brand/preview.svg
+!/scripts/brand/preview.png
 *.[hH][tT][mM][lL]
 !/index.html
 *.zip

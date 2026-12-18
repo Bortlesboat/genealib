@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; base-uri 'none'; form-action 'none'">
 {{page_head}}
+<link rel="icon" type="image/png" href="data:image/png;base64,{{favicon}}">
 <style id="tree-styles">
 .link{stroke-linecap:square;fill:none;stroke:#647e6d;stroke-width:2.5}.link.union{stroke:#365d49;stroke-width:3}
 .link.rounded{stroke-linecap:round}

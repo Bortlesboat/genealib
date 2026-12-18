@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 import re
+from shutil import copyfile
 import sys
 
 from validate import DEMO, ROOT, read_tree
@@ -13,6 +14,7 @@ from genealib._viewer import script_json, source_filenames, write_page
 
 SOURCE = ROOT / "scripts"
 VENDOR = SOURCE / "vendor"
+BRAND = SOURCE / "brand"
 PAGE_INFO = {
     "en": dict(title="Genealib | Family tree", locale="en_US",
                description="Explore your family tree in your browser. Your files stay on your device."),
@@ -108,6 +110,7 @@ def viewer_assets(tree=None):
     }
     return {
         **public_demos(),
+        "favicon": b64encode((BRAND / "favicon.png").read_bytes()).decode("ascii"),
         "page_info": script_json(PAGE_INFO),
         "styles": (SOURCE / "viewer.css").read_text(encoding="utf-8"),
         "license": escape((ROOT / "LICENSE").read_text(encoding="utf-8"), quote=False),
@@ -141,6 +144,11 @@ def render_viewer(assets, *, site_path=None):
             '<meta property="og:site_name" content="Genealib">',
             f'<meta property="og:url" content="{url}">',
             *(f'<meta property="og:{key}" content="{escape(value)}">' for key, value in info.items()),
+            '<meta property="og:image" content="https://genealib.com/preview.png">',
+            '<meta property="og:image:type" content="image/png">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="Genealib">',
         ])
     assets = dict(assets, page_lang=language, page_head="\n".join(head))
     template = (SOURCE / "viewer.html.in").read_text(encoding="utf-8")
@@ -155,6 +163,8 @@ def build_site(directory):
     assets = viewer_assets()
     for path in ("", *PAGE_INFO):
         write_page(directory / path / "index.html", render_viewer(assets, site_path=path), public=True)
+    for filename in ("favicon.ico", "preview.png"):
+        copyfile(BRAND / filename, directory / filename)
 
 
 def main():

@@ -36,6 +36,7 @@ nitpicky = True
 
 html_theme = "furo"
 html_title = "Genealib"
+html_favicon = "../scripts/brand/favicon.png"
 html_baseurl = os.environ.get("GENEALIB_DOCS_URL", "https://genealib.com/docs/").rstrip("/") + "/"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]

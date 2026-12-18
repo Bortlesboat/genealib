@@ -1,8 +1,10 @@
+from base64 import b64encode
 import hashlib
 import html
 import json
 from pathlib import Path
 import re
+from struct import unpack
 import sys
 import tempfile
 import unittest
@@ -35,8 +37,16 @@ class BuildTests(unittest.TestCase):
     def test_language_links_have_localized_previews_before_javascript(self):
         titles = {"en": "Family tree", "ca": "Arbre genealògic", "es": "Árbol genealógico", "ru": "Семейное древо"}
         descriptions = set()
+        favicon = b64encode((viewer.BRAND / "favicon.png").read_bytes()).decode("ascii")
+        icon_link = f'<link rel="icon" type="image/png" href="data:image/png;base64,{favicon}">'
         with tempfile.TemporaryDirectory() as folder:
             viewer.build_site(Path(folder))
+            self.assertEqual((Path(folder) / "favicon.ico").read_bytes(), (viewer.BRAND / "favicon.ico").read_bytes())
+            preview = (Path(folder) / "preview.png").read_bytes()
+            self.assertTrue(preview.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertLess(len(preview), 600_000)
+            width, height = unpack(">II", preview[16:24])
+            self.assertEqual((width, height), (1200, 630))
             for path in ("", *titles):
                 lang = path or "en"
                 with (Path(folder) / path / "index.html").open("rb") as file:
@@ -46,14 +56,22 @@ class BuildTests(unittest.TestCase):
                 title = "Genealib | " + titles[lang]
                 self.assertIn(f'<html lang="{lang}">', head)
                 self.assertIn(f'<title>{title}</title>', head)
-                tags = dict(re.findall(r'<meta property="og:(\w+)" content="([^"]+)">', head))
+                self.assertIn(icon_link, head)
+                tags = dict(re.findall(r'<meta property="og:([\w:]+)" content="([^"]+)">', head))
                 self.assertEqual(tags["title"], title)
                 self.assertEqual(tags["url"], "https://genealib.com/" + (path + "/" if path else ""))
                 self.assertEqual(tags["locale"].split("_")[0], lang)
+                self.assertEqual(tags["image"], "https://genealib.com/preview.png")
+                self.assertEqual(tags["image:type"], "image/png")
+                self.assertEqual(tags["image:width"], str(width))
+                self.assertEqual(tags["image:height"], str(height))
+                self.assertEqual(tags["image:alt"], "Genealib")
                 self.assertIn(f'<meta name="description" content="{tags["description"]}">', head)
                 descriptions.add(tags["description"])
         self.assertEqual(len(descriptions), len(titles))
-        self.assertNotIn('property="og:url"', viewer.build().partition("</head>")[0])
+        offline = viewer.build().partition("</head>")[0]
+        self.assertIn(icon_link, offline)
+        self.assertNotIn('property="og:', offline)
 
     def test_standalone_pages_carry_the_license_and_dependency_notices(self):
         license_text = (viewer.ROOT / "LICENSE").read_text(encoding="utf-8")
