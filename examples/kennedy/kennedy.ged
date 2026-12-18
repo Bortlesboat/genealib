@@ -1,0 +1,4324 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Genealib
+1 LANG en
+1 NOTE Selected branches of the Kennedy and Fitzgerald families of Massachusetts.
+2 CONT Wikidata (CC0) / https://www.wikidata.org/wiki/Wikidata:Licensing
+2 CONT National Park Service / https://www.nps.gov/jofi/
+2 CONT See CREDITS.md for coverage, sources and portrait licenses.
+0 @Q3369564@ INDI
+1 NAME Patrick /Kennedy/
+2 SOUR @SQ3369564@
+1 EXID Q3369564
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1823
+2 PLAC County Wexford, Ireland
+3 MAP
+4 LATI N52.5
+4 LONG W6.667
+2 SOUR @SQ3369564@
+1 DEAT
+2 DATE 1858
+2 PLAC East Boston, Massachusetts
+3 MAP
+4 LATI N42.375
+4 LONG W71.039
+2 SOUR @SQ3369564@
+1 NOTE Patrick left County Wexford for Boston, where he made barrels. His youngest child, P. J. Kennedy, was still a baby when Patrick died.
+2 SOUR @ROOTS@
+1 FAMS @F1@
+0 @Q12749416@ INDI
+1 NAME Bridget /Murphy/
+2 SOUR @SQ12749416@
+1 EXID Q12749416
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1824
+2 SOUR @SQ12749416@
+1 DEAT
+2 DATE 1888
+2 SOUR @SQ12749416@
+1 NOTE After Patrick died, Bridget supported the family in East Boston. She ran a stationery business and later a grocery store.
+2 SOUR @ROOTS@
+1 FAMS @F1@
+0 @Q75326860@ INDI
+1 NAME Mary L. /Kennedy/
+2 SOUR @SQ75326860@
+1 EXID Q75326860
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1851
+2 SOUR @SQ75326860@
+1 DEAT
+2 DATE 1926
+2 SOUR @SQ75326860@
+1 FAMC @F1@
+0 @Q75326872@ INDI
+1 NAME Joanna L. /Kennedy/
+2 SOUR @SQ75326872@
+1 EXID Q75326872
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1852
+2 SOUR @SQ75326872@
+1 DEAT
+2 DATE 1926
+2 SOUR @SQ75326872@
+1 FAMC @F1@
+0 @Q75326849@ INDI
+1 NAME John /Kennedy/
+2 SOUR @SQ75326849@
+1 EXID Q75326849
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1854
+2 SOUR @SQ75326849@
+1 DEAT
+2 DATE 1855
+2 SOUR @SQ75326849@
+1 FAMC @F1@
+0 @Q75326891@ INDI
+1 NAME Margaret M. /Kennedy/
+2 SOUR @SQ75326891@
+1 EXID Q75326891
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1855
+2 SOUR @SQ75326891@
+1 DEAT
+2 DATE 1929
+2 SOUR @SQ75326891@
+1 FAMC @F1@
+0 @Q955405@ INDI
+1 NAME P. J. /Kennedy/
+2 SOUR @SQ955405@
+1 EXID Q955405
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1858
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ955405@
+1 DEAT
+2 DATE 1929
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ955405@
+1 NAME Patrick Joseph /Kennedy/
+2 SOUR @SQ955405@
+1 NAME PJ /Kennedy/
+2 SOUR @SQ955405@
+1 NOTE P. J. was the first Kennedy in this line to win elected office. He served in both chambers of the Massachusetts legislature.
+2 SOUR @ROOTS@
+1 FAMC @F1@
+1 FAMS @F5@
+0 @Q75327215@ INDI
+1 NAME Michael /Hickey/
+2 SOUR @SQ75327215@
+1 EXID Q75327215
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F47@
+0 @Q75327217@ INDI
+1 NAME Catherine /Hassett/
+2 SOUR @SQ75327217@
+1 EXID Q75327217
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 NAME Catherine /Hasset/
+2 SOUR @IRISH@
+1 FAMS @F47@
+0 @Q75327218@ INDI
+1 NAME James /Hickey/
+2 SOUR @SQ75327218@
+1 EXID Q75327218
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1836
+2 SOUR @SQ75327218@
+1 DEAT
+2 DATE 1900
+2 SOUR @SQ75327218@
+1 FAMC @F47@
+1 FAMS @F2@
+0 @Q75327211@ INDI
+1 NAME Patrick /Field/
+2 SOUR @SQ75327211@
+1 EXID Q75327211
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F48@
+0 @Q75327212@ INDI
+1 NAME Mary /Sheehy/
+2 SOUR @SQ75327212@
+1 EXID Q75327212
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 FAMS @F48@
+0 @Q75327214@ INDI
+1 NAME Margaret M. /Field/
+2 SOUR @SQ75327214@
+1 EXID Q75327214
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1835
+2 SOUR @SQ75327214@
+1 DEAT
+2 DATE 1911
+2 SOUR @SQ75327214@
+1 FAMC @F48@
+1 FAMS @F2@
+0 @Q75326857@ INDI
+1 NAME Mary Augusta /Hickey/
+2 SOUR @SQ75326857@
+1 EXID Q75326857
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1857
+2 PLAC Winthrop, Massachusetts
+3 MAP
+4 LATI N42.375
+4 LONG W70.983
+2 SOUR @SQ75326857@
+1 DEAT
+2 DATE 1923
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ75326857@
+1 OBJE @M187770068@
+1 FAMC @F2@
+1 FAMS @F5@
+0 @Q75326954@ INDI
+1 NAME James /Fitzgerald/
+2 SOUR @SQ75326954@
+1 EXID Q75326954
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 NOTE James was the father of Edmund Fitzgerald, born in 1798. If Michael was also his son, John F. Kennedy descended from James through both of his maternal grandparents.
+2 SOUR @SQ75326956@
+3 PAGE P22, P569
+2 SOUR @COUSINS@
+1 FAMS @F44@
+0 @Q75326936@ INDI
+1 NAME Michael /Fitzgerald/
+2 SOUR @SQ75326936@
+1 EXID Q75326936
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE ABT 1792
+2 SOUR @SQ75326936@
+1 NOTE Michael’s link to James Fitzgerald is tentative. It would explain how Michael’s grandson John Francis Fitzgerald and Edmund’s granddaughter Mary Josephine Hannon were second cousins.
+2 SOUR @COUSINS@
+1 FAMC @F44@
+2 NOTE James Fitzgerald is a proposed father for Michael.
+1 FAMS @F45@
+0 @Q75326938@ INDI
+1 NAME Thomas /Wilmouth/
+2 SOUR @SQ75326938@
+1 EXID Q75326938
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F51@
+0 @Q75326939@ INDI
+1 NAME Bridget
+2 SOUR @SQ75326939@
+1 EXID Q75326939
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 NOTE The record for Ellen Wilmouth gives only her mother’s first name, Bridget.
+2 SOUR @SQ75326940@
+3 PAGE P25
+1 FAMS @F51@
+0 @Q75326940@ INDI
+1 NAME Ellen /Wilmouth/
+2 SOUR @SQ75326940@
+1 EXID Q75326940
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1797
+2 SOUR @SQ75326940@
+1 DEAT
+2 DATE 1875
+2 SOUR @SQ75326940@
+1 FAMC @F51@
+1 FAMS @F45@
+0 @Q75326956@ INDI
+1 NAME Edmund /Fitzgerald/
+2 SOUR @SQ75326956@
+1 EXID Q75326956
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1798
+2 SOUR @SQ75326956@
+1 DEAT
+2 DATE 1883
+2 SOUR @SQ75326956@
+1 NAME Edmond /Fitzgerald/
+2 SOUR @SQ75326956@
+1 FAMC @F44@
+1 FAMS @F46@
+0 @Q75326957@ INDI
+1 NAME Mary /Linnehan/
+2 SOUR @SQ75326957@
+1 EXID Q75326957
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE ABT 1800
+2 SOUR @SQ75326957@
+1 FAMS @F46@
+0 @Q75326942@ INDI
+1 NAME Thomas /Fitzgerald/
+2 SOUR @SQ75326942@
+1 EXID Q75326942
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 DEAT
+2 DATE 1885
+2 SOUR @SQ75326942@
+1 FAMC @F45@
+1 FAMS @F3@
+0 @Q75326943@ INDI
+1 NAME Philip /Cox/
+2 SOUR @SQ75326943@
+1 EXID Q75326943
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F49@
+0 @Q75326945@ INDI
+1 NAME Mary
+2 SOUR @SQ75326945@
+1 EXID Q75326945
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 NOTE The record for Rosanna Cox gives only her mother’s first name, Mary.
+2 SOUR @SQ75326946@
+3 PAGE P25
+1 FAMS @F49@
+0 @Q75326946@ INDI
+1 NAME Rosanna /Cox/
+2 SOUR @SQ75326946@
+1 EXID Q75326946
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 DEAT
+2 DATE 1879
+2 SOUR @SQ75326946@
+1 FAMC @F49@
+1 FAMS @F3@
+0 @Q966182@ INDI
+1 NAME John Francis /Fitzgerald/
+2 SOUR @SQ966182@
+1 EXID Q966182
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1863
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ966182@
+1 DEAT
+2 DATE 1950
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ966182@
+1 NAME John F. /Fitzgerald/
+2 SOUR @SQ966182@
+1 NAME Honey /Fitz/
+2 SOUR @SQ966182@
+1 NOTE Boston voters knew their mayor as Honey Fitz. His eldest daughter, Rose, gave her family name to her second son, John Fitzgerald Kennedy.
+2 SOUR @FITZ@
+1 OBJE @M130415125@
+1 FAMC @F3@
+1 FAMS @F6@
+0 @Q75326958@ INDI
+1 NAME Daniel /Noonan/
+2 SOUR @SQ75326958@
+1 EXID Q75326958
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F52@
+0 @Q75326948@ INDI
+1 NAME John /Hannon/
+2 SOUR @SQ75326948@
+1 EXID Q75326948
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMS @F50@
+0 @Q75326949@ INDI
+1 NAME Ellen /Noonan/
+2 SOUR @SQ75326949@
+1 EXID Q75326949
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE ABT 1793
+2 SOUR @SQ75326949@
+2 SOUR @IRISH@
+3 PAGE 29
+1 DEAT
+2 DATE 1877
+2 SOUR @SQ75326949@
+1 FAMC @F52@
+1 FAMS @F50@
+0 @Q75326950@ INDI
+1 NAME Michael /Hannon/
+2 SOUR @SQ75326950@
+1 EXID Q75326950
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1832
+2 SOUR @SQ75326950@
+1 DEAT
+2 DATE 1900
+2 SOUR @SQ75326950@
+1 FAMC @F50@
+1 FAMS @F4@
+0 @Q75326952@ INDI
+1 NAME Mary Ann /Fitzgerald/
+2 SOUR @SQ75326952@
+1 EXID Q75326952
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1834
+2 SOUR @SQ75326952@
+1 DEAT
+2 DATE 1904
+2 SOUR @SQ75326952@
+1 FAMC @F46@
+1 FAMS @F4@
+0 @Q75326953@ INDI
+1 NAME Mary Josephine /Hannon/
+2 SOUR @SQ75326953@
+1 EXID Q75326953
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1865
+2 SOUR @SQ75326953@
+1 DEAT
+2 DATE 1964
+2 SOUR @SQ75326953@
+1 FAMC @F4@
+1 FAMS @F6@
+0 @Q313696@ INDI
+1 NAME Joseph P. /Kennedy/ Sr.
+2 SOUR @SQ313696@
+1 EXID Q313696
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1888
+2 PLAC East Boston, Massachusetts
+3 MAP
+4 LATI N42.375
+4 LONG W71.039
+2 SOUR @SQ313696@
+1 DEAT
+2 DATE 1969
+2 PLAC Hyannis Port, Massachusetts
+3 MAP
+4 LATI N41.63
+4 LONG W70.302
+2 SOUR @SQ313696@
+1 NAME Joseph Patrick /Kennedy/ Sr.
+2 SOUR @SQ313696@
+1 NAME Joe /Kennedy/ Sr.
+2 SOUR @SQ313696@
+1 NOTE Joseph and Rose began married life in Brookline, Massachusetts. Their first son, Joe Jr., was born in Hull and their second, John, at home in Brookline.
+2 SOUR @JOE@
+1 OBJE @M34886590@
+1 FAMC @F5@
+1 FAMS @F7@
+0 @Q75326855@ INDI
+1 NAME Francis Benedict /Kennedy/
+2 SOUR @SQ75326855@
+1 EXID Q75326855
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1891
+2 SOUR @SQ75326855@
+1 DEAT
+2 DATE 1892
+2 SOUR @SQ75326855@
+1 FAMC @F5@
+0 @Q6780113@ INDI
+1 NAME Mary Loretta /Kennedy/
+2 SOUR @SQ6780113@
+1 EXID Q6780113
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1892
+2 PLAC East Boston, Massachusetts
+3 MAP
+4 LATI N42.375
+4 LONG W71.039
+2 SOUR @SQ6780113@
+1 DEAT
+2 DATE 1972
+2 PLAC Winfield, Illinois
+3 MAP
+4 LATI N41.878
+4 LONG W88.151
+2 SOUR @SQ6780113@
+1 FAMC @F5@
+1 FAMS @F8@
+0 @Q75326918@ INDI
+1 NAME Margaret Louise /Kennedy/
+2 SOUR @SQ75326918@
+1 EXID Q75326918
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1898
+2 SOUR @SQ75326918@
+1 DEAT
+2 DATE 1974
+2 SOUR @SQ75326918@
+1 FAMC @F5@
+1 FAMS @F9@
+0 @Q236540@ INDI
+1 NAME Rose Fitzgerald /Kennedy/
+2 SOUR @SQ236540@
+1 EXID Q236540
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1890
+2 PLAC North End, Boston, Massachusetts
+3 MAP
+4 LATI N42.365
+4 LONG W71.055
+2 SOUR @SQ236540@
+1 DEAT
+2 DATE 1995
+2 PLAC Hyannis Port, Massachusetts
+3 MAP
+4 LATI N41.63
+4 LONG W70.302
+2 SOUR @SQ236540@
+1 NAME Rose Elizabeth /Fitzgerald/
+2 SOUR @SQ236540@
+1 NAME Rose /Kennedy/
+2 SOUR @SQ236540@
+1 NOTE Rose and Joseph raised nine children. Their sons John, Robert and Edward all served in the U.S. Senate.
+2 SOUR @JOE@
+1 OBJE @M8820842@
+1 FAMC @F6@
+1 FAMS @F7@
+0 @Q505178@ INDI
+1 NAME Joseph P. /Kennedy/ Jr.
+2 SOUR @SQ505178@
+1 EXID Q505178
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1915
+2 PLAC Hull, Massachusetts
+3 MAP
+4 LATI N42.302
+4 LONG W70.908
+2 SOUR @SQ505178@
+1 DEAT
+2 DATE 1944
+2 SOUR @SQ505178@
+1 NAME Joseph Patrick /Kennedy/ Jr.
+2 SOUR @SQ505178@
+1 NAME Joe /Kennedy/ Jr.
+2 SOUR @SQ505178@
+1 NOTE The oldest of the nine siblings, Joe was a U.S. Navy pilot. He died on a mission during the Second World War.
+2 SOUR @ROOTS@
+1 OBJE @M6361660@
+1 FAMC @F7@
+0 @Q9696@ INDI
+1 NAME John F. /Kennedy/
+2 SOUR @SQ9696@
+1 EXID Q9696
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1917
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.346
+4 LONG W71.124
+2 SOUR @SQ9696@
+1 DEAT
+2 DATE 1963
+2 PLAC Dallas, Texas
+3 MAP
+4 LATI N32.811
+4 LONG W96.838
+2 SOUR @SQ9696@
+1 EVEN
+2 TYPE U.S. representative from Massachusetts
+2 DATE FROM 1947 TO 1953
+2 SOUR @SQ9696@
+3 PAGE P39
+1 EVEN
+2 TYPE U.S. senator from Massachusetts
+2 DATE FROM 1953 TO 1960
+2 SOUR @SQ9696@
+3 PAGE P39
+1 EVEN
+2 TYPE President of the United States
+2 DATE FROM 1961 TO 1963
+2 SOUR @SQ9696@
+3 PAGE P39
+1 NAME John Fitzgerald /Kennedy/
+2 SOUR @SQ9696@
+1 NAME JFK
+2 SOUR @SQ9696@
+1 NAME Jack /Kennedy/
+2 SOUR @SQ9696@
+1 NOTE John was the second of Joseph and Rose’s nine children. His maternal grandfather, John Francis Fitzgerald, had been mayor of Boston.
+2 SOUR @ROOTS@
+1 OBJE @M1394145@
+1 FAMC @F7@
+1 FAMS @F13@
+0 @Q265595@ INDI
+1 NAME Rosemary /Kennedy/
+2 SOUR @SQ265595@
+1 EXID Q265595
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1918
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ265595@
+1 DEAT
+2 DATE 2005
+2 PLAC Fort Atkinson, Wisconsin
+3 MAP
+4 LATI N42.927
+4 LONG W88.841
+2 SOUR @SQ265595@
+1 NAME Rose Marie /Kennedy/
+2 SOUR @SQ265595@
+1 NOTE Rosemary was the eldest of the five Kennedy daughters. Her experiences shaped her sister Eunice’s work on behalf of people with intellectual disabilities.
+2 SOUR @ROSEMARY@
+1 FAMC @F7@
+0 @Q268799@ INDI
+1 NAME Kathleen /Kennedy/
+2 SOUR @SQ268799@
+1 EXID Q268799
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1920
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ268799@
+1 DEAT
+2 DATE 1948
+2 PLAC Saint-Bauzile, France
+3 MAP
+4 LATI N44.676
+4 LONG E4.674
+2 SOUR @SQ268799@
+1 NAME Kathleen Agnes /Kennedy/
+2 SOUR @SQ268799@
+1 NAME Kick /Kennedy/
+2 SOUR @SQ268799@
+1 NAME Kathleen /Cavendish/
+2 SOUR @SQ268799@
+1 NAME Kathleen Kennedy /Cavendish/
+2 SOUR @SQ268799@
+1 NOTE Known as Kick, Kathleen worked for the American Red Cross in London. Her brother Joe Jr. was the only Kennedy at her wedding to William Cavendish in 1944.
+2 SOUR @KICK@
+1 FAMC @F7@
+1 FAMS @F15@
+0 @Q272908@ INDI
+1 NAME Eunice Kennedy /Shriver/
+2 SOUR @SQ272908@
+1 EXID Q272908
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1921
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ272908@
+1 DEAT
+2 DATE 2009
+2 PLAC Hyannis, Massachusetts
+3 MAP
+4 LATI N41.653
+4 LONG W70.283
+2 SOUR @SQ272908@
+1 NAME Eunice /Kennedy/
+2 SOUR @SQ272908@
+1 NAME Eunice /Shriver/
+2 SOUR @SQ272908@
+1 NOTE Eunice started Camp Shriver at her home in Maryland. In 1968 the first International Special Olympics Games took place in Chicago.
+2 SOUR @EUNICE@
+1 OBJE @M49755716@
+1 FAMC @F7@
+1 FAMS @F16@
+0 @Q432694@ INDI
+1 NAME Patricia Kennedy /Lawford/
+2 SOUR @SQ432694@
+1 EXID Q432694
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1924
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ432694@
+1 DEAT
+2 DATE 2006
+2 PLAC Manhattan, New York
+3 MAP
+4 LATI N40.728
+4 LONG W73.994
+2 SOUR @SQ432694@
+1 NAME Patricia /Kennedy/
+2 SOUR @SQ432694@
+1 NAME Pat /Lawford/
+2 SOUR @SQ432694@
+1 NOTE Patricia and the actor Peter Lawford had a son, Christopher, and three daughters, Sydney, Victoria and Robin.
+2 SOUR @SQ345517@
+1 OBJE @M93528336@
+1 FAMC @F7@
+1 FAMS @F17@
+0 @Q25310@ INDI
+1 NAME Robert F. /Kennedy/
+2 SOUR @SQ25310@
+1 EXID Q25310
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1925
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ25310@
+1 DEAT
+2 DATE 1968
+2 PLAC Los Angeles, California
+3 MAP
+4 LATI N34.052
+4 LONG W118.244
+2 SOUR @SQ25310@
+1 EVEN
+2 TYPE U.S. attorney general
+2 DATE FROM 1961 TO 1964
+2 SOUR @SQ25310@
+3 PAGE P39
+1 EVEN
+2 TYPE U.S. senator from New York
+2 DATE FROM 1965 TO 1968
+2 SOUR @SQ25310@
+3 PAGE P39
+1 NAME Robert Francis /Kennedy/
+2 SOUR @SQ25310@
+1 NAME RFK
+2 SOUR @SQ25310@
+1 NAME Bobby /Kennedy/
+2 SOUR @SQ25310@
+1 NOTE Robert served as attorney general in his brother John’s administration and later represented New York in the Senate.
+2 SOUR @BOBBY@
+1 OBJE @M503155@
+1 FAMC @F7@
+1 FAMS @F18@
+0 @Q272401@ INDI
+1 NAME Jean Kennedy /Smith/
+2 SOUR @SQ272401@
+1 EXID Q272401
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1928
+2 PLAC Brookline, Massachusetts
+3 MAP
+4 LATI N42.332
+4 LONG W71.122
+2 SOUR @SQ272401@
+1 DEAT
+2 DATE 2020
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ272401@
+1 EVEN
+2 TYPE U.S. ambassador to Ireland
+2 DATE FROM 1993 TO 1998
+2 SOUR @SQ272401@
+3 PAGE P39
+1 NAME Jean Ann /Kennedy/
+2 SOUR @SQ272401@
+1 NAME Jean /Smith/
+2 SOUR @SQ272401@
+1 NOTE Jean and Stephen had two sons, Stephen and William, and adopted two daughters, Amanda and Kym.
+2 SOUR @SQ75326795@
+2 SOUR @SQ75326840@
+1 OBJE @M11340722@
+1 FAMC @F7@
+1 FAMS @F19@
+0 @Q134549@ INDI
+1 NAME Ted /Kennedy/
+2 SOUR @SQ134549@
+1 EXID Q134549
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1932
+2 PLAC Dorchester, Boston, Massachusetts
+3 MAP
+4 LATI N42.317
+4 LONG W71.05
+2 SOUR @SQ134549@
+1 DEAT
+2 DATE 2009
+2 PLAC Barnstable, Massachusetts
+3 MAP
+4 LATI N41.7
+4 LONG W70.3
+2 SOUR @SQ134549@
+1 EVEN
+2 TYPE U.S. senator from Massachusetts
+2 DATE FROM 1962 TO 2009
+2 SOUR @SQ134549@
+3 PAGE P39
+1 NAME Edward Moore /Kennedy/
+2 SOUR @SQ134549@
+1 NAME Edward M. /Kennedy/
+2 SOUR @SQ134549@
+1 NAME Edward /Kennedy/
+2 SOUR @SQ134549@
+1 NOTE In 1962 Ted won a special election to represent Massachusetts in the U.S. Senate. His brother John had held the same seat. He and Joan Bennett had three children.
+2 SOUR @TED@
+1 OBJE @M1483023@
+1 FAMC @F7@
+1 FAMS @F20@
+1 FAMS @F21@
+0 @Q75326910@ INDI
+1 NAME George William /Connelly/
+2 SOUR @SQ75326910@
+1 EXID Q75326910
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1898
+2 SOUR @SQ75326910@
+1 DEAT
+2 DATE 1971
+2 SOUR @SQ75326910@
+1 FAMS @F8@
+0 @Q75326911@ INDI
+1 NAME Mary Louise /Connelly/
+2 SOUR @SQ75326911@
+1 EXID Q75326911
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1928
+2 SOUR @SQ75326911@
+1 DEAT
+2 DATE 2009
+2 SOUR @SQ75326911@
+1 FAMC @F8@
+0 @Q75326920@ INDI
+1 NAME Charles Joseph /Burke/
+2 SOUR @SQ75326920@
+1 EXID Q75326920
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1899
+2 SOUR @SQ75326920@
+1 DEAT
+2 DATE 1967
+2 SOUR @SQ75326920@
+1 FAMS @F9@
+0 @Q75326921@ INDI
+1 NAME Margaret Louise /Burke/
+2 SOUR @SQ75326921@
+1 EXID Q75326921
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1926
+2 SOUR @SQ75326921@
+1 DEAT
+2 DATE 2023
+2 SOUR @SQ75326921@
+1 FAMC @F9@
+0 @Q75326923@ INDI
+1 NAME Charles Joseph /Burke/ Jr.
+2 SOUR @SQ75326923@
+1 EXID Q75326923
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1928
+2 SOUR @SQ75326923@
+1 DEAT
+2 DATE 2026
+2 SOUR @SQ75326923@
+1 FAMC @F9@
+0 @Q75326924@ INDI
+1 NAME Thomas Francis /Burke/ II
+2 SOUR @SQ75326924@
+1 EXID Q75326924
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1933
+2 SOUR @SQ75326924@
+1 DEAT
+2 DATE 2018
+2 SOUR @SQ75326924@
+1 FAMC @F9@
+0 @Q1776544@ INDI
+1 NAME John Vernou /Bouvier/ III
+2 SOUR @SQ1776544@
+1 EXID Q1776544
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1891
+2 PLAC East Hampton, New York
+3 MAP
+4 LATI N40.953
+4 LONG W72.196
+2 SOUR @SQ1776544@
+1 DEAT
+2 DATE 1957
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ1776544@
+1 FAMS @F10@
+0 @Q3097958@ INDI
+1 NAME Janet Lee /Bouvier/
+2 SOUR @SQ3097958@
+1 EXID Q3097958
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1907
+2 PLAC Manhattan, New York
+3 MAP
+4 LATI N40.728
+4 LONG W73.994
+2 SOUR @SQ3097958@
+1 DEAT
+2 DATE 1989
+2 PLAC Newport, Rhode Island
+3 MAP
+4 LATI N41.492
+4 LONG W71.312
+2 SOUR @SQ3097958@
+1 NAME Janet Norton /Lee/
+2 SOUR @SQ3097958@
+1 NAME Janet /Auchincloss/
+2 SOUR @SQ3097958@
+1 FAMS @F10@
+1 FAMS @F11@
+0 @Q165421@ INDI
+1 NAME Jacqueline Kennedy /Onassis/
+2 SOUR @SQ165421@
+1 EXID Q165421
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1929
+2 PLAC Southampton, New York
+3 MAP
+4 LATI N40.885
+4 LONG W72.395
+2 SOUR @SQ165421@
+1 DEAT
+2 DATE 1994
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ165421@
+1 EVEN
+2 TYPE First lady of the United States
+2 DATE FROM 1961 TO 1963
+2 SOUR @SQ165421@
+3 PAGE P39
+1 NAME Jacqueline /Bouvier/
+2 SOUR @SQ165421@
+1 NAME Jacqueline /Kennedy/
+2 SOUR @SQ165421@
+1 NAME Jackie /Kennedy/
+2 SOUR @SQ165421@
+1 NAME Jackie /Onassis/
+2 SOUR @SQ165421@
+1 NOTE Jacqueline was first lady during John F. Kennedy’s presidency. In 1968 she married Aristotle Onassis on the Greek island of Skorpios.
+2 SOUR @SQ180455@
+1 OBJE @M11532518@
+1 FAMC @F10@
+1 FAMS @F13@
+1 FAMS @F14@
+0 @Q5176153@ INDI
+1 NAME Prince Stanisław /Radziwiłł/
+2 NPFX Prince
+2 GIVN Stanisław
+2 SURN Radziwiłł
+2 SOUR @SQ5176153@
+1 EXID Q5176153
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1914
+2 PLAC Shpaniv, Volhynia
+3 MAP
+4 LATI N50.666
+4 LONG E26.264
+2 SOUR @SQ5176153@
+1 DEAT
+2 DATE 1976
+2 PLAC London, England
+3 MAP
+4 LATI N51.507
+4 LONG W0.128
+2 SOUR @SQ5176153@
+1 NAME Stanisław Albrecht /Radziwiłł/
+2 SOUR @SQ5176153@
+1 NAME Stanislaw /Radziwill/
+2 SOUR @SQ5176153@
+1 NAME Stas /Radziwill/
+2 SOUR @LEE@
+1 NOTE Stanisław and Lee had two children, Anthony and Anna Christina. Their mother was Jacqueline Kennedy’s sister.
+2 SOUR @LEE@
+1 OBJE @M125057125@
+1 FAMS @F63@
+0 @Q1081523@ INDI
+1 NAME Lee /Radziwill/
+2 SOUR @SQ1081523@
+1 EXID Q1081523
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1933
+2 SOUR @SQ1081523@
+1 DEAT
+2 DATE 2019
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ1081523@
+1 NAME Caroline Lee /Bouvier/
+2 SOUR @SQ1081523@
+1 OBJE @M76625544@
+1 FAMC @F10@
+1 FAMS @F63@
+0 @Q283208@ INDI
+1 NAME Anthony /Radziwill/
+2 SOUR @SQ283208@
+1 EXID Q283208
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1959
+2 PLAC Lausanne, Switzerland
+3 MAP
+4 LATI N46.533
+4 LONG E6.633
+2 SOUR @SQ283208@
+1 DEAT
+2 DATE 1999
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ283208@
+1 NAME Anthony Stanislas /Radziwill/
+2 SOUR @SQ283208@
+1 NAME Anthony /Radziwiłł/
+2 SOUR @LEE@
+1 FAMC @F63@
+0 @Q4766918@ INDI
+1 NAME Anna Christina /Radziwill/
+2 SOUR @SQ4766918@
+1 EXID Q4766918
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1960
+2 SOUR @SQ4766918@
+1 NAME Anna Christina /Radziwiłł/
+2 SOUR @LEE@
+1 NAME Tina /Radziwill/
+2 SOUR @LEE@
+1 FAMC @F63@
+0 @Q3142236@ INDI
+1 NAME Hugh Dudley /Auchincloss/ Jr.
+2 SOUR @SQ3142236@
+1 EXID Q3142236
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1897
+2 PLAC Newport, Rhode Island
+3 MAP
+4 LATI N41.492
+4 LONG W71.312
+2 SOUR @SQ3142236@
+1 DEAT
+2 DATE 1976
+2 SOUR @SQ3142236@
+1 FAMS @F11@
+0 @Q10305226@ INDI
+1 NAME Janet Auchincloss /Rutherfurd/
+2 SOUR @SQ10305226@
+1 EXID Q10305226
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1945
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ10305226@
+1 DEAT
+2 DATE 1985
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ10305226@
+1 FAMC @F11@
+0 @Q75327206@ INDI
+1 NAME James Lee /Auchincloss/
+2 SOUR @SQ75327206@
+1 EXID Q75327206
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1947
+2 SOUR @SQ75327206@
+1 FAMC @F11@
+0 @Q602624@ INDI
+1 NAME George /Skakel/
+2 SOUR @SQ602624@
+1 EXID Q602624
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1892
+2 PLAC Chicago, Illinois
+3 MAP
+4 LATI N41.882
+4 LONG W87.628
+2 SOUR @SQ602624@
+1 DEAT
+2 DATE 1955
+2 PLAC Canadian County, Oklahoma
+3 MAP
+4 LATI N35.54
+4 LONG W97.98
+2 SOUR @SQ602624@
+1 FAMS @F12@
+0 @Q75327191@ INDI
+1 NAME Ann /Brannack/
+2 SOUR @SQ75327191@
+1 EXID Q75327191
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1892
+2 SOUR @SQ75327191@
+1 DEAT
+2 DATE 1955
+2 PLAC Canadian County, Oklahoma
+3 MAP
+4 LATI N35.54
+4 LONG W97.98
+2 SOUR @SQ75327191@
+1 FAMS @F12@
+0 @Q258661@ INDI
+1 NAME Ethel /Kennedy/
+2 SOUR @SQ258661@
+1 EXID Q258661
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1928
+2 PLAC Chicago, Illinois
+3 MAP
+4 LATI N41.882
+4 LONG W87.628
+2 SOUR @SQ258661@
+1 DEAT
+2 DATE 2024
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ258661@
+1 NAME Ethel /Skakel/
+2 SOUR @SQ258661@
+1 NOTE Ethel and Robert had eleven children. Their youngest, Rory, was born six months after her father’s death.
+2 SOUR @SQ25310@
+1 OBJE @M7765893@
+1 FAMC @F12@
+1 FAMS @F18@
+0 @Q75326753@ INDI
+1 NAME Daughter /Kennedy/
+2 SOUR @SQ75326753@
+2 SOUR @CAROLINE@
+1 EXID Q75326753
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1956
+2 PLAC Newport, Rhode Island
+3 MAP
+4 LATI N41.492
+4 LONG W71.312
+2 SOUR @SQ75326753@
+1 DEAT
+2 DATE 1956
+2 PLAC Newport, Rhode Island
+3 MAP
+4 LATI N41.492
+4 LONG W71.312
+2 SOUR @SQ75326753@
+1 NAME Arabella /Kennedy/
+2 SOUR @SQ75326753@
+2 SOUR @CAROLINE@
+1 NOTE John and Jacqueline’s first daughter was stillborn in 1956. She is also known as Arabella.
+2 SOUR @CAROLINE@
+1 FAMC @F13@
+0 @Q230303@ INDI
+1 NAME Caroline /Kennedy/
+2 SOUR @SQ230303@
+1 EXID Q230303
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ230303@
+1 EVEN
+2 TYPE U.S. ambassador to Japan
+2 DATE FROM 2013 TO 2017
+2 SOUR @SQ230303@
+3 PAGE P39
+1 EVEN
+2 TYPE Appointed U.S. ambassador to Australia
+2 DATE 2022
+2 SOUR @SQ230303@
+3 PAGE P39
+1 NAME Caroline Kennedy /Schlossberg/
+2 SOUR @SQ230303@
+1 NOTE Caroline and Edwin Schlossberg had three children, Rose, Tatiana and Jack. Like her aunt Jean, Caroline served as a U.S. ambassador.
+2 SOUR @SQ3048809@
+1 OBJE @M125912628@
+1 FAMC @F13@
+1 FAMS @F22@
+0 @Q316064@ INDI
+1 NAME John F. /Kennedy/ Jr.
+2 SOUR @SQ316064@
+1 EXID Q316064
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1960
+2 PLAC Washington, D.C.
+3 MAP
+4 LATI N38.895
+4 LONG W77.037
+2 SOUR @SQ316064@
+1 DEAT
+2 DATE 1999
+2 SOUR @SQ316064@
+1 NAME John Fitzgerald /Kennedy/ Jr.
+2 SOUR @SQ316064@
+1 NAME JFK Jr.
+2 SOUR @SQ316064@
+1 NAME John-John
+2 SOUR @SQ316064@
+1 NOTE John and Carolyn married on Cumberland Island, Georgia, in 1996. They both died in 1999.
+2 SOUR @SQ449173@
+1 OBJE @M2501765@
+1 FAMC @F13@
+1 FAMS @F23@
+0 @Q3290402@ INDI
+1 NAME Patrick Bouvier /Kennedy/
+2 SOUR @SQ3290402@
+1 EXID Q3290402
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1963
+2 PLAC Otis Air Force Base, Massachusetts
+3 MAP
+4 LATI N41.666
+4 LONG W70.569
+2 SOUR @SQ3290402@
+1 DEAT
+2 DATE 1963
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.337
+4 LONG W71.106
+2 SOUR @SQ3290402@
+1 NOTE Patrick, the youngest child of John and Jacqueline, lived for two days.
+2 SOUR @SQ3290402@
+1 FAMC @F13@
+0 @Q180455@ INDI
+1 NAME Aristotle /Onassis/
+2 SOUR @SQ180455@
+1 EXID Q180455
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1906
+2 PLAC Smyrna, Ottoman Empire
+3 MAP
+4 LATI N38.413
+4 LONG E27.138
+2 SOUR @SQ180455@
+1 DEAT
+2 DATE 1975
+2 PLAC Neuilly-sur-Seine, France
+3 MAP
+4 LATI N48.887
+4 LONG E2.268
+2 SOUR @SQ180455@
+1 FAMS @F14@
+0 @Q2761950@ INDI
+1 NAME Edward Cavendish, 10th Duke of Devonshire
+2 GIVN Edward
+2 SURN Cavendish
+2 NSFX 10th Duke of Devonshire
+2 SOUR @SQ2761950@
+1 EXID Q2761950
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1895
+2 PLAC London, England
+3 MAP
+4 LATI N51.507
+4 LONG W0.128
+2 SOUR @SQ2761950@
+1 DEAT
+2 DATE 1950
+2 PLAC Eastbourne, England
+3 MAP
+4 LATI N50.766
+4 LONG E0.286
+2 SOUR @SQ2761950@
+1 NOTE Edward became the 10th Duke of Devonshire in 1938. His elder son William married Kathleen Kennedy in 1944.
+2 SOUR @DEVON10@
+1 OBJE @M67765365@
+1 FAMS @F61@
+0 @Q531983@ INDI
+1 NAME Mary Cavendish, Duchess of Devonshire
+2 GIVN Mary
+2 SURN Cavendish
+2 NSFX Duchess of Devonshire
+2 SOUR @SQ531983@
+1 EXID Q531983
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1895
+2 PLAC Hatfield, England
+3 MAP
+4 LATI N51.764
+4 LONG W0.226
+2 SOUR @SQ531983@
+1 DEAT
+2 DATE 1988
+2 PLAC Westminster, London, England
+3 MAP
+4 LATI N51.498
+4 LONG W0.137
+2 SOUR @SQ531983@
+1 NAME Mary /Gascoyne-Cecil/
+2 SOUR @SQ531983@
+1 FAMS @F61@
+0 @Q391058@ INDI
+1 NAME Andrew Cavendish, 11th Duke of Devonshire
+2 GIVN Andrew
+2 SURN Cavendish
+2 NSFX 11th Duke of Devonshire
+2 SOUR @SQ391058@
+1 EXID Q391058
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1920
+2 PLAC London, England
+3 MAP
+4 LATI N51.507
+4 LONG W0.128
+2 SOUR @SQ391058@
+1 DEAT
+2 DATE 2004
+2 PLAC Chatsworth House, England
+3 MAP
+4 LATI N53.228
+4 LONG W1.61
+2 SOUR @SQ391058@
+1 NOTE Andrew was William Cavendish’s younger brother. He succeeded their father as Duke of Devonshire in 1950.
+2 SOUR @DEVON10@
+2 SOUR @DEVON11@
+1 FAMC @F61@
+1 FAMS @F62@
+0 @Q2019530@ INDI
+1 NAME Deborah /Mitford/
+2 SOUR @SQ2019530@
+1 EXID Q2019530
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1920
+2 PLAC Asthall Manor, England
+3 MAP
+4 LATI N51.8
+4 LONG W1.586
+2 SOUR @SQ2019530@
+1 DEAT
+2 DATE 2014
+2 SOUR @SQ2019530@
+1 NAME Deborah Vivien /Freeman-Mitford/
+2 SOUR @SQ2019530@
+1 NAME Deborah Cavendish, Duchess of Devonshire
+2 GIVN Deborah
+2 SURN Cavendish
+2 NSFX Duchess of Devonshire
+2 SOUR @SQ2019530@
+1 NOTE Deborah was the youngest of the six Mitford sisters. She married Andrew Cavendish in 1941.
+2 SOUR @DEBORAH@
+2 SOUR @DEVON11@
+1 FAMS @F62@
+0 @Q717540@ INDI
+1 NAME William Cavendish, Marquess of Hartington
+2 GIVN William
+2 SURN Cavendish
+2 NSFX Marquess of Hartington
+2 SOUR @SQ717540@
+1 EXID Q717540
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1917
+2 PLAC London, England
+3 MAP
+4 LATI N51.507
+4 LONG W0.128
+2 SOUR @SQ717540@
+1 DEAT
+2 DATE 1944
+2 PLAC Heppen, Belgium
+3 MAP
+4 LATI N51.109
+4 LONG E5.229
+2 SOUR @SQ717540@
+1 NAME Billy /Cavendish/
+2 SOUR @SQ717540@
+1 FAMC @F61@
+1 FAMS @F15@
+0 @SCHREIBER@ INDI
+1 NAME Andreas /Schreiber/
+2 SOUR @MD1776@
+1 UID 26a9bb33-38d0-5c32-8a03-9d388db7442f
+1 SEX M
+1 BIRT
+2 DATE 1712
+2 SOUR @GREENBOOK@
+3 PAGE Part I, Alsenborn church records and narrative of Abraham Shriver
+1 DEAT
+2 DATE 1797
+2 SOUR @GREENBOOK@
+3 PAGE Chapter I
+1 NAME Andrew /Shriver/
+2 SOUR @GREENBOOK@
+1 NOTE Andreas arrived in Philadelphia with his parents in 1721. The family history calls him Andrew Shriver, a name his grandson also bore.
+2 SOUR @GREENBOOK@
+3 PAGE Part I, narrative of Abraham Shriver and Part II, chapters I, III and IV
+2 SOUR @MD1776@
+1 FAMS @F53@
+0 @Q108928251@ INDI
+1 NAME David /Shriver/
+2 SOUR @SQ108928251@
+1 EXID Q108928251
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1735
+2 SOUR @SQ108928251@
+1 DEAT
+2 DATE 1826
+2 SOUR @SQ108928251@
+1 EVEN
+2 TYPE Delegate to the Maryland Constitutional Convention
+2 DATE 1776
+2 SOUR @MD1776@
+2 SOUR @GREENBOOK@
+3 PAGE Chapter III, pp. 45–46
+1 NOTE David represented Frederick County at the convention that drafted Maryland’s first state constitution.
+2 SOUR @GREENBOOK@
+3 PAGE Chapter III, pp. 45–46
+2 SOUR @MD1776@
+1 FAMC @F53@
+1 FAMS @F54@
+0 @Q108928249@ INDI
+1 NAME Andrew /Shriver/
+2 SOUR @SQ108928249@
+1 EXID Q108928249
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1762
+2 SOUR @SQ108928249@
+1 DEAT
+2 DATE 1847
+2 SOUR @SQ108928249@
+1 NOTE Two of Andrew and Elizabeth’s sons, William and Joseph, were great-grandfathers of Sargent Shriver.
+2 SOUR @GREENBOOK@
+3 PAGE Chapters IV, X and XIV
+2 SOUR @SQ317248@
+3 PAGE P22, P25
+1 FAMC @F54@
+1 FAMS @F55@
+0 @Q108928258@ INDI
+1 NAME Elizabeth /Schultz/
+2 SOUR @SQ108928258@
+1 EXID Q108928258
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1766
+2 SOUR @SQ108928258@
+1 DEAT
+2 DATE 1839
+2 SOUR @SQ108928258@
+1 NAME Elizabeth /Shultz/
+2 SOUR @GREENBOOK@
+1 FAMS @F55@
+0 @Q108928266@ INDI
+1 NAME William /Shriver/
+2 SOUR @SQ108928266@
+1 EXID Q108928266
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1796
+2 SOUR @SQ108928266@
+1 DEAT
+2 DATE 1879
+2 SOUR @SQ108928266@
+1 NOTE William’s son Thomas Herbert helped run the family mill at Union Mills, Maryland.
+2 SOUR @GREENBOOK@
+3 PAGE Chapter X, pp. 81–83
+1 FAMC @F55@
+1 FAMS @F56@
+0 @Q108928247@ INDI
+1 NAME Joseph /Shriver/
+2 SOUR @SQ108928247@
+1 EXID Q108928247
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1806
+2 SOUR @GREENBOOK@
+3 PAGE Chapter XIV, p. 101
+1 DEAT
+2 DATE 1886
+2 SOUR @SQ108928247@
+1 NOTE Joseph worked as a civil engineer before he became a banker in Cumberland, Maryland.
+2 SOUR @GREENBOOK@
+3 PAGE Chapter XIV
+1 FAMC @F55@
+1 FAMS @F57@
+0 @Q108928264@ INDI
+1 NAME Thomas Herbert /Shriver/
+2 SOUR @SQ108928264@
+1 EXID Q108928264
+2 TYPE https://www.wikidata.org/
+1 EXID Q113379348
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1846
+2 PLAC Union Mills, Maryland
+3 MAP
+4 LATI N39.67
+4 LONG W77.025
+2 SOUR @SQ108928264@
+2 SOUR @SQ113379348@
+3 PAGE P19, P569
+1 DEAT
+2 DATE 1916
+2 SOUR @SQ113379348@
+3 PAGE P570
+2 SOUR @MDTHOMAS@
+2 SOUR @VMI@
+1 NAME Thomas H. /Shriver/
+2 SOUR @SQ113379348@
+1 FAMC @F56@
+1 FAMS @F58@
+0 @Q108928246@ INDI
+1 NAME Henry /Shriver/
+2 SOUR @SQ108928246@
+1 EXID Q108928246
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1841
+2 SOUR @SQ108928246@
+1 DEAT
+2 DATE 1898
+2 SOUR @SQ108928246@
+1 FAMC @F57@
+1 FAMS @F59@
+0 @Q96077739@ INDI
+1 NAME Robert Sargent /Shriver/ Sr.
+2 SOUR @SQ96077739@
+1 EXID Q96077739
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1878
+2 SOUR @SQ96077739@
+1 DEAT
+2 DATE 1942
+2 SOUR @SQ96077739@
+1 NOTE Robert and Hilda were second cousins. Robert descended from Joseph Shriver and Hilda from Joseph’s brother William.
+2 SOUR @GREENBOOK@
+3 PAGE Chapters IV, X and XIV, especially pp. 83 and 101
+2 SOUR @SQ317248@
+3 PAGE P22, P25
+1 FAMC @F59@
+1 FAMS @F60@
+0 @Q96077740@ INDI
+1 NAME Hilda /Shriver/
+2 SOUR @SQ96077740@
+1 EXID Q96077740
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1882
+2 SOUR @SQ96077740@
+2 SOUR @GREENBOOK@
+3 PAGE Chapter X, p. 83
+1 DEAT
+2 DATE 1977
+2 SOUR @SQ96077740@
+1 FAMC @F58@
+1 FAMS @F60@
+0 @Q317248@ INDI
+1 NAME Sargent /Shriver/
+2 SOUR @SQ317248@
+1 EXID Q317248
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1915
+2 PLAC Westminster, Maryland
+3 MAP
+4 LATI N39.577
+4 LONG W77
+2 SOUR @SQ317248@
+1 DEAT
+2 DATE 2011
+2 PLAC Bethesda, Maryland
+3 MAP
+4 LATI N38.985
+4 LONG W77.095
+2 SOUR @SQ317248@
+1 NAME Robert Sargent /Shriver/ Jr.
+2 SOUR @SQ317248@
+1 NOTE Sargent Shriver was the first director of the Peace Corps. He and Eunice Kennedy had five children.
+2 SOUR @SQ317248@
+1 OBJE @M5182685@
+1 FAMC @F60@
+1 FAMS @F16@
+0 @Q3436301@ INDI
+1 NAME Bobby /Shriver/
+2 SOUR @SQ3436301@
+1 EXID Q3436301
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1954
+2 SOUR @SQ3436301@
+1 NAME Robert Sargent /Shriver/ III
+2 SOUR @SQ3436301@
+1 FAMC @F16@
+0 @Q230654@ INDI
+1 NAME Maria /Shriver/
+2 SOUR @SQ230654@
+1 EXID Q230654
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1955
+2 SOUR @SQ230654@
+1 NOTE Maria, a journalist, was the only daughter of Eunice and Sargent Shriver. She and Arnold Schwarzenegger had four children.
+2 SOUR @SQ2685@
+1 OBJE @M191552177@
+1 FAMC @F16@
+1 FAMS @F24@
+0 @Q3529079@ INDI
+1 NAME Timothy /Shriver/
+2 SOUR @SQ3529079@
+1 EXID Q3529079
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1959
+2 SOUR @SQ3529079@
+1 NAME Tim /Shriver/
+2 SOUR @SQ3529079@
+1 FAMC @F16@
+0 @Q6769708@ INDI
+1 NAME Mark /Shriver/
+2 SOUR @SQ6769708@
+1 EXID Q6769708
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1964
+2 SOUR @SQ6769708@
+1 NAME Mark Kennedy /Shriver/
+2 SOUR @SQ6769708@
+1 FAMC @F16@
+0 @Q4773467@ INDI
+1 NAME Anthony /Shriver/
+2 SOUR @SQ4773467@
+1 EXID Q4773467
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1965
+2 SOUR @SQ4773467@
+1 NAME Anthony Paul Kennedy /Shriver/
+2 SOUR @SQ4773467@
+1 FAMC @F16@
+0 @Q345517@ INDI
+1 NAME Peter /Lawford/
+2 SOUR @SQ345517@
+1 EXID Q345517
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1923
+2 PLAC London, England
+3 MAP
+4 LATI N51.507
+4 LONG W0.128
+2 SOUR @SQ345517@
+1 DEAT
+2 DATE 1984
+2 PLAC Los Angeles, California
+3 MAP
+4 LATI N34.052
+4 LONG W118.244
+2 SOUR @SQ345517@
+1 OBJE @M28132291@
+1 FAMS @F17@
+0 @Q1086823@ INDI
+1 NAME Christopher /Lawford/
+2 SOUR @SQ1086823@
+1 EXID Q1086823
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1955
+2 PLAC Santa Monica, California
+3 MAP
+4 LATI N34.022
+4 LONG W118.481
+2 SOUR @SQ1086823@
+1 DEAT
+2 DATE 2018
+2 PLAC Vancouver, Canada
+3 MAP
+4 LATI N49.261
+4 LONG W123.114
+2 SOUR @SQ1086823@
+1 NAME Christopher Kennedy /Lawford/
+2 SOUR @SQ1086823@
+1 FAMC @F17@
+1 FAMS @F25@
+0 @Q75326779@ INDI
+1 NAME Sydney /Lawford/
+2 SOUR @SQ75326779@
+1 EXID Q75326779
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1956
+2 SOUR @SQ75326779@
+1 FAMC @F17@
+0 @Q75326777@ INDI
+1 NAME Victoria /Lawford/
+2 SOUR @SQ75326777@
+1 EXID Q75326777
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1958
+2 SOUR @SQ75326777@
+1 FAMC @F17@
+0 @Q75326780@ INDI
+1 NAME Robin /Lawford/
+2 SOUR @SQ75326780@
+1 EXID Q75326780
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1961
+2 SOUR @SQ75326780@
+1 FAMC @F17@
+0 @Q467861@ INDI
+1 NAME Kathleen Kennedy /Townsend/
+2 SOUR @SQ467861@
+1 EXID Q467861
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1951
+2 SOUR @SQ467861@
+1 EVEN
+2 TYPE Lieutenant governor of Maryland
+2 DATE FROM 1995 TO 2003
+2 SOUR @SQ467861@
+3 PAGE P39
+1 NAME Kathleen Hartington /Kennedy/
+2 SOUR @SQ467861@
+1 OBJE @M52200169@
+1 FAMC @F18@
+1 FAMS @F26@
+0 @Q1386420@ INDI
+1 NAME Joseph P. /Kennedy/ II
+2 SOUR @SQ1386420@
+1 EXID Q1386420
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1952
+2 SOUR @SQ1386420@
+1 EVEN
+2 TYPE U.S. representative from Massachusetts
+2 DATE FROM 1987 TO 1999
+2 SOUR @SQ1386420@
+3 PAGE P39
+1 NAME Joe /Kennedy/ II
+2 SOUR @SQ1386420@
+1 NAME Joseph Patrick /Kennedy/ II
+2 SOUR @SQ1386420@
+1 FAMC @F18@
+1 FAMS @F27@
+1 FAMS @F28@
+0 @Q1352872@ INDI
+1 NAME Robert F. /Kennedy/ Jr.
+2 SOUR @SQ1352872@
+1 EXID Q1352872
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1954
+2 SOUR @SQ1352872@
+1 EVEN
+2 TYPE Took office as U.S. secretary of health and human services
+2 DATE 2025
+2 SOUR @SQ1352872@
+3 PAGE P39
+1 NAME Robert Francis /Kennedy/ Jr.
+2 SOUR @SQ1352872@
+1 NAME RFK Jr.
+2 SOUR @SQ1352872@
+1 NAME Bobby /Kennedy/ Jr.
+2 SOUR @SQ1352872@
+1 NOTE Robert Jr. was the third of Robert and Ethel’s eleven children. He had two children with Emily Black and four with Mary Richardson. He married Cheryl Hines in 2014.
+2 SOUR @SQ75326826@
+2 SOUR @SQ62537605@
+1 OBJE @M160287355@
+1 FAMC @F18@
+1 FAMS @F29@
+1 FAMS @F30@
+1 FAMS @F31@
+0 @Q1975383@ INDI
+1 NAME David A. /Kennedy/
+2 SOUR @SQ1975383@
+1 EXID Q1975383
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1955
+2 PLAC Washington, D.C.
+3 MAP
+4 LATI N38.895
+4 LONG W77.037
+2 SOUR @SQ1975383@
+1 DEAT
+2 DATE 1984
+2 PLAC Palm Beach, Florida
+3 MAP
+4 LATI N26.703
+4 LONG W80.039
+2 SOUR @SQ1975383@
+1 OBJE @M27820168@
+1 FAMC @F18@
+0 @Q5178632@ INDI
+1 NAME Courtney Kennedy /Hill/
+2 SOUR @SQ5178632@
+1 EXID Q5178632
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1956
+2 SOUR @SQ5178632@
+1 NAME Mary Courtney /Kennedy/
+2 SOUR @SQ5178632@
+1 FAMC @F18@
+1 FAMS @F32@
+0 @Q1804720@ INDI
+1 NAME Michael LeMoyne /Kennedy/
+2 SOUR @SQ1804720@
+1 EXID Q1804720
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1958
+2 PLAC Washington, D.C.
+3 MAP
+4 LATI N38.895
+4 LONG W77.037
+2 SOUR @SQ1804720@
+1 DEAT
+2 DATE 1997
+2 PLAC Aspen, Colorado
+3 MAP
+4 LATI N39.192
+4 LONG W106.824
+2 SOUR @SQ1804720@
+1 FAMC @F18@
+1 FAMS @F33@
+0 @Q467912@ INDI
+1 NAME Kerry /Kennedy/
+2 SOUR @SQ467912@
+1 EXID Q467912
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1959
+2 SOUR @SQ467912@
+1 NAME Mary Kerry /Kennedy/
+2 SOUR @SQ467912@
+1 OBJE @M63403595@
+1 FAMC @F18@
+1 FAMS @F34@
+0 @Q5112377@ INDI
+1 NAME Christopher G. /Kennedy/
+2 SOUR @SQ5112377@
+1 EXID Q5112377
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1963
+2 SOUR @SQ5112377@
+1 NAME Christopher George /Kennedy/
+2 SOUR @SQ5112377@
+1 NAME Chris /Kennedy/
+2 SOUR @SQ5112377@
+1 FAMC @F18@
+0 @Q6794923@ INDI
+1 NAME Max /Kennedy/
+2 SOUR @SQ6794923@
+1 EXID Q6794923
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1965
+2 SOUR @SQ6794923@
+1 NAME Matthew Maxwell Taylor /Kennedy/
+2 SOUR @SQ6794923@
+1 FAMC @F18@
+1 FAMS @F35@
+0 @Q5301573@ INDI
+1 NAME Douglas Harriman /Kennedy/
+2 SOUR @SQ5301573@
+1 EXID Q5301573
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1967
+2 SOUR @SQ5301573@
+1 NAME Douglas /Kennedy/
+2 SOUR @SQ5301573@
+1 FAMC @F18@
+0 @Q273833@ INDI
+1 NAME Rory /Kennedy/
+2 SOUR @SQ273833@
+1 EXID Q273833
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1968
+2 SOUR @SQ273833@
+1 NOTE Rory, the youngest of Robert and Ethel’s children, became a documentary filmmaker.
+2 SOUR @SQ258661@
+1 FAMC @F18@
+1 FAMS @F36@
+0 @Q3973180@ INDI
+1 NAME Stephen Edward /Smith/
+2 SOUR @SQ3973180@
+1 EXID Q3973180
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1927
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ3973180@
+1 DEAT
+2 DATE 1990
+2 PLAC Manhattan, New York
+3 MAP
+4 LATI N40.728
+4 LONG W73.994
+2 SOUR @SQ3973180@
+1 NAME Stephen /Smith/
+2 SOUR @SQ3973180@
+1 OBJE @M72750302@
+1 FAMS @F19@
+0 @Q75326792@ INDI
+1 NAME Stephen Edward /Smith/ Jr.
+2 SOUR @SQ75326792@
+1 EXID Q75326792
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ75326792@
+1 NAME Stephen /Smith/ Jr.
+2 SOUR @SQ75326792@
+1 FAMC @F19@
+0 @Q3568759@ INDI
+1 NAME William Kennedy /Smith/
+2 SOUR @SQ3568759@
+1 EXID Q3568759
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1960
+2 SOUR @SQ3568759@
+1 OBJE @M12651659@
+1 FAMC @F19@
+0 @Q75326795@ INDI
+1 NAME Amanda /Smith/
+2 SOUR @SQ75326795@
+1 EXID Q75326795
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1967
+2 SOUR @SQ75326795@
+1 FAMC @F19@
+2 PEDI ADOPTED
+0 @Q75326840@ INDI
+1 NAME Kym /Smith/
+2 SOUR @SQ75326840@
+1 EXID Q75326840
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1972
+2 SOUR @SQ75326840@
+1 FAMC @F19@
+2 PEDI ADOPTED
+0 @Q441424@ INDI
+1 NAME Joan Bennett /Kennedy/
+2 SOUR @SQ441424@
+1 EXID Q441424
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1936
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ441424@
+1 DEAT
+2 DATE 2025
+2 PLAC Boston, Massachusetts
+3 MAP
+4 LATI N42.36
+4 LONG W71.058
+2 SOUR @SQ441424@
+1 NAME Virginia Joan /Bennett/
+2 SOUR @SQ441424@
+1 NAME Joan /Kennedy/
+2 SOUR @SQ441424@
+1 FAMS @F20@
+0 @Q2383370@ INDI
+1 NAME Kara /Kennedy/
+2 SOUR @SQ2383370@
+1 EXID Q2383370
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1960
+2 PLAC Bronxville, New York
+3 MAP
+4 LATI N40.94
+4 LONG W73.826
+2 SOUR @SQ2383370@
+1 DEAT
+2 DATE 2011
+2 PLAC Washington, D.C.
+3 MAP
+4 LATI N38.895
+4 LONG W77.037
+2 SOUR @SQ2383370@
+1 NAME Kara Kennedy /Allen/
+2 SOUR @SQ2383370@
+1 NOTE Kara was the eldest child of Ted Kennedy and Joan Bennett. Her younger brothers were Edward Jr. and Patrick.
+2 SOUR @TED@
+1 OBJE @M51874670@
+1 FAMC @F20@
+1 FAMS @F37@
+0 @Q3048622@ INDI
+1 NAME Edward M. /Kennedy/ Jr.
+2 SOUR @SQ3048622@
+1 EXID Q3048622
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1961
+2 SOUR @SQ3048622@
+1 EVEN
+2 TYPE Connecticut state senator
+2 DATE FROM 2015 TO 2019
+2 SOUR @SQ3048622@
+3 PAGE P39
+1 NAME Ted /Kennedy/ Jr.
+2 SOUR @SQ3048622@
+1 NAME Edward Moore /Kennedy/ Jr.
+2 SOUR @SQ3048622@
+1 OBJE @M59603118@
+1 FAMC @F20@
+1 FAMS @F38@
+0 @Q948920@ INDI
+1 NAME Patrick J. /Kennedy/
+2 SOUR @SQ948920@
+1 EXID Q948920
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1967
+2 SOUR @SQ948920@
+1 EVEN
+2 TYPE U.S. representative from Rhode Island
+2 DATE FROM 1995 TO 2011
+2 SOUR @SQ948920@
+3 PAGE P39
+1 NAME Patrick Joseph /Kennedy/ II
+2 SOUR @SQ948920@
+1 OBJE @M2023537@
+1 FAMC @F20@
+1 FAMS @F39@
+0 @Q7926996@ INDI
+1 NAME Victoria Reggie /Kennedy/
+2 SOUR @SQ7926996@
+1 EXID Q7926996
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1954
+2 SOUR @SQ7926996@
+1 EVEN
+2 TYPE U.S. ambassador to Austria
+2 DATE FROM 2022 TO 2025
+2 SOUR @SQ7926996@
+3 PAGE P39
+1 NAME Vicki /Kennedy/
+2 SOUR @SQ7926996@
+1 NAME Victoria /Reggie/
+2 SOUR @SQ7926996@
+1 OBJE @M51873749@
+1 FAMS @F21@
+0 @Q3048809@ INDI
+1 NAME Edwin /Schlossberg/
+2 SOUR @SQ3048809@
+1 EXID Q3048809
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1945
+2 SOUR @SQ3048809@
+1 OBJE @M152413869@
+1 FAMS @F22@
+0 @Q21012764@ INDI
+1 NAME Rose /Schlossberg/
+2 SOUR @SQ21012764@
+1 EXID Q21012764
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1988
+2 SOUR @SQ21012764@
+1 NAME Rose Kennedy /Schlossberg/
+2 SOUR @SQ21012764@
+1 OBJE @M152415760@
+1 FAMC @F22@
+0 @Q21012765@ INDI
+1 NAME Tatiana /Schlossberg/
+2 SOUR @SQ21012765@
+1 EXID Q21012765
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1990
+2 PLAC Manhattan, New York
+3 MAP
+4 LATI N40.765
+4 LONG W73.954
+2 SOUR @SQ21012765@
+1 DEAT
+2 DATE 2025
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ21012765@
+1 OBJE @M180935616@
+1 FAMC @F22@
+0 @Q15149340@ INDI
+1 NAME Jack /Schlossberg/
+2 SOUR @SQ15149340@
+1 EXID Q15149340
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1993
+2 SOUR @SQ15149340@
+1 NAME John Bouvier Kennedy /Schlossberg/
+2 SOUR @SQ15149340@
+1 OBJE @M151786191@
+1 FAMC @F22@
+0 @Q449173@ INDI
+1 NAME Carolyn /Bessette-Kennedy/
+2 SOUR @SQ449173@
+1 EXID Q449173
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1966
+2 PLAC White Plains, New York
+3 MAP
+4 LATI N41.032
+4 LONG W73.767
+2 SOUR @SQ449173@
+1 DEAT
+2 DATE 1999
+2 SOUR @SQ449173@
+1 NAME Carolyn /Bessette/
+2 SOUR @SQ449173@
+1 FAMS @F23@
+0 @Q2685@ INDI
+1 NAME Arnold /Schwarzenegger/
+2 SOUR @SQ2685@
+1 EXID Q2685
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1947
+2 SOUR @SQ2685@
+1 EVEN
+2 TYPE Governor of California
+2 DATE FROM 2003 TO 2011
+2 SOUR @SQ2685@
+3 PAGE P39
+1 OBJE @M192425135@
+1 FAMS @F24@
+0 @Q4521676@ INDI
+1 NAME Katherine /Schwarzenegger/
+2 SOUR @SQ4521676@
+1 EXID Q4521676
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1989
+2 SOUR @SQ4521676@
+1 FAMC @F24@
+1 FAMS @F40@
+0 @Q28109921@ INDI
+1 NAME Christina /Schwarzenegger/
+2 SOUR @SQ28109921@
+1 EXID Q28109921
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1991
+2 SOUR @SQ28109921@
+1 FAMC @F24@
+0 @Q901541@ INDI
+1 NAME Patrick /Schwarzenegger/
+2 SOUR @SQ901541@
+1 EXID Q901541
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1993
+2 SOUR @SQ901541@
+1 FAMC @F24@
+1 FAMS @F41@
+0 @Q28109928@ INDI
+1 NAME Christopher /Schwarzenegger/
+2 SOUR @SQ28109928@
+1 EXID Q28109928
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1997
+2 SOUR @SQ28109928@
+1 FAMC @F24@
+0 @Q75326809@ INDI
+1 NAME Jeannie /Olsson/
+2 SOUR @SQ75326809@
+2 SOUR @LAW@
+1 EXID Q75326809
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1955
+2 SOUR @SQ75326809@
+1 NAME Jean Edith /Olssen/
+2 SOUR @SQ75326809@
+2 SOUR @LAW@
+1 FAMS @F25@
+0 @Q76363382@ INDI
+1 NAME David Christopher /Lawford/
+2 SOUR @SQ76363382@
+1 EXID Q76363382
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMC @F25@
+0 @Q76363386@ INDI
+1 NAME Matthew Valentine /Lawford/
+2 SOUR @SQ76363386@
+1 EXID Q76363386
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 FAMC @F25@
+0 @Q76363384@ INDI
+1 NAME Savannah Rose /Lawford/
+2 SOUR @SQ76363384@
+1 EXID Q76363384
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 FAMC @F25@
+0 @Q75326812@ INDI
+1 NAME David Lee /Townsend/
+2 SOUR @SQ75326812@
+1 EXID Q75326812
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1947
+2 SOUR @SQ75326812@
+1 FAMS @F26@
+0 @Q75326813@ INDI
+1 NAME Meaghan Anne Kennedy /Townsend/
+2 SOUR @SQ75326813@
+1 EXID Q75326813
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1977
+2 SOUR @SQ75326813@
+1 FAMC @F26@
+0 @Q75326815@ INDI
+1 NAME Maeve Kennedy /McKean/
+2 SOUR @SQ75326815@
+1 EXID Q75326815
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1979
+2 PLAC New Haven, Connecticut
+3 MAP
+4 LATI N41.308
+4 LONG W72.925
+2 SOUR @SQ75326815@
+1 DEAT
+2 DATE 2020
+2 PLAC Anne Arundel County, Maryland
+3 MAP
+4 LATI N39
+4 LONG W76.6
+2 SOUR @SQ75326815@
+1 NAME Maeve Kennedy /Townsend/
+2 SOUR @SQ75326815@
+1 FAMC @F26@
+0 @Q75326817@ INDI
+1 NAME Rose Katherine Kennedy /Townsend/
+2 SOUR @SQ75326817@
+1 EXID Q75326817
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1983
+2 SOUR @SQ75326817@
+1 FAMC @F26@
+0 @Q75326818@ INDI
+1 NAME Kerry Sophia Kennedy /Townsend/
+2 SOUR @SQ75326818@
+1 EXID Q75326818
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1991
+2 SOUR @SQ75326818@
+1 FAMC @F26@
+0 @Q75326752@ INDI
+1 NAME Sheila Rauch /Kennedy/
+2 SOUR @SQ75326752@
+1 EXID Q75326752
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1949
+2 SOUR @SQ75326752@
+1 NAME Sheila Brewster /Rauch/
+2 SOUR @SQ75326752@
+1 FAMS @F27@
+0 @Q75326821@ INDI
+1 NAME Matthew Rauch /Kennedy/
+2 SOUR @SQ75326821@
+1 EXID Q75326821
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1980
+2 SOUR @SQ75326821@
+1 ASSO @Q1707784@
+2 ROLE MULTIPLE
+3 PHRASE Twin
+2 SOUR @JOEII@
+1 FAMC @F27@
+0 @Q1707784@ INDI
+1 NAME Joe /Kennedy/ III
+2 SOUR @SQ1707784@
+1 EXID Q1707784
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1980
+2 SOUR @SQ1707784@
+1 EVEN
+2 TYPE U.S. representative from Massachusetts
+2 DATE FROM 2013 TO 2021
+2 SOUR @SQ1707784@
+3 PAGE P39
+1 EVEN
+2 TYPE U.S. special envoy for Northern Ireland
+2 DATE FROM 2022 TO 2024
+2 SOUR @SQ1707784@
+3 PAGE P39
+1 NAME Joseph P. /Kennedy/ III
+2 SOUR @SQ1707784@
+1 NAME Joseph Patrick /Kennedy/ III
+2 SOUR @SQ1707784@
+1 NOTE Joe and his twin brother Matthew are the sons of Joseph P. Kennedy II and Sheila Rauch. Both Joe and his father represented Massachusetts in the U.S. House.
+2 SOUR @JOEII@
+1 OBJE @M79590194@
+1 FAMC @F27@
+0 @Q75326823@ INDI
+1 NAME Elizabeth /Kelly/
+2 SOUR @SQ75326823@
+1 EXID Q75326823
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ75326823@
+1 FAMS @F28@
+0 @Q75326826@ INDI
+1 NAME Emily /Black/
+2 SOUR @SQ75326826@
+1 EXID Q75326826
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ75326826@
+1 NAME Emily Ruth /Black/
+2 SOUR @SQ75326826@
+1 FAMS @F29@
+0 @Q75326829@ INDI
+1 NAME Robert F. /Kennedy/ III
+2 SOUR @SQ75326829@
+1 EXID Q75326829
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1984
+2 SOUR @SQ75326829@
+1 NAME Bobby /Kennedy/ III
+2 SOUR @SQ75326829@
+1 FAMC @F29@
+1 FAMS @F42@
+0 @Q75326830@ INDI
+1 NAME Kathleen Alexandra /Kennedy/
+2 SOUR @SQ75326830@
+1 EXID Q75326830
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1988
+2 SOUR @SQ75326830@
+1 NAME Kick /Kennedy/
+2 SOUR @SQ75326830@
+1 OBJE @M191952097@
+1 FAMC @F29@
+0 @Q62537605@ INDI
+1 NAME Mary Richardson /Kennedy/
+2 SOUR @SQ62537605@
+1 EXID Q62537605
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1959
+2 PLAC Bayonne, New Jersey
+3 MAP
+4 LATI N40.662
+4 LONG W74.11
+2 SOUR @SQ62537605@
+2 SOUR @MARY@
+1 DEAT
+2 DATE 2012
+2 PLAC Bedford, New York
+3 MAP
+4 LATI N41.226
+4 LONG W73.665
+2 SOUR @SQ62537605@
+1 NAME Mary Kathleen /Richardson/
+2 SOUR @SQ62537605@
+1 FAMS @F30@
+0 @Q24550652@ INDI
+1 NAME Conor /Kennedy/
+2 SOUR @SQ24550652@
+1 EXID Q24550652
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1994
+2 SOUR @SQ24550652@
+1 NAME John Conor Richardson /Kennedy/
+2 SOUR @SQ24550652@
+1 FAMC @F30@
+1 FAMS @F43@
+0 @Q61440298@ INDI
+1 NAME Kyra /Kennedy/
+2 SOUR @SQ61440298@
+1 EXID Q61440298
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1995
+2 SOUR @SQ61440298@
+1 OBJE @M191951857@
+1 FAMC @F30@
+0 @Q130481824@ INDI
+1 NAME William Finbar /Kennedy/
+2 SOUR @SQ130481824@
+1 EXID Q130481824
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1997
+2 SOUR @SQ130481824@
+1 FAMC @F30@
+0 @Q130481724@ INDI
+1 NAME Aidan /Kennedy/
+2 SOUR @SQ130481724@
+2 SOUR @MARY@
+1 EXID Q130481724
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 2001
+2 SOUR @SQ130481724@
+1 NAME Aiden Caohman Vieques /Kennedy/
+2 SOUR @SQ130481724@
+2 SOUR @MARY@
+1 FAMC @F30@
+0 @Q272917@ INDI
+1 NAME Cheryl /Hines/
+2 SOUR @SQ272917@
+1 EXID Q272917
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1965
+2 SOUR @SQ272917@
+1 OBJE @M159776460@
+1 FAMS @F31@
+0 @Q15133215@ INDI
+1 NAME Paul /Hill/
+2 SOUR @SQ15133215@
+1 EXID Q15133215
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE BET 1954 AND 1955
+2 SOUR @SQ15133215@
+1 FAMS @F32@
+0 @Q66108091@ INDI
+1 NAME Saoirse Kennedy /Hill/
+2 SOUR @SQ66108091@
+1 EXID Q66108091
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1997
+2 SOUR @SQ66108091@
+1 DEAT
+2 DATE 2019
+2 SOUR @SQ66108091@
+1 FAMC @F32@
+0 @Q75326750@ INDI
+1 NAME Victoria /Gifford/
+2 SOUR @SQ75326750@
+1 EXID Q75326750
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ75326750@
+1 NAME Victoria Denise /Gifford/
+2 SOUR @SQ75326750@
+1 FAMS @F33@
+0 @Q11673@ INDI
+1 NAME Andrew /Cuomo/
+2 SOUR @SQ11673@
+1 EXID Q11673
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ11673@
+1 OBJE @M83170850@
+1 FAMS @F34@
+0 @Q104127073@ INDI
+1 NAME Mariah /Kennedy-Cuomo/
+2 SOUR @SQ104127073@
+1 EXID Q104127073
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1995
+2 SOUR @SQ104127073@
+1 NAME Mariah Kennedy /Cuomo/
+2 SOUR @SQ104127073@
+1 ASSO @Q104127085@
+2 ROLE MULTIPLE
+3 PHRASE Twin
+2 SOUR @CUOMO@
+1 FAMC @F34@
+0 @Q104127085@ INDI
+1 NAME Cara /Kennedy-Cuomo/
+2 SOUR @SQ104127085@
+1 EXID Q104127085
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1995
+2 SOUR @SQ104127085@
+1 FAMC @F34@
+0 @Q104127116@ INDI
+1 NAME Michaela /Kennedy-Cuomo/
+2 SOUR @SQ104127116@
+1 EXID Q104127116
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1997
+2 SOUR @SQ104127116@
+1 FAMC @F34@
+0 @Q75326837@ INDI
+1 NAME Victoria Anne /Strauss/
+2 SOUR @SQ75326837@
+1 EXID Q75326837
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 FAMS @F35@
+0 @Q29938796@ INDI
+1 NAME Mark /Bailey/
+2 SOUR @SQ29938796@
+1 EXID Q29938796
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1968
+2 SOUR @SQ29938796@
+1 FAMS @F36@
+0 @Q96080411@ INDI
+1 NAME Michael /Allen/
+2 SOUR @SQ96080411@
+1 EXID Q96080411
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1957
+2 SOUR @SQ96080411@
+1 FAMS @F37@
+0 @Q96080412@ INDI
+1 NAME Katherine /Gershman/
+2 SOUR @SQ96080412@
+1 EXID Q96080412
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1959
+2 SOUR @SQ96080412@
+1 NAME Katherine Anne /Gershman/
+2 SOUR @SQ96080412@
+1 NAME Kiki /Gershman/
+2 SOUR @SQ96080412@
+1 FAMS @F38@
+0 @Q112972338@ INDI
+1 NAME Kiley /Kennedy/
+2 SOUR @SQ112972338@
+1 EXID Q112972338
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1994
+2 SOUR @SQ112972338@
+1 NAME Kiley Elizabeth /Kennedy/
+2 SOUR @SQ112972338@
+1 FAMC @F38@
+0 @Q97097414@ INDI
+1 NAME Amy /Kennedy/
+2 SOUR @SQ97097414@
+1 EXID Q97097414
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1978
+2 SOUR @SQ97097414@
+1 FAMS @F39@
+0 @Q503706@ INDI
+1 NAME Chris /Pratt/
+2 SOUR @SQ503706@
+1 EXID Q503706
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1979
+2 SOUR @SQ503706@
+1 FAMS @F40@
+0 @Q106581867@ INDI
+1 NAME Abby /Champion/
+2 SOUR @SQ106581867@
+1 EXID Q106581867
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1997
+2 SOUR @SQ106581867@
+1 FAMS @F41@
+0 @Q85970521@ INDI
+1 NAME Amaryllis Fox /Kennedy/
+2 SOUR @SQ85970521@
+1 EXID Q85970521
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1980
+2 SOUR @SQ85970521@
+1 NAME Amaryllis /Fox/
+2 SOUR @SQ85970521@
+1 OBJE @M179662638@
+1 FAMS @F42@
+0 @Q65166884@ INDI
+1 NAME Giulia /Be/
+2 SOUR @SQ65166884@
+1 EXID Q65166884
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1999
+2 SOUR @SQ65166884@
+1 NAME Giulia Bourguignon /Marinho/
+2 SOUR @SQ65166884@
+1 FAMS @F43@
+0 @F1@ FAM
+1 HUSB @Q3369564@
+1 WIFE @Q12749416@
+1 MARR
+2 DATE 1849
+2 SOUR @SQ3369564@
+3 PAGE P26
+2 SOUR @ROOTS@
+1 CHIL @Q75326860@
+1 CHIL @Q75326872@
+1 CHIL @Q75326849@
+1 CHIL @Q75326891@
+1 CHIL @Q955405@
+1 UID 560f392c-8a4e-5c07-84d6-26d84c526141
+1 SOUR @SQ3369564@
+2 PAGE P40
+0 @F2@ FAM
+1 HUSB @Q75327218@
+1 WIFE @Q75327214@
+1 CHIL @Q75326857@
+1 UID 33b008fa-dcbf-51ca-a575-c92e1c3faa5e
+1 SOUR @SQ75327218@
+2 PAGE P40
+0 @F3@ FAM
+1 HUSB @Q75326942@
+1 WIFE @Q75326946@
+1 MARR
+2 DATE 1857
+2 SOUR @SQ75326942@
+3 PAGE P26
+1 CHIL @Q966182@
+1 UID 2646e0c6-d02f-5376-9a7e-58391aaeec48
+1 SOUR @SQ75326942@
+2 PAGE P40
+0 @F4@ FAM
+1 HUSB @Q75326950@
+1 WIFE @Q75326952@
+1 MARR
+2 DATE 1854
+2 SOUR @SQ75326950@
+3 PAGE P26
+1 CHIL @Q75326953@
+1 UID 2757ed8e-175e-5925-9eb0-0f5e5eadf411
+1 SOUR @SQ75326950@
+2 PAGE P40
+0 @F5@ FAM
+1 HUSB @Q955405@
+1 WIFE @Q75326857@
+1 MARR
+2 DATE 1887
+2 SOUR @SQ955405@
+3 PAGE P26
+1 CHIL @Q313696@
+1 CHIL @Q75326855@
+1 CHIL @Q6780113@
+1 CHIL @Q75326918@
+1 UID b3e5a477-c11e-549b-91ee-60d772ac997c
+1 SOUR @SQ955405@
+2 PAGE P40
+0 @F6@ FAM
+1 HUSB @Q966182@
+1 WIFE @Q75326953@
+1 MARR
+2 DATE 1889
+2 SOUR @SQ966182@
+3 PAGE P26
+2 SOUR @FITZ@
+1 CHIL @Q236540@
+1 UID b89e6bbc-cb61-50f0-8a37-5d5589d7329e
+1 SOUR @SQ966182@
+2 PAGE P40
+0 @F7@ FAM
+1 HUSB @Q313696@
+1 WIFE @Q236540@
+1 MARR
+2 DATE 1914
+2 SOUR @SQ313696@
+3 PAGE P26
+2 SOUR @JOE@
+1 CHIL @Q505178@
+1 CHIL @Q9696@
+1 CHIL @Q265595@
+1 CHIL @Q268799@
+1 CHIL @Q272908@
+1 CHIL @Q432694@
+1 CHIL @Q25310@
+1 CHIL @Q272401@
+1 CHIL @Q134549@
+1 UID 8fd280b6-5ce7-50c0-8e2d-9fac50c8f394
+1 SOUR @SQ313696@
+2 PAGE P40
+0 @F8@ FAM
+1 HUSB @Q75326910@
+1 WIFE @Q6780113@
+1 MARR
+2 DATE 1927
+2 SOUR @SQ75326910@
+3 PAGE P26
+1 CHIL @Q75326911@
+1 UID 92dda1c2-a355-5151-b9b5-c64590ba2473
+1 SOUR @SQ75326910@
+2 PAGE P40
+0 @F9@ FAM
+1 HUSB @Q75326920@
+1 WIFE @Q75326918@
+1 MARR
+2 DATE 1924
+2 SOUR @SQ75326920@
+3 PAGE P26
+1 CHIL @Q75326921@
+1 CHIL @Q75326923@
+1 CHIL @Q75326924@
+1 UID a327dbcd-2679-511f-9a72-4629df1aca84
+1 SOUR @SQ75326920@
+2 PAGE P40
+0 @F10@ FAM
+1 HUSB @Q1776544@
+1 WIFE @Q3097958@
+1 MARR
+2 DATE 1928
+2 PLAC East Hampton, New York
+3 MAP
+4 LATI N40.963
+4 LONG W72.185
+2 SOUR @SQ1776544@
+3 PAGE P26
+1 DIV
+2 DATE 1940
+2 SOUR @SQ1776544@
+3 PAGE P26
+1 CHIL @Q165421@
+1 CHIL @Q1081523@
+1 UID 38baf6f3-c720-5d3e-993b-329540f1f06a
+1 SOUR @SQ1776544@
+2 PAGE P40
+0 @F11@ FAM
+1 HUSB @Q3142236@
+1 WIFE @Q3097958@
+1 MARR
+2 DATE 1942
+2 SOUR @SQ3142236@
+3 PAGE P26
+1 CHIL @Q10305226@
+1 CHIL @Q75327206@
+1 UID 2b1bf307-7a81-5361-8350-e664abc57ee1
+1 SOUR @SQ3142236@
+2 PAGE P40
+0 @F12@ FAM
+1 HUSB @Q602624@
+1 WIFE @Q75327191@
+1 MARR
+2 DATE 1918
+2 SOUR @SQ602624@
+3 PAGE P26
+1 CHIL @Q258661@
+1 UID dfde6bbe-f958-5b31-8c37-e0de91a10beb
+1 SOUR @SQ602624@
+2 PAGE P40
+0 @F13@ FAM
+1 HUSB @Q9696@
+1 WIFE @Q165421@
+1 MARR
+2 DATE 1953
+2 PLAC St. Mary’s Church, Newport, Rhode Island
+3 MAP
+4 LATI N41.484
+4 LONG W71.312
+2 SOUR @SQ9696@
+3 PAGE P26
+2 SOUR @CAROLINE@
+1 CHIL @Q75326753@
+1 CHIL @Q230303@
+1 CHIL @Q316064@
+1 CHIL @Q3290402@
+1 UID faa0c9fb-dcc9-5273-bf18-18938eb1fcbe
+1 SOUR @SQ9696@
+2 PAGE P40
+0 @F14@ FAM
+1 HUSB @Q180455@
+1 WIFE @Q165421@
+1 MARR
+2 DATE 1968
+2 PLAC Skorpios, Greece
+3 MAP
+4 LATI N38.692
+4 LONG E20.743
+2 SOUR @SQ180455@
+3 PAGE P26
+1 UID 9a7e7a28-a24f-58d3-b4ac-e7341a6fc5e9
+0 @F15@ FAM
+1 HUSB @Q717540@
+1 WIFE @Q268799@
+1 MARR
+2 DATE 1944
+2 PLAC Caxton Hall, London, England
+3 MAP
+4 LATI N51.499
+4 LONG W0.135
+2 SOUR @SQ717540@
+3 PAGE P26
+2 SOUR @KICK@
+1 UID b28323cf-574b-50ff-b4bb-b537211c6e5e
+0 @F16@ FAM
+1 HUSB @Q317248@
+1 WIFE @Q272908@
+1 MARR
+2 DATE 1953
+2 PLAC St. Patrick’s Cathedral, New York City
+3 MAP
+4 LATI N40.759
+4 LONG W73.976
+2 SOUR @SQ317248@
+3 PAGE P26
+1 CHIL @Q3436301@
+1 CHIL @Q230654@
+1 CHIL @Q3529079@
+1 CHIL @Q6769708@
+1 CHIL @Q4773467@
+1 UID 643edb23-8036-554f-95fd-27147c437126
+1 SOUR @SQ317248@
+2 PAGE P40
+0 @F17@ FAM
+1 HUSB @Q345517@
+1 WIFE @Q432694@
+1 MARR
+2 DATE 1954
+2 PLAC New York City
+3 MAP
+4 LATI N40.713
+4 LONG W74.006
+2 SOUR @SQ345517@
+3 PAGE P26
+1 DIV
+2 DATE 1966
+2 SOUR @SQ345517@
+3 PAGE P26
+1 CHIL @Q1086823@
+1 CHIL @Q75326779@
+1 CHIL @Q75326777@
+1 CHIL @Q75326780@
+1 UID f6704e5e-54dd-58da-b162-2d0813c1d36b
+1 SOUR @SQ345517@
+2 PAGE P40
+0 @F18@ FAM
+1 HUSB @Q25310@
+1 WIFE @Q258661@
+1 MARR
+2 DATE 1950
+2 PLAC Greenwich, Connecticut
+3 MAP
+4 LATI N41.026
+4 LONG W73.628
+2 SOUR @SQ25310@
+3 PAGE P26
+1 CHIL @Q467861@
+1 CHIL @Q1386420@
+1 CHIL @Q1352872@
+1 CHIL @Q1975383@
+1 CHIL @Q5178632@
+1 CHIL @Q1804720@
+1 CHIL @Q467912@
+1 CHIL @Q5112377@
+1 CHIL @Q6794923@
+1 CHIL @Q5301573@
+1 CHIL @Q273833@
+1 UID 64748df4-fa94-5ccb-8ceb-0efeb1cae24f
+1 SOUR @SQ25310@
+2 PAGE P40
+0 @F19@ FAM
+1 HUSB @Q3973180@
+1 WIFE @Q272401@
+1 MARR
+2 DATE 1956
+2 PLAC St. Patrick’s Cathedral, New York City
+3 MAP
+4 LATI N40.759
+4 LONG W73.976
+2 SOUR @SQ3973180@
+3 PAGE P26
+1 CHIL @Q75326792@
+1 CHIL @Q3568759@
+1 CHIL @Q75326795@
+1 CHIL @Q75326840@
+1 UID 3c7d041b-3484-5bc0-acf4-e6ec62952131
+1 SOUR @SQ3973180@
+2 PAGE P40
+1 SOUR @SQ75326795@
+2 PAGE P22, P25, P1039
+1 SOUR @SQ75326840@
+2 PAGE P22, P25, P1039
+0 @F20@ FAM
+1 HUSB @Q134549@
+1 WIFE @Q441424@
+1 MARR
+2 DATE 1958
+2 PLAC Bronxville, New York
+3 MAP
+4 LATI N40.938
+4 LONG W73.834
+2 SOUR @SQ134549@
+3 PAGE P26
+2 SOUR @TED@
+1 DIV
+2 DATE 1982
+2 SOUR @SQ134549@
+3 PAGE P26
+1 CHIL @Q2383370@
+1 CHIL @Q3048622@
+1 CHIL @Q948920@
+1 UID 15b44d96-8a2e-55b7-a210-0ea913b0aa9a
+1 SOUR @SQ134549@
+2 PAGE P40
+0 @F21@ FAM
+1 HUSB @Q134549@
+1 WIFE @Q7926996@
+1 MARR
+2 DATE 1992
+2 PLAC McLean, Virginia
+3 MAP
+4 LATI N38.928
+4 LONG W77.175
+2 SOUR @SQ134549@
+3 PAGE P26
+2 SOUR @TED@
+1 UID a30fc24f-5009-5141-83d5-c12368a18a82
+0 @F22@ FAM
+1 HUSB @Q3048809@
+1 WIFE @Q230303@
+1 MARR
+2 DATE 1986
+2 SOUR @SQ3048809@
+3 PAGE P26
+1 CHIL @Q21012764@
+1 CHIL @Q21012765@
+1 CHIL @Q15149340@
+1 UID e7526c89-b240-5fd2-974e-b4c50baa5265
+1 SOUR @SQ3048809@
+2 PAGE P40
+0 @F23@ FAM
+1 HUSB @Q316064@
+1 WIFE @Q449173@
+1 MARR
+2 DATE 1996
+2 PLAC Cumberland Island, Georgia
+3 MAP
+4 LATI N30.851
+4 LONG W81.448
+2 SOUR @SQ316064@
+3 PAGE P26
+1 UID e138ab8f-325d-5404-81ff-ffe77d0cf294
+0 @F24@ FAM
+1 HUSB @Q2685@
+1 WIFE @Q230654@
+1 MARR
+2 DATE 1986
+2 SOUR @SQ2685@
+3 PAGE P26
+1 DIV
+2 DATE 2021
+2 SOUR @SQ2685@
+3 PAGE P26
+1 CHIL @Q4521676@
+1 CHIL @Q28109921@
+1 CHIL @Q901541@
+1 CHIL @Q28109928@
+1 UID e099b3f6-a7b3-5aa1-9174-213650a08f52
+1 SOUR @SQ2685@
+2 PAGE P40
+0 @F25@ FAM
+1 HUSB @Q1086823@
+1 WIFE @Q75326809@
+1 MARR
+2 DATE 1984
+2 SOUR @SQ1086823@
+3 PAGE P26
+2 SOUR @LAW@
+1 DIV Y
+2 SOUR @LAW@
+1 CHIL @Q76363382@
+1 CHIL @Q76363386@
+1 CHIL @Q76363384@
+1 UID 434e49de-f26b-5c13-b35a-ffda9fbdac68
+1 SOUR @SQ1086823@
+2 PAGE P40
+0 @F26@ FAM
+1 HUSB @Q75326812@
+1 WIFE @Q467861@
+1 MARR
+2 DATE 1973
+2 SOUR @SQ75326812@
+3 PAGE P26
+1 CHIL @Q75326813@
+1 CHIL @Q75326815@
+1 CHIL @Q75326817@
+1 CHIL @Q75326818@
+1 UID 1c7511ba-3d81-53a1-9209-87ba2b8ddf30
+1 SOUR @SQ75326812@
+2 PAGE P40
+0 @F27@ FAM
+1 HUSB @Q1386420@
+1 WIFE @Q75326752@
+1 MARR
+2 DATE 1979
+2 SOUR @SQ1386420@
+3 PAGE P26
+1 DIV
+2 DATE 1991
+2 SOUR @JOEII@
+1 CHIL @Q75326821@
+1 CHIL @Q1707784@
+1 UID 7e7bb5f4-e39a-544d-a212-15b623e684e0
+1 SOUR @SQ1386420@
+2 PAGE P40
+0 @F28@ FAM
+1 HUSB @Q1386420@
+1 WIFE @Q75326823@
+1 MARR
+2 DATE 1992
+2 SOUR @SQ1386420@
+3 PAGE P26
+1 UID a76488d4-6aad-5cfd-9fd8-2c601542de0e
+0 @F29@ FAM
+1 HUSB @Q1352872@
+1 WIFE @Q75326826@
+1 MARR
+2 DATE 1982
+2 SOUR @SQ1352872@
+3 PAGE P26
+1 DIV
+2 DATE 1994
+2 SOUR @SQ1352872@
+3 PAGE P26
+1 CHIL @Q75326829@
+1 CHIL @Q75326830@
+1 UID 5f87bea4-cd4c-587d-894c-8260251f82cd
+1 SOUR @SQ1352872@
+2 PAGE P40
+0 @F30@ FAM
+1 HUSB @Q1352872@
+1 WIFE @Q62537605@
+1 MARR
+2 DATE 1994
+2 SOUR @SQ1352872@
+3 PAGE P26
+1 CHIL @Q24550652@
+1 CHIL @Q61440298@
+1 CHIL @Q130481824@
+1 CHIL @Q130481724@
+1 UID af3988a2-e9d7-58ee-8260-c1f8cfb2c10a
+1 SOUR @SQ1352872@
+2 PAGE P40
+0 @F31@ FAM
+1 HUSB @Q1352872@
+1 WIFE @Q272917@
+1 MARR
+2 DATE 2014
+2 SOUR @SQ1352872@
+3 PAGE P26
+1 UID ead52c21-e4bd-5f03-a9ab-d8e1fcf44429
+0 @F32@ FAM
+1 HUSB @Q15133215@
+1 WIFE @Q5178632@
+1 MARR
+2 DATE 1993
+2 SOUR @SQ15133215@
+3 PAGE P26
+1 CHIL @Q66108091@
+1 UID 87dbf9d6-39b4-5e7f-9b75-21327cc61faf
+1 SOUR @SQ15133215@
+2 PAGE P40
+0 @F33@ FAM
+1 HUSB @Q1804720@
+1 WIFE @Q75326750@
+1 MARR
+2 DATE 1981
+2 SOUR @SQ1804720@
+3 PAGE P26
+1 UID 480dd457-2d73-5b30-87bc-f7111054e9b0
+0 @F34@ FAM
+1 HUSB @Q11673@
+1 WIFE @Q467912@
+1 MARR
+2 DATE 1990
+2 SOUR @SQ11673@
+3 PAGE P26
+1 DIV
+2 DATE 2005
+2 SOUR @SQ11673@
+3 PAGE P26
+1 CHIL @Q104127073@
+1 CHIL @Q104127085@
+1 CHIL @Q104127116@
+1 UID 5ac8edda-cac7-5f1f-9d7f-ce8eb235b7d9
+1 SOUR @SQ11673@
+2 PAGE P40
+0 @F35@ FAM
+1 HUSB @Q6794923@
+1 WIFE @Q75326837@
+1 MARR
+2 DATE 1991
+2 SOUR @SQ6794923@
+3 PAGE P26
+1 UID 2789ca4c-a462-5981-a33c-08fb2b203b7f
+0 @F36@ FAM
+1 HUSB @Q29938796@
+1 WIFE @Q273833@
+1 MARR
+2 DATE 1999
+2 SOUR @SQ29938796@
+3 PAGE P26
+1 UID 70c3ddeb-4f5f-5243-adae-01f6dd2dba18
+0 @F37@ FAM
+1 HUSB @Q96080411@
+1 WIFE @Q2383370@
+1 MARR
+2 DATE 1990
+2 PLAC Centerville, Massachusetts
+3 MAP
+4 LATI N41.646
+4 LONG W70.347
+2 SOUR @SQ96080411@
+3 PAGE P26
+1 DIV
+2 DATE 2001
+2 SOUR @SQ96080411@
+3 PAGE P26
+1 UID 13e390d3-324a-50e3-b8d3-cb7a0a7ca7f9
+0 @F38@ FAM
+1 HUSB @Q3048622@
+1 WIFE @Q96080412@
+1 MARR
+2 DATE 1993
+2 SOUR @SQ3048622@
+3 PAGE P26
+2 SOUR @TEDJR@
+1 CHIL @Q112972338@
+1 UID d35b18ea-586e-5fa7-9a61-90c6a092f2dc
+1 SOUR @SQ3048622@
+2 PAGE P40
+0 @F39@ FAM
+1 HUSB @Q948920@
+1 WIFE @Q97097414@
+1 MARR
+2 DATE 2011
+2 SOUR @SQ948920@
+3 PAGE P26
+1 UID ec96af22-8cfc-538a-8c0e-588839ef124b
+0 @F40@ FAM
+1 HUSB @Q503706@
+1 WIFE @Q4521676@
+1 MARR
+2 DATE 2019
+2 SOUR @SQ503706@
+3 PAGE P26
+1 UID 33011624-5e55-5f24-baa0-3cdc4e3b097c
+0 @F41@ FAM
+1 HUSB @Q901541@
+1 WIFE @Q106581867@
+1 MARR
+2 DATE 2025
+2 SOUR @SQ901541@
+3 PAGE P26
+1 UID bc48321a-3685-578b-b0ae-2fc3a7513deb
+0 @F42@ FAM
+1 HUSB @Q75326829@
+1 WIFE @Q85970521@
+1 MARR
+2 DATE 2018
+2 SOUR @SQ75326829@
+3 PAGE P26
+1 UID f1c9d6a4-5027-5ec7-9193-c063275a17e1
+0 @F43@ FAM
+1 HUSB @Q24550652@
+1 WIFE @Q65166884@
+1 MARR
+2 DATE 2026
+2 SOUR @SQ24550652@
+3 PAGE P26
+2 SOUR @BE@
+1 UID 671d76ef-dd1e-5ef4-bbda-348c4b3296de
+0 @F44@ FAM
+1 HUSB @Q75326954@
+1 CHIL @Q75326936@
+1 CHIL @Q75326956@
+1 UID d463c23f-955a-5c76-be76-23bec4b045a7
+1 NOTE Wikidata identifies James as Edmund’s father. The link to Michael is a reconstruction based on the second-cousin relationship of John Francis Fitzgerald and Mary Josephine Hannon.
+2 SOUR @SQ75326956@
+3 PAGE P22
+2 SOUR @COUSINS@
+1 SOUR @SQ75326954@
+2 PAGE P40 (Edmund)
+0 @F45@ FAM
+1 HUSB @Q75326936@
+1 WIFE @Q75326940@
+1 CHIL @Q75326942@
+1 UID e93e1c77-5893-5982-a10f-90e66b412e52
+1 SOUR @SQ75326942@
+2 PAGE P22, P25
+0 @F46@ FAM
+1 HUSB @Q75326956@
+1 WIFE @Q75326957@
+1 CHIL @Q75326952@
+1 UID 700a7315-fc54-5fd0-9bac-46fa500a5d3f
+1 SOUR @SQ75326952@
+2 PAGE P22, P25
+0 @F47@ FAM
+1 HUSB @Q75327215@
+1 WIFE @Q75327217@
+1 CHIL @Q75327218@
+1 UID c3e28bff-3488-5501-9408-8165f7aeaf67
+1 SOUR @SQ75327218@
+2 PAGE P22, P25
+0 @F48@ FAM
+1 HUSB @Q75327211@
+1 WIFE @Q75327212@
+1 CHIL @Q75327214@
+1 UID 8a650501-a652-515e-bbee-2ebd82989279
+1 SOUR @SQ75327214@
+2 PAGE P22, P25
+0 @F49@ FAM
+1 HUSB @Q75326943@
+1 WIFE @Q75326945@
+1 CHIL @Q75326946@
+1 UID 599be309-7c67-5bbc-872c-1581613d8793
+1 SOUR @SQ75326946@
+2 PAGE P22, P25
+0 @F50@ FAM
+1 HUSB @Q75326948@
+1 WIFE @Q75326949@
+1 CHIL @Q75326950@
+1 UID b2c6971c-98df-5c3a-bcf1-275d733195cf
+1 SOUR @SQ75326950@
+2 PAGE P22, P25
+0 @F51@ FAM
+1 HUSB @Q75326938@
+1 WIFE @Q75326939@
+1 CHIL @Q75326940@
+1 UID c70a29cf-7e4a-5e10-832a-9bc8936af933
+1 SOUR @SQ75326940@
+2 PAGE P22, P25
+0 @F52@ FAM
+1 HUSB @Q75326958@
+1 CHIL @Q75326949@
+1 UID 5f9d4c2c-84fd-56d2-86cf-d4265646c5ea
+1 SOUR @SQ75326949@
+2 PAGE P22
+0 @F53@ FAM
+1 HUSB @SCHREIBER@
+1 CHIL @Q108928251@
+1 UID 48970101-952d-5866-8490-7bed39d2ab18
+1 SOUR @GREENBOOK@
+2 PAGE Chapters I and XXIII
+1 SOUR @MD1776@
+0 @F54@ FAM
+1 HUSB @Q108928251@
+1 CHIL @Q108928249@
+1 UID 5265ab0b-ea9d-5828-8140-aba70db94629
+1 SOUR @SQ108928249@
+2 PAGE P22
+1 SOUR @GREENBOOK@
+2 PAGE Chapter IV
+0 @F55@ FAM
+1 HUSB @Q108928249@
+1 WIFE @Q108928258@
+1 MARR
+2 DATE 1786
+2 SOUR @GREENBOOK@
+3 PAGE Chapter IV
+1 CHIL @Q108928266@
+1 CHIL @Q108928247@
+1 UID caf03a03-0c45-5d28-a3cb-2a668330f475
+1 SOUR @SQ108928266@
+2 PAGE P22, P25
+1 SOUR @SQ108928247@
+2 PAGE P22, P25
+1 SOUR @GREENBOOK@
+2 PAGE Chapter IV
+0 @F56@ FAM
+1 HUSB @Q108928266@
+1 CHIL @Q108928264@
+1 UID b7bdc2be-6c35-5664-8100-68d80b999d10
+1 SOUR @SQ108928264@
+2 PAGE P22
+1 SOUR @GREENBOOK@
+2 PAGE Chapter X, p. 83
+0 @F57@ FAM
+1 HUSB @Q108928247@
+1 CHIL @Q108928246@
+1 UID 84b7c16c-b7dc-54f2-9e4f-d4ebbb7e3130
+1 SOUR @SQ108928246@
+2 PAGE P22
+1 SOUR @GREENBOOK@
+2 PAGE Chapter XIV, p. 101
+0 @F58@ FAM
+1 HUSB @Q108928264@
+1 CHIL @Q96077740@
+1 UID 26a5b392-b33c-52db-a8f6-6451f5162a09
+1 SOUR @SQ96077740@
+2 PAGE P22
+1 SOUR @GREENBOOK@
+2 PAGE Chapter X, p. 83
+0 @F59@ FAM
+1 HUSB @Q108928246@
+1 CHIL @Q96077739@
+1 UID 0c43dfe4-e8f0-565e-bfbc-a62cfb7c8074
+1 SOUR @SQ96077739@
+2 PAGE P22
+1 SOUR @GREENBOOK@
+2 PAGE Chapter XIV, p. 101
+0 @F60@ FAM
+1 HUSB @Q96077739@
+1 WIFE @Q96077740@
+1 MARR Y
+2 SOUR @SQ96077739@
+3 PAGE P26
+1 CHIL @Q317248@
+1 UID ac43c2be-b187-54a1-bcfa-ded4b271d57c
+1 SOUR @SQ317248@
+2 PAGE P22, P25
+0 @F61@ FAM
+1 HUSB @Q2761950@
+1 WIFE @Q531983@
+1 MARR
+2 DATE 1917
+2 SOUR @SQ2761950@
+3 PAGE P26, P580
+1 CHIL @Q717540@
+1 CHIL @Q391058@
+1 UID 3276cc1e-ec08-5a1e-9d1a-90e36f8d6324
+1 SOUR @SQ717540@
+2 PAGE P22, P25
+1 SOUR @SQ391058@
+2 PAGE P22, P25
+1 SOUR @DEVON10@
+1 SOUR @DEVON11@
+0 @F62@ FAM
+1 HUSB @Q391058@
+1 WIFE @Q2019530@
+1 MARR
+2 DATE 1941
+2 SOUR @SQ391058@
+3 PAGE P26, P580
+2 SOUR @DEVON11@
+1 UID a1f892c6-a1bc-5504-ba4b-dccc6ae0990d
+0 @F63@ FAM
+1 HUSB @Q5176153@
+1 WIFE @Q1081523@
+1 MARR
+2 DATE 1959
+2 SOUR @SQ5176153@
+3 PAGE P26, P580
+2 SOUR @LEE@
+1 DIV
+2 DATE 1974
+2 SOUR @SQ1081523@
+3 PAGE P26, P582, P1534
+2 SOUR @LEE@
+1 CHIL @Q283208@
+1 CHIL @Q4766918@
+1 UID 6accccee-f6ea-5048-8a17-d62175c87b1c
+1 SOUR @SQ283208@
+2 PAGE P22, P25
+1 SOUR @SQ4766918@
+2 PAGE P22, P25
+1 SOUR @LEE@
+0 @M187770068@ OBJE
+1 FILE portraits/187770068.webp
+2 FORM image/webp
+2 TITL Mary Augusta Hickey
+1 SOUR @C187770068@
+1 EXID 187770068
+2 TYPE https://commons.wikimedia.org/
+0 @M130415125@ OBJE
+1 FILE portraits/130415125.webp
+2 FORM image/webp
+2 TITL John Francis Fitzgerald
+1 SOUR @C130415125@
+1 EXID 130415125
+2 TYPE https://commons.wikimedia.org/
+0 @M34886590@ OBJE
+1 FILE portraits/34886590.webp
+2 FORM image/webp
+2 TITL Joseph P. Kennedy Sr.
+1 SOUR @C34886590@
+1 EXID 34886590
+2 TYPE https://commons.wikimedia.org/
+0 @M8820842@ OBJE
+1 FILE portraits/8820842.webp
+2 FORM image/webp
+2 TITL Rose Fitzgerald Kennedy
+1 SOUR @C8820842@
+1 EXID 8820842
+2 TYPE https://commons.wikimedia.org/
+0 @M6361660@ OBJE
+1 FILE portraits/6361660.webp
+2 FORM image/webp
+2 TITL Joseph P. Kennedy Jr.
+1 SOUR @C6361660@
+1 EXID 6361660
+2 TYPE https://commons.wikimedia.org/
+0 @M1394145@ OBJE
+1 FILE portraits/1394145.webp
+2 FORM image/webp
+2 TITL John F. Kennedy
+1 SOUR @C1394145@
+1 EXID 1394145
+2 TYPE https://commons.wikimedia.org/
+0 @M49755716@ OBJE
+1 FILE portraits/49755716.webp
+2 FORM image/webp
+2 TITL Eunice Kennedy Shriver
+1 SOUR @C49755716@
+1 EXID 49755716
+2 TYPE https://commons.wikimedia.org/
+0 @M93528336@ OBJE
+1 FILE portraits/93528336.webp
+2 FORM image/webp
+2 TITL Patricia Kennedy Lawford
+1 SOUR @C93528336@
+1 EXID 93528336
+2 TYPE https://commons.wikimedia.org/
+0 @M503155@ OBJE
+1 FILE portraits/503155.webp
+2 FORM image/webp
+2 TITL Robert F. Kennedy
+1 SOUR @C503155@
+1 EXID 503155
+2 TYPE https://commons.wikimedia.org/
+0 @M11340722@ OBJE
+1 FILE portraits/11340722.webp
+2 FORM image/webp
+2 TITL Jean Kennedy Smith
+1 SOUR @C11340722@
+1 EXID 11340722
+2 TYPE https://commons.wikimedia.org/
+0 @M1483023@ OBJE
+1 FILE portraits/1483023.webp
+2 FORM image/webp
+2 TITL Ted Kennedy
+1 SOUR @C1483023@
+1 EXID 1483023
+2 TYPE https://commons.wikimedia.org/
+0 @M11532518@ OBJE
+1 FILE portraits/11532518.webp
+2 FORM image/webp
+2 TITL Jacqueline Kennedy Onassis
+1 SOUR @C11532518@
+1 EXID 11532518
+2 TYPE https://commons.wikimedia.org/
+0 @M7765893@ OBJE
+1 FILE portraits/7765893.webp
+2 FORM image/webp
+2 TITL Ethel Kennedy
+1 SOUR @C7765893@
+1 EXID 7765893
+2 TYPE https://commons.wikimedia.org/
+0 @M125912628@ OBJE
+1 FILE portraits/125912628.webp
+2 FORM image/webp
+2 TITL Caroline Kennedy
+1 SOUR @C125912628@
+1 EXID 125912628
+2 TYPE https://commons.wikimedia.org/
+0 @M2501765@ OBJE
+1 FILE portraits/2501765.webp
+2 FORM image/webp
+2 TITL John F. Kennedy Jr.
+1 SOUR @C2501765@
+1 EXID 2501765
+2 TYPE https://commons.wikimedia.org/
+0 @M5182685@ OBJE
+1 FILE portraits/5182685.webp
+2 FORM image/webp
+2 TITL Sargent Shriver
+1 SOUR @C5182685@
+1 EXID 5182685
+2 TYPE https://commons.wikimedia.org/
+0 @M191552177@ OBJE
+1 FILE portraits/191552177.webp
+2 FORM image/webp
+2 TITL Maria Shriver
+1 SOUR @C191552177@
+1 EXID 191552177
+2 TYPE https://commons.wikimedia.org/
+0 @M28132291@ OBJE
+1 FILE portraits/28132291.webp
+2 FORM image/webp
+2 TITL Peter Lawford
+1 SOUR @C28132291@
+1 EXID 28132291
+2 TYPE https://commons.wikimedia.org/
+0 @M52200169@ OBJE
+1 FILE portraits/52200169.webp
+2 FORM image/webp
+2 TITL Kathleen Kennedy Townsend
+1 SOUR @C52200169@
+1 EXID 52200169
+2 TYPE https://commons.wikimedia.org/
+0 @M160287355@ OBJE
+1 FILE portraits/160287355.webp
+2 FORM image/webp
+2 TITL Robert F. Kennedy Jr.
+1 SOUR @C160287355@
+1 EXID 160287355
+2 TYPE https://commons.wikimedia.org/
+0 @M27820168@ OBJE
+1 FILE portraits/27820168.webp
+2 FORM image/webp
+2 TITL David A. Kennedy
+1 SOUR @C27820168@
+1 EXID 27820168
+2 TYPE https://commons.wikimedia.org/
+0 @M63403595@ OBJE
+1 FILE portraits/63403595.webp
+2 FORM image/webp
+2 TITL Kerry Kennedy
+1 SOUR @C63403595@
+1 EXID 63403595
+2 TYPE https://commons.wikimedia.org/
+0 @M72750302@ OBJE
+1 FILE portraits/72750302.webp
+2 FORM image/webp
+2 TITL Stephen Edward Smith
+1 SOUR @C72750302@
+1 EXID 72750302
+2 TYPE https://commons.wikimedia.org/
+0 @M12651659@ OBJE
+1 FILE portraits/12651659.webp
+2 FORM image/webp
+2 TITL William Kennedy Smith
+1 SOUR @C12651659@
+1 EXID 12651659
+2 TYPE https://commons.wikimedia.org/
+0 @M51874670@ OBJE
+1 FILE portraits/51874670.webp
+2 FORM image/webp
+2 TITL Kara Kennedy
+1 SOUR @C51874670@
+1 EXID 51874670
+2 TYPE https://commons.wikimedia.org/
+0 @M59603118@ OBJE
+1 FILE portraits/59603118.webp
+2 FORM image/webp
+2 TITL Edward M. Kennedy Jr.
+1 SOUR @C59603118@
+1 EXID 59603118
+2 TYPE https://commons.wikimedia.org/
+0 @M2023537@ OBJE
+1 FILE portraits/2023537.webp
+2 FORM image/webp
+2 TITL Patrick J. Kennedy
+1 SOUR @C2023537@
+1 EXID 2023537
+2 TYPE https://commons.wikimedia.org/
+0 @M51873749@ OBJE
+1 FILE portraits/51873749.webp
+2 FORM image/webp
+2 TITL Victoria Reggie Kennedy
+1 SOUR @C51873749@
+1 EXID 51873749
+2 TYPE https://commons.wikimedia.org/
+0 @M152413869@ OBJE
+1 FILE portraits/152413869.webp
+2 FORM image/webp
+2 TITL Edwin Schlossberg
+1 SOUR @C152413869@
+1 EXID 152413869
+2 TYPE https://commons.wikimedia.org/
+0 @M152415760@ OBJE
+1 FILE portraits/152415760.webp
+2 FORM image/webp
+2 TITL Rose Schlossberg
+1 SOUR @C152415760@
+1 EXID 152415760
+2 TYPE https://commons.wikimedia.org/
+0 @M180935616@ OBJE
+1 FILE portraits/180935616.webp
+2 FORM image/webp
+2 TITL Tatiana Schlossberg
+1 SOUR @C180935616@
+1 EXID 180935616
+2 TYPE https://commons.wikimedia.org/
+0 @M151786191@ OBJE
+1 FILE portraits/151786191.webp
+2 FORM image/webp
+2 TITL Jack Schlossberg
+1 SOUR @C151786191@
+1 EXID 151786191
+2 TYPE https://commons.wikimedia.org/
+0 @M192425135@ OBJE
+1 FILE portraits/192425135.webp
+2 FORM image/webp
+2 TITL Arnold Schwarzenegger
+1 SOUR @C192425135@
+1 EXID 192425135
+2 TYPE https://commons.wikimedia.org/
+0 @M79590194@ OBJE
+1 FILE portraits/79590194.webp
+2 FORM image/webp
+2 TITL Joe Kennedy III
+1 SOUR @C79590194@
+1 EXID 79590194
+2 TYPE https://commons.wikimedia.org/
+0 @M191952097@ OBJE
+1 FILE portraits/191952097.webp
+2 FORM image/webp
+2 TITL Kathleen Alexandra Kennedy
+1 SOUR @C191952097@
+1 EXID 191952097
+2 TYPE https://commons.wikimedia.org/
+0 @M191951857@ OBJE
+1 FILE portraits/191951857.webp
+2 FORM image/webp
+2 TITL Kyra Kennedy
+1 SOUR @C191951857@
+1 EXID 191951857
+2 TYPE https://commons.wikimedia.org/
+0 @M159776460@ OBJE
+1 FILE portraits/159776460.webp
+2 FORM image/webp
+2 TITL Cheryl Hines
+1 SOUR @C159776460@
+1 EXID 159776460
+2 TYPE https://commons.wikimedia.org/
+0 @M83170850@ OBJE
+1 FILE portraits/83170850.webp
+2 FORM image/webp
+2 TITL Andrew Cuomo
+1 SOUR @C83170850@
+1 EXID 83170850
+2 TYPE https://commons.wikimedia.org/
+0 @M179662638@ OBJE
+1 FILE portraits/179662638.webp
+2 FORM image/webp
+2 TITL Amaryllis Fox Kennedy
+1 SOUR @C179662638@
+1 EXID 179662638
+2 TYPE https://commons.wikimedia.org/
+0 @M67765365@ OBJE
+1 FILE portraits/67765365.webp
+2 FORM image/webp
+2 TITL Edward Cavendish, 10th Duke of Devonshire
+1 SOUR @C67765365@
+1 EXID 67765365
+2 TYPE https://commons.wikimedia.org/
+0 @M125057125@ OBJE
+1 FILE portraits/125057125.webp
+2 FORM image/webp
+2 TITL Prince Stanisław Radziwiłł
+1 SOUR @C125057125@
+1 EXID 125057125
+2 TYPE https://commons.wikimedia.org/
+0 @M76625544@ OBJE
+1 FILE portraits/76625544.webp
+2 FORM image/webp
+2 TITL Lee Radziwill
+1 SOUR @C76625544@
+1 EXID 76625544
+2 TYPE https://commons.wikimedia.org/
+0 @SQ3369564@ SOUR
+1 TITL Wikidata Q3369564 / https://www.wikidata.org/wiki/Q3369564
+0 @SQ12749416@ SOUR
+1 TITL Wikidata Q12749416 / https://www.wikidata.org/wiki/Q12749416
+0 @SQ75326860@ SOUR
+1 TITL Wikidata Q75326860 / https://www.wikidata.org/wiki/Q75326860
+0 @SQ75326872@ SOUR
+1 TITL Wikidata Q75326872 / https://www.wikidata.org/wiki/Q75326872
+0 @SQ75326849@ SOUR
+1 TITL Wikidata Q75326849 / https://www.wikidata.org/wiki/Q75326849
+0 @SQ75326891@ SOUR
+1 TITL Wikidata Q75326891 / https://www.wikidata.org/wiki/Q75326891
+0 @SQ955405@ SOUR
+1 TITL Wikidata Q955405 / https://www.wikidata.org/wiki/Q955405
+0 @SQ75327218@ SOUR
+1 TITL Wikidata Q75327218 / https://www.wikidata.org/wiki/Q75327218
+0 @SQ75327214@ SOUR
+1 TITL Wikidata Q75327214 / https://www.wikidata.org/wiki/Q75327214
+0 @SQ75326857@ SOUR
+1 TITL Wikidata Q75326857 / https://www.wikidata.org/wiki/Q75326857
+0 @SQ75326954@ SOUR
+1 TITL Wikidata Q75326954 / https://www.wikidata.org/wiki/Q75326954
+0 @SQ75326936@ SOUR
+1 TITL Wikidata Q75326936 / https://www.wikidata.org/wiki/Q75326936
+0 @SQ75326940@ SOUR
+1 TITL Wikidata Q75326940 / https://www.wikidata.org/wiki/Q75326940
+0 @SQ75326956@ SOUR
+1 TITL Wikidata Q75326956 / https://www.wikidata.org/wiki/Q75326956
+0 @SQ75326957@ SOUR
+1 TITL Wikidata Q75326957 / https://www.wikidata.org/wiki/Q75326957
+0 @SQ75326942@ SOUR
+1 TITL Wikidata Q75326942 / https://www.wikidata.org/wiki/Q75326942
+0 @SQ75326946@ SOUR
+1 TITL Wikidata Q75326946 / https://www.wikidata.org/wiki/Q75326946
+0 @SQ966182@ SOUR
+1 TITL Wikidata Q966182 / https://www.wikidata.org/wiki/Q966182
+0 @SQ75326950@ SOUR
+1 TITL Wikidata Q75326950 / https://www.wikidata.org/wiki/Q75326950
+0 @SQ75326952@ SOUR
+1 TITL Wikidata Q75326952 / https://www.wikidata.org/wiki/Q75326952
+0 @SQ75326953@ SOUR
+1 TITL Wikidata Q75326953 / https://www.wikidata.org/wiki/Q75326953
+0 @SQ313696@ SOUR
+1 TITL Wikidata Q313696 / https://www.wikidata.org/wiki/Q313696
+0 @SQ75326855@ SOUR
+1 TITL Wikidata Q75326855 / https://www.wikidata.org/wiki/Q75326855
+0 @SQ6780113@ SOUR
+1 TITL Wikidata Q6780113 / https://www.wikidata.org/wiki/Q6780113
+0 @SQ75326918@ SOUR
+1 TITL Wikidata Q75326918 / https://www.wikidata.org/wiki/Q75326918
+0 @SQ236540@ SOUR
+1 TITL Wikidata Q236540 / https://www.wikidata.org/wiki/Q236540
+0 @SQ505178@ SOUR
+1 TITL Wikidata Q505178 / https://www.wikidata.org/wiki/Q505178
+0 @SQ9696@ SOUR
+1 TITL Wikidata Q9696 / https://www.wikidata.org/wiki/Q9696
+0 @SQ265595@ SOUR
+1 TITL Wikidata Q265595 / https://www.wikidata.org/wiki/Q265595
+0 @SQ268799@ SOUR
+1 TITL Wikidata Q268799 / https://www.wikidata.org/wiki/Q268799
+0 @SQ272908@ SOUR
+1 TITL Wikidata Q272908 / https://www.wikidata.org/wiki/Q272908
+0 @SQ432694@ SOUR
+1 TITL Wikidata Q432694 / https://www.wikidata.org/wiki/Q432694
+0 @SQ25310@ SOUR
+1 TITL Wikidata Q25310 / https://www.wikidata.org/wiki/Q25310
+0 @SQ272401@ SOUR
+1 TITL Wikidata Q272401 / https://www.wikidata.org/wiki/Q272401
+0 @SQ134549@ SOUR
+1 TITL Wikidata Q134549 / https://www.wikidata.org/wiki/Q134549
+0 @SQ75326910@ SOUR
+1 TITL Wikidata Q75326910 / https://www.wikidata.org/wiki/Q75326910
+0 @SQ75326911@ SOUR
+1 TITL Wikidata Q75326911 / https://www.wikidata.org/wiki/Q75326911
+0 @SQ75326920@ SOUR
+1 TITL Wikidata Q75326920 / https://www.wikidata.org/wiki/Q75326920
+0 @SQ75326921@ SOUR
+1 TITL Wikidata Q75326921 / https://www.wikidata.org/wiki/Q75326921
+0 @SQ75326923@ SOUR
+1 TITL Wikidata Q75326923 / https://www.wikidata.org/wiki/Q75326923
+0 @SQ75326924@ SOUR
+1 TITL Wikidata Q75326924 / https://www.wikidata.org/wiki/Q75326924
+0 @SQ1776544@ SOUR
+1 TITL Wikidata Q1776544 / https://www.wikidata.org/wiki/Q1776544
+0 @SQ3097958@ SOUR
+1 TITL Wikidata Q3097958 / https://www.wikidata.org/wiki/Q3097958
+0 @SQ165421@ SOUR
+1 TITL Wikidata Q165421 / https://www.wikidata.org/wiki/Q165421
+0 @SQ1081523@ SOUR
+1 TITL Wikidata Q1081523 / https://www.wikidata.org/wiki/Q1081523
+0 @SQ3142236@ SOUR
+1 TITL Wikidata Q3142236 / https://www.wikidata.org/wiki/Q3142236
+0 @SQ10305226@ SOUR
+1 TITL Wikidata Q10305226 / https://www.wikidata.org/wiki/Q10305226
+0 @SQ75327206@ SOUR
+1 TITL Wikidata Q75327206 / https://www.wikidata.org/wiki/Q75327206
+0 @SQ602624@ SOUR
+1 TITL Wikidata Q602624 / https://www.wikidata.org/wiki/Q602624
+0 @SQ75327191@ SOUR
+1 TITL Wikidata Q75327191 / https://www.wikidata.org/wiki/Q75327191
+0 @SQ258661@ SOUR
+1 TITL Wikidata Q258661 / https://www.wikidata.org/wiki/Q258661
+0 @SQ75326753@ SOUR
+1 TITL Wikidata Q75326753 / https://www.wikidata.org/wiki/Q75326753
+0 @SQ230303@ SOUR
+1 TITL Wikidata Q230303 / https://www.wikidata.org/wiki/Q230303
+0 @SQ316064@ SOUR
+1 TITL Wikidata Q316064 / https://www.wikidata.org/wiki/Q316064
+0 @SQ3290402@ SOUR
+1 TITL Wikidata Q3290402 / https://www.wikidata.org/wiki/Q3290402
+0 @SQ180455@ SOUR
+1 TITL Wikidata Q180455 / https://www.wikidata.org/wiki/Q180455
+0 @SQ717540@ SOUR
+1 TITL Wikidata Q717540 / https://www.wikidata.org/wiki/Q717540
+0 @SQ317248@ SOUR
+1 TITL Wikidata Q317248 / https://www.wikidata.org/wiki/Q317248
+0 @SQ3436301@ SOUR
+1 TITL Wikidata Q3436301 / https://www.wikidata.org/wiki/Q3436301
+0 @SQ230654@ SOUR
+1 TITL Wikidata Q230654 / https://www.wikidata.org/wiki/Q230654
+0 @SQ3529079@ SOUR
+1 TITL Wikidata Q3529079 / https://www.wikidata.org/wiki/Q3529079
+0 @SQ6769708@ SOUR
+1 TITL Wikidata Q6769708 / https://www.wikidata.org/wiki/Q6769708
+0 @SQ4773467@ SOUR
+1 TITL Wikidata Q4773467 / https://www.wikidata.org/wiki/Q4773467
+0 @SQ345517@ SOUR
+1 TITL Wikidata Q345517 / https://www.wikidata.org/wiki/Q345517
+0 @SQ1086823@ SOUR
+1 TITL Wikidata Q1086823 / https://www.wikidata.org/wiki/Q1086823
+0 @SQ75326779@ SOUR
+1 TITL Wikidata Q75326779 / https://www.wikidata.org/wiki/Q75326779
+0 @SQ75326777@ SOUR
+1 TITL Wikidata Q75326777 / https://www.wikidata.org/wiki/Q75326777
+0 @SQ75326780@ SOUR
+1 TITL Wikidata Q75326780 / https://www.wikidata.org/wiki/Q75326780
+0 @SQ467861@ SOUR
+1 TITL Wikidata Q467861 / https://www.wikidata.org/wiki/Q467861
+0 @SQ1386420@ SOUR
+1 TITL Wikidata Q1386420 / https://www.wikidata.org/wiki/Q1386420
+0 @SQ1352872@ SOUR
+1 TITL Wikidata Q1352872 / https://www.wikidata.org/wiki/Q1352872
+0 @SQ1975383@ SOUR
+1 TITL Wikidata Q1975383 / https://www.wikidata.org/wiki/Q1975383
+0 @SQ5178632@ SOUR
+1 TITL Wikidata Q5178632 / https://www.wikidata.org/wiki/Q5178632
+0 @SQ1804720@ SOUR
+1 TITL Wikidata Q1804720 / https://www.wikidata.org/wiki/Q1804720
+0 @SQ467912@ SOUR
+1 TITL Wikidata Q467912 / https://www.wikidata.org/wiki/Q467912
+0 @SQ5112377@ SOUR
+1 TITL Wikidata Q5112377 / https://www.wikidata.org/wiki/Q5112377
+0 @SQ6794923@ SOUR
+1 TITL Wikidata Q6794923 / https://www.wikidata.org/wiki/Q6794923
+0 @SQ5301573@ SOUR
+1 TITL Wikidata Q5301573 / https://www.wikidata.org/wiki/Q5301573
+0 @SQ273833@ SOUR
+1 TITL Wikidata Q273833 / https://www.wikidata.org/wiki/Q273833
+0 @SQ3973180@ SOUR
+1 TITL Wikidata Q3973180 / https://www.wikidata.org/wiki/Q3973180
+0 @SQ75326792@ SOUR
+1 TITL Wikidata Q75326792 / https://www.wikidata.org/wiki/Q75326792
+0 @SQ3568759@ SOUR
+1 TITL Wikidata Q3568759 / https://www.wikidata.org/wiki/Q3568759
+0 @SQ75326795@ SOUR
+1 TITL Wikidata Q75326795 / https://www.wikidata.org/wiki/Q75326795
+0 @SQ75326840@ SOUR
+1 TITL Wikidata Q75326840 / https://www.wikidata.org/wiki/Q75326840
+0 @SQ441424@ SOUR
+1 TITL Wikidata Q441424 / https://www.wikidata.org/wiki/Q441424
+0 @SQ2383370@ SOUR
+1 TITL Wikidata Q2383370 / https://www.wikidata.org/wiki/Q2383370
+0 @SQ3048622@ SOUR
+1 TITL Wikidata Q3048622 / https://www.wikidata.org/wiki/Q3048622
+0 @SQ948920@ SOUR
+1 TITL Wikidata Q948920 / https://www.wikidata.org/wiki/Q948920
+0 @SQ7926996@ SOUR
+1 TITL Wikidata Q7926996 / https://www.wikidata.org/wiki/Q7926996
+0 @SQ3048809@ SOUR
+1 TITL Wikidata Q3048809 / https://www.wikidata.org/wiki/Q3048809
+0 @SQ21012764@ SOUR
+1 TITL Wikidata Q21012764 / https://www.wikidata.org/wiki/Q21012764
+0 @SQ21012765@ SOUR
+1 TITL Wikidata Q21012765 / https://www.wikidata.org/wiki/Q21012765
+0 @SQ15149340@ SOUR
+1 TITL Wikidata Q15149340 / https://www.wikidata.org/wiki/Q15149340
+0 @SQ449173@ SOUR
+1 TITL Wikidata Q449173 / https://www.wikidata.org/wiki/Q449173
+0 @SQ2685@ SOUR
+1 TITL Wikidata Q2685 / https://www.wikidata.org/wiki/Q2685
+0 @SQ4521676@ SOUR
+1 TITL Wikidata Q4521676 / https://www.wikidata.org/wiki/Q4521676
+0 @SQ28109921@ SOUR
+1 TITL Wikidata Q28109921 / https://www.wikidata.org/wiki/Q28109921
+0 @SQ901541@ SOUR
+1 TITL Wikidata Q901541 / https://www.wikidata.org/wiki/Q901541
+0 @SQ28109928@ SOUR
+1 TITL Wikidata Q28109928 / https://www.wikidata.org/wiki/Q28109928
+0 @SQ75326809@ SOUR
+1 TITL Wikidata Q75326809 / https://www.wikidata.org/wiki/Q75326809
+0 @SQ76363382@ SOUR
+1 TITL Wikidata Q76363382 / https://www.wikidata.org/wiki/Q76363382
+0 @SQ76363386@ SOUR
+1 TITL Wikidata Q76363386 / https://www.wikidata.org/wiki/Q76363386
+0 @SQ76363384@ SOUR
+1 TITL Wikidata Q76363384 / https://www.wikidata.org/wiki/Q76363384
+0 @SQ75326812@ SOUR
+1 TITL Wikidata Q75326812 / https://www.wikidata.org/wiki/Q75326812
+0 @SQ75326813@ SOUR
+1 TITL Wikidata Q75326813 / https://www.wikidata.org/wiki/Q75326813
+0 @SQ75326815@ SOUR
+1 TITL Wikidata Q75326815 / https://www.wikidata.org/wiki/Q75326815
+0 @SQ75326817@ SOUR
+1 TITL Wikidata Q75326817 / https://www.wikidata.org/wiki/Q75326817
+0 @SQ75326818@ SOUR
+1 TITL Wikidata Q75326818 / https://www.wikidata.org/wiki/Q75326818
+0 @SQ75326752@ SOUR
+1 TITL Wikidata Q75326752 / https://www.wikidata.org/wiki/Q75326752
+0 @SQ75326821@ SOUR
+1 TITL Wikidata Q75326821 / https://www.wikidata.org/wiki/Q75326821
+0 @SQ1707784@ SOUR
+1 TITL Wikidata Q1707784 / https://www.wikidata.org/wiki/Q1707784
+0 @SQ75326823@ SOUR
+1 TITL Wikidata Q75326823 / https://www.wikidata.org/wiki/Q75326823
+0 @SQ75326826@ SOUR
+1 TITL Wikidata Q75326826 / https://www.wikidata.org/wiki/Q75326826
+0 @SQ75326829@ SOUR
+1 TITL Wikidata Q75326829 / https://www.wikidata.org/wiki/Q75326829
+0 @SQ75326830@ SOUR
+1 TITL Wikidata Q75326830 / https://www.wikidata.org/wiki/Q75326830
+0 @SQ62537605@ SOUR
+1 TITL Wikidata Q62537605 / https://www.wikidata.org/wiki/Q62537605
+0 @SQ24550652@ SOUR
+1 TITL Wikidata Q24550652 / https://www.wikidata.org/wiki/Q24550652
+0 @SQ61440298@ SOUR
+1 TITL Wikidata Q61440298 / https://www.wikidata.org/wiki/Q61440298
+0 @SQ130481824@ SOUR
+1 TITL Wikidata Q130481824 / https://www.wikidata.org/wiki/Q130481824
+0 @SQ130481724@ SOUR
+1 TITL Wikidata Q130481724 / https://www.wikidata.org/wiki/Q130481724
+0 @SQ272917@ SOUR
+1 TITL Wikidata Q272917 / https://www.wikidata.org/wiki/Q272917
+0 @SQ15133215@ SOUR
+1 TITL Wikidata Q15133215 / https://www.wikidata.org/wiki/Q15133215
+0 @SQ66108091@ SOUR
+1 TITL Wikidata Q66108091 / https://www.wikidata.org/wiki/Q66108091
+0 @SQ75326750@ SOUR
+1 TITL Wikidata Q75326750 / https://www.wikidata.org/wiki/Q75326750
+0 @SQ11673@ SOUR
+1 TITL Wikidata Q11673 / https://www.wikidata.org/wiki/Q11673
+0 @SQ104127073@ SOUR
+1 TITL Wikidata Q104127073 / https://www.wikidata.org/wiki/Q104127073
+0 @SQ104127085@ SOUR
+1 TITL Wikidata Q104127085 / https://www.wikidata.org/wiki/Q104127085
+0 @SQ104127116@ SOUR
+1 TITL Wikidata Q104127116 / https://www.wikidata.org/wiki/Q104127116
+0 @SQ75326837@ SOUR
+1 TITL Wikidata Q75326837 / https://www.wikidata.org/wiki/Q75326837
+0 @SQ29938796@ SOUR
+1 TITL Wikidata Q29938796 / https://www.wikidata.org/wiki/Q29938796
+0 @SQ96080411@ SOUR
+1 TITL Wikidata Q96080411 / https://www.wikidata.org/wiki/Q96080411
+0 @SQ96080412@ SOUR
+1 TITL Wikidata Q96080412 / https://www.wikidata.org/wiki/Q96080412
+0 @SQ112972338@ SOUR
+1 TITL Wikidata Q112972338 / https://www.wikidata.org/wiki/Q112972338
+0 @SQ97097414@ SOUR
+1 TITL Wikidata Q97097414 / https://www.wikidata.org/wiki/Q97097414
+0 @SQ503706@ SOUR
+1 TITL Wikidata Q503706 / https://www.wikidata.org/wiki/Q503706
+0 @SQ106581867@ SOUR
+1 TITL Wikidata Q106581867 / https://www.wikidata.org/wiki/Q106581867
+0 @SQ85970521@ SOUR
+1 TITL Wikidata Q85970521 / https://www.wikidata.org/wiki/Q85970521
+0 @SQ65166884@ SOUR
+1 TITL Wikidata Q65166884 / https://www.wikidata.org/wiki/Q65166884
+0 @SQ75327215@ SOUR
+1 TITL Wikidata Q75327215 / https://www.wikidata.org/wiki/Q75327215
+0 @SQ75327217@ SOUR
+1 TITL Wikidata Q75327217 / https://www.wikidata.org/wiki/Q75327217
+0 @SQ75327211@ SOUR
+1 TITL Wikidata Q75327211 / https://www.wikidata.org/wiki/Q75327211
+0 @SQ75327212@ SOUR
+1 TITL Wikidata Q75327212 / https://www.wikidata.org/wiki/Q75327212
+0 @SQ75326943@ SOUR
+1 TITL Wikidata Q75326943 / https://www.wikidata.org/wiki/Q75326943
+0 @SQ75326945@ SOUR
+1 TITL Wikidata Q75326945 / https://www.wikidata.org/wiki/Q75326945
+0 @SQ75326948@ SOUR
+1 TITL Wikidata Q75326948 / https://www.wikidata.org/wiki/Q75326948
+0 @SQ75326949@ SOUR
+1 TITL Wikidata Q75326949 / https://www.wikidata.org/wiki/Q75326949
+0 @SQ75326938@ SOUR
+1 TITL Wikidata Q75326938 / https://www.wikidata.org/wiki/Q75326938
+0 @SQ75326939@ SOUR
+1 TITL Wikidata Q75326939 / https://www.wikidata.org/wiki/Q75326939
+0 @SQ75326958@ SOUR
+1 TITL Wikidata Q75326958 / https://www.wikidata.org/wiki/Q75326958
+0 @SQ108928251@ SOUR
+1 TITL Wikidata Q108928251 / https://www.wikidata.org/wiki/Q108928251
+0 @SQ108928249@ SOUR
+1 TITL Wikidata Q108928249 / https://www.wikidata.org/wiki/Q108928249
+0 @SQ108928258@ SOUR
+1 TITL Wikidata Q108928258 / https://www.wikidata.org/wiki/Q108928258
+0 @SQ108928266@ SOUR
+1 TITL Wikidata Q108928266 / https://www.wikidata.org/wiki/Q108928266
+0 @SQ108928247@ SOUR
+1 TITL Wikidata Q108928247 / https://www.wikidata.org/wiki/Q108928247
+0 @SQ108928246@ SOUR
+1 TITL Wikidata Q108928246 / https://www.wikidata.org/wiki/Q108928246
+0 @SQ96077739@ SOUR
+1 TITL Wikidata Q96077739 / https://www.wikidata.org/wiki/Q96077739
+0 @SQ108928264@ SOUR
+1 TITL Wikidata Q108928264 / https://www.wikidata.org/wiki/Q108928264
+0 @SQ96077740@ SOUR
+1 TITL Wikidata Q96077740 / https://www.wikidata.org/wiki/Q96077740
+0 @SQ2761950@ SOUR
+1 TITL Wikidata Q2761950 / https://www.wikidata.org/wiki/Q2761950
+0 @SQ531983@ SOUR
+1 TITL Wikidata Q531983 / https://www.wikidata.org/wiki/Q531983
+0 @SQ391058@ SOUR
+1 TITL Wikidata Q391058 / https://www.wikidata.org/wiki/Q391058
+0 @SQ2019530@ SOUR
+1 TITL Wikidata Q2019530 / https://www.wikidata.org/wiki/Q2019530
+0 @SQ5176153@ SOUR
+1 TITL Wikidata Q5176153 / https://www.wikidata.org/wiki/Q5176153
+0 @SQ283208@ SOUR
+1 TITL Wikidata Q283208 / https://www.wikidata.org/wiki/Q283208
+0 @SQ4766918@ SOUR
+1 TITL Wikidata Q4766918 / https://www.wikidata.org/wiki/Q4766918
+0 @ROOTS@ SOUR
+1 TITL National Park Service, A Rise to Prominence, John F. Kennedy’s Paternal Lineage / https://www.nps.gov/articles/000/a-rise-to-prominence-john-f-kennedy-s-patriarchal-lineage.htm
+0 @JOE@ SOUR
+1 TITL National Park Service, Joseph P. Kennedy Sr., Family Patriarch / https://www.nps.gov/people/joseph-p-kennedy-patriarch-of-the-kennedys.htm
+0 @COUSINS@ SOUR
+1 TITL Wikipedia contributors, John F. Fitzgerald, marriage to his second cousin Mary Josephine Hannon / https://en.wikipedia.org/wiki/John_F._Fitzgerald
+0 @FITZ@ SOUR
+1 TITL National Park Service, John Fitzgerald, Mayor of a Bigger, Better, Busier Boston / https://www.nps.gov/articles/000/john-fitzgerald-mayor-of-a-bigger-better-busier-boston.htm
+0 @ROSEMARY@ SOUR
+1 TITL National Park Service, Rosemary Kennedy, The Eldest Kennedy Daughter / https://www.nps.gov/articles/000/rosemary-kennedy-the-eldest-kennedy-daughter.htm
+0 @KICK@ SOUR
+1 TITL National Park Service, Kathleen Kennedy Cavendish / https://www.nps.gov/articles/000/kick-kennedy-site-bulletin.htm
+0 @EUNICE@ SOUR
+1 TITL National Park Service, Eunice Kennedy Shriver / https://www.nps.gov/people/eunice-kennedy-shriver.htm
+0 @BOBBY@ SOUR
+1 TITL National Park Service, Robert F. Kennedy / https://www.nps.gov/people/robert-f-kennedy.htm
+0 @TED@ SOUR
+1 TITL National Park Service, Edward Moore Kennedy / https://www.nps.gov/articles/000/edward-moore-kennedy-a-legacy-of-public-service.htm
+0 @CAROLINE@ SOUR
+1 TITL Wikipedia contributors, Caroline Kennedy / https://en.wikipedia.org/wiki/Caroline_Kennedy
+0 @LAW@ SOUR
+1 TITL Wikipedia contributors, Christopher Lawford / https://en.wikipedia.org/wiki/Christopher_Lawford
+0 @JOEII@ SOUR
+1 TITL Wikipedia contributors, Joseph P. Kennedy II / https://en.wikipedia.org/wiki/Joseph_P._Kennedy_II
+0 @CUOMO@ SOUR
+1 TITL Wikipedia contributors, Andrew Cuomo / https://en.wikipedia.org/wiki/Andrew_Cuomo
+0 @MARY@ SOUR
+1 TITL Wikipedia contributors, Mary Richardson Kennedy / https://en.wikipedia.org/wiki/Mary_Richardson_Kennedy
+0 @TEDJR@ SOUR
+1 TITL Wikipedia contributors, Edward M. Kennedy Jr. / https://en.wikipedia.org/wiki/Edward_M._Kennedy_Jr.
+0 @BE@ SOUR
+1 TITL Wikipedia contributors, Giulia Be / https://en.wikipedia.org/wiki/Giulia_Be
+0 @GREENBOOK@ SOUR
+1 TITL Samuel S. Shriver, History of the Shriver Family and Their Connections, 1684–1888, Baltimore, 1888 / https://unionmills.org/shriver-green-book/
+0 @MD1776@ SOUR
+1 TITL Maryland State Archives, David Shriver, MSA SC 3520-1124 / https://msa.maryland.gov/megafile/msa/speccol/sc3500/sc3520/001100/001124/html/01124bio.html
+0 @MDTHOMAS@ SOUR
+1 TITL Maryland State Archives, Thomas Herbert Shriver, MSA SC 3520-12824 / https://msa.maryland.gov/megafile/msa/speccol/sc3500/sc3520/012800/012824/html/12824bio.html
+0 @VMI@ SOUR
+1 TITL Virginia Military Institute Archives, Thomas Herbert Shriver / https://archivesweb.vmi.edu/record.php?ID=3010
+0 @DEVON10@ SOUR
+1 TITL Chatsworth, Edward Cavendish, 10th Duke of Devonshire / https://www.chatsworth.org/visit-chatsworth/chatsworth-estate/history-of-chatsworth/10th-duke-of-devonshire/
+0 @DEBORAH@ SOUR
+1 TITL Chatsworth, Deborah Cavendish, Duchess of Devonshire / https://www.chatsworth.org/visit-chatsworth/chatsworth-estate/history-of-chatsworth/deborah-cavendish-duchess-of-devonshire/
+0 @DEVON11@ SOUR
+1 TITL Chatsworth, Andrew Cavendish, 11th Duke of Devonshire / https://www.chatsworth.org/visit-chatsworth/chatsworth-estate/history-of-chatsworth/11th-duke-of-devonshire/
+0 @SQ113379348@ SOUR
+1 TITL Wikidata Q113379348 / https://www.wikidata.org/wiki/Q113379348
+0 @LEE@ SOUR
+1 TITL John F. Kennedy Hyannis Museum, Lee Radziwill / https://jfkhyannismuseum.org/lee-radziwill/
+0 @IRISH@ SOUR
+1 TITL Famous Kin, John F. Kennedy, ancestry entries 21 and 29 / https://famouskin.com/ahnentafel.php?name=8108+john+f+kennedy
+0 @C187770068@ SOUR
+1 TITL Unknown photographer, 1887 / https://commons.wikimedia.org/?curid=187770068 / Public domain / Cropped WebP thumbnail
+0 @C130415125@ SOUR
+1 TITL Bain News Service, Library of Congress, LCCN 2014714230 (detail) / https://commons.wikimedia.org/?curid=130415125 / Public domain / Cropped WebP thumbnail
+0 @C34886590@ SOUR
+1 TITL Wide World Photos, 1938 / https://commons.wikimedia.org/?curid=34886590 / Public domain / Cropped WebP thumbnail
+0 @C8820842@ SOUR
+1 TITL Abbie Rowe, National Park Service / https://commons.wikimedia.org/?curid=8820842 / Public domain / Cropped WebP thumbnail
+0 @C6361660@ SOUR
+1 TITL U.S. Navy, John F. Kennedy Presidential Library and Museum / https://commons.wikimedia.org/?curid=6361660 / Public domain / Cropped WebP thumbnail
+0 @C1394145@ SOUR
+1 TITL Cecil W. Stoughton, White House, 1963 / https://commons.wikimedia.org/?curid=1394145 / Public domain / Cropped WebP thumbnail
+0 @C49755716@ SOUR
+1 TITL National Institutes of Health / https://commons.wikimedia.org/?curid=49755716 / Public domain / Cropped WebP thumbnail
+0 @C93528336@ SOUR
+1 TITL Cecil Stoughton, White House, John F. Kennedy Presidential Library and Museum, detail from a family photomontage / https://commons.wikimedia.org/?curid=93528336 / Public domain / Cropped WebP thumbnail
+0 @C503155@ SOUR
+1 TITL Yoichi R. Okamoto, LBJ Library, 1964 / https://commons.wikimedia.org/?curid=503155 / Public domain / Cropped WebP thumbnail
+0 @C11340722@ SOUR
+1 TITL National Institutes of Health, 2008 / https://commons.wikimedia.org/?curid=11340722 / Public domain / Cropped WebP thumbnail
+0 @C1483023@ SOUR
+1 TITL United States Senate / https://commons.wikimedia.org/?curid=1483023 / Public domain / Cropped WebP thumbnail
+0 @C11532518@ SOUR
+1 TITL Abbie Rowe, National Park Service, 1961 / https://commons.wikimedia.org/?curid=11532518 / Public domain / Cropped WebP thumbnail
+0 @C7765893@ SOUR
+1 TITL John F. Kennedy Presidential Library and Museum, National Archives, 1968 / https://commons.wikimedia.org/?curid=7765893 / Public domain / Cropped WebP thumbnail
+0 @C125912628@ SOUR
+1 TITL U.S. Department of State / https://commons.wikimedia.org/?curid=125912628 / Public domain / Cropped WebP thumbnail
+0 @C2501765@ SOUR
+1 TITL Cecil W. Stoughton, White House, 1963 / https://commons.wikimedia.org/?curid=2501765 / Public domain / Cropped WebP thumbnail
+0 @C5182685@ SOUR
+1 TITL Rowland Scherman, Peace Corps, 1961 / https://commons.wikimedia.org/?curid=5182685 / Public domain / Cropped WebP thumbnail
+0 @C191552177@ SOUR
+1 TITL Adam Schultz, White House, 2024 / https://commons.wikimedia.org/?curid=191552177 / Public domain / Cropped WebP thumbnail
+0 @C28132291@ SOUR
+1 TITL Macfadden Publications, 1955 / https://commons.wikimedia.org/?curid=28132291 / Public domain / Cropped WebP thumbnail
+0 @C52200169@ SOUR
+1 TITL U.S. Customs and Border Protection / https://commons.wikimedia.org/?curid=52200169 / Public domain / Cropped WebP thumbnail
+0 @C160287355@ SOUR
+1 TITL U.S. Department of Health and Human Services, 2025 / https://commons.wikimedia.org/?curid=160287355 / Public domain / Cropped WebP thumbnail
+0 @C27820168@ SOUR
+1 TITL Unknown photographer, 1968 / https://commons.wikimedia.org/?curid=27820168 / Public domain / Cropped WebP thumbnail
+0 @C63403595@ SOUR
+1 TITL Harold L. Sellers, White House, 1963 / https://commons.wikimedia.org/?curid=63403595 / Public domain / Cropped WebP thumbnail
+0 @C72750302@ SOUR
+1 TITL White House, John F. Kennedy Presidential Library and Museum, 1963 / https://commons.wikimedia.org/?curid=72750302 / Public domain / Cropped WebP thumbnail
+0 @C12651659@ SOUR
+1 TITL DErvin / https://commons.wikimedia.org/?curid=12651659 / Public domain / Cropped WebP thumbnail
+0 @C51874670@ SOUR
+1 TITL Chuck Kennedy, White House, 2009 / https://commons.wikimedia.org/?curid=51874670 / Public domain / Cropped WebP thumbnail
+0 @C59603118@ SOUR
+1 TITL U.S. Department of Labor, 2015 (detail) / https://commons.wikimedia.org/?curid=59603118 / Public domain / Cropped WebP thumbnail
+0 @C2023537@ SOUR
+1 TITL United States Congress / https://commons.wikimedia.org/?curid=2023537 / Public domain / Cropped WebP thumbnail
+0 @C51873749@ SOUR
+1 TITL Pete Souza, White House, 2009 / https://commons.wikimedia.org/?curid=51873749 / Public domain / Cropped WebP thumbnail
+0 @C152413869@ SOUR
+1 TITL Arlington National Cemetery, U.S. Army, 2023 / https://commons.wikimedia.org/?curid=152413869 / Public domain / Cropped WebP thumbnail
+0 @C152415760@ SOUR
+1 TITL David Lienemann, White House, 2015 / https://commons.wikimedia.org/?curid=152415760 / Public domain / Cropped WebP thumbnail
+0 @C180935616@ SOUR
+1 TITL U.S. Embassy and Consulates in Australia, 2024 (detail) / https://commons.wikimedia.org/?curid=180935616 / Public domain / Cropped WebP thumbnail
+0 @C151786191@ SOUR
+1 TITL U.S. Embassy and Consulates in Australia, 2024 / https://commons.wikimedia.org/?curid=151786191 / Public domain / Cropped WebP thumbnail
+0 @C192425135@ SOUR
+1 TITL Mikaela McGee, U.S. Department of Homeland Security, 2025 (detail) / https://commons.wikimedia.org/?curid=192425135 / Public domain / Cropped WebP thumbnail
+0 @C79590194@ SOUR
+1 TITL Franmarie Metzler, U.S. House Office of Photography, House Creative Services, 2019 / https://commons.wikimedia.org/?curid=79590194 / Public domain / Cropped WebP thumbnail
+0 @C191952097@ SOUR
+1 TITL Daniel Torok, White House, 2025 (detail) / https://commons.wikimedia.org/?curid=191952097 / Public domain / Cropped WebP thumbnail
+0 @C191951857@ SOUR
+1 TITL Daniel Torok, White House, 2025 (detail) / https://commons.wikimedia.org/?curid=191951857 / Public domain / Cropped WebP thumbnail
+0 @C159776460@ SOUR
+1 TITL Joyce Boghosian, White House, 2025 / https://commons.wikimedia.org/?curid=159776460 / Public domain / Cropped WebP thumbnail
+0 @C83170850@ SOUR
+1 TITL Office of Congressman Elijah Cummings, 1998 / https://commons.wikimedia.org/?curid=83170850 / Public domain / Cropped WebP thumbnail
+0 @C179662638@ SOUR
+1 TITL Office of the Director of National Intelligence, 2025 (detail) / https://commons.wikimedia.org/?curid=179662638 / Public domain / Cropped WebP thumbnail
+0 @C67765365@ SOUR
+1 TITL Bain News Service, Library of Congress, LCCN 2014715326 / https://commons.wikimedia.org/?curid=67765365 / Public domain / Cropped WebP thumbnail
+0 @C125057125@ SOUR
+1 TITL Cecil Stoughton, White House, John F. Kennedy Presidential Library and Museum, 1961 / https://commons.wikimedia.org/?curid=125057125 / Public domain / Cropped WebP thumbnail
+0 @C76625544@ SOUR
+1 TITL Cecil Stoughton, White House, John F. Kennedy Presidential Library and Museum, 1962 / https://commons.wikimedia.org/?curid=76625544 / Public domain / Cropped WebP thumbnail
+0 TRLR

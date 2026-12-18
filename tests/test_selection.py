@@ -1,0 +1,296 @@
+"""Directional views, reduced interactive pages and browser reproduction."""
+
+import ast
+from base64 import b64decode, b64encode
+from importlib.util import find_spec
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import genealib
+from genealib._tree import _render_page
+
+if not find_spec("py_mini_racer"):
+    raise unittest.SkipTest("Install the Python package to test tree selections.")
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / "examples/demo.ged"
+SPAIN = ROOT / "examples/royals/spain.ged"
+
+
+def payload(page, key="preload"):
+    return json.loads(re.search(r'<script id="' + key + r'" type="application/json">([^<]*)</script>', page)[1])
+
+
+def run_viewer(page, actions):
+    # Exercise the offline DOM with the same isolated renderer used by PDF/SVG.
+    code = """<script>
+    (async () => {
+      const get = id => document.getElementById(id);
+      const pause = () => new Promise(done => setTimeout(done,50));
+      await pause();
+      while (get('welcome').hidden && get('tree-controls').inert) await pause();
+      const count = () => document.querySelectorAll('#tree .person').length;
+      const send = value => {
+        document.body.textContent = 'GenealibFile:' + btoa('<svg>' + unescape(encodeURIComponent(JSON.stringify(value))));
+      };
+    """ + actions + """
+    })().catch(error => {document.body.textContent='GenealibError:'+error.message});
+    </script>"""
+    return json.loads(_render_page(page.replace("</body>", code + "</body>"), "SVG")[5:])
+
+
+class SelectionTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+
+    def test_direction_and_individual_extensions_match_map_selection(self):
+        report = genealib.tree_data(SPAIN, focus="Felipe VI", scope="ancestors")
+        self.assertEqual(report["generations"], 3)
+        self.assertEqual(len(report["people"]), 13)
+        self.assertGreater(report["max_generations"], 20)
+        options = dict(focus="Arthur Bellmere", scope="descendants", generations=1)
+        children = genealib.tree_data(DEMO, **options)
+        self.assertEqual([p["name"] for p in children["people"]], ["Arthur Bellmere", "Martin Bellmere", "Nora Bellmere"])
+        self.assertEqual(set(children["expandable"]), {p["id"] for p in children["people"][1:]})
+        options["expand"] = "Martin Bellmere"
+        branch = genealib.tree_data(DEMO, **options)
+        self.assertEqual([p["name"] for p in branch["people"]], ["Arthur Bellmere", "Martin Bellmere", "Nora Bellmere", "Leo Bellmere"])
+        self.assertEqual([p["id"] for p in branch["people"]], [p["id"] for p in genealib.map_data(DEMO, **options)["people"]])
+        self.assertEqual(len(genealib.tree_data(DEMO, partners=True, **options)["people"]), 7)
+        self.assertEqual(len(genealib.tree_data(DEMO, focus="Arthur Bellmere", scope="descendants", generations="all")["people"]), 5)
+        self.assertEqual(len(genealib.tree_data(DEMO, focus="Leo Bellmere", scope="descendants")["people"]), 1)
+        for bad in (dict(generations=0), dict(generations=True), dict(generations=-1), dict(scope="direct"),
+                    dict(recent=True), dict(expand="Ruth Mercer")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                genealib.tree_data(DEMO, **{**options, **bad})
+
+    def test_shared_html_filters_relationships_events_notes_and_files(self):
+        source = self.folder / "OriginalCanary.ged"
+        source.write_text("""0 HEAD
+0 @A@ INDI
+1 NAME First /Example/
+1 NAME HiddenCanary
+2 _GENEALIB_SEARCH_ONLY Y
+1 NOTE Kept note
+1 OBJE
+2 FILE portrait.jpg
+1 ASSO @B@
+2 ROLE FRIEND
+0 @B@ INDI
+1 NAME ExcludedCanary
+1 BIRT
+2 PLAC AddressCanary
+1 OBJE
+2 FILE secret.jpg
+0 @C@ INDI
+1 NAME Child /Example/
+0 @F@ FAM
+1 HUSB @A@
+1 WIFE @B@
+1 CHIL @C@
+1 MARR
+2 PLAC WeddingCanary
+1 NOTE FamilyCanary
+0 @X@ _COLLECTION
+1 TITL CollectionCanary
+0 TRLR
+""", encoding="utf-8")
+        (self.folder / "portrait.jpg").write_bytes(b"portrait")
+        (self.folder / "secret.jpg").write_bytes(b"secret")
+        options = dict(focus="First Example", scope="descendants", media=self.folder, search="QueryCanary")
+        full = genealib.export_tree(source, self.folder / "full.html", **options).read_text(encoding="utf-8")
+        self.assertIn("ExcludedCanary", full)
+        self.assertIn("WeddingCanary", full)
+        path = genealib.view(source, self.folder / "shared.html", selection_only=True, open_browser=False, **options)
+        page = path.read_text(encoding="utf-8")
+        self.assertNotIn("Canary", page)
+        self.assertNotIn("secret.jpg", page)
+        self.assertIn("Kept note", page)
+        self.assertIsNone(payload(page, "sample"))
+        self.assertEqual(payload(page, "portraits"), {})
+        tree = payload(page)
+        self.assertEqual(len(tree["people"]), 2)
+        self.assertNotIn("mother", tree["people"][1])
+        self.assertEqual(tree["families"][0]["partners"], ["person-0"])
+        self.assertEqual(tree["relations"]["associations"], [])
+        self.assertEqual(tree["links"], [["person-0", "person-2", 1]])
+        self.assertEqual(list(tree["preset"]["files"].values()), [["image/jpeg", b64encode(b"portrait").decode()]])
+        self.assertNotIn("source", tree)
+        with self.assertRaisesRegex(ValueError, "HTML"):
+            genealib.export_tree(source, self.folder / "wrong.pdf", selection_only=True)
+
+    def test_shared_html_keeps_distinct_media_with_the_same_relative_path(self):
+        inputs = []
+        for name in ("Alex", "Robin"):
+            base = self.folder / name
+            base.mkdir()
+            (base / "portrait.jpg").write_bytes(name.encode())
+            source = base / "family.ged"
+            source.write_text(f"0 HEAD\n0 @I1@ INDI\n1 NAME {name}\n1 OBJE\n2 FILE portrait.jpg\n0 TRLR\n",
+                              encoding="utf-8")
+            inputs.append(source)
+        path = genealib.export_tree(inputs, self.folder / "shared.html", media=self.folder, selection_only=True)
+        tree = payload(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(tree["preset"]["files"]), 2)
+        for person in tree["people"]:
+            key = person["media"][0]["path"]
+            self.assertEqual(b64decode(tree["preset"]["files"][key][1]).decode(), person["name"])
+
+    def test_only_selected_demo_images_survive_and_credits_stay_with_them(self):
+        page = genealib.export_tree(SPAIN, self.folder / "royals.html", focus="Felipe VI", scope="ancestors",
+                                    generations=1, selection_only=True).read_text(encoding="utf-8")
+        for key in ("sample", "britain", "spain", "romanov", "kennedy"):
+            self.assertIsNone(payload(page, key))
+        self.assertNotIn('id="kennedy-tour"', page)
+        tree = payload(page)
+        self.assertEqual(len(tree["people"]), 3)
+        media = [item for p in tree["people"] + tree["families"] for group in [p, *p["notes"]] for item in group["media"]]
+        self.assertTrue(media)
+        self.assertTrue(all(item["refs"] for item in media))
+        expected = {item["path"] for item in media}
+        self.assertEqual(set(payload(page, "portraits")), expected | {s.replace("documents/", "portraits/") for s in expected})
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_kennedy_tour_uses_live_controls_and_restores_the_viewer(self):
+        result = run_viewer((ROOT / "index.html").read_text(encoding="utf-8"), """
+            const controls = ['person-search','filter-direct','compare-first','tree-layout',
+                'kinship-legend','tree','archive-panel','map-options','save-pdf','save-selection'];
+            const parents = controls.map(id => get(id).parentNode);
+            const next = () => get('tour-next').onclick();
+            const report = {sizes:[],relationships:[],files:[]};
+            downloadTree = file => report.files.push(file.size && file.type.split(';')[0]);
+            await get('start-tour').onclick();
+            report.total = count();
+            await next();
+            await next();
+            for (const button of get('tour-tools').querySelectorAll('[data-degree]')) {
+              await button.onclick();
+              report.sizes.push(count());
+            }
+            const steps = Object.keys(kennedyLessons.en);
+            for (const [i, key] of steps.entries()) {
+              if (i < 3) continue;
+              await next();
+              if (get('tour-title').textContent !== kennedyLessons.en[key][0]) throw Error('Missing step '+key);
+              if (['nephew','arnold','pratt','grandfather','paths'].includes(key))
+                report.relationships.push(get('compare-relationships').textContent);
+              if (key === 'grandfather') {
+                report.routes = [];
+                const scope = get('compare-scope');
+                for (const name of ['John Francis Fitzgerald','James Fitzgerald']) {
+                  scope.value = [...scope.options].find(option => option.text === name).value;
+                  await scope.onchange();
+                  report.routes.push(count());
+                }
+              }
+              if (key === 'lineage') report.lineages = count();
+              if (key === 'decades') {
+                get('map-decade').value = '1950';
+                get('map-decade').oninput();
+                get('archive-list').querySelector('button').click();
+                report.preview = get('family-viewer').open && get('archive-panel').open;
+                get('family-viewer').close();
+              }
+              if (key === 'mapExport') {
+                report.year = get('map-period').textContent;
+                for (const id of ['map-pdf','map-svg']) await get(id).onclick();
+              }
+              if (key === 'save') {
+                for (const id of ['save-pdf','save-svg']) {
+                  if (!get('tour-guide').contains(get(id))) throw Error('Missing export button');
+                  await get(id).onclick();
+                }
+              }
+            }
+            // Intercept the home action so the test page can report before it reloads.
+            report.finishLabel = get('tour-next').textContent;
+            const help = get('tour-story').querySelector('a');
+            report.help = help.textContent === 'GEDCOM' && help.target === '_blank' &&
+              help.href === get('welcome').querySelector('[data-gedcom-help] a').href;
+            get('close-tree').onclick = () => { report.home = true; };
+            await next();
+            await get('tour-back').onclick();
+            get('tour-exit').click();
+            report.misplaced = controls.filter((id,i) => get(id).parentNode !== parents[i]);
+            report.restored = get('tree-controls').contains(get('language')) &&
+              get('tour-guide').hidden && !get('tree-controls').inert;
+            get('open-map').click();
+            report.modal = get('archive-panel').matches(':modal');
+            send(report);
+        """)
+        self.assertEqual(result["total"], 166)
+        self.assertEqual(result["sizes"], [64, 88, 129, 143])
+        expected = ["nephew", "former first cousin by marriage", "great-nephew by marriage",
+                    "maternal second cousin twice removed", "paternal great-great-grandfather"]
+        for text, relationship in zip(result["relationships"], expected):
+            self.assertIn(relationship, text)
+        self.assertEqual(result["routes"], [3, 9])
+        self.assertIn("maternal great-great-grandfather", result["relationships"][-1])
+        self.assertEqual(result["lineages"], 13)
+        self.assertTrue(result["preview"])
+        self.assertEqual(result["finishLabel"], "Back to home")
+        self.assertTrue(result["help"])
+        self.assertTrue(result["home"])
+        self.assertIn("1950", result["year"])
+        self.assertEqual(result["files"], ["application/pdf", "image/svg+xml"] * 2)
+        self.assertEqual(result["misplaced"], [])
+        self.assertTrue(result["restored"])
+        self.assertTrue(result["modal"])
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_browser_reopens_selection_and_replays_copied_settings(self):
+        page = genealib.export_tree(DEMO, self.folder / "base.html", focus="Arthur Bellmere",
+                                    scope="descendants", generations=1).read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            document.getElementById('person-2').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+            await pause();
+            await get('expand-line').onclick();
+            const after = count();
+            await get('tree-back').onclick();
+            const before = count();
+            await get('tree-forward').onclick();
+            get('copy-tree').click();
+            get('code-format').value='selection';
+            get('code-format').onchange();
+            const cli = get('code-cli').value, python = get('code-python').value;
+            get('code-panel').close();
+            let file;
+            downloadTree = blob => { file = blob };
+            get('save-selection').click();
+            await get('selection-go').onclick();
+            const html = await file.text();
+            const sizes = [];
+            for (const value of [2,1]) {
+              get('generations').value = value;
+              get('generations').oninput();
+              get('generations').onchange();
+              await pause();
+              sizes.push(count());
+            }
+            send({before,after,sizes,cli,python,html:btoa(unescape(encodeURIComponent(html)))});
+        """)
+        self.assertEqual((result["before"], result["after"]), (3, 4))
+        self.assertEqual(result["sizes"], [5, 3])
+        html = b64decode(result["html"]).decode()
+        self.assertNotIn('id="kennedy-tour"', html)
+        self.assertEqual(run_viewer(html, "get('clear-branch').click();await pause();send(count());"), 4)
+        expected = [p["id"] for p in payload(html)["people"]]
+        args = shlex.split(result["cli"])
+        cli = self.folder / "cli.html"
+        args[args.index("-o") + 1] = str(cli)
+        subprocess.run([sys.executable, "-m", *args], cwd=ROOT, check=True, capture_output=True)
+        call = ast.parse(result["python"]).body[1].value
+        self.assertEqual(call.func.attr, "export_tree")
+        options = {arg.arg: ast.literal_eval(arg.value) for arg in call.keywords}
+        api = genealib.export_tree(ROOT / ast.literal_eval(call.args[0]), self.folder / "api.html", **options)
+        for output in (cli, api):
+            self.assertEqual([p["id"] for p in payload(output.read_text(encoding="utf-8"))["people"]], expected)

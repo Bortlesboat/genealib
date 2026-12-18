@@ -1,0 +1,46 @@
+Genealib offline map
+
+Natural Earth (public domain)
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
+Land, lakes, rivers, country and regional boundaries, area labels and selected
+translations of populated place names. The basic outline uses 1:110m land.
+Boundaries are modern reference data and can differ from historical borders.
+
+GeoNames geographical database, December 2026 extracts
+https://www.geonames.org/
+https://download.geonames.org/export/dump/cities500.zip
+https://download.geonames.org/export/dump/alternatenames/
+https://download.geonames.org/export/dump/readme.txt
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Genealib selected fields, rounded coordinates, grouped settlements by display
+priority, added localized names from GeoNames and Natural Earth and compressed
+the result.
+This data is provided as is, without warranty of accuracy or completeness.
+No endorsement by either supplier is implied.
+
+Source archives for pack_map.py (SHA-256)
+
+Natural Earth 1:10m shapefiles
+16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe  ne_10m_admin_0_boundary_lines_land.zip  v5.1.0
+ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6  ne_10m_admin_0_countries.zip  v5.1.1
+efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05  ne_10m_admin_1_states_provinces.zip  v5.1.1
+86acd56ce6c0e47f5fa79725591533b5766f26d6ed1437b086f2b8d4028fe456  ne_10m_admin_1_states_provinces_lines.zip  v5.1.0
+0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a  ne_10m_lakes.zip  v5.0.0
+e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc  ne_10m_land.zip  v5.1.1
+cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b  ne_10m_populated_places.zip  v5.1.2
+ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38  ne_10m_rivers_lake_centerlines.zip  v5.0.0
+
+GeoNames
+2fe9386f6eb3a9bc9ad05bb418cb9b02a6fba6d1b1314ac7686fc1f58c2cc40b  cities500.zip
+f3f92c3560ef8fca0c3a956362f7631b2aa02dccc3bd6204e4684b8ed80c8afa  alternatenames/AD.zip
+d8b672d865ddca96cebf366c4b4ef7211d7a948b58e92e8a8d6b4c619ad592af  alternatenames/BY.zip
+0da7f2c8fd98fbb5ce43fa50c86d6f41701f170e6693951393b4e59941dadcab  alternatenames/DE.zip
+5ad358dd7ba69fc431fbd3f4bae1b6d87fed1888ab7b855dd1e725b5f52406ae  alternatenames/ES.zip
+00c8fc17f42fbe83f01765e6e831c6ed02966e5ce7fad0c6ef1c878fe405d44e  alternatenames/FR.zip
+f6c72e40ee9cc258791f21c216c2300b6f8c4e8b0faa98d91f3f6ad10cd2ee2b  alternatenames/GB.zip
+5836d70e813446852dbd6139dced6978198e3bf75fa10ab6281adb9e4aece55b  alternatenames/IT.zip
+3d3013b9fb759018d096d2591fb5f5f366dd179d610b8dabf9d5eff9476d78d2  alternatenames/PT.zip
+ffb343f1547874a99693307a96a02c1f2b0d4fa922fbe790eb12a15f5c20dd60  alternatenames/RU.zip

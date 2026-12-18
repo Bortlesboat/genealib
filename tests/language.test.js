@@ -1,0 +1,176 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+const {readGedcom, formatGedcomFacts} = require('../scripts/gedcom.js');
+const read = name => fs.readFileSync(path.join(__dirname,'../scripts', name), 'utf8');
+function locale(language) {
+  const context = vm.createContext({});
+  for (const file of ['language_es', 'language_ca', 'language_ru', 'language']) {
+    vm.runInContext(read(file + '.js'), context);
+  }
+  vm.runInContext('viewerLanguage = ' + JSON.stringify(language), context);
+  return context;
+}
+const ru = locale('ru'), es = locale('es'), ca = locale('ca');
+
+test('language menu follows Forward in the requested order and every locale covers the template', () => {
+  const page = read('viewer.html.in').split('<script')[0].replace(/<style[^>]*>[\s\S]*?<\/style>/g,'');
+  assert.match(page,/id="tree-forward"[^]*?<\/button>\s*<div id="language">\s*<button[^>]*aria-haspopup="menu"/);
+  assert.match(page,/<svg[^>]+aria-hidden="true">\s*<circle[^>]*\/><ellipse/);
+  const choices = Array.from(page.matchAll(/role="menuitemradio" lang="(\w+)"[^>]*>([^<]+)<\/button>/g),
+    ([,code,label]) => [code,label]);
+  assert.deepEqual(choices, [['en','English'],['es','Español'],['ca','Català'],['ru','Русский']]);
+  assert.doesNotMatch(page,/\p{Regional_Indicator}/u);
+  const labels = Array.from(page.matchAll(/>([^<>]+)<|(?:placeholder|title|aria-label|label)="([^"]+)"/g),
+    match => (match[1] || match[2]).trim());
+  const shared = ['Genealib', 'GitHub', '{{license}}', ...choices.map(([,label]) => label), 'chrY &amp; chrMT', 'chrY', 'chrMT',
+    'Arial', 'Georgia', 'Times New Roman', 'Verdana', 'A4', 'A3', 'PDF', 'SVG', 'HTML', 'CLI', 'Python',
+    'Enable JavaScript to open a tree.'];
+  const tables = vm.runInContext('translations', ru);
+  for (const table of Object.values(tables)) {
+    assert.deepEqual(Object.keys(table).sort(), Object.keys(tables.ru).sort());
+    assert.deepEqual(labels.filter(text => /[a-z]/i.test(text) && !shared.includes(text) && !table[text]), []);
+    for (const [label, translation] of Object.entries(table)) {
+      const slots = value => (value.match(/\{\d+\}/g) || []).sort();
+      assert.deepEqual(slots(translation), slots(label), label);
+    }
+  }
+});
+
+test('the file creation guide points to the instructions in each language’s README', () => {
+  const guides = vm.runInContext('treeGuide', ru);
+  for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {
+    const [file, anchor] = guides[language].split('#');
+    assert.equal(file, language === 'en' ? 'README.md' : `docs/README.${language}.md`);
+    const sections = read('../' + file).split(/^## /m).slice(1);
+    const guide = sections.find(section => section.split('\n')[0].toLowerCase().replaceAll(' ', '-') === anchor);
+    assert.ok(guide?.includes('family.ged'), guides[language]);
+  }
+});
+
+test('the offline viewer uses no middle dot separators and preserves Catalan spelling', () => {
+  const page = read('../index.html');
+  assert.equal(/\s\u00b7|\u00b7\s/u.test(page),false);
+  assert.equal(ca.ui('Collections'),'Col·leccions');
+});
+
+test('Russian plurals handle teen exceptions and generated import errors use Russian', () => {
+  assert.deepEqual([0,1,2,5,11,12,21,22,101].map(n => ru.countLabel(n,'family')),
+    ['0 семей','1 семья','2 семьи','5 семей','11 семей','12 семей','21 семья','22 семьи','101 семья']);
+  assert.equal(ru.countLabel(104, 'person'), '104 человека');
+  assert.equal(ru.importErrorText('Line 42 – Missing parent level.'),'Строка 42 – Пропущен родительский уровень.');
+});
+
+test('Spanish and Catalan localize numbers, names, queries and errors', () => {
+  assert.equal(es.countLabel(0,'person'), '0 personas');
+  assert.equal(es.countLabel(1,'sheet'), '1 hoja');
+  assert.equal(ca.countLabel(1,'family'), '1 família');
+  assert.equal(ca.countLabel(21,'person'), '21 persones');
+  assert.equal(ca.countLabel(2,'event'), '2 esdeveniments');
+  assert.equal(es.centuryLabel(19), 'Siglo XIX');
+  assert.equal(ca.centuryLabel(21), 'Segle XXI');
+  assert.equal(es.uiNames(['Pere', 'Isabel']), 'Pere e Isabel');
+  assert.equal(ca.uiNames(['Pere', 'Isabel']), 'Pere i Isabel');
+  assert.equal(ca.uiBeforeName('Family group of ', 'Àngels'), 'Família d’Àngels');
+  assert.equal(ca.uiBeforeName(' of ', 'Helena'), ' d’Helena');
+  assert.equal(ca.uiBeforeName(' of ', 'Pere'), ' de Pere');
+  assert.equal(es.uiMessage('Results for “{0}”', '$& {1}'), 'Resultados de «$& {1}»');
+  assert.equal(es.importErrorText('Line 42 – Missing parent level.'), 'Línea 42 – Falta el nivel superior.');
+  assert.equal(ca.importErrorText('Line 42 – Missing parent level.'), 'Línia 42 – Falta el nivell superior.');
+});
+
+test('date qualifiers, elision and month names are formatted from the original GEDCOM', () => {
+  const dates = ['4 APR 1901','BEF APR 1900','AFT 22 OCT 1900','TO 2 AUG 1918',
+    'FROM MAY 1920 TO JUN 1921','BET 1 MAR 1925 AND 3 FEB 1926'];
+  const tree = readGedcom(['0 HEAD','0 @person@ INDI',...dates.flatMap(d => ['1 EVEN','2 DATE '+d]),'0 TRLR'].join('\n'));
+  for (const [language,expected] of [
+    [es,['4 de abril de 1901','antes de abril de 1900','después del 22 de octubre de 1900','hasta el 2 de agosto de 1918',
+      'mayo de 1920–junio de 1921','entre 1 de marzo de 1925 y 3 de febrero de 1926']],
+    [ca,['4 d’abril de 1901','abans d’abril de 1900','després del 22 d’octubre de 1900','fins al 2 d’agost de 1918',
+      'maig de 1920–juny de 1921','entre 1 de març de 1925 i 3 de febrer de 1926']]
+  ]) {
+    formatGedcomFacts(tree, language.ui);
+    assert.deepEqual(tree.archive.events.map(e => e.date), expected);
+    assert.deepEqual(tree.archive.events.map(e => e.rawDate), dates);
+  }
+});
+
+test('localized display facts survive preload serialization without translating source data', () => {
+  const ged = `0 HEAD
+0 @1@ INDI
+1 NAME Birth /Death/
+1 NAME Marriage
+1 BIRT
+2 DATE 3 MAR 1900
+2 PLAC Marriage
+1 OCCU Occupation
+1 GRAD
+2 DATE MAY 1920
+1 RESI
+2 DATE BET 1910 AND 1915
+2 PLAC Death
+1 FACT A
+2 TYPE Occupation
+1 EVEN
+2 DATE
+3 PHRASE before MAY
+1 NOTE Birth
+1 DEAT
+2 DATE BEF 1970
+2 CAUS Death
+1 ASSO @2@
+2 ROLE GODP
+1 ASSO @2@
+2 RELA Friend
+0 @2@ INDI
+1 NAME Child
+0 @3@ INDI
+0 @F@ FAM
+1 HUSB @1@
+1 WIFE @2@
+1 MARR
+2 DATE ABT 1930
+0 TRLR`;
+  const tree = JSON.parse(JSON.stringify(readGedcom(ged)));
+  const before = JSON.parse(JSON.stringify(tree));
+  formatGedcomFacts(tree, ru.ui);
+  assert.equal(tree.people[0].name,'Birth Death');
+  assert.equal(tree.people[0].notes[0].text,'Birth');
+  assert.deepEqual(tree.people[0].facts, [
+    'Другие имена – Marriage', '✳ 3 марта 1900, Marriage', 'Род занятий Occupation', 'Окончание учёбы май 1920',
+    'Место жительства между 1910 и 1915, Death', 'Occupation A', 'Событие before MAY',
+    '† до 1970', 'Причина смерти – Death', 'Крёстный родитель – Child', 'Friend – Child'
+  ]);
+  assert.equal(tree.people[2].name,'Имя неизвестно');
+  assert.deepEqual(tree.families[0].marriages, ['Брак ≈ 1930']);
+  assert.equal(tree.archive.years['person-0'].DEAT,'до 1970');
+  assert.equal(tree.archive.events.find(e => e.tag === 'OCCU').type, 'Род занятий');
+  formatGedcomFacts(tree, es.ui);
+  assert.deepEqual(tree.people[0].facts, [
+    'Otros nombres – Marriage', '✳ 3 de marzo de 1900, Marriage', 'Profesión Occupation', 'Graduación mayo de 1920',
+    'Residencia entre 1910 y 1915, Death', 'Occupation A', 'Evento before MAY',
+    '† antes de 1970', 'Causa de la muerte – Death', 'Padrino o madrina – Child', 'Friend – Child'
+  ]);
+  assert.equal(tree.people[2].name,'Nombre desconocido');
+  assert.deepEqual(tree.families[0].marriages, ['Matrimonio ≈ 1930']);
+  formatGedcomFacts(tree, ca.ui);
+  assert.deepEqual(tree.people[0].facts, [
+    'Altres noms – Marriage', '✳ 3 de març de 1900, Marriage', 'Professió Occupation', 'Graduació maig de 1920',
+    'Residència entre 1910 i 1915, Death', 'Occupation A', 'Esdeveniment before MAY',
+    '† abans de 1970', 'Causa de la mort – Death', 'Padrí o padrina – Child', 'Friend – Child'
+  ]);
+  assert.equal(tree.people[2].name,'Nom desconegut');
+  assert.deepEqual(tree.families[0].marriages, ['Matrimoni ≈ 1930']);
+  assert.equal(tree.people[0].name,'Birth Death');
+  assert.equal(tree.people[0].notes[0].text,'Birth');
+  formatGedcomFacts(tree);
+  assert.deepEqual(tree,before);
+  const filtered = readGedcom(ged,{filtered:true});
+  const serialized = JSON.stringify(filtered);
+  formatGedcomFacts(filtered,ru.ui);
+  assert.equal(JSON.stringify(filtered), serialized);
+  assert.doesNotMatch(serialized,/Occupation|1970|Child/);
+});

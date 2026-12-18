@@ -1,0 +1,394 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Genealib
+1 LANG en
+1 SCHMA
+2 TAG _TRAN urn:uuid:5297a156-ab68-5ca0-8d2c-e5a08bac0d99
+1 NOTE The Bellmere family is fictional. All names, places, events and sources were invented for this example. Map positions are illustrative.
+0 @ARTHUR@ INDI
+1 NAME Arthur /Bellmere/
+2 TRAN Артур /Беллмер/
+3 LANG ru
+1 SEX M
+1 BIRT
+2 DATE 24 OCT 1880
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+1 DEAT
+2 DATE 6 FEB 1957
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+1 OCCU Boatbuilder
+2 _TRAN Carpintero de ribera
+3 LANG es
+2 _TRAN Mestre d’aixa
+3 LANG ca
+2 _TRAN Судовой плотник
+3 LANG ru
+1 NOTE Arthur rented the smaller of the two sheds by the ferry. In his blue ledger he drew a little anchor beside each boat he had built from scratch.
+2 TRAN Arthur alquiló el más pequeño de los dos cobertizos junto al embarcadero. En su libro de cuentas azul dibujaba un ancla junto a cada barco que había construido desde cero.
+3 LANG es
+2 TRAN L’Arthur va llogar el més petit dels dos coberts vora l’embarcador. Al llibre de comptes blau dibuixava una àncora al costat de cada barca que havia construït de cap i de nou.
+3 LANG ca
+2 TRAN Артур снимал меньший из двух сараев у паромной пристани. В синей книге счетов он рисовал маленький якорь рядом с названием каждой лодки, которую построил сам.
+3 LANG ru
+2 SOUR @LEDGER@
+3 PAGE 1–34
+1 FAMS @F1@
+0 @EDITH@ INDI
+1 NAME Edith /Harrow/
+2 TRAN Эдит /Харроу/
+3 LANG ru
+1 NAME Edith /Bellmere/
+2 TRAN Эдит /Беллмер/
+3 LANG ru
+2 TYPE MARRIED
+1 SEX F
+1 BIRT
+2 DATE ABT 1883
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 DEAT
+2 DATE 12 AUG 1964
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+1 OCCU Dressmaker
+2 _TRAN Modista
+3 LANG es
+2 _TRAN Modista
+3 LANG ca
+2 _TRAN Портниха
+3 LANG ru
+1 NOTE Edith made school uniforms at the kitchen table. She used the back of Arthur’s blue ledger for measurements, starting on the last page and working towards the front.
+2 TRAN Edith confeccionaba uniformes escolares en la mesa de la cocina. Anotaba las medidas en el libro de cuentas azul de Arthur, desde la última página hacia la primera.
+3 LANG es
+2 TRAN L’Edith cosia uniformes escolars a la taula de la cuina. Apuntava les mides al llibre de comptes blau de l’Arthur, començant per l’última pàgina i anant cap al principi.
+3 LANG ca
+2 TRAN Эдит шила школьную форму за кухонным столом. Мерки она записывала в синюю книгу счетов Артура, начиная с последней страницы и двигаясь к первой.
+3 LANG ru
+2 SOUR @LEDGER@
+3 PAGE 78–96
+1 FAMS @F1@
+0 @MARTIN@ INDI
+1 NAME Martin /Bellmere/
+2 TRAN Мартин /Беллмер/
+3 LANG ru
+1 SEX M
+1 BIRT
+2 DATE 9 APR 1909
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+1 DEAT
+2 DATE 4 DEC 1982
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 OCCU Ferry engineer
+2 _TRAN Maquinista de ferri
+3 LANG es
+2 _TRAN Maquinista de ferri
+3 LANG ca
+2 _TRAN Судовой механик
+3 LANG ru
+1 NOTE Martin spent thirty summer seasons on the ferry. On the last crossing of the day he let his son Leo ring the bell as they came alongside.
+2 TRAN Martin trabajó treinta veranos en el ferri. En la última travesía del día dejaba que su hijo Leo tocara la campana al atracar.
+3 LANG es
+2 TRAN En Martin va treballar trenta estius al ferri. A l’última travessia del dia deixava que el seu fill Leo toqués la campana en atracar.
+3 LANG ca
+2 TRAN Мартин проработал на пароме тридцать летних сезонов. В последнем рейсе за день он разрешал сыну Лео звонить в колокол, когда паром подходил к пристани.
+3 LANG ru
+1 FAMC @F1@
+1 FAMS @F2@
+0 @CLARA@ INDI
+1 NAME Clara /Vale/
+2 TRAN Клара /Вейл/
+3 LANG ru
+1 NAME Clara /Bellmere/
+2 TRAN Клара /Беллмер/
+3 LANG ru
+2 TYPE MARRIED
+1 SEX F
+1 BIRT
+2 DATE 17 SEP 1911
+2 PLAC Millcross Green
+3 TRAN Миллкросс-Грин
+4 LANG ru
+3 MAP
+4 LATI N50.71
+4 LONG W3.38
+1 DEAT
+2 DATE 1998
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 OCCU Schoolteacher
+2 _TRAN Maestra
+3 LANG es
+2 _TRAN Mestra
+3 LANG ca
+2 _TRAN Учительница
+3 LANG ru
+1 NOTE Clara taught the youngest class at Alderwick Quay. She kept a box of ferry tickets for the children to practise adding up fares.
+2 TRAN Clara daba clase a los más pequeños de Alderwick Quay. Guardaba una caja de billetes de ferri para que aprendieran a sumar el precio de los viajes.
+3 LANG es
+2 TRAN La Clara feia classe als més petits d’Alderwick Quay. Guardava una capsa de bitllets de ferri perquè aprenguessin a sumar el preu dels viatges.
+3 LANG ca
+2 TRAN Клара учила младший класс в Олдервик-Ки. Она держала в классе коробку паромных билетов, чтобы дети учились складывать стоимость поездок.
+3 LANG ru
+1 FAMS @F2@
+0 @NORA@ INDI
+1 NAME Nora /Bellmere/
+2 TRAN Нора /Беллмер/
+3 LANG ru
+1 NAME Nora /Mercer/
+2 TRAN Нора /Мерсер/
+3 LANG ru
+2 TYPE MARRIED
+1 SEX F
+1 BIRT
+2 DATE 21 JAN 1913
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+1 DEAT
+2 DATE 2002
+2 PLAC Millcross Green
+3 TRAN Миллкросс-Грин
+4 LANG ru
+3 MAP
+4 LATI N50.71
+4 LONG W3.38
+1 OCCU Postmistress
+2 _TRAN Encargada de correos
+3 LANG es
+2 _TRAN Encarregada de correus
+3 LANG ca
+2 _TRAN Начальница почты
+3 LANG ru
+1 NOTE Nora met Frank when he came to mend the scales at the post office. They spent their first Sunday together cycling the long way home along the river.
+2 TRAN Nora conoció a Frank cuando él fue a arreglar la báscula de correos. El primer domingo que pasaron juntos volvieron a casa en bicicleta por el camino largo, junto al río.
+3 LANG es
+2 TRAN La Nora va conèixer en Frank quan ell va anar a arreglar la balança de correus. El primer diumenge que van passar junts van tornar a casa amb bicicleta pel camí llarg, vora el riu.
+3 LANG ca
+2 TRAN Нора познакомилась с Фрэнком, когда он пришёл на почту чинить весы. В первое воскресенье, которое они провели вместе, они поехали домой на велосипедах в объезд, вдоль реки.
+3 LANG ru
+1 FAMC @F1@
+1 FAMS @F3@
+0 @FRANK@ INDI
+1 NAME Francis /Mercer/
+2 TRAN Фрэнсис /Мерсер/
+3 LANG ru
+3 NICK Фрэнк
+2 NICK Frank
+1 SEX M
+1 BIRT
+2 DATE 6 NOV 1910
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 DEAT
+2 DATE 1989
+2 PLAC Millcross Green
+3 TRAN Миллкросс-Грин
+4 LANG ru
+3 MAP
+4 LATI N50.71
+4 LONG W3.38
+1 OCCU Mechanic
+2 _TRAN Mecánico
+3 LANG es
+2 _TRAN Mecànic
+3 LANG ca
+2 _TRAN Механик
+3 LANG ru
+1 NOTE Everyone called him Frank, even on the sign above his workshop. His daughter Ruth learnt to mend a puncture there before she was tall enough to ride his bicycle.
+2 TRAN Todos lo llamaban Frank. Hasta el letrero del taller llevaba ese nombre. Su hija Ruth aprendió allí a reparar un pinchazo antes de poder alcanzar los pedales de la bicicleta de su padre.
+3 LANG es
+2 TRAN Tothom li deia Frank. Fins i tot al rètol del taller hi deia Frank. La seva filla Ruth hi va aprendre a reparar una punxada abans d’arribar als pedals de la bicicleta del pare.
+3 LANG ca
+2 TRAN Все звали его Фрэнком. Так было написано даже на вывеске мастерской. Там его дочь Рут научилась заклеивать проколы, когда ещё не доставала до педалей отцовского велосипеда.
+3 LANG ru
+1 FAMS @F3@
+0 @LEO@ INDI
+1 NAME Leo /Bellmere/
+2 TRAN Лео /Беллмер/
+3 LANG ru
+1 SEX M
+1 BIRT
+2 DATE 3 MAR 1936
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+2 SOUR @BIRTHS@
+3 PAGE 17
+1 ASSO @NORA@
+2 ROLE GODP
+1 OCCU Radio technician
+2 _TRAN Técnico de radio
+3 LANG es
+2 _TRAN Tècnic de ràdio
+3 LANG ca
+2 _TRAN Радиотехник
+3 LANG ru
+1 NOTE At twelve, Leo rigged a bell between the kitchen and his grandfather’s shed. He drew the wiring diagram in the middle of the blue ledger, where the pages were still blank.
+2 TRAN A los doce años, Leo instaló un timbre entre la cocina y el taller de su abuelo. Dibujó el circuito en el centro del libro de cuentas azul, donde aún quedaban páginas en blanco.
+3 LANG es
+2 TRAN Als dotze anys, en Leo va instal·lar un timbre entre la cuina i el taller de l’avi. Va dibuixar el circuit al mig del llibre de comptes blau, on encara quedaven pàgines en blanc.
+3 LANG ca
+2 TRAN В двенадцать лет Лео провёл электрический звонок из кухни в дедову мастерскую. Схему он нарисовал в середине синей книги счетов, где ещё оставались чистые страницы.
+3 LANG ru
+2 SOUR @LEDGER@
+3 PAGE 48
+1 NOTE Birth register, entry 17. Leo Bellmere, born 3 March 1936 at Alderwick Quay to Martin Bellmere and Clara Bellmere, formerly Vale. Registered by his father on 5 March.
+2 TRAN Registro de nacimientos, asiento 17. Leo Bellmere, nacido el 3 de marzo de 1936 en Alderwick Quay, hijo de Martin Bellmere y Clara Bellmere, de soltera Vale. Su padre inscribió el nacimiento el 5 de marzo.
+3 LANG es
+2 TRAN Registre de naixements, assentament 17. Leo Bellmere, nascut el 3 de març de 1936 a Alderwick Quay, fill de Martin Bellmere i Clara Bellmere, de soltera Vale. El pare va inscriure el naixement el 5 de març.
+3 LANG ca
+2 TRAN Запись о рождении № 17. Лео Беллмер родился 3 марта 1936 года в Олдервик-Ки у Мартина Беллмера и Клары Беллмер, урождённой Вейл. Отец зарегистрировал рождение 5 марта.
+3 LANG ru
+2 SOUR @BIRTHS@
+3 PAGE 17
+1 FAMC @F2@
+0 @RUTH@ INDI
+1 NAME Ruth /Mercer/
+2 TRAN Рут /Мерсер/
+3 LANG ru
+1 SEX F
+1 BIRT
+2 DATE 28 MAY 1939
+2 PLAC Millcross Green
+3 TRAN Миллкросс-Грин
+4 LANG ru
+3 MAP
+4 LATI N50.71
+4 LONG W3.38
+1 OCCU Librarian
+2 _TRAN Bibliotecaria
+3 LANG es
+2 _TRAN Bibliotecària
+3 LANG ca
+2 _TRAN Библиотекарь
+3 LANG ru
+1 NOTE Ruth inherited the blue ledger from her grandmother. She recognised her own measurements near the back and wrote to her cousin Leo to ask about the drawing on page 48.
+2 TRAN Ruth heredó de su abuela el libro de cuentas azul. Reconoció sus propias medidas en una de las últimas páginas y escribió a su primo Leo para preguntarle por el dibujo de la página 48.
+3 LANG es
+2 TRAN La Ruth va heretar de l’àvia el llibre de comptes blau. Va reconèixer les seves mides en una de les últimes pàgines i va escriure al seu cosí Leo per preguntar-li pel dibuix de la pàgina 48.
+3 LANG ca
+2 TRAN Рут унаследовала от бабушки синюю книгу счетов. На одной из последних страниц она узнала собственные мерки и написала двоюродному брату Лео, чтобы спросить про рисунок на странице 48.
+3 LANG ru
+2 SOUR @LEDGER@
+3 PAGE 79
+1 FAMC @F3@
+0 @F1@ FAM
+1 HUSB @ARTHUR@
+1 WIFE @EDITH@
+1 MARR
+2 DATE 16 JUN 1906
+2 PLAC Alderwick Quay
+3 TRAN Олдервик-Ки
+4 LANG ru
+3 MAP
+4 LATI N50.40
+4 LONG W3.57
+2 SOUR @MARRIAGES@
+3 PAGE 12
+1 NOTE Marriage register, entry 12. Arthur Bellmere, boatbuilder, and Edith Harrow, dressmaker, married at Alderwick Quay on 16 June 1906. Both signed their names.
+2 TRAN Registro de matrimonios, asiento 12. Arthur Bellmere, carpintero de ribera, y Edith Harrow, modista, contrajeron matrimonio en Alderwick Quay el 16 de junio de 1906. Ambos firmaron el acta.
+3 LANG es
+2 TRAN Registre de matrimonis, assentament 12. Arthur Bellmere, mestre d’aixa, i Edith Harrow, modista, es van casar a Alderwick Quay el 16 de juny de 1906. Tots dos van signar l’acta.
+3 LANG ca
+2 TRAN Запись о браке № 12. Судовой плотник Артур Беллмер и портниха Эдит Харроу поженились в Олдервик-Ки 16 июня 1906 года. Оба поставили свои подписи.
+3 LANG ru
+2 SOUR @MARRIAGES@
+3 PAGE 12
+1 CHIL @MARTIN@
+1 CHIL @NORA@
+0 @F2@ FAM
+1 HUSB @MARTIN@
+1 WIFE @CLARA@
+1 MARR
+2 DATE 8 SEP 1934
+2 PLAC Millcross Green
+3 TRAN Миллкросс-Грин
+4 LANG ru
+3 MAP
+4 LATI N50.71
+4 LONG W3.38
+1 RESI
+2 DATE FROM 1952 TO 1982
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 NOTE When the ferry changed its winter timetable, Martin and Clara moved inland. Leo stayed with his grandparents during the week to finish school.
+2 TRAN Cuando cambió el horario de invierno del ferri, Martin y Clara se mudaron al interior. Leo se quedaba entre semana con sus abuelos para terminar los estudios.
+3 LANG es
+2 TRAN Quan va canviar l’horari d’hivern del ferri, en Martin i la Clara es van traslladar a l’interior. En Leo es quedava entre setmana amb els avis per acabar els estudis.
+3 LANG ca
+2 TRAN Когда изменилось зимнее расписание парома, Мартин и Клара переехали подальше от побережья. Чтобы окончить школу, Лео в будни оставался у бабушки с дедушкой.
+3 LANG ru
+1 CHIL @LEO@
+0 @F3@ FAM
+1 HUSB @FRANK@
+1 WIFE @NORA@
+1 MARR
+2 DATE 10 JUL 1937
+2 PLAC West Densley
+3 TRAN Уэст-Денсли
+4 LANG ru
+3 MAP
+4 LATI N50.52
+4 LONG W3.73
+1 NOTE Nora and Frank spent their honeymoon cycling from West Densley to the coast. They posted a card home each evening, even on the day they turned back for a spare tyre.
+2 TRAN Nora y Frank pasaron la luna de miel en bicicleta, de West Densley a la costa. Cada tarde enviaban una postal a casa, incluso el día que dieron media vuelta a buscar una cubierta de repuesto.
+3 LANG es
+2 TRAN La Nora i en Frank van fer el viatge de noces amb bicicleta, de West Densley fins a la costa. Cada tarda enviaven una postal a casa, fins i tot el dia que van recular per buscar una coberta de recanvi.
+3 LANG ca
+2 TRAN В свадебное путешествие Нора и Фрэнк поехали на велосипедах из Уэст-Денсли к морю. Каждый вечер они отправляли домой открытку, даже в тот день, когда пришлось вернуться за запасной покрышкой.
+3 LANG ru
+1 CHIL @RUTH@
+0 @LEDGER@ SOUR
+1 TITL Bellmere family ledger (fictional)
+0 @BIRTHS@ SOUR
+1 TITL Alderwick Quay births, 1936 (fictional)
+0 @MARRIAGES@ SOUR
+1 TITL Alderwick Quay marriages, 1906 (fictional)
+0 TRLR

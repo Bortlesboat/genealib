@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Genealib – Family tree</title>
+<style id="tree-styles">
+.link{stroke-linecap:square;fill:none;stroke:#647e6d;stroke-width:2.5}.link.union{stroke:#365d49;stroke-width:3}
+.link.rounded{stroke-linecap:round}
+.link.grandparent{stroke:#795684;stroke-width:2.5;stroke-dasharray:6 4}
+.link.paternal{stroke:#365d49}.link.maternal{stroke:#795684}
+.kinship-label{font-size:12px;fill:#67446f}
+.kinship-route{font-size:11px;fill:#526659}
+.bridge-gap{fill:none;stroke:#fffdf5;stroke-width:7}.joint{fill:#365d49}
+.family-question{font:600 21px system-ui,sans-serif;fill:#24392c;pointer-events:none}
+.person{fill:#fffdf6}
+.person rect{stroke:#67816f;stroke-width:1.4}
+.person.pedigree rect{stroke:#365d49;stroke-width:2.3}
+.ancestor-box{fill:#edf4e7;stroke-dasharray:5 3}
+.ancestor-link{stroke-dasharray:4 5;stroke-width:2}
+.ancestor-title{font-size:12px;font-weight:600;fill:#315b46}
+svg.monochrome .ancestor-box{fill:white}
+svg:not(.monochrome) .person.kinship-reference > rect{stroke:#a94825;stroke-width:7;fill:#fff2d5}
+.person[data-kinship] > rect{stroke-width:7}
+.person[data-kinship="ancestor"] > rect{stroke:#1e7546}
+.person[data-kinship="descendant"] > rect{stroke:#9a3d85}
+.person[data-kinship="blood"] > rect{stroke:#285ca8}
+.person[data-connector] > rect{stroke-dasharray:5 3}
+.person.compare-common > rect{stroke:#1e7546;stroke-width:3}
+.person.compare-endpoint > rect{stroke:#a94825;stroke-width:3}
+svg:not(.monochrome) .person.pedigree:is(.kinship-reference,[data-kinship]) > rect{stroke-width:4}
+.name{font:normal 15px Georgia,serif;fill:#24392c}.fact{font-size:12px;fill:#364c3e}
+.tree-font .name,.tree-font .family-question,.tree-font .card-info{font-family:inherit}
+.pedigree .name{font-size:17px}
+.approximate{fill:#923e2d}
+svg.monochrome .link{stroke:#555}
+svg.white-background .person,svg.monochrome .person,svg.monochrome .export-background{fill:white}
+svg.monochrome .person rect{stroke:#555}
+svg.white-background .bridge-gap,svg.monochrome .bridge-gap{stroke:white}
+svg.monochrome .joint,svg.monochrome text{fill:#222}
+</style>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<section id="welcome" aria-labelledby="brand">
+  <div class="welcome-tools">
+    <a href="https://github.com/davidbonet/genealib" target="_blank" rel="noopener noreferrer" aria-label="Genealib on GitHub">
+      GitHub
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12 12 4M5 4h7v7"/>
+      </svg>
+    </a>
+  </div>
+  <div class="intro">
+    <p class="brand" id="brand">Genealib</p>
+    <h1>Explore a family tree</h1>
+    <p data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</p>
+    <div class="intro-actions">
+      <button type="button" id="start-tour" aria-labelledby="tour-label" aria-describedby="tour-description">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#ffefc5"/><path d="M16 11.5L29 20 16 28.5Z" fill="#244d39"/>
+        </svg>
+        <span><strong id="tour-label">See how it works</strong><small id="tour-description">A guided tour with the Kennedy family</small></span>
+      </button>
+      <a id="tree-guide" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#e0eee4"/>
+          <path d="M20 14Q15 11 9 12V27Q15 26 20 29Q25 26 31 27V12Q25 11 20 14V29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span><strong>No file yet?</strong><small>How to create your family tree file</small></span>
+      </a>
+    </div>
+  </div>
+  <div class="demo-trees">
+    <button type="button" id="demo-britain">
+      <span class="demo-faces" aria-hidden="true">
+        <img data-cover="13359000" alt=""><img data-cover="6640482" alt=""><img data-cover="134250832" alt="">
+      </span>
+      <span class="demo-name">British monarchy</span>
+    </button>
+    <button type="button" id="demo-spain">
+      <span class="demo-faces" aria-hidden="true">
+        <img data-cover="5249539" alt=""><img data-cover="64363567" alt=""><img data-cover="37885700" alt="">
+      </span>
+      <span class="demo-name">Spanish monarchy</span>
+    </button>
+    <button type="button" id="demo-romanov">
+      <span class="demo-faces" aria-hidden="true">
+        <img data-cover="3227131" alt=""><img data-cover="4724494" alt=""><img data-cover="23979581" alt="">
+      </span>
+      <span class="demo-name">Romanov dynasty</span>
+    </button>
+    <button type="button" id="demo-kennedy">
+      <span class="demo-faces" aria-hidden="true">
+        <img data-cover="503155" alt=""><img data-cover="1394145" alt=""><img data-cover="1483023" alt="">
+      </span>
+      <span class="demo-name">Kennedy family</span>
+    </button>
+  </div>
+  <details id="combine">
+    <summary>Combine sample trees</summary>
+    <fieldset>
+      <legend>Choose at least two trees. The Kennedys appear separately from the royal families.</legend>
+      <div>
+        <label><input type="checkbox" value="britain" checked> British monarchy</label>
+        <label><input type="checkbox" value="spain" checked> Spanish monarchy</label>
+        <label><input type="checkbox" value="romanov"> Romanov dynasty</label>
+        <label><input type="checkbox" value="kennedy"> Kennedy family</label>
+      </div>
+      <button id="open-combined" type="button">Open combined tree</button>
+    </fieldset>
+  </details>
+  <button id="demo" type="button">Meet the fictional Bellmere family →</button>
+  <div id="drop">
+    <svg width="116" height="65" viewBox="0 0 116 65" fill="#e0eee4" stroke="#427259" stroke-width="1.8" aria-hidden="true">
+      <path d="M42 12H74M58 12V34M18 44V34H98V44M58 34V44" fill="none"/>
+      <rect x="14" y="2" width="28" height="20" rx="5"/><rect x="74" y="2" width="28" height="20" rx="5"/>
+      <rect x="4" y="43" width="28" height="20" rx="5"/><rect x="44" y="43" width="28" height="20" rx="5" fill="#f6dfae"/>
+      <rect x="84" y="43" width="28" height="20" rx="5"/><circle cx="58" cy="12" r="2.5" fill="#427259"/>
+    </svg>
+    <h2>Drop one or more .ged files here</h2>
+    <p>You can include linked photos and PDFs in the same selection.</p>
+    <input id="files" type="file" multiple hidden>
+    <input id="folder" type="file" webkitdirectory multiple hidden>
+    <fieldset class="privacy-options">
+      <legend>Privacy</legend>
+      <label><input type="radio" name="privacy" value="full" autocomplete="off" checked> Full tree, including living people</label>
+      <label><input type="radio" name="privacy" value="filtered" id="filtered" autocomplete="off"> Limit the view to names of deceased people</label>
+      <label><input type="radio" name="privacy" value="anonymize" id="anonymize" autocomplete="off"> Keep the tree and replace living people with numbered placeholders</label>
+      <p hidden id="privacy-note">Only confirmed deceased people are named. Family connections remain visible. Dates, notes and photos are omitted.</p>
+    </fieldset>
+    <div class="file-actions">
+      <button id="choose" type="button">Choose files</button>
+      <button id="choose-folder" type="button">Open folder</button>
+    </div>
+    <label><input type="checkbox" id="always-review" autocomplete="off"> Review matches even when none are suggested</label>
+    <p id="message" role="status"></p>
+  </div>
+  <p>Files open locally in this tab. Nothing is uploaded.</p>
+  <details id="license">
+    <summary>Genealib license (AGPLv3)</summary>
+    <pre lang="en" translate="no" tabindex="0">{{license}}</pre>
+  </details>
+  <noscript>Enable JavaScript to open a tree.</noscript>
+</section>
+<dialog class="tool-panel" id="match-panel" aria-labelledby="match-title" aria-describedby="match-guide">
+  <form method="dialog">
+    <h2 id="match-title">Review possible matches</h2>
+    <button value="cancel">Cancel</button>
+  </form>
+  <div class="panel-body">
+    <p id="match-guide">Select pairs that describe the same person. Your files stay unchanged.</p>
+    <p id="match-automatic"></p>
+    <details id="match-manual">
+      <summary>Match manually</summary>
+      <div id="match-pickers" class="match-columns"></div>
+      <div id="match-preview"></div>
+      <button id="match-add" disabled>Add match</button>
+    </details>
+    <div id="match-tools">
+      <strong id="match-count"></strong>
+      <input type="search" id="match-search" placeholder="Filter by name or file" aria-label="Filter by name or file">
+      <div class="match-actions">
+        <button type="button" id="match-all">Match all</button>
+        <button type="button" id="match-none">Match none</button>
+      </div>
+    </div>
+    <div id="match-list"></div>
+    <button id="match-more" hidden>Show more</button>
+  </div>
+  <footer>
+    <div id="match-status" role="status"></div>
+    <button id="match-skip">Skip suggestions</button>
+    <button id="match-apply" disabled>Merge selected</button>
+  </footer>
+</dialog>
+<main hidden>
+<h1 class="visually-hidden">Family tree</h1>
+<nav id="tree-controls" aria-label="Tree controls" inert>
+<div class="archive-actions">
+  <div role="group" aria-label="Tree history">
+    <button type="button" id="close-tree">Close tree</button>
+    <button type="button" id="tree-back" disabled>← <span>Back</span></button>
+    <button type="button" id="tree-forward" disabled><span>Forward</span> →</button>
+    <div id="language">
+      <button type="button" id="language-button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <span>Language</span>
+      </button>
+      <div id="language-options" role="menu" aria-labelledby="language-button" hidden>
+        <button type="button" role="menuitemradio" lang="en" aria-checked="true" tabindex="-1">English</button>
+        <button type="button" role="menuitemradio" lang="es" aria-checked="false" tabindex="-1">Español</button>
+        <button type="button" role="menuitemradio" lang="ca" aria-checked="false" tabindex="-1">Català</button>
+        <button type="button" role="menuitemradio" lang="ru" aria-checked="false" tabindex="-1">Русский</button>
+      </div>
+    </div>
+  </div>
+  <div role="group" aria-label="Tools">
+    <button type="button" id="demo-paths" aria-controls="compare-controls tree" hidden>Five paths from Queen Victoria</button>
+    <button type="button" id="demo-controls" aria-expanded="true" hidden>Tree controls</button>
+    <button type="button" id="open-print" aria-haspopup="dialog">Print PDF</button>
+  </div>
+</div>
+<div class="search-row">
+  <div class="person-search">
+    <label for="person-search">Find a person</label>
+    <div class="person-search-field">
+      <input id="person-search" role="combobox" aria-autocomplete="list" aria-controls="person-results"
+             aria-expanded="false" autocomplete="off" spellcheck="false">
+      <button type="button" id="person-dropdown" aria-label="Toggle people list"
+              aria-controls="person-results" aria-expanded="false" tabindex="-1"></button>
+    </div>
+    <div class="person-suggestions" hidden>
+      <p id="person-search-status" role="status"></p>
+      <ul id="person-results" role="listbox" aria-label="People"></ul>
+    </div>
+  </div>
+  <button type="button" id="compare-toggle" aria-controls="compare-controls" aria-expanded="false">Compare two people</button>
+  <label for="filter-direct">Line scope
+    <span class="direct-select">
+      <select id="filter-direct" class="direct-choice" aria-label="Direct line scope" aria-controls="tree"
+              title="Include up to five more degrees of kinship" disabled>
+        <option value="" disabled selected>Direct line…</option>
+        <option value="0">Direct line</option>
+        <option value="1">Direct line + 1</option>
+        <option value="2">Direct line + 2</option>
+        <option value="3">Direct line + 3</option>
+        <option value="4">Direct line + 4</option>
+        <option value="5">Direct line + 5</option>
+      </select>
+    </span>
+  </label>
+  <div class="word-search" role="search" aria-label="Search by keyword">
+    <label for="word-search">Search by keyword
+      <input id="word-search" type="search" placeholder="Name, place, occupation, note…" autocomplete="off" spellcheck="false"
+             aria-controls="tree word-results" aria-describedby="word-status">
+    </label>
+    <div class="word-actions" hidden>
+      <span id="word-status" role="status"></span>
+      <label hidden><input id="word-visible" type="checkbox" autocomplete="off" aria-controls="word-results"> Current view only</label>
+      <button type="button" id="word-jump" aria-controls="word-results">See results ↓</button>
+      <button type="button" id="word-all" aria-controls="tree" hidden
+              title="Show matches outside the current view.">Show all matches</button>
+    </div>
+  </div>
+  <div class="tree-summary">
+    <span class="viewer-edition">Genealib</span>
+    <span id="tree-count"></span>
+    <span id="matched-count"></span>
+    <button type="button" id="open-map" aria-haspopup="dialog" aria-controls="archive-panel" data-full>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M2 9 3.5 6.4 6.6 3.5 9 5.1 8.6 7 6 8.7 5.2 10.6 3.4 10.2 5.5 12.8 4 12.4 1.8 10.3Z
+                 M5.5 12.2 8.2 12.8 11 15 9.3 17.7 8 18.1 7.5 21 6.4 19.7 6 16.7 4.6 15.1Z
+                 M9 2.3 13.8 2 12.8 4.7 11 5.5Z
+                 M17 3.3 16 5.6 14 6.4 14.7 7.6 13.3 8.3 13 9.8 15.2 9.6 16.6 8.5 18.4 10 22 10.4 20.8 6.8Z
+                 M12.7 11.1 16 10.4 17 11.6 19.4 11.8 20.8 14 18.6 15.8 18.1 18.2 15.9 19.8 15 16 13 15.8 11.5 13.5Z"/>
+      </svg>
+      <span>Map</span>
+    </button>
+  </div>
+  <div class="branch-actions" role="group" aria-label="Branches and lineages">
+    <div class="branch-filters">
+      <button type="button" id="filter-branch" aria-controls="tree"
+              title="Include ancestors, their descendants and partners" disabled>Show branch</button>
+      <button type="button" id="filter-strict-branch" aria-controls="tree"
+              title="Include ancestors and all their descendants" disabled>Exclude in-laws</button>
+    </div>
+    <div class="branch-filters">
+      <button type="button" data-direction="ancestors" aria-controls="tree" aria-pressed="false" disabled>Ancestors</button>
+      <button type="button" data-direction="descendants" aria-controls="tree" aria-pressed="false" disabled>Descendants</button>
+    </div>
+    <div class="lineage-actions" role="group" aria-label="Lineages" data-full>
+      <button type="button" data-lineage="chrY-chrMT" aria-controls="tree" aria-pressed="false"
+              title="Show both parental lines" disabled>chrY &amp; chrMT</button>
+      <button type="button" data-lineage="chrY" aria-controls="tree" aria-pressed="false"
+              title="Follow fathers" disabled>chrY</button>
+      <button type="button" data-lineage="chrMT" aria-controls="tree" aria-pressed="false"
+              title="Follow mothers" disabled>chrMT</button>
+    </div>
+    <button type="button" id="clear-branch" hidden>Show full tree</button>
+    <div id="generation-control" hidden>
+      <label for="generations">Generations</label>
+      <input type="range" id="generations" min="1" max="3" value="3" aria-controls="tree">
+      <output id="generation-value" for="generations"></output>
+      <button type="button" id="expand-line" aria-controls="tree" disabled>Expand here</button>
+      <span id="generation-hint">Select a person at the edge to extend just that line.</span>
+    </div>
+  </div>
+</div>
+<div id="compare-controls" role="group" aria-label="Compare people" hidden>
+  <div class="person-search">
+    <label for="compare-first">Person 1</label>
+    <div class="person-search-field">
+      <input id="compare-first" role="combobox" aria-autocomplete="list" aria-controls="compare-first-results"
+             aria-expanded="false" autocomplete="off" spellcheck="false">
+      <button type="button" aria-label="Toggle list for person 1"
+              aria-controls="compare-first-results" aria-expanded="false" tabindex="-1"></button>
+    </div>
+    <div class="person-suggestions" hidden>
+      <p role="status"></p><ul id="compare-first-results" role="listbox" aria-label="Results for person 1"></ul>
+    </div>
+  </div>
+  <div class="person-search">
+    <label for="compare-second">Person 2</label>
+    <div class="person-search-field">
+      <input id="compare-second" role="combobox" aria-autocomplete="list" aria-controls="compare-second-results"
+             aria-expanded="false" autocomplete="off" spellcheck="false">
+      <button type="button" aria-label="Toggle list for person 2"
+              aria-controls="compare-second-results" aria-expanded="false" tabindex="-1"></button>
+    </div>
+    <div class="person-suggestions" hidden>
+      <p role="status"></p><ul id="compare-second-results" role="listbox" aria-label="Results for person 2"></ul>
+    </div>
+  </div>
+  <label for="compare-scope">Scope
+    <span class="direct-select">
+      <select id="compare-scope" class="direct-choice" aria-controls="tree">
+        <option value="all-paths" selected>All paths to shared ancestors</option>
+        <option value="nearest">Closest common ancestors</option>
+        <option value="shared-direct">Shared direct line</option>
+        <option value="shared-direct-1">Shared line + 1</option>
+        <option value="shared-direct-2">Shared line + 2</option>
+        <option value="shared-direct-3">Shared line + 3</option>
+        <option value="shared-direct-4">Shared line + 4</option>
+        <option value="shared-direct-5">Shared line + 5</option>
+        <optgroup id="shared-ancestors" label="Through one shared ancestor" hidden></optgroup>
+      </select>
+    </span>
+  </label>
+  <div id="compare-status" hidden>
+    <span id="compare-heading">Person 2 relative to person 1 –</span>
+    <ol id="compare-relationships" aria-labelledby="compare-heading" aria-live="polite"></ol>
+    <button type="button" id="compare-collapse" aria-controls="compare-relationships" aria-expanded="true" hidden></button>
+  </div>
+</div>
+<div class="display-row">
+  <div class="display-options" role="group" aria-label="Tree options">
+    <label id="recent-control" data-full><input type="checkbox" id="recent-only" aria-controls="tree"> Recent only</label>
+    <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
+    <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
+    <label hidden><input type="checkbox" id="all-card-relationships" aria-controls="tree"> All relationships on cards</label>
+    <label><input type="checkbox" id="rounded-branches" aria-controls="tree"> Rounded branches</label>
+    <label><input type="checkbox" id="diagonal-branches" aria-controls="tree"> Diagonal branches</label>
+    <label title="Mark where branches join."><input type="checkbox" id="junction-dots" aria-controls="tree"> Junction dots</label>
+    <label><input type="checkbox" id="compact-layout" aria-controls="tree" checked> Compact layout</label>
+    <label hidden title="Line up the ends of branches and spread the extra space across generations."><input type="checkbox" id="align-tips" aria-controls="tree"> Align branch tips</label>
+    <label><input type="checkbox" id="oldest-at-bottom" aria-controls="tree"> Oldest at bottom</label>
+    <label><input type="checkbox" id="flip-horizontal" aria-controls="tree"> Flip horizontally</label>
+    <div id="tree-width-control" hidden>
+      <label for="tree-width">Tree width</label>
+      <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
+             aria-controls="tree" title="Adjust branch spacing without resizing cards.">
+      <output id="tree-width-value" for="tree-width">100%</output>
+    </div>
+    <label class="view-choice" id="font-control">Font
+      <select id="tree-font" aria-controls="tree">
+        <option value="" selected>Default</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="Times New Roman, serif">Times New Roman</option>
+        <option value="Verdana, sans-serif">Verdana</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="white-background" aria-controls="tree"> White background</label>
+  </div>
+  <p class="legend">✳ Birth　 † Death　 ≈ Approximate date</p>
+  <p class="legend" id="pedigree-legend" hidden>□ Male　 ○ Female　 ◇ Other or unknown</p>
+</div>
+<div class="view-row">
+  <div class="view-actions">
+    <label class="view-choice">Layout
+      <select id="tree-layout" aria-controls="tree">
+        <option value="standard" selected>Standard</option>
+        <option value="pedigree">Pedigree</option>
+        <option value="wildwood" title="Spread branches toward younger relatives using birth years when available.">Wildwood tree</option>
+      </select>
+    </label>
+    <label class="view-choice" id="view-control" data-full>View
+      <select id="view-mode" aria-controls="tree">
+        <option value="basic">Basic</option>
+        <option value="dates-places">Dates and places</option>
+        <option value="detailed" selected>Detailed</option>
+      </select>
+    </label>
+    <button type="button" id="toggle-info" aria-controls="tree" aria-expanded="false" hidden>Show details</button>
+    <label class="view-choice" data-full>Export
+      <select id="export-content" aria-label="Export content">
+        <option value="tree" selected>Tree only</option>
+        <option value="portraits">Tree with portraits</option>
+        <option value="profiles">Portraits and biographies</option>
+      </select>
+    </label>
+  </div>
+  <div class="export-actions" role="group" aria-label="Export">
+    <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies to PDF/SVG</label>
+    <button type="button" id="save-pdf">Save as PDF</button>
+    <button type="button" id="save-svg">Save as SVG</button>
+    <button type="button" id="save-selection" aria-haspopup="dialog">Save selection as HTML</button>
+    <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
+  </div>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <div class="zoom-steps">
+      <button type="button" id="minus" aria-label="Zoom out">−</button>
+      <output id="level" aria-label="Zoom"></output>
+      <button type="button" id="plus" aria-label="Zoom in">+</button>
+    </div>
+    <button type="button" id="fit">Fit tree</button>
+  </div>
+</div>
+</nav>
+<aside id="tour-guide" hidden aria-labelledby="tour-title">
+  <div class="tour-head">
+    <div class="tour-row">
+      <strong id="tour-step"></strong>
+      <button id="tour-exit" type="button">End tour</button>
+    </div>
+    <div class="tour-progress" aria-hidden="true"><div></div></div>
+    <span class="direct-select">
+      <select id="tour-jump" class="direct-choice" aria-label="Jump to a step"></select>
+    </span>
+  </div>
+  <div class="tour-lesson">
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="tour-title"></h2>
+      <p id="tour-story"></p>
+      <p id="tour-hint"></p>
+    </div>
+    <div id="tour-tools"></div>
+  </div>
+  <div class="tour-buttons">
+    <button type="button" id="tour-back">Back</button>
+    <button type="button" id="tour-switch" aria-controls="tour-canvas"></button>
+    <button type="button" id="tour-next">Next</button>
+  </div>
+</aside>
+<section id="tour-canvas" hidden aria-label="Kennedy family">
+  <div class="tour-row tour-toolbar">
+    <div id="tour-family"><strong>Kennedy family</strong></div>
+    <div id="tour-zoom"></div>
+  </div>
+  <div id="tour-result"></div>
+</section>
+<nav class="collection-nav" aria-label="Collections" hidden></nav>
+<details id="parentage-warning" hidden>
+  <summary>Conflicting parentage</summary>
+  <p>These links are excluded from genetic estimates until the records agree.</p>
+  <ul></ul>
+</details>
+<p id="branch-status" role="status" hidden></p>
+<p class="legend" id="kinship-legend" hidden>
+  <span class="kinship-sample kinship-ancestor">Green – direct ancestors</span>
+  <span class="kinship-sample kinship-descendant">Purple – direct descendants</span>
+  <span class="kinship-sample kinship-blood">Blue – other blood relatives</span>
+  <span>Darker green indicates more expected shared autosomal DNA</span>
+</p>
+<p id="pdf-status" role="status" hidden></p>
+<p id="svg-status" role="status" hidden></p>
+<p class="legend" id="recent-legend" hidden>Dashed borders mark deceased ancestors who connect recent relatives.</p>
+<div id="tree" class="viewport" tabindex="0" aria-label="Scrollable family tree"><div class="stage"></div></div>
+<div id="tree-scroll" class="tree-scroll" hidden>
+  <label class="visually-hidden" for="tree-scroll-position">Horizontal scroll</label>
+  <input id="tree-scroll-position" type="range" min="0" value="0" aria-controls="tree">
+</div>
+<div id="relationship-tooltip" class="relationship-tooltip" role="tooltip" hidden></div>
+<section id="word-results" hidden aria-labelledby="word-heading">
+  <div class="word-heading">
+    <h2 id="word-heading" tabindex="-1"></h2>
+    <button type="button" id="word-back">Back to search ↑</button>
+  </div>
+  <div id="word-list"></div>
+  <button type="button" id="word-more">Show more results</button>
+</section>
+<p class="legend" id="family-legend">A line between two cards on the same row joins partners. A small bridge marks a crossing without a connection. Select a partner line to see family details.</p>
+<p class="legend" id="lineage-legend" hidden></p>
+<p class="legend full-tree-only">Select a person to zoom in. Drag to move around the tree.</p>
+<p class="legend" id="pedigree-hint" hidden>Select a symbol for details. A bridge indicates a crossing.</p>
+<div id="archive-details">
+  <div class="archive-general" id="collections"></div>
+  <details id="biographies" hidden><summary>Photos, documents and biographies</summary></details>
+  <details class="archive-general" id="groups"><summary>Family groups in text</summary></details>
+</div>
+</main>
+<dialog id="archive-panel" class="tool-panel mapping" aria-labelledby="archive-heading">
+  <form method="dialog"><h2 id="archive-heading">Event map</h2><button>Close</button></form>
+  <div class="panel-body">
+    <div class="panel-filters">
+      <label>Scope<select id="archive-scope"><option value="all">All records</option><option value="visible">Current tree</option></select></label>
+      <label class="panel-query">Search<input type="search" id="archive-query" autocomplete="off"></label>
+      <label class="geo">Event<select id="map-event"></select></label>
+      <label class="geo">Century<select id="map-century"></select></label>
+      <label class="geo">Generation<select id="map-generation"></select></label>
+    </div>
+    <div class="map-tools locations-summary">
+      <p class="legend" id="archive-note"></p>
+      <span id="locations-count" role="status"></span>
+      <button id="locations-open" aria-haspopup="dialog" aria-controls="locations-panel" hidden>Add coordinates</button>
+    </div>
+    <details id="map-options">
+      <summary>Map options and export</summary>
+      <div class="map-settings">
+        <label>Reference person<select id="map-reference"></select></label>
+        <label>Limit to people<select id="map-person"></select></label>
+        <div class="map-tools" id="map-people"></div>
+        <div class="map-tools map-area">
+          <label>Bounds (south west north east)<input id="map-bounds" type="text" autocomplete="off"></label>
+          <button id="map-apply">Apply bounds</button>
+        </div>
+        <label>Map title<input id="map-title" type="text" maxlength="120" placeholder="Family events"></label>
+        <label class="map-detail"><input id="map-detail" type="checkbox" checked> Detailed geography</label>
+        <div class="map-tools map-save">
+          <button id="map-pdf">Save as PDF</button>
+          <button id="map-svg">Save as SVG</button>
+          <button id="map-data">Save events with names (JSON)</button>
+          <button id="copy-map" aria-haspopup="dialog">Copy code</button>
+        </div>
+      </div>
+    </details>
+    <div id="map-status" role="status"></div>
+    <div class="archive-layout">
+      <section class="geo" aria-label="Places">
+        <div class="map-tools">
+          <button id="map-world">World</button><button id="map-fit">Fit pins</button>
+          <button id="map-copy">Copy map bounds</button>
+          <div class="map-zoom">
+            <button id="map-out" aria-label="Zoom out">−</button><button id="map-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="map-surface">
+          <canvas id="map-base" aria-hidden="true"></canvas>
+          <svg id="place-map" role="group" aria-label="Drag the map or select a place."></svg>
+          <span id="map-loading" role="status" hidden>Loading offline map…</span>
+        </div>
+        <div class="map-time">
+          <div class="map-tools">
+            <label for="map-decade">Period</label>
+            <output id="map-period" for="map-decade"></output>
+            <button id="map-all-years">All years</button>
+          </div>
+          <div id="map-bars" aria-hidden="true" title="Records per decade"></div>
+          <input type="range" id="map-decade" step="10" aria-label="Decade" title="Choose a decade">
+          <div class="map-years"><span id="map-first"></span><span id="map-last"></span></div>
+        </div>
+        <p class="map-credit">
+          <span id="map-basic" role="status" hidden>Detailed map unavailable. Showing the basic outline.</span>
+          <span>Modern boundaries</span> (<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>).
+          <span>Town labels adapted from</span> <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+          (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+        </p>
+      </section>
+      <div class="archive-results">
+        <label class="geo">Place<select id="map-place"></select></label>
+        <p id="archive-count" role="status"></p>
+        <div id="archive-list"></div>
+        <button id="archive-more">Show more</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="locations-panel" class="tool-panel" aria-labelledby="locations-heading">
+  <form method="dialog"><h2 id="locations-heading">Add coordinates</h2><button>Close</button></form>
+  <div class="panel-body">
+    <section id="locations-prepare">
+      <p>Add coordinates as you build your tree or fill them in later by hand or with ChatGPT or another AI assistant. Genealib never uploads your data.</p>
+      <label>File to use<select id="locations-mode">
+        <option value="json">Locations only (JSON)</option>
+        <option value="gedcom">Full tree (GEDCOM)</option>
+      </select></label>
+      <div id="locations-list-step">
+        <p id="locations-empty">All places in these results have coordinates.</p>
+        <div id="locations-export-options">
+          <p>Only checked place names from these results are exported. Uncheck private addresses before sharing.</p>
+          <div id="locations-out" class="locations-checklist">
+            <label><input type="checkbox">Select all<output></output></label>
+            <div></div>
+          </div>
+          <button id="locations-export">Export missing locations</button>
+        </div>
+      </div>
+      <p id="locations-warning" hidden>A full GEDCOM may reveal living relatives, addresses and notes. Review it before sharing. Open the returned copy as a new tree.</p>
+      <div class="locations-step">
+        <p>To use AI, send the prompt with your reviewed file. Verify the results against the sources.</p>
+        <div class="locations-actions">
+          <button id="locations-copy">Copy AI prompt</button>
+          <span id="locations-copy-status" role="status"></span>
+        </div>
+        <details id="locations-instructions"><summary>View prompt</summary>
+          <textarea id="locations-prompt" readonly rows="6" aria-label="AI prompt"></textarea>
+        </details>
+      </div>
+      <div id="locations-import-step" class="locations-step">
+        <p>Import the completed JSON for this session. Keep it to use again. Your GEDCOM stays unchanged.</p>
+        <div class="locations-actions">
+          <button id="locations-import">Import coordinates</button>
+          <input id="locations-file" type="file" accept=".json,application/json" hidden>
+          <button id="locations-reset" hidden>Clear imported coordinates</button>
+        </div>
+        <p id="locations-status" role="status"></p>
+      </div>
+    </section>
+    <section id="locations-review" hidden>
+      <h3 id="locations-review-heading" tabindex="-1">Review coordinates</h3>
+      <p>Check latitude, then longitude. Each selection fills missing coordinates for every exact match in the whole tree. Existing coordinates are preserved.</p>
+      <p id="locations-skipped"></p>
+      <div id="locations-in" class="locations-checklist">
+        <label><input type="checkbox">Select all<output></output></label>
+        <div></div>
+      </div>
+      <div class="locations-actions">
+        <button id="locations-back">Back</button>
+        <button id="locations-apply">Apply coordinates</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="selection-panel" class="tool-panel" aria-labelledby="selection-heading">
+  <form method="dialog"><h2 id="selection-heading">Save selection as HTML</h2><button>Close</button></form>
+  <div class="panel-body">
+    <p id="selection-count"></p>
+    <p>Only people in the current diagram will be included. Anyone who opens the file can explore these records offline.</p>
+    <p data-full>Review notes, sources and photos before sharing. They can mention or show other people.</p>
+    <button type="button" id="selection-go">Save HTML</button>
+    <span id="selection-status" role="status"></span>
+  </div>
+</dialog>
+<dialog id="code-panel" class="tool-panel" aria-labelledby="code-heading">
+  <form method="dialog"><h2 id="code-heading">Copy code</h2><button>Close</button></form>
+  <div class="panel-body">
+    <label>Export
+      <select id="code-format">
+        <option value="pdf">PDF</option>
+        <option value="svg">SVG</option>
+        <option value="html">HTML</option>
+        <option value="selection">HTML (selection only)</option>
+      </select>
+    </label>
+    <p id="code-source"></p>
+    <p id="code-privacy" hidden>HTML includes the entire tree in the chosen privacy mode.</p>
+    <button type="button" id="code-coordinates" hidden>Save coordinates</button>
+    <textarea id="code-cli" readonly spellcheck="false" aria-label="CLI"></textarea>
+    <button type="button" id="copy-cli">Copy as CLI</button>
+    <textarea id="code-python" readonly spellcheck="false" aria-label="Python"></textarea>
+    <button type="button" id="copy-python">Copy as Python</button>
+    <div id="code-status" role="status"></div>
+  </div>
+</dialog>
+<dialog id="print-panel" class="tool-panel" aria-labelledby="print-heading">
+  <form method="dialog"><h2 id="print-heading">Print PDF</h2><button>Close</button></form>
+  <div class="panel-body">
+    <div class="print-options">
+      <p id="print-scope"></p>
+      <label>Layout<select id="print-layout">
+        <optgroup label="Single-page tree">
+          <option value="diagram" selected>Current diagram (one page)</option>
+          <option value="groups">Tree by family (one page)</option>
+        </optgroup>
+        <optgroup label="Reference documents">
+          <option value="families">One page per family</option>
+          <option value="book" data-full>Book of biographies</option>
+        </optgroup>
+      </select></label>
+      <label>Paper<select id="print-paper"><option value="a4">A4</option><option value="a3">A3</option></select></label>
+      <label id="print-years-label" data-full><input type="checkbox" id="print-years"> Include birth and death years</label>
+      <label id="print-content-label" data-full>Content<select id="print-content"></select></label>
+      <div class="print-info" aria-live="polite">
+        <p id="print-size"></p>
+        <p id="print-hint"></p>
+        <p id="print-warning" hidden></p>
+      </div>
+      <button type="button" id="print-go">Save PDF</button>
+      <button type="button" id="copy-print" aria-haspopup="dialog">Copy code</button>
+      <progress id="print-progress" hidden></progress>
+      <p id="print-status" role="status" hidden></p>
+    </div>
+    <div id="print-preview" hidden></div>
+  </div>
+</dialog>
+<dialog id="family-viewer" aria-labelledby="family-heading">
+<form method="dialog"><button autofocus>Close</button></form>
+<section><h2 id="family-heading"></h2><div class="family-body"></div></section>
+</dialog>
+<dialog id="kinship-viewer" class="tool-panel" aria-labelledby="kinship-heading" aria-describedby="kinship-pair">
+  <form method="dialog"><h2 id="kinship-heading"></h2><button autofocus>Close</button></form>
+  <p id="kinship-pair"></p>
+  <ol></ol>
+</dialog>
+<dialog id="photo-viewer" aria-labelledby="photo-heading">
+<form method="dialog"><button autofocus>Close</button></form>
+<div class="photo-body"></div>
+</dialog>
+<script id="third-party-notices" type="application/json">{{notices}}</script>
+<script id="tree-pdf-fonts" type="application/json">{{fonts}}</script>
+<script id="map-shapes" type="application/octet-stream">{{map_shapes}}</script>
+<script id="map-names" type="application/octet-stream">{{map_names}}</script>
+<script id="map-towns" type="application/octet-stream">{{map_towns}}</script>
+<script id="land" type="text/plain">{{land}}</script>
+<script id="sample" type="application/json">{{sample}}</script>
+<script id="britain" type="application/json">{{britain}}</script>
+<script id="spain" type="application/json">{{spain}}</script>
+<script id="romanov" type="application/json">{{romanov}}</script>
+<script id="kennedy" type="application/json">{{kennedy}}</script>
+<script id="portraits" type="application/json">{{portraits}}</script>
+<script id="preload" type="application/json">{{preload}}</script>
+<script>
+{{vendor}}
+</script>
+<script id="kennedy-tour">
+{{tour}}
+</script>
+<script>
+{{scripts}}
+</script>
+</body>
+</html>

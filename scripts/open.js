@@ -1,0 +1,286 @@
+// Resolve media only against the user's selection. Never fetch a GEDCOM path.
+function selectedMedia(files, gedcoms) {
+  const directories = gedcoms.map(file => (file.webkitRelativePath || '').split('/').slice(0,-1).join('/'));
+  const index = new Map();
+  for (const file of files) {
+    const path = file.webkitRelativePath || file.name;
+    index.set(path, index.has(path) ? null : file);
+  }
+  return (raw,fileIndex = 0) => {
+    const directory = directories[fileIndex];
+    const path = raw.replaceAll('\\','/').replace(/^(\.\/)+/,'');
+    if (/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(path) || path.split('/').includes('..')) return null;
+    return index.get(directory ? directory+'/'+path : path.split('/').at(-1));
+  };
+}
+
+async function cropPhoto(item) {
+  const image = new Image();
+  image.src = item.url;
+  await image.decode();
+  const [x,y,w,h] = item.crop;
+  const width = w || image.naturalWidth-x, height = h || image.naturalHeight-y;
+  if (![x,y,width,height].every(n => Number.isInteger(n) && n >= 0) || !width || !height
+      || x+width > image.naturalWidth || y+height > image.naturalHeight) return;
+  const canvas = document.createElement('canvas');
+  const ratio = Math.min(1,768/Math.max(width,height));
+  canvas.width = Math.max(1,Math.round(width*ratio));
+  canvas.height = Math.max(1,Math.round(height*ratio));
+  canvas.getContext('2d').drawImage(image,x,y,width,height,0,0,canvas.width,canvas.height);
+  item.preview = canvas.toDataURL('image/png');
+}
+
+async function registerPhoto(tree, item) {
+  if (item.crop) {
+    try { await cropPhoto(item); } catch { /* Keep the original available. */ }
+  }
+  item.id = 'photo-' + tree.photos.size;
+  tree.photos.set(item.id, item);
+}
+
+function* mediaGroups(tree) {
+  for (const record of [...tree.people,...tree.families,...tree.collections]) {
+    yield record;
+    yield* (record.notes || []);
+  }
+}
+
+const attachmentFiles = new WeakMap();
+async function attachMedia(tree, lookup) {
+  const urls = new Map();
+  tree.photos = new Map();
+  // Separate folders can contain different photos with the same inline path.
+  // Keep one attachment per selected file, or one placeholder if all are missing.
+  function inlineCopies(item) {
+    if (!item.inlineFiles) return [item];
+    const {inlineFiles,...base} = item;
+    const copies = new Map();
+    for (const fileIndex of [item.fileIndex,...inlineFiles]) {
+      const file = lookup(item.path,fileIndex);
+      if (file) copies.set(file,{...base,fileIndex});
+    }
+    return copies.size ? [...copies.values()] : [base];
+  }
+  for (const group of mediaGroups(tree)) {
+    group.media = group.media.flatMap(inlineCopies);
+    for (const item of group.media) {
+      let file = lookup(item.path,item.fileIndex);
+      for (const index of item.otherFiles || []) file ||= lookup(item.path,index);
+      if (!file || !/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(file.type)) continue;
+      if (!urls.has(file)) urls.set(file,URL.createObjectURL(file));
+      attachmentFiles.set(item,file);
+      item.url = urls.get(file);
+      item.filename = file.name;
+      item.pdf = file.type === 'application/pdf';
+      if (item.pdf) continue;
+      await registerPhoto(tree, item);
+    }
+  }
+}
+
+// Only verified, built-in samples use these assets. Imported paths never reach this lookup.
+async function attachDemoMedia(tree, portraits) {
+  tree.photos = new Map();
+  tree.portraitCredits = new Map();
+  tree.documentImages = new Map();
+  for (const group of mediaGroups(tree)) {
+    for (const item of group.media) {
+      item.url = 'data:image/webp;base64,' + portraits[item.path];
+      item.demo = true;
+      if (item.path.startsWith('documents/')) {
+        const preview = item.path.replace('documents/','portraits/');
+        item.preview = 'data:image/webp;base64,' + portraits[preview];
+        tree.documentImages.set(item.preview,item.url);
+      }
+      await registerPhoto(tree, item);
+    }
+  }
+}
+
+async function openGedcomFiles(files, filtered, review, anonymize = false, source = {}) {
+  filtered = filtered || anonymize;
+  const candidates = files.filter(f => /\.(ged|gedcom)$/i.test(f.name));
+  source.files = candidates.map(f => f.webkitRelativePath || f.name);
+  if (!candidates.length) throw new Error('Choose at least one .ged or .gedcom file.');
+  const inputs = [];
+  for (const file of candidates) {
+    try {
+      inputs.push(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+    } catch {
+      const error = new Error('Unable to open this file. Try a UTF-8 GEDCOM export.');
+      error.filename = file.name;
+      throw error;
+    }
+  }
+  let tree;
+  try {
+    // Never show dates, relatives or excluded people in a names-only import.
+    if (review && !filtered && inputs.length > 1) {
+      const prepared = prepareGedcom(inputs);
+      const pairs = await review(prepared.merge,candidates.map(file => file.webkitRelativePath || file.name));
+      if (pairs === null) return null;
+      source.matches = pairs.map(pair => pair.map(record =>
+        (record.fileIndex+1) + ':' + record.key.replace(/^@\d+:/,'').slice(0,-1)));
+      tree = prepared.read(pairs);
+    } else tree = readGedcom(inputs,{filtered,anonymize});
+  } catch (error) {
+    error.filename = candidates[error.fileIndex]?.name;
+    throw error;
+  }
+  if (!filtered) {
+    await attachMedia(tree,selectedMedia(files,candidates));
+    if ([...mediaGroups(tree)].some(group => group.media.some(item => item.url))) {
+      const directory = source.files[0].split('/').slice(0,-1);
+      while (directory.length && !source.files.every(path => path.startsWith(directory.join('/')+'/'))) directory.pop();
+      source.media = directory.join('/') || '.';
+    }
+  }
+  return tree;
+}
+
+function startImporter() {
+  const get = id => document.getElementById(id);
+  // Capture an empty, untranslated template before inserting any local data.
+  const template = document.documentElement && selectionTemplate();
+  const welcome = get('welcome'), main = document.querySelector('main');
+  const message = get('message'), drop = get('drop');
+  const preload = JSON.parse(get('preload').textContent);
+  if (preload?.selectionOnly) {
+    for (const item of welcome.querySelectorAll('.intro p:not(.brand),.intro-actions,.demo-trees,#demo,#combine')) item.hidden = true;
+  }
+  let busy = false, refreshViewer, errorMessage = '', errorFile = '';
+  function showError() {
+    message.textContent = (errorFile ? errorFile + ' | ' : '') + importErrorText(errorMessage);
+  }
+  const language = get('language'), languageButton = get('language-button');
+  wireLanguage(() => {
+    if (refreshViewer) refreshViewer();
+    else if (errorMessage) showError();
+  },preload?.preset?.language || preload?.initialMap?.language);
+  const portraits = JSON.parse(get('portraits').textContent);
+  for (const cover of welcome.querySelectorAll('[data-cover]')) {
+    if (preload?.selectionOnly) break;
+    cover.src = 'data:image/webp;base64,' + portraits['portraits/' + cover.dataset.cover + '.webp'];
+  }
+  async function open(files, examples = null, embedded = null, tour = false) {
+    if (busy || welcome.hidden) return;
+    busy = true;
+    languageButton.disabled = true;
+    message.textContent = ui('Opening tree…');
+    try {
+      let tree = embedded;
+      const source = embedded?.source || {};
+      // The guided example uses only the bundled Kennedy records. Keep the
+      // visitor's privacy choices for files they open themselves.
+      const anonymize = !tour && get('anonymize').checked;
+      const filtered = !tour && (get('filtered').checked || anonymize);
+      if (examples) {
+        source.demo = true;
+        source.files = examples.map(({source}) => source === 'sample' ? 'examples/demo.ged'
+          : source === 'kennedy' ? 'examples/kennedy/kennedy.ged' : 'examples/royals/'+source+'.ged');
+        tree = readGedcom(examples.map(example => JSON.parse(get(example.source).textContent)), {filtered,anonymize});
+        // Victoria connects the royal samples. The Kennedy branch stands alone.
+        const kennedy = examples.find(example => example.source === 'kennedy');
+        const focus = examples.length === 1 ? examples[0].focus
+          : kennedy && examples.length === 2 ? kennedy.focus : 'Queen Victoria';
+        if (focus && !filtered) {
+          await attachDemoMedia(tree, portraits);
+          const findPerson = name => tree.people.find(p => p.name === name || p.nameForms?.some(form => form.name === name))?.id;
+          tree.initialPerson = findPerson(focus);
+          if (examples.some(d => d.source === 'britain') && examples.some(d => d.source === 'spain')) {
+            const pair = ['Felipe VI of Spain','Charles III'].map(findPerson);
+            if (pair.every(Boolean)) tree.demoComparison = pair;
+          }
+        }
+      }
+      if (!tree) {
+        tree = await openGedcomFiles(files,filtered,reviewGedcomMatches,anonymize,source);
+        if (!tree) {
+          busy = false;
+          message.textContent = '';
+          return;
+        }
+      }
+      if (embedded?.privateEdition) {
+        if (embedded.preset?.demo || embedded.initialMap?.demo) await attachDemoMedia(tree,portraits);
+        else if (embedded.preset?.files) {
+          const files = new Map(Object.entries(embedded.preset.files).map(([path,[type,bytes]]) =>
+            [path,new File([Uint8Array.from(atob(bytes),c => c.charCodeAt(0))],path.split('/').at(-1),{type})]));
+          await attachMedia(tree,path => files.get(path));
+        }
+      }
+      const full = tree.privateEdition;
+      for (const item of document.querySelectorAll('[data-full]')) item.hidden = !full;
+      const edition = tree.anonymized ? 'Living people hidden' :
+        examples?.map(example => example.label) || (full ? 'Local tree' : 'Filtered tree');
+      const model = viewerModel(tree);
+      welcome.hidden = true;
+      main.hidden = false;
+      get('tree-forward').after(language);
+      refreshViewer = await mountViewer(model, edition, source, template, tour);
+      message.textContent = '';
+      window.scrollTo(0,0);
+    } catch (error) {
+      if (embedded?.preset?.render) {
+        document.body.textContent = 'GenealibError:' + error.message;
+        return;
+      }
+      welcome.hidden = false;
+      main.hidden = true;
+      document.querySelector('.welcome-tools').append(language);
+      errorMessage = error.message || 'Could not open this file.';
+      errorFile = error.filename;
+      showError();
+      busy = false;
+    } finally {
+      languageButton.disabled = false;
+    }
+  }
+  function updatePrivacy() {
+    get('always-review').disabled = get('filtered').checked || get('anonymize').checked;
+    get('privacy-note').hidden = !get('anonymize').checked;
+  }
+  for (const choice of document.querySelectorAll('[name="privacy"]')) choice.onchange = updatePrivacy;
+  updatePrivacy();
+  for (const [button,input] of [['choose','files'],['choose-folder','folder']]) {
+    get(button).onclick = () => get(input).click();
+    get(input).onchange = () => {
+      const files = Array.from(get(input).files);
+      get(input).value = '';
+      if (files.length) open(files);
+    };
+  }
+  if (!('webkitdirectory' in get('folder'))) get('choose-folder').hidden = true;
+  get('demo').onclick = () => open([], [{source:'sample', label:'Fictional example'}]);
+  const demos = [
+    {source:'britain', label:'British monarchy', focus:'Elizabeth II'},
+    {source:'spain', label:'Spanish monarchy', focus:'Juan Carlos I'},
+    {source:'romanov', label:'Romanov dynasty', focus:'Николай II'},
+    {source:'kennedy', label:'Kennedy family', focus:'John F. Kennedy'}
+  ];
+  for (const demo of demos) get('demo-'+demo.source).onclick = () => open([], [demo]);
+  if (!preload?.selectionOnly) {
+    get('start-tour').onclick = () => open([], [demos.find(d => d.source === 'kennedy')], null, true);
+  }
+  const choices = Array.from(get('combine').querySelectorAll('input'));
+  const selected = () => demos.filter(demo => choices.some(box => box.checked && box.value === demo.source));
+  const combined = get('open-combined');
+  get('combine').onchange = () => { combined.disabled = selected().length < 2; };
+  get('combine').onchange();
+  combined.onclick = () => open([],selected());
+  // Reloading discards all in-memory cards, object URLs and navigation history.
+  get('close-tree').onclick = () => { location.replace(location.href.split('#')[0]+'#open'); location.reload(); };
+  window.addEventListener('dragover',e => {
+    e.preventDefault();
+    if (!welcome.hidden) drop.classList.add('active');
+  });
+  window.addEventListener('dragleave',e => { if (!e.relatedTarget) drop.classList.remove('active'); });
+  window.addEventListener('drop',e => {
+    e.preventDefault();
+    drop.classList.remove('active');
+    if (e.dataTransfer.files.length) open(Array.from(e.dataTransfer.files));
+  });
+  if (preload && location.hash !== '#open') open([],null,preload);
+}
+
+startImporter();

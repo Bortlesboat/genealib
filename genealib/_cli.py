@@ -1,0 +1,216 @@
+"""Genealib command-line interface."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+import webbrowser
+
+from ._map import export_map, map_coordinate_prompt, map_data
+from ._runtime import BRANCHES, COMPARISONS, LANGUAGES
+from ._viewer import write_page
+from ._tree import CONTENTS, FONTS, LAYOUTS, PRINT_MODES, SEARCH_SCOPES, VIEWS, export_tree, tree_data, validate, view
+
+
+def _destinations(inputs, outputs):
+    used = list(inputs)
+    for path in outputs:
+        if path is None:
+            continue
+        if any(path.resolve() == p.resolve() or path.exists() and p.exists() and path.samefile(p) for p in used):
+            raise ValueError("Choose separate paths for inputs and outputs.")
+        used.append(path)
+
+
+def _json(path, payload):
+    data = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if path is None:
+        sys.stdout.write(data)
+        return
+    write_page(path, data)
+    print(f"Saved {path}.")
+
+
+def _selection(args):
+    return dict(language=args.language, matches=args.match_mode or args.match, focus=args.focus, compare=args.compare,
+                through=args.through, partners=args.partners, recent=args.recent, scope=args.scope,
+                generations=args.generations, expand=args.expand)
+
+
+def _map(args):
+    if args.prompt:
+        print(map_coordinate_prompt(language=args.language, gedcom=args.prompt == "gedcom"))
+        if not (args.output or args.data or args.export_missing):
+            return
+    if not args.files:
+        raise ValueError("Provide at least one GEDCOM file.")
+    if not (args.output or args.data or args.export_missing):
+        raise ValueError("Choose -o, --data or --export-missing.")
+    _destinations([*args.files, *([args.coordinates] if args.coordinates else [])],
+                  [args.data, args.export_missing, args.output])
+    options = dict(
+        event=args.event, century=args.century, decade=args.decade, search=args.search, place=args.place,
+        person=args.person, reference=args.reference, generation=args.generation, coordinates=args.coordinates,
+        bounds=[args.bounds[:2], args.bounds[2:]] if args.bounds else None, **_selection(args)
+    )
+    if args.export_missing or args.data:
+        data = map_data(args.files, exclude=args.exclude_place, **options)
+        if args.export_missing:
+            _json(args.export_missing, data["missing"])
+        if args.data:
+            _json(args.data, data)
+        if data["skipped"]:
+            print(f"Skipped {data['skipped']} coordinate rows.", file=sys.stderr)
+    if args.output:
+        path = export_map(args.files, args.output, title=args.title, detailed=args.detailed, **options)
+        print(f"Saved {path}.")
+        if path.suffix.lower() == ".html":
+            print("This interactive page includes the entire tree. Review it before sharing.")
+
+
+def _tree(args):
+    _destinations(args.files, [args.output, args.data])
+    if args.selection_only and args.command == "tree" and not args.output:
+        raise ValueError("Choose an HTML output with --selection-only.")
+    options = dict(filtered=args.filtered, anonymize=args.anonymize, search=args.search,
+                   search_scope=args.search_scope, **_selection(args))
+    if args.command == "tree" and (args.data or not args.output):
+        _json(args.data, tree_data(args.files, find=args.find, **options))
+        if not args.output:
+            return
+    options.update(layout=args.layout, view=args.view, width=args.width, font=args.font, selection_only=args.selection_only,
+                   content=args.content, media=args.media, appendix=args.appendix,
+                   compact=args.compact, rounded=args.rounded, diagonal=args.diagonal,
+                   junction_dots=args.junction_dots, align_tips=args.align_tips,
+                   oldest_at_bottom=args.oldest_at_bottom, mirror=args.mirror,
+                   white_background=args.white_background, kinship_colors=args.kinship_colors,
+                   all_relationships=args.all_relationships)
+    if args.command == "view":
+        output = view(args.files, args.output, open_browser=False, **options)
+    else:
+        output = export_tree(args.files, args.output, print_mode=args.print_mode, paper=args.paper,
+                             years=args.years, **options)
+    print(f"Saved {output.resolve()}.")
+    if output.suffix.lower() == ".html":
+        if args.selection_only:
+            print("Only the selected people are embedded. Check notes and photos before sharing.")
+        else:
+            print("This page embeds the whole tree in the selected privacy mode. Review it before sharing.")
+    if args.command == "view" and not args.no_open and not webbrowser.open(output.resolve().as_uri()):
+        print("Could not launch a browser. Open the saved HTML file locally.", file=sys.stderr)
+
+
+def _selectors(command):
+    group = command.add_argument_group("tree selection")
+    group.add_argument("--language", choices=LANGUAGES, default="en")
+    matching = group.add_mutually_exclusive_group()
+    matching.add_argument("--match", nargs=2, action="append", default=[], metavar=("LEFT", "RIGHT"),
+                          help="Join a reviewed pair across files, e.g. 1:I1 2:I8. Repeat for more pairs.")
+    matching.add_argument("--match-all", dest="match_mode", action="store_const", const="all",
+                          help="Accept compatible suggestions, leaving tied alternatives for review.")
+    matching.add_argument("--match-none", dest="match_mode", action="store_const", const="none",
+                          help="Keep only automatic identifier matches (default).")
+    pair = group.add_mutually_exclusive_group()
+    pair.add_argument("--focus", help="Select a branch by name or person ID.")
+    pair.add_argument("--compare", nargs=2, metavar=("FIRST", "SECOND"), help="Compare two people.")
+    group.add_argument("--scope", choices=("full", *BRANCHES, *COMPARISONS),
+                       help="Default is branch for --focus, all-paths for --compare and full otherwise.")
+    group.add_argument("--through", help="Compare through a specific shared ancestor.")
+    group.add_argument("--generations", type=lambda s: s if s == "all" else int(s),
+                       help="Ancestors or descendants to include, counted from the focus (default 3, or all).")
+    group.add_argument("--expand", action="append", default=[], metavar="PERSON",
+                       help="Show the next generation for this person. Repeat to follow one line.")
+    group.add_argument("--partners", action=argparse.BooleanOptionalAction,
+                       help="Defaults off for ancestors, descendants and chromosome lines.")
+    group.add_argument("--recent", action="store_true", help="Only people without recorded deaths and their connectors.")
+
+
+def _display(command):
+    privacy = command.add_mutually_exclusive_group()
+    privacy.add_argument("--filtered", action="store_true", help="Limit the tree to names of deceased people.")
+    privacy.add_argument("--anonymize", action="store_true", help="Replace living people with placeholders.")
+    command.add_argument("--search", default="", help="Look for keywords in records or relationships.")
+    command.add_argument("--search-scope", choices=SEARCH_SCOPES, default="all",
+                         help="Search the whole tree (default) or only people in the current view.")
+    command.add_argument("--media", type=Path, help="Include local images and documents referenced under this directory.")
+    command.add_argument("--selection-only", action="store_true", help="Only embed people on the diagram in HTML.")
+    group = command.add_argument_group("display and export")
+    group.add_argument("--layout", choices=LAYOUTS, default="standard")
+    group.add_argument("--view", choices=VIEWS, default="detailed")
+    group.add_argument("--font", choices=FONTS, default="default")
+    group.add_argument("--width", type=int, default=100, help="Tree width in percent, 60 to 250 in steps of 5.")
+    group.add_argument("--content", choices=CONTENTS, default="tree")
+    group.add_argument("--appendix", action="store_true", help="Append biographies to a detailed tree export.")
+    for flag in ("compact", "kinship-colors"):
+        group.add_argument("--" + flag, action=argparse.BooleanOptionalAction, default=True)
+    for flag in ("rounded", "diagonal", "junction-dots", "align-tips", "oldest-at-bottom", "mirror",
+                 "white-background", "all-relationships"):
+        group.add_argument("--" + flag, action="store_true")
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="genealib", description="Work with local GEDCOM family trees.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    maps = commands.add_parser("map", help="Export an event map or inspect its events and missing locations.")
+    trees = commands.add_parser("tree", help="Query a family tree or export it to SVG, PDF or HTML.")
+    pages = commands.add_parser("view", help="Save and open an interactive HTML tree.")
+    check = commands.add_parser("validate", help="Check GEDCOM structure and family links (Node.js 18+).")
+    for command in (trees, pages, maps, check):
+        command.add_argument("files", type=Path, nargs="*" if command == maps else "+", metavar="FILE", help="One or more GEDCOM files.")
+        if command != check:
+            _selectors(command)
+    for command in (pages, trees):
+        _display(command)
+    pages.add_argument("-o", "--output", type=Path, help="HTML destination (default: local/<tree>.html).")
+    pages.add_argument("--no-open", action="store_true", help="Save the page without launching a browser.")
+    pages.set_defaults(data=None)
+    trees.add_argument("-o", "--output", type=Path, help="Destination .svg, .pdf or .html. Otherwise prints JSON.")
+    trees.add_argument("--data", type=Path, help="Write the selected records to a JSON file.")
+    trees.add_argument("--find", default="", help="Filter JSON results by partial name or alias.")
+    trees.add_argument("--print-mode", choices=PRINT_MODES, help="Print a paginated PDF.")
+    trees.add_argument("--paper", choices=("a3", "a4"), default="a4")
+    trees.add_argument("--years", action="store_true", help="Include birth and death years on the groups sheet.")
+    maps.add_argument("-o", "--output", type=Path, help="Destination .svg, .pdf or interactive .html file.")
+    maps.add_argument("--prompt", choices=("json", "gedcom"), help="Print the instructions for locating places.")
+    maps.add_argument("--title", help="Map title.")
+    maps.add_argument("--bounds", nargs=4, type=float, metavar=("SOUTH", "WEST", "NORTH", "EAST"),
+                      help="Southwest and northeast corners in decimal degrees.")
+    maps.add_argument("--detailed", action=argparse.BooleanOptionalAction, default=True,
+                      help="Show rivers, regional borders and towns (on by default).")
+    period = maps.add_mutually_exclusive_group()
+    period.add_argument("--century", type=lambda s: s if s == "unknown" else int(s), help="Number or unknown.")
+    period.add_argument("--decade", type=int, help="First year, e.g. 1780.")
+    maps.add_argument("--event", help="GEDCOM tag, e.g. BIRT, DEAT or MARR.")
+    maps.add_argument("--search", default="", help="Search names, places and event types.")
+    maps.add_argument("--place", help="Exact place label, or ? for unlocated events.")
+    maps.add_argument("--person", action="append", help="Name or person ID. Repeat to select a group.")
+    maps.add_argument("--reference", help="Reference person for generation filters.")
+    maps.add_argument("--generation", type=lambda s: s if s == "other" else int(s),
+                      help="Signed distance from reference, e.g. -1 for parents, 1 for children, or other.")
+    maps.add_argument("--data", type=Path, help="JSON report including names, events, pins and match suggestions.")
+    maps.add_argument("--export-missing", type=Path, help="Save only missing place names to a JSON template.")
+    maps.add_argument("--exclude-place", action="append", default=[], help="Omit an original place from the template.")
+    maps.add_argument("--coordinates", type=Path, help="Import a reviewed locations JSON for this run.")
+
+    return parser
+
+
+def main(argv=None):
+    parser = _parser()
+    args = parser.parse_args(argv)
+    try:
+        for name in ("data", "export_missing"):
+            path = getattr(args, name, None)
+            if path and path.suffix.lower() != ".json":
+                raise ValueError("Choose a .json file for data or missing locations.")
+        if args.command == "map":
+            _map(args)
+        elif args.command == "validate":
+            counts = validate(args.files)
+            print(f"Validated {counts['people']} people and {counts['families']} family groups.")
+        else:
+            _tree(args)
+    except ModuleNotFoundError as error:
+        parser.exit(1, f"genealib {args.command}: Missing {error.name}. Install the package with python3 -m pip install .\n")
+    except (OSError, ValueError, RuntimeError) as error:
+        parser.exit(1, f"genealib {args.command}: {error}\n")

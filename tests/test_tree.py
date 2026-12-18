@@ -1,0 +1,207 @@
+from base64 import b64decode
+from importlib.util import find_spec
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from xml.etree import ElementTree as ET
+
+import genealib
+
+if not find_spec("py_mini_racer"):
+    raise unittest.SkipTest("Install the Python package to test tree queries and rendering.")
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / "examples/demo.ged"
+KENNEDY = ROOT / "examples/kennedy/kennedy.ged"
+ROYALS = [ROOT / "examples/royals" / file for file in ("britain.ged", "spain.ged")]
+
+
+class TreeTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def test_lineages_and_comparison_scopes_select_the_same_people_for_maps(self):
+        lines = genealib.tree_data(KENNEDY, focus="Bobby Shriver", scope="chrY-chrMT")
+        self.assertEqual(len(lines["lineage"]["paternal"]), 7)
+        self.assertEqual(len(lines["lineage"]["maternal"]), 5)
+        self.assertEqual(len(lines["people"]), 13)
+        with self.assertRaisesRegex(ValueError, "Y tracing"):
+            genealib.tree_data(DEMO, focus="Edith Harrow", scope="chrY")
+        for source, options, count in (
+            (KENNEDY, dict(compare=("John F. Kennedy", "Robert F. Kennedy")), 6),
+            (KENNEDY, dict(focus="Bobby Shriver", scope="chrY-chrMT"), 13),
+            (ROYALS, dict(compare=("Felipe VI of Spain", "Charles III"), through="Queen Victoria", partners=False), 22),
+        ):
+            with self.subTest(options=options):
+                tree = genealib.tree_data(source, **options)
+                self.assertEqual(len(tree["people"]), count)
+                pins = genealib.map_data(source, **options)
+                self.assertEqual([p["id"] for p in tree["people"]], [p["id"] for p in pins["people"]])
+                if "through" in options:
+                    self.assertEqual(tree["comparison"]["pathCounts"], [3, 2])
+
+    def test_profiles_and_search(self):
+        self.assertEqual(genealib.validate(DEMO)["people"], 8)
+        data = genealib.tree_data(KENNEDY, find="JFK")
+        self.assertIn("John F. Kennedy", [p["name"] for p in data["people"]])
+        data = genealib.tree_data(KENNEDY, search="Brookline")
+        self.assertIn("John F. Kennedy", [p["name"] for p in data["people"]])
+        self.assertLess(len(data["people"]), 166)
+        self.assertTrue(any(p["notes"] for p in data["people"]))
+        for scope in ("branch", "direct", "direct-2", "blood-branch"):
+            self.assertTrue(genealib.tree_data(DEMO, focus="Leo Bellmere", scope=scope)["people"])
+        for scope in ("nearest", "shared-direct", "shared-direct-1"):
+            self.assertTrue(genealib.tree_data(DEMO, compare=("Leo Bellmere", "Ruth Mercer"), scope=scope)["people"])
+
+    def test_keyword_scope_keeps_the_diagram_and_marks_outside_matches(self):
+        branch = dict(focus="Leo Bellmere", scope="direct")
+        results = genealib.tree_data(DEMO, search="blue ledger", **branch)
+        self.assertEqual(results["scope"], "direct")
+        self.assertEqual([(p["name"], p["in_view"]) for p in results["people"]],
+                         [("Arthur Bellmere", True), ("Leo Bellmere", True),
+                          ("Edith Harrow", True), ("Ruth Mercer", False)])
+        visible = genealib.tree_data(DEMO, search="blue ledger", search_scope="visible", **branch)
+        self.assertEqual(visible["people"], results["people"][:-1])
+        self.assertEqual(genealib.tree_data(DEMO, find="Ruth", **branch)["people"], [])
+        self.assertEqual(genealib.tree_data(DEMO, search="  ", **branch), genealib.tree_data(DEMO, **branch))
+        outside = genealib.tree_data(DEMO, search="Mercer", **branch)
+        ids = {p["id"] for p in outside["people"]}
+        self.assertEqual(len(ids), 3)
+        self.assertEqual(len(outside["edges"]), 3)
+        self.assertTrue(all(a in ids and b in ids for a, b, _ in outside["edges"]))
+        self.assertTrue(all(set(f["partners"] + f["children"]) <= ids for f in outside["families"]))
+        self.assertTrue(all(p["id"] in ids for e in outside["events"] for p in e["people"]))
+
+    def test_keywords_use_the_full_relationship_outside_a_chosen_path(self):
+        options = dict(compare=("Leo Bellmere", "Ruth Mercer"), through="Arthur Bellmere", partners=False)
+        report = genealib.tree_data(DEMO, search="mother", **options)
+        mother = next(p for p in report["people"] if p["name"] == "Clara Vale")
+        self.assertFalse(mother["in_view"])
+        self.assertEqual(mother["relationships"][0]["term"], "mother")
+        visible = genealib.tree_data(DEMO, search="mother", search_scope="visible", **options)
+        self.assertEqual(visible["comparison"], report["comparison"])
+        self.assertEqual(visible["people"], [p for p in report["people"] if p["in_view"]])
+
+    def test_keyword_names_respect_the_selected_privacy_mode_and_hidden_aliases(self):
+        file = self.folder / "aliases.ged"
+        file.write_text("0 HEAD\n0 @A@ INDI\n1 NAME Current /Name/\n1 NAME Hidden /Name/\n"
+                        "2 _GENEALIB_SEARCH_ONLY Y\n1 NAME Former /Name/\n2 TRAN Nombre /Anterior/\n3 LANG es\n0 TRLR\n")
+        self.assertEqual(genealib.tree_data(file, find="Hidden")["people"][0]["name"], "Current Name")
+        self.assertEqual(genealib.tree_data(file, search="Hidden")["people"], [])
+        self.assertEqual(genealib.tree_data(file, search="Anterior")["people"][0]["name"], "Current Name")
+        self.assertEqual(genealib.tree_data(file, search="Anterior", anonymize=True)["people"], [])
+
+    def test_illustrated_notes_and_marriage_search(self):
+        options = dict(focus="Henry II", scope="chrMT", language="es", search="Carta Magna")
+        data = genealib.tree_data(ROYALS[0], **options)
+        self.assertEqual([(p["name"], p["in_view"]) for p in data["people"]],
+                         [("Juan I de Inglaterra, sin Tierra", False)])
+        self.assertEqual(genealib.tree_data(ROYALS[0], search_scope="visible", **options)["people"], [])
+        data = genealib.tree_data(ROYALS, search="John’s Great Seal")
+        self.assertEqual([p["name"] for p in data["people"]], ["John"])
+        media = [m for n in data["people"][0]["notes"] for m in n.get("media", [])]
+        self.assertEqual([m["title"] for m in media], ["Magna Carta, 1215", "John’s Great Seal"])
+        data = genealib.tree_data(ROYALS[0], search="Marriage contract of Anne")
+        self.assertEqual({p["name"] for p in data["people"]}, {"James VI and I", "Anne of Denmark"})
+
+    def test_preloaded_view_and_private_reports(self):
+        file = self.folder / "tree.ged"
+        file.write_text("0 HEAD\n0 @A@ INDI\n1 NAME Test /Test/\n1 DEAT Y\n"
+                        "0 @B@ INDI\n1 NAME SensitiveCanary\n1 BIRT\n2 DATE 2012\n0 TRLR\n")
+        for privacy in ({"filtered": True}, {"anonymize": True}):
+            report = genealib.tree_data(file, **privacy)
+            self.assertNotIn("SensitiveCanary", json.dumps(report))
+            self.assertEqual(report["events"], [])
+        path = genealib.view(file, self.folder / "safe.html", language="es", anonymize=True,
+                             layout="pedigree", mirror=True, width=65, open_browser=False)
+        page = path.read_text(encoding="utf-8")
+        self.assertNotIn("SensitiveCanary", page)
+        tree = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
+        self.assertEqual(tree["preset"]["layout"], "pedigree")
+        self.assertTrue(tree["preset"]["mirror"])
+        self.assertEqual(tree["preset"]["width"], 65)
+        self.assertEqual(tree["preset"]["language"], "es")
+
+    def test_media_is_opt_in_and_confined_to_selected_directory(self):
+        folder = self.folder / "photos"
+        folder.mkdir()
+        (folder / "shown.jpg").write_bytes(b"shown")
+        secret = self.folder / "private.jpg"
+        secret.write_bytes(b"hidden")
+        (folder / "link.jpg").symlink_to(secret)
+        source = self.folder / "tree.ged"
+        source.write_text("0 HEAD\n0 @A@ INDI\n1 NAME Person\n"
+                          "1 OBJE\n2 FILE shown.jpg\n1 OBJE\n2 FILE ../private.jpg\n"
+                          "1 OBJE\n2 FILE link.jpg\n0 TRLR\n")
+        path = genealib.export_tree(source, self.folder / "media.html", media=folder)
+        page = path.read_text(encoding="utf-8")
+        tree = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
+        self.assertEqual(list(tree["preset"]["files"]), ["shown.jpg"])
+
+    def test_rejects_bad_combinations(self):
+        for flags in (dict(scope="chrY"), dict(through="Someone"), dict(focus="Bellmere"), dict(search_scope="bad"),
+                      dict(compare=("Leo Bellmere", "Ruth Mercer"), through="Ruth Mercer"),
+                      dict(focus="Leo Bellmere", anonymize=True, scope="chrMT")):
+            with self.subTest(flags=flags), self.assertRaises(ValueError):
+                genealib.tree_data(DEMO, **flags)
+        with self.assertRaisesRegex(ValueError, "width"):
+            genealib.export_tree(DEMO, self.folder / "x.svg", width=101)
+        with self.assertRaisesRegex(ValueError, "search_scope"):
+            genealib.export_tree(DEMO, self.folder / "x.html", search_scope="bad")
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Set GENEALIB_TEST_RENDER=1 with local Chrome or Chromium")
+    def test_offline_tree_rendering(self):
+        target = self.folder / "tree.svg"
+        genealib.export_tree(KENNEDY, target, focus="Bobby Shriver", scope="chrY-chrMT", view="basic",
+                             compact=False, diagonal=True, white_background=True)
+        root = ET.parse(target).getroot()
+        self.assertIn("Bobby Shriver", "".join(root.itertext()))
+        self.assertEqual(sum(el.get("id", "").startswith("person-") for el in root.iter()), 13)
+        genealib.export_tree(KENNEDY, target, compare=("John F. Kennedy", "Robert F. Kennedy"),
+                             layout="wildwood", mirror=True, content="portraits", language="es")
+        root = ET.parse(target).getroot()
+        self.assertTrue(root.findall(".//{*}image"))
+        self.assertEqual(root.get("lang"), "es")
+        self.assertIn("commons.wikimedia.org", root.find("{*}metadata").text)
+        genealib.export_tree(ROYALS[1], target, compare=("Felipe VI", "Letizia Ortiz"),
+                             scope="nearest", partners=False, content="portraits", language="es")
+        root = ET.parse(target).getroot()
+        images = [el.get("href") for el in root.findall(".//{*}image")]
+        # Felipe's solo portrait and two different crops of the same group photograph.
+        self.assertEqual(len(images), 3)
+        self.assertEqual(len(set(images)), 3)
+        self.assertTrue(all(src.startswith("data:image/jpeg;base64,") for src in images))
+        credits = root.find("{*}metadata").text
+        self.assertEqual(credits.count("curid=193515841"), 1)
+        self.assertIn("Felipe VI y Letizia", credits)
+        genealib.export_tree(ROYALS[0], target, compare=("Anne of Denmark", "Henry Frederick, Prince of Wales"),
+                             scope="nearest", partners=True, content="profiles")
+        root = ET.parse(target).getroot()
+        images = root.findall(".//{*}image")
+        self.assertEqual(len(images), 5)
+        sizes = set()
+        for image in images:
+            jpeg = b64decode(image.get("href").split(",", 1)[1])
+            frame = jpeg.index(b"\xff\xc0")
+            height = int.from_bytes(jpeg[frame+5:frame+7], "big")
+            width = int.from_bytes(jpeg[frame+7:frame+9], "big")
+            sizes.add((width, height))
+        self.assertTrue({(2466, 2208), (1240, 866)} <= sizes)
+        credits = root.find("{*}metadata").text
+        self.assertIn("curid=109918516", credits)
+        self.assertIn("curid=109919710", credits)
+        self.assertEqual(credits.count("WebP document to JPEG"), 2)
+        genealib.export_tree(DEMO, target, layout="pedigree", width=65, oldest_at_bottom=True,
+                             align_tips=True, font="Arial", junction_dots=True)
+        self.assertIn("pedigree", target.read_text(encoding="utf-8"))
+        for mode in (None, "diagram", "groups", "book", "families"):
+            with self.subTest(mode=mode):
+                path = genealib.export_tree(DEMO, self.folder / "print.pdf", print_mode=mode,
+                                            years=mode == "groups", appendix=mode is None)
+                self.assertTrue(path.read_bytes().startswith(b"%PDF-"))
+                self.assertTrue(path.read_bytes().rstrip().endswith(b"%%EOF"))

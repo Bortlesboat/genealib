@@ -1,24 +1,68 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm>=8"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "genealib"
-dynamic = ["version"]
-description = "A family tree viewer for GEDCOM files"
-readme = "README.md"
+version = "0.2.0"
+description = "Explore GEDCOM records and export family trees and maps to SVG, PDF and offline HTML"
+license = "AGPL-3.0-only"
 requires-python = ">=3.9"
+dependencies = ["mini-racer>=0.12.4"]
+keywords = ["genealogy", "GEDCOM", "family tree", "pedigree", "maps"]
+
+[project.urls]
+Repository = "https://github.com/davidbonet/genealib"
+Documentation = "https://github.com/davidbonet/genealib/blob/main/docs/README.md"
+Issues = "https://github.com/davidbonet/genealib/issues"
+
+[project.readme]
+content-type = "text/markdown"
+text = """
+# Genealib
+
+Explore GEDCOM family trees locally from Python or the command line. Compare relatives, trace lineages, and export interactive HTML, PDF or SVG trees and maps.
+
+## Install
+
+```sh
+python -m pip install genealib
+```
+
+## Try it with your own GEDCOM
+
+Replace `family.ged` with the path to your file. Open the resulting `tree.html` in a browser to explore it offline.
+
+```sh
+genealib tree family.ged -o tree.html
+```
+
+```python
+import genealib
+
+genealib.export_tree("family.ged", "tree.html")
+```
+
+Tree PDF and SVG exports require Chrome or Chromium. GEDCOM validation requires Node.js 18 or newer. Map exports and interactive HTML generation work with the Python package alone.
+
+An interactive HTML file can include the entire family tree. See [Privacy and sharing](https://github.com/davidbonet/genealib/blob/main/docs/user_guide/sharing.md) before sending it to someone.
+
+[CLI and Python manual](https://github.com/davidbonet/genealib/blob/main/docs/README.md) | [Example family trees](https://github.com/davidbonet/genealib/tree/main/examples)
+"""
+
+[project.scripts]
+genealib = "genealib._cli:main"
 
 [project.optional-dependencies]
 docs = [
-    "sphinx>=7.2",
-    "furo>=2023.9.10",
-    "myst-nb>=1.0",
+    "sphinx>=8.2",
+    "furo>=2024.8.6",
+    "myst-nb>=1.2",
     "sphinx-copybutton>=0.5",
     "sphinx-design>=0.6",
+    "sphinx-sitemap>=2.8",
 ]
 
-[tool.setuptools.packages.find]
-include = ["genealib*"]
-
-[tool.setuptools_scm]
+[tool.setuptools]
+packages = ["genealib"]
+include-package-data = false

@@ -1,0 +1,131 @@
+# Branches, comparisons and lineages
+
+Start from one person for a branch, or two for a comparison. With neither selector you get the full import. These selections work with tree and map commands. The examples use tree reports so you can inspect the people and links behind each diagram.
+
+## Choose a branch
+
+| Goal | Use with `focus` |
+| --- | --- |
+| Include connected households and in-laws | `branch`, the default for a focus |
+| Follow ancestry and descent, limiting in-law branches | `blood-branch` |
+| Keep the direct line and its immediate context | `direct` |
+| Widen the direct line one step at a time | `direct-1` through `direct-5` |
+| Look in one direction only | `ancestors` or `descendants` |
+| Follow a recorded genetic line | `chrY`, `chrMT` or `chrY-chrMT` |
+
+`direct` can include siblings and co-parents. For just earlier generations, choose `ancestors`. Compare the growing sets in the fictional family.
+
+```python
+import genealib
+
+last = set()
+for scope in ("direct", "direct-1", "direct-2"):
+    report = genealib.tree_data("examples/demo.ged", focus="Leo Bellmere",
+                                scope=scope, partners=False)
+    names = {p["name"] for p in report["people"]}
+    print(scope, len(names), sorted(names - last))
+    last = names
+```
+
+The first selection has five people. The next adds Nora, Leo's aunt. The third adds Ruth, his cousin. The number after `direct-` measures extra layers of relatives. The separate `generations` control sets a depth in one direction.
+
+**Partners** add context. Directional and chromosome selections start with this off. Other scopes default to on. When a person's only connection is a partner, showing partners can reveal that partner's branch. The selected person remains the reference. Switching partners off still keeps people needed for the chosen relationships.
+
+**Recent only** keeps people without recorded deaths and ancestors that connect them. It works on the whole tree and with `branch`, `blood-branch` or `direct`. Missing death information can be incomplete. For sharing, use the [privacy controls](sharing.md).
+
+## Grow one branch at a time
+
+The reference person is at depth zero. Directional views start at three generations by default. Choose a positive integer or `all`. A recorded grandparent link can span two generations. Inspect `expandable` before asking to open a branch.
+
+```python
+import genealib
+
+source = "examples/demo.ged"
+start = dict(focus="Arthur Bellmere", scope="descendants", generations=1)
+first = genealib.tree_data(source, **start)
+names = {p["id"]: p["name"] for p in first["people"]}
+print([names[key] for key in first["expandable"]])
+next_step = genealib.tree_data(source, **start, expand=["Martin Bellmere"])
+assert len(first["people"]) == 3
+assert len(next_step["people"]) == 4
+```
+
+```sh
+genealib tree examples/demo.ged --focus "Arthur Bellmere" --scope descendants \
+  --generations 1 --expand "Martin Bellmere" --expand "Nora Bellmere" \
+  --data local/expanded.json
+```
+
+Expansions are applied in order. For a deeper branch, expand its visible parent first. Repeat the earlier expansions in each new call. Use `generations="all"` to follow every available line in the chosen direction.
+
+## Compare two people
+
+The first person is the reference. Read the answer as “Who is the second person to the first?” Swap the names to reverse that question. A person may be both a partner and a relative. Check every item in their `relationships` array.
+
+```sh
+genealib tree examples/royals/spain.ged \
+  --compare "Ferdinand VII of Spain" "Maria Luisa of Spain" \
+  --all-relationships --selection-only -o local/two-relationships.html
+```
+
+Look for the aunt and cousin relationships. `all-relationships` changes what fits on each card. It does not create additional links.
+
+- `all-paths` is the default. It follows the connections to shared ancestors. Each pair of lines stops at its meeting point. An earlier ancestor can appear if another route reaches them independently.
+- `nearest` narrows the comparison to the closest connections.
+- `shared-direct` follows the shared line. Add `-1` through `-5` for wider layers of relatives.
+- `through` selects a particular meeting point. Omit `scope` for this call. Read `comparison.ancestors` on the initial comparison and resolve the IDs against the full import.
+
+### Count independent routes
+
+The Spanish and British royal files share identifiers. Import them together and follow both lines to Queen Victoria.
+
+```python
+import genealib
+
+files = ["examples/royals/britain.ged", "examples/royals/spain.ged"]
+pair = ("Felipe VI of Spain", "Charles III")
+result = genealib.tree_data(files, compare=pair, through="Queen Victoria",
+                            partners=False)
+comparison = result["comparison"]
+assert comparison["pathCounts"] == [3, 2]
+print(comparison["description"])
+```
+
+```sh
+genealib tree examples/royals/britain.ged examples/royals/spain.ged \
+  --compare "Felipe VI of Spain" "Charles III" --through "Queen Victoria" \
+  --no-partners --no-compact --selection-only -o local/victoria.html
+```
+
+Felipe has three routes to Victoria and Charles has two in these files. Several routes can carry the same relationship term. The two counts refer to the selected ancestor. Use the route counts directly and keep them separate from kinship estimates.
+
+## Trace Y and mitochondrial lines
+
+Bobby Shriver's recorded lineage makes a useful two-arm example. Turn off compact layout to see each arm clearly.
+
+```sh
+genealib tree examples/kennedy/kennedy.ged --focus "Bobby Shriver" \
+  --scope chrY-chrMT --view basic --no-compact --diagonal \
+  --selection-only -o local/lineages.html
+```
+
+![Two arms of Bobby Shriver's ancestry](../screenshots/shriver-lineages.webp)
+
+```python
+import genealib
+
+family = genealib.tree_data("examples/kennedy/kennedy.ged",
+                            focus="Bobby Shriver", scope="chrY-chrMT")
+names = {p["id"]: p["name"] for p in family["people"]}
+for side in ("paternal", "maternal"):
+    ids = family["lineage"][side]
+    print(side, len(ids), [names[key] for key in ids])
+```
+
+There are seven steps on the paternal side and five on the maternal side. The arrays start with the nearest recorded parent. Missing or ambiguous parent roles can end a line.
+
+These views follow recorded genetic roles. Adoption and other social links can appear elsewhere in the tree. For records with explicit `_GENEALIB_PARENT` roles, document every known genetic contribution for that child. Unspecified parents retain family connections without an inferred genetic link.
+
+By default Y tracing requires `SEX M` at each step. A person-level `_GENEALIB_CHRY Y` permits tracing and `_GENEALIB_CHRY N` blocks it, including for descendants tracing through that person. A block wins on conflicting merged records. The flag leaves display names and kinship labels unchanged. When Y tracing is unavailable at the reference, `chrY` fails and the combined selection can fall back to `chrMT`. Check the effective `scope`. Neither privacy edition supports chromosome selections.
+
+For recorded facts and relationship fields see [report fields](../reports.md). For all accepted options see [selection](../options.md#selection).

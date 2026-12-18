@@ -1,0 +1,139 @@
+"""Run trusted manual examples against public fixtures in a temporary directory."""
+
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+import genealib
+import nbformat
+
+from agent_reference import interfaces
+
+DOCS = Path(__file__).resolve().parent
+HTML = DOCS / "_build/html"
+RENDER = os.environ.get("GENEALIB_TEST_RENDER") == "1"
+
+
+def check_reference():
+    from importlib.metadata import version
+
+    reference = json.loads((HTML / "reference.json").read_text(encoding="utf-8"))
+    assert reference == json.loads(json.dumps(interfaces(version("genealib")))), "Rebuild the manual."
+    api = (HTML / "api.html").read_text(encoding="utf-8")
+    manual = (HTML / "llms-full.txt").read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(([^()\s]+)\)", manual):
+        if "://" not in target:
+            assert (HTML / target.split("#")[0]).is_file(), f"Broken manual link {target}"
+    options = (DOCS / "options.md").read_text(encoding="utf-8")
+    for name in genealib.__all__:
+        assert f'id="genealib.{name}"' in api, f"{name} did not render in api.html"
+        entry = reference["python"][name]
+        assert entry["signature"] in manual, name
+        for key in entry["parameters"]:
+            assert re.search(r"\b" + key + r"\b", options), f"Undocumented parameter {key}"
+    for name, command in reference["cli"].items():
+        assert f"## {name}\n" in manual, name
+        for arg in command["arguments"]:
+            for flag in arg["flags"]:
+                assert re.search(re.escape(flag) + r"(?![\w-])", options), f"Undocumented flag {flag}"
+            for choice in arg.get("choices", []):
+                assert str(choice) in options, f"Undocumented choice {choice}"
+    index = (HTML / "llms.txt").read_text(encoding="utf-8")
+    sitemap = (HTML / "sitemap.xml").read_text(encoding="utf-8")
+    for page in pages():
+        url = page.relative_to(DOCS).with_suffix(".html").as_posix()
+        assert f"/{url})" in index and f"/{url}</loc>" in sitemap, url
+    print("All public functions, command options and discovery files checked.", flush=True)
+
+
+def pages():
+    for folder in (DOCS, DOCS / "user_guide"):
+        for page in sorted(folder.glob("*.md")):
+            if not page.name.startswith(("README", "index.")):
+                yield page
+    yield from sorted((DOCS / "tutorials").glob("*.ipynb"))
+
+
+def examples(page):
+    if page.suffix == ".ipynb":
+        notebook = nbformat.read(page, as_version=4)
+        nbformat.validate(notebook)
+        cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+        assert cells and all(not cell.outputs for cell in cells)
+        yield "notebook", "\n\n".join(cell.source for cell in cells)
+        return
+    source = page.read_text(encoding="utf-8")
+    for language, block in re.findall(r"^```(python|sh)\n(.*?)^```$", source, re.M | re.S):
+        if language == "python":
+            yield language, block
+        else:
+            for line in block.replace("\\\n", " ").splitlines():
+                if line.strip():
+                    yield language, line
+
+
+def check_file(path):
+    if path.suffix == ".json":
+        json.loads(path.read_text(encoding="utf-8"))
+    else:
+        with path.open("rb") as stream:
+            start = stream.read(100).lower()
+        assert {".html": b"<html", ".svg": b"<svg", ".pdf": b"%pdf-"}[path.suffix] in start, path
+
+
+def run(work, language, source):
+    if language == "sh":
+        args = shlex.split(source)
+        if args[:3] == ["python", "-m", "genealib"]:
+            args = args[2:]
+        assert args[0] == "genealib", source
+        command = [sys.executable, "-m", *args]
+    else:
+        command = [sys.executable, "-c", source]
+    result = subprocess.run(command, cwd=work, text=True, encoding="utf-8",
+                            stdout=subprocess.PIPE, timeout=120, check=True)
+    if language == "sh":
+        outputs = [args[i + 1] for i, arg in enumerate(args)
+                   if arg in {"--data", "-o", "--output", "--export-missing"}]
+        if not outputs and args[1] == "tree" and "--help" not in args:
+            assert "people" in json.loads(result.stdout)
+        for output in outputs:
+            check_file(work / output)
+
+
+def main():
+    check_reference()
+    counts = {"sh": 0, "python": 0, "notebook": 0, "skipped": 0}
+    with TemporaryDirectory() as directory:
+        work = Path(directory)
+        for name in ("demo.ged", "kennedy/kennedy.ged", "royals/britain.ged", "royals/spain.ged"):
+            source = DOCS.parent / "examples" / name
+            target = work / "examples" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            for asset in ("portraits", "documents"):
+                if (source.parent / asset).is_dir() and not (target.parent / asset).exists():
+                    shutil.copytree(source.parent / asset, target.parent / asset)
+        for page in pages():
+            print(f"Checking {page.relative_to(DOCS)}", flush=True)
+            for language, source in examples(page):
+                tree = "genealib tree " in source or "export_tree(" in source
+                if tree and not RENDER and re.search(r"\.(pdf|svg)\b", source):
+                    counts["skipped"] += 1
+                    continue
+                run(work, language, source)
+                counts[language] += 1
+        for path in (work / "local").rglob("*"):
+            if path.is_file():
+                check_file(path)
+    print("Checked examples", counts)
+
+
+if __name__ == "__main__":
+    main()

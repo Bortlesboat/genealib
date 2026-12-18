@@ -1,0 +1,267 @@
+"""Tree selection, local pages and the offline viewer's vector exports."""
+
+from base64 import b64decode, b64encode
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from ._runtime import _engine, _inputs, _paths, _selection
+from ._viewer import check_output, _source_options, read_tree, standalone_page, write_page
+
+LAYOUTS = ("standard", "pedigree", "wildwood")
+VIEWS = ("basic", "dates-places", "detailed")
+CONTENTS = ("tree", "portraits", "profiles")
+PRINT_MODES = ("diagram", "groups", "families", "book")
+SEARCH_SCOPES = ("all", "visible")
+FONTS = {"default": "", "Arial": "Arial, sans-serif", "Georgia": "Georgia, serif",
+         "Times New Roman": "Times New Roman, serif", "Verdana": "Verdana, sans-serif"}
+
+
+def validate(source):
+    """Parse one UTF-8 GEDCOM path or an ordered sequence in strict mode.
+
+    Returns a dictionary with integer ``people`` and ``families`` counts after
+    automatic identifier matching. Checks structure and links. Historical
+    accuracy and the identity of possible matches still require review.
+
+    Raises:
+        ValueError: Empty input or invalid GEDCOM structure.
+        OSError: An input file cannot be read.
+        RuntimeError: Node.js is unavailable. Validation needs Node.js 18+.
+    """
+    tree = read_tree(_paths(source), strict=True)
+    return {"people": len(tree["people"]), "families": len(tree["families"])}
+
+
+def _search_options(search, search_scope):
+    if search_scope not in SEARCH_SCOPES:
+        raise ValueError("Use 'all' or 'visible' for search_scope.")
+    return dict(search=search, search_scope=search_scope)
+
+
+def tree_data(source, *, language="en", matches=(), filtered=False, anonymize=False,
+              focus=None, scope=None, compare=None, through=None, partners=None, recent=False,
+              generations=None, expand=(), find="", search="", search_scope="all"):
+    """Return the selection, relationships, events, biographies and match suggestions.
+
+    Pass a path or an ordered sequence of paths. Search names with ``find``
+    before passing an exact name or report ID to ``focus`` or a pair to
+    ``compare``. For ancestors or descendants choose a positive generation
+    count (default 3) or ``"all"``. Expand visible people in order.
+
+    The result is a JSON-compatible dictionary. A keyword search covers the
+    whole privacy edition and marks each match with ``in_view``. Set
+    ``search_scope="visible"`` to limit it to the current diagram. A report
+    can contain personal names, notes and citations. No files are written.
+
+    Raises:
+        ValueError: Invalid input, incompatible selectors or an ambiguous person.
+        OSError: An input file cannot be read.
+    """
+    options = _selection(language, matches, focus, compare, through, scope, partners, recent,
+                         filtered, anonymize, generations, expand)
+    options.update(_search_options(search, search_scope))
+    with _engine() as engine:
+        return engine.call("batchTree", _inputs(_paths(source)), dict(options, find=find), True)
+
+
+def _renderer():
+    override = os.environ.get("GENEALIB_CHROME")
+    candidates = [override] if override else [
+        "chromium", "chromium-browser", "google-chrome", "google-chrome-stable", "chrome", "msedge",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    ]
+    if not override and os.name == "nt":
+        for key in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+            if key in os.environ:
+                candidates.extend(str(Path(os.environ[key]) / subpath) for subpath in
+                                  ("Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe"))
+    for name in candidates:
+        exe = shutil.which(name)
+        if exe:
+            return exe
+    raise RuntimeError("Tree PDF and SVG exports require Chrome or Chromium. Set GENEALIB_CHROME to the executable.")
+
+
+def _render_page(page, fmt):
+    # Use the installed layout engine for DOM text measurement, SVG and jsPDF.
+    # The viewer's CSP blocks network requests. No server, remote debugging
+    # port, browser extensions or personal browser profile are involved.
+    exe = _renderer()
+    with TemporaryDirectory(prefix="genealib-") as directory:
+        folder = Path(directory).resolve()
+        source = folder / "tree.html"
+        source.write_text(page, encoding="utf-8")
+        command = [
+            exe, "--headless", "--no-first-run", "--no-default-browser-check",
+            "--disable-extensions", "--disable-background-networking", "--disable-sync",
+            "--user-data-dir=" + str(folder / "profile"), "--window-size=1440,960",
+            "--virtual-time-budget=60000", "--dump-dom", source.as_uri(),
+        ]
+        try:
+            run = subprocess.run(command, capture_output=True, timeout=180)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("The local tree renderer timed out.") from None
+        marker = re.search(rb'<body[^>]*>GenealibFile:([A-Za-z0-9+/=]+)</body>', run.stdout)
+        if not marker or run.returncode:
+            error = re.search(rb'<body[^>]*>GenealibError:([^<]+)</body>', run.stdout)
+            reason = error[1].decode("utf-8", "replace") if error else "Check your local Chrome or Chromium installation."
+            raise RuntimeError("Could not render the tree. " + reason)
+        content = b64decode(marker[1], validate=True)
+        if not content.startswith(b"<svg" if fmt == "SVG" else b"%PDF-"):
+            raise RuntimeError("The local renderer did not return the requested format.")
+        return content
+
+
+def _media(tree, folder, sources):
+    root = Path(folder).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("Choose a media directory.")
+    types = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif",
+             ".webp": "image/webp", ".pdf": "application/pdf"}
+    files, keys = {}, {}
+    directories = [p.resolve().parent for p in sources]
+    shared = tree.get("selectionOnly")
+
+    def attachments(item):
+        raw = item["path"]
+        path = Path(raw.replace("\\", "/"))
+        suffix = path.suffix.lower()
+        mime = types.get(suffix)
+        separate = item.get("inlineFiles")
+        indexes = [item.get("fileIndex", 0), *(separate or item.get("otherFiles", []))]
+        found = set()
+        if mime and not path.is_absolute() and ".." not in path.parts and ":" not in raw:
+            for index in indexes:
+                # A folder import can contain two different photos at the same
+                # relative path. Resolve each against its own GEDCOM directory.
+                base = directories[index]
+                if len(sources) == 1 or not base.is_relative_to(root):
+                    base = root
+                file = (base / path).resolve()
+                if file in found or not file.is_relative_to(root) or not file.is_file():
+                    continue
+                if file not in keys:
+                    key = f"media/{len(files)}{suffix}" if shared or len(sources) > 1 else raw
+                    keys[file] = key
+                    files[key] = [mime, b64encode(file.read_bytes()).decode("ascii")]
+                found.add(file)
+                copy = dict(item, path=keys[file])
+                for key in ("fileIndex", "inlineFiles", "otherFiles"):
+                    copy.pop(key, None)
+                yield copy
+                if not separate:
+                    break
+        if not found and not shared:
+            yield item
+
+    for record in tree["people"] + tree["families"] + tree["collections"]:
+        for group in [record, *record.get("notes", [])]:
+            group["media"] = [copy for item in group["media"] for copy in attachments(item)]
+    return files
+
+
+def export_tree(source, output, *, focus=None, compare=None, through=None, scope=None,
+                partners=None, recent=False, filtered=False, anonymize=False, matches=(),
+                language="en", layout="standard", view="detailed", width=100, font="default",
+                compact=True, rounded=False, diagonal=False, junction_dots=False, align_tips=False,
+                oldest_at_bottom=False, mirror=False, white_background=False, kinship_colors=True,
+                all_relationships=False, content="tree", appendix=False, media=None, print_mode=None,
+                paper="a4", years=False, search="", search_scope="all",
+                generations=None, expand=(), selection_only=False):
+    """Save a standalone .html, a vector .svg or a .pdf of a selected tree.
+
+    Pass one path or an ordered sequence as ``source``. The output extension
+    selects the format. Returns the destination as a ``pathlib.Path`` after
+    writing it. Existing exports can be replaced.
+
+    HTML includes the whole privacy edition unless ``selection_only=True``.
+    Selected records can contain notes or photos mentioning other people.
+    Use ``media`` to load referenced files from a local directory. Print
+    layouts require PDF. Only tree PDF and SVG require a local renderer.
+
+    Raises:
+        ValueError: Invalid selection, format, display options or destination.
+        RuntimeError: Chrome or Chromium is missing, failed or timed out.
+        OSError: An input, attachment or destination cannot be accessed.
+    """
+    output = Path(output)
+    paths = _paths(source)
+    fmt = output.suffix[1:].upper()
+    if fmt not in ("HTML", "SVG", "PDF"):
+        raise ValueError("Choose an .html, .svg or .pdf output path.")
+    check_output(output, paths)
+    if selection_only and fmt != "HTML":
+        raise ValueError("Use selection_only for interactive HTML trees.")
+    if layout not in LAYOUTS or view not in VIEWS or font not in FONTS or content not in CONTENTS:
+        raise ValueError("Unsupported layout, view, font or export content.")
+    if type(width) is not int or width not in range(60, 251, 5):
+        raise ValueError("Use a tree width from 60 to 250 in steps of 5.")
+    if print_mode and (fmt != "PDF" or print_mode not in PRINT_MODES or paper not in ("a3", "a4")):
+        raise ValueError("Print layouts require a PDF and A3 or A4 paper.")
+    if appendix and (print_mode or view != "detailed" or content != "tree" or layout == "pedigree"):
+        raise ValueError("Append biographies to a detailed tree-only export.")
+    if (filtered or anonymize) and (content != "tree" or media or appendix or years):
+        raise ValueError("Media, biographies and dates require the full edition.")
+    if print_mode == "families" and content == "profiles":
+        raise ValueError("Family pages support tree or portraits.")
+    options = _selection(language, matches, focus, compare, through, scope, partners, recent,
+                         filtered, anonymize, generations, expand)
+    options["selection_only"] = selection_only
+    search_options = _search_options("" if selection_only else search, search_scope)
+    inputs = _inputs(paths)
+    with _engine() as engine:
+        data = engine.call("batchTree", inputs, options, False)
+    tree = data["tree"]
+    preset = tree["preset"] = data["preset"]
+    preset.update(layout=layout, view=view, width=width, font=FONTS[font], compact=compact,
+                  rounded=rounded, diagonal=diagonal, junction_dots=junction_dots, align_tips=align_tips,
+                  oldest_at_bottom=oldest_at_bottom, mirror=mirror, white_background=white_background,
+                  kinship_colors=kinship_colors, all_relationships=all_relationships, content=content,
+                  appendix=appendix, print_mode=print_mode, paper=paper, years=years, **search_options)
+    source_info = _source_options(paths, inputs, options["matches"], private=tree["privateEdition"], media=media)
+    if tree["privateEdition"]:
+        if media:
+            preset["files"] = _media(tree, media, paths)
+        elif source_info["demo"]:
+            preset["demo"] = True
+        elif selection_only:
+            for record in tree["people"] + tree["families"]:
+                for group in [record, *record["notes"]]:
+                    group["media"] = []
+    if fmt == "HTML":
+        if not selection_only:
+            tree["source"] = source_info
+        write_page(output, standalone_page(tree))
+    else:
+        preset["render"] = fmt
+        content = _render_page(standalone_page(tree), fmt)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(content)
+    return output
+
+
+def view(source, output=None, *, open_browser=True, **options):
+    """Save an interactive HTML tree and return its ``pathlib.Path``.
+
+    Accepts the HTML options of ``export_tree``. With no output path, uses
+    ``local/`` and the first input's stem with a suffix for a privacy mode.
+    By default the system browser is asked to open the file after writing.
+    Pass ``open_browser=False`` for scripts and headless jobs.
+    """
+    import webbrowser
+
+    paths = _paths(source)
+    if not output:
+        suffix = "-anonymized" if options.get("anonymize") else "-filtered" if options.get("filtered") else ""
+        output = Path("local") / (paths[0].stem + suffix + ".html")
+    if Path(output).suffix.lower() != ".html":
+        raise ValueError("Choose an .html output path.")
+    path = export_tree(paths, output, **options)
+    if open_browser:
+        webbrowser.open(path.resolve().as_uri())
+    return path

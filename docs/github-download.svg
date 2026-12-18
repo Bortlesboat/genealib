@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="184" viewBox="0 0 536 184"
+     font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+  <rect width="536" height="184" rx="12" fill="#f6f8fa"/>
+  <!-- The project file list, with the download menu open above it. -->
+  <rect x="16.5" y="15.5" width="97" height="34" rx="7" fill="#fff" stroke="#bfc9d3"/>
+  <g fill="none" stroke="#576572" stroke-width="1.7">
+    <circle cx="32" cy="26" r="2.4"/><circle cx="32" cy="39" r="2.4"/>
+    <circle cx="41" cy="26" r="2.4"/>
+    <path d="M32 28v9m9-9q0 6-9 6"/>
+  </g>
+  <text x="51" y="38" font-size="16" fill="#27323c">main</text>
+  <path d="M94 30h10l-5 6z" fill="#374451"/>
+  <rect x="16.5" y="63.5" width="503" height="105" rx="8" stroke="#c7d0d9" fill="#fff"/>
+  <path d="M17 99h502M17 134h502" stroke="#d9dfe6"/>
+  <path id="folder" fill="#5c94cc" d="M31 74h7l3 3h10v12H31zM31 109h7l3 3h10v12H31z"/>
+  <path d="M33 143h10l6 6v11H33zM43 143v6h6" fill="none" stroke="#687582" stroke-width="1.6"/>
+  <g font-size="16" fill="#394653">
+    <text x="63" y="87">docs</text>
+    <text x="63" y="122">examples</text>
+    <text x="63" y="157">index.html</text>
+  </g>
+  <rect x="398" y="13" width="122" height="40" rx="7" fill="#197339"/>
+  <path d="M418 27l-6 6 6 6m8-12 6 6-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="444" y="39" font-weight="600" font-size="18" fill="#fff">Code</text>
+  <path d="M499 30h11l-5.5 6z" fill="#fff"/>
+  <rect x="300" y="60" width="220" height="109" rx="9" stroke="#adb9c5" fill="#fff"/>
+  <path d="M318 78h82m-82 15h176" stroke="#d8dfe6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M301 108h218" stroke="#d9dfe6"/>
+  <rect x="308" y="116" width="204" height="45" rx="6" fill="#fff3df" stroke="#b84910" stroke-width="2"/>
+  <path d="M330 127v14m-6-6 6 6 6-6m-15 7v6h18v-6" fill="none" stroke="#27323c"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="354" y="145" font-size="18" font-weight="600" fill="#202b35">Download ZIP</text>
+  <!-- Numbers correspond to the first two instructions in each README. -->
+  <g fill="#b33f10">
+    <circle cx="310" cy="33" r="18"/><circle cx="214" cy="138" r="18"/>
+    <path d="M336 31h42v-6l13 8-13 8v-6h-42zM240 136h42v-6l13 8-13 8v-6h-42z"/>
+  </g>
+  <g font-size="21" font-weight="700" fill="white" text-anchor="middle">
+    <text x="310" y="40">1</text><text x="214" y="145">2</text>
+  </g>
+</svg>

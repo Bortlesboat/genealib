@@ -1,18 +1,65 @@
+"""Sphinx configuration for the Genealib CLI and Python manual."""
+
+from datetime import date
+from importlib.metadata import version
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 project = "Genealib"
-extensions = ["myst_nb", "sphinx_copybutton", "sphinx_design"]
-exclude_patterns = ["_build", "README.md"]
-myst_enable_extensions = ["colon_fence"]
-nb_execution_mode = "off"
+author = "Genealib contributors"
+copyright = f"{date.today().year}, {author}"
+release = version("genealib")
+version = release
+
+extensions = [
+    "myst_nb",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",
+    "sphinx_copybutton",
+    "sphinx_design",
+    "sphinx_sitemap",
+    "agent_reference",
+]
+
+exclude_patterns = ["_build", "**/.ipynb_checkpoints", "README*.md", "Thumbs.db", ".DS_Store"]
+myst_enable_extensions = ["colon_fence", "fieldlist"]
+myst_heading_anchors = 3
+nb_execution_mode = "off"  # The example checker runs the notebook against the public fixtures.
+autodoc_member_order = "bysource"
+autodoc_typehints = "none"
+napoleon_use_rtype = False
+nitpicky = True
 
 html_theme = "furo"
-html_title = project
+html_title = "Genealib"
+html_baseurl = os.environ.get("GENEALIB_DOCS_URL", "https://genealib.com/docs/").rstrip("/") + "/"
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]
+html_extra_path = ["_extra"]
+html_show_sourcelink = True
 html_theme_options = {
+    "source_repository": "https://github.com/davidbonet/genealib/",
+    "source_branch": "main",
+    "source_directory": "docs/",
     "light_css_variables": {
-        "color-brand-primary": "#1f766f",
-        "color-brand-content": "#195f5a",
+        "color-brand-primary": "#28523e",
+        "color-brand-content": "#26583f",
+        "color-sidebar-background": "#f6f6ef",
     },
     "dark_css_variables": {
-        "color-brand-primary": "#5ec9bf",
-        "color-brand-content": "#8adbd4",
+        "color-brand-primary": "#a2ddba",
+        "color-brand-content": "#afe4c5",
+        "color-sidebar-background": "var(--color-background-secondary)",
     },
 }
+sitemap_url_scheme = "{link}"
+sitemap_excludes = ["search.html", "genindex.html", "py-modindex.html", "_modules/*"]
+sitemap_indent = 2
+sitemap_show_lastmod = False
+copybutton_prompt_text = r"^\$ "
+copybutton_prompt_is_regexp = True
+copybutton_only_copy_prompt_lines = False

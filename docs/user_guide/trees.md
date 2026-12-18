@@ -1,0 +1,121 @@
+# Tree layouts, pictures and print
+
+Use **Copy code** in the viewer for a starting command or Python call. Keep the file order and check the paths. For a scripted workflow choose the [people](relationships.md) first, then the drawing settings and destination. All examples below write to `local/`.
+
+## Choose the output
+
+| Format | What the recipient gets | Requirements |
+| --- | --- | --- |
+| `.html` | An interactive page. A normal page embeds the whole imported edition, even with a narrow starting view. | Open the page in a browser. Add `selection_only=True` to restrict the embedded records. |
+| `.svg` | A scalable drawing with editable text. Fonts can fall back on another computer. | Local Chrome or Chromium for rendering. |
+| `.pdf` | A diagram or a print layout. Use the default font for searchable diagram text. Custom diagram fonts render as high-resolution images. | Same renderer as SVG. |
+
+Use `view` to launch a saved HTML page. For an unattended run, use `export_tree` or `view(..., open_browser=False)`. [Installation](../installation.md) covers renderer discovery.
+
+## Reproduce a viewer setup
+
+This example chooses **Pedigree**, turns on **Diagonal branches** and **Align branch tips**, sets **Tree width** to 65% and saves the diagram as a PDF.
+
+```sh
+genealib tree examples/demo.ged --layout pedigree --diagonal \
+  --align-tips --width 65 -o local/pedigree.pdf
+```
+
+```python
+import genealib
+
+path = genealib.export_tree("examples/demo.ged", "local/pedigree.pdf",
+                            layout="pedigree", diagonal=True, align_tips=True,
+                            width=65)
+assert path.read_bytes()[:5] == b"%PDF-"
+```
+
+### Standard
+
+Start with `layout="standard"`. Compact placement wraps long labels and packs large branches into columns. For a V-shaped lineage or a comparison where the paths matter more than width, try `compact=False`. `view="basic"` shortens cards, `"dates-places"` adds places and `"detailed"` provides the fullest card view.
+
+### Pedigree
+
+Squares, circles and diamonds represent male, female and other or unknown recorded sex. Names sit next to the symbols. Short codes can fit inside them. Horizontal bars connect siblings. `align_tips=True` spreads the extra space on shorter branches while keeping the last descendants on a common row. Where available, birth decades guide the spacing. Turn it off when rows should represent generations.
+
+### Wildwood
+
+Wildwood uses birth decades to place branches. People born in a crowded decade can span several rows. Partners stay together. Family links guide placement when dates are missing. This is useful when branches have very different generation lengths.
+
+```sh
+genealib tree examples/demo.ged --layout wildwood --width 145 \
+  --font Arial --white-background --mirror --oldest-at-bottom \
+  --view dates-places -o local/wildwood.html
+```
+
+### Adjust spacing and lines
+
+- `width` controls horizontal spacing across all layouts. Supply an integer from 60 to 250 in steps of 5. A value of 100 starts with the default spacing. Use wider settings to separate crowded routes.
+- `diagonal` allows sloping branches. A small bridge marks a crossing. A line may bend to clear an obstacle. `rounded` curves connections. With both off, Standard uses right angles.
+- `junction_dots` marks joins. `mirror` flips left and right while keeping the text upright. `oldest_at_bottom` reverses the vertical direction.
+- `kinship_colors` and `all_relationships` control the display of existing relationships. `white_background` gives a plain backdrop. See the [complete option list](../options.md#tree-appearance-and-export) for defaults and font names.
+
+## Include portraits and documents
+
+Use `content="tree"` for the diagram alone, `"portraits"` to include pictures, and `"profiles"` for portraits and biographies in the cards. For a separate biography section below the diagram, use `appendix=True` with `view="detailed"` and `content="tree"` in Standard or Wildwood. This option is for ordinary PDF or SVG exports.
+
+```sh
+genealib tree examples/kennedy/kennedy.ged \
+  --compare "John F. Kennedy" "Robert F. Kennedy" --content portraits \
+  --media examples/kennedy --no-compact -o local/portraits.svg
+```
+
+For a local GEDCOM with `1 FILE photos/group.jpg` under an object, set `media` to the directory **containing** `photos/`. Give each person a link to the same object. Put a different `CROP` rectangle on each link. For example, this person uses the upper part of a group picture.
+
+```text
+0 @P1@ INDI
+1 NAME Ada /Test/
+1 OBJE @PHOTO@
+2 CROP
+3 TOP 12
+3 LEFT 40
+3 WIDTH 80
+3 HEIGHT 104
+0 @PHOTO@ OBJE
+1 FILE photos/group.jpg
+2 FORM image/jpeg
+```
+
+The measurements are in original-image pixels from the top left. A card shows the crop. Opening it can reveal the full photograph. Repeat `OBJE` for several pictures, or attach media to a note for an illustration in a biography. The Spanish demo lets you try this with Felipe VI and Letizia.
+
+```python
+import genealib
+
+genealib.export_tree("examples/royals/spain.ged", "local/photos.html",
+                      focus="Felipe VI of Spain", scope="ancestors",
+                      generations=1, partners=True, selection_only=True,
+                      media="examples/royals")
+```
+
+For multiple inputs under a common media root, Genealib looks relative to each GEDCOM's folder inside that root. Use relative paths without `..`. Supported attachments include JPEG, PNG, GIF, WebP and PDF. Check the page for missing files and inspect original pictures and scans before [sharing](sharing.md).
+
+## Print a collection
+
+Choose a PDF destination and `paper="a4"` or `"a3"`. A regular PDF export without `print_mode` gives the diagram its own page size. Use the following modes for paper layouts.
+
+| `print_mode` | Best use |
+| --- | --- |
+| `diagram` | Print the selected diagram on the chosen paper. |
+| `groups` | Show a tree grouped by family on a single page. Add `years=True` to include birth and death years. |
+| `families` | Give each family its own page. Choose `tree` or `portraits` for content. |
+| `book` | Collect biographies into a book. Review which records contain notes before printing. |
+
+```sh
+genealib tree examples/demo.ged --print-mode groups --years --paper a3 \
+  -o local/family-groups.pdf
+genealib tree examples/demo.ged --print-mode book --paper a4 -o local/book.pdf
+```
+
+```python
+import genealib
+
+genealib.export_tree("examples/demo.ged", "local/households.pdf",
+                      print_mode="families", paper="a4")
+```
+
+Family sheets and the book have their own typography. Print layouts cannot use the diagram's biography appendix. Review the selection, size, clipping and contents of the PDF before printing.

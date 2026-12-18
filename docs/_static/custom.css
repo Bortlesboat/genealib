@@ -1,0 +1,26 @@
+/* Keep the viewer's palette and give option tables and signatures room. */
+.content { line-height: 1.6; }
+main .content { max-width: 58rem; }
+.sidebar-brand-text { font-weight: 650; letter-spacing: -.025em; }
+.sidebar-search::placeholder { color: var(--color-foreground-secondary); opacity: 1; }
+.sd-card { border-radius: .6rem; }
+.sd-card-title { color: var(--color-brand-content); font-weight: 650; }
+.highlight pre { border-radius: .45rem; }
+table.docutils { width: 100%; }
+table.docutils :is(th, td) { vertical-align: top; padding: .55rem .7rem; }
+table.docutils td code { white-space: normal; overflow-wrap: anywhere; }
+article :is(.sig, code) { overflow-wrap: anywhere; }
+article .sig { border-radius: .4rem; padding: .55rem .75rem; line-height: 1.7; }
+article .sig .sig-name, article .sig .sig-prename { color: var(--color-brand-content); }
+article img { border-radius: .5rem; }
+
+/* Pair each flag and keyword, with the explanation below on narrow screens. */
+@media (max-width: 40rem) {
+  #cli-flags-and-python-keywords table :is(thead, tbody) { display: block; }
+  #cli-flags-and-python-keywords table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #cli-flags-and-python-keywords table tr > :last-child { grid-column: 1 / -1; }
+  #cli-flags-and-python-keywords table tr > :is(td, th) { padding: .4rem .55rem; }
+}

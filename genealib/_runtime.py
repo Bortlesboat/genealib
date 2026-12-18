@@ -1,0 +1,101 @@
+"""Offline JavaScript runtime shared by data queries and map exports."""
+
+from contextlib import contextmanager
+from pathlib import Path
+
+from ._viewer import BASE
+
+SCRIPTS = BASE / "scripts"
+VENDOR = SCRIPTS / "vendor"
+MODULES = ("language_es", "language_ca", "language_ru", "language", "gedcom_merge",
+           "gedcom", "gedcom_matches", "tree_search", "kinship_es_ca", "kinship_ru",
+           "tree_kinship", "map_places", "map_atlas", "map_core", "lineage", "tree_selection", "tree_batch", "map_batch")
+
+# MiniRacer has no DOM. The atlas decodes short UTF-8 strings. The PDF library
+# accepts raw font bytes, so the browser's base64 helpers are never needed.
+_WEB = """
+class TextDecoder {
+  decode(bytes) { return decodeURIComponent(escape(String.fromCharCode(...bytes))); }
+}
+class TextEncoder {
+  encode(text) { return Uint8Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0)); }
+}
+function atob() { throw Error('Expected binary data'); }
+function btoa() { throw Error('Expected binary data'); }
+function binaryString(bytes) {
+  let value = '';
+  for (let i=0; i<bytes.length; i+=8192) value += String.fromCharCode(...bytes.subarray(i,i+8192));
+  return value;
+}
+"""
+
+
+def _paths(source):
+    paths = [Path(source)] if isinstance(source, (str, Path)) else list(map(Path, source))
+    if not paths:
+        raise ValueError("Provide at least one GEDCOM file.")
+    return paths
+
+
+@contextmanager
+def _engine():
+    from py_mini_racer import MiniRacer, JSEvalException
+    with MiniRacer() as engine:
+        try:
+            engine.eval(_WEB)
+            for module in MODULES:
+                engine.eval((SCRIPTS / (module + ".js")).read_text(encoding="utf-8"))
+            yield engine
+        except JSEvalException as exc:
+            # Never echo V8 source excerpts, which can contain personal records.
+            message = str(exc).splitlines()[0].split("Error: ")[-1]
+            raise ValueError(message) from None
+
+
+def _inputs(paths):
+    return [path.read_text(encoding="utf-8-sig") for path in paths]
+
+
+LANGUAGES = ("en", "es", "ca", "ru")
+LINES = ("chrY", "chrMT", "chrY-chrMT")
+DIRECTIONS = ("ancestors", "descendants")
+BRANCHES = ("branch", "blood-branch", "direct", *("direct-" + str(i) for i in range(1, 6)), *DIRECTIONS, *LINES)
+COMPARISONS = ("all-paths", "nearest", "shared-direct", *("shared-direct-" + str(i) for i in range(1, 6)))
+
+
+def _pair(values):
+    return isinstance(values, (tuple, list)) and len(values) == 2 and all(isinstance(v, str) and v for v in values)
+
+
+def _selection(language, matches, focus, compare, through, scope, partners, recent,
+               filtered=False, anonymize=False, generations=None, expand=()):
+    if language not in LANGUAGES:
+        raise ValueError("Language must be en, es, ca or ru.")
+    if matches == "none":
+        matches = ()
+    if matches != "all" and (not isinstance(matches, (list, tuple)) or not all(map(_pair, matches))):
+        raise ValueError("Use 'all', 'none' or a list of match pairs such as [('1:I1', '2:I8')].")
+    if filtered and anonymize:
+        raise ValueError("Choose one privacy mode.")
+    if (filtered or anonymize) and (matches or recent or scope in LINES):
+        raise ValueError("Manual matches, recent events and chromosome tracing require a full tree.")
+    if compare is not None:
+        if not _pair(compare) or focus or (scope and scope not in COMPARISONS):
+            raise ValueError("Compare two people with a comparison scope.")
+        if through and scope:
+            raise ValueError("Choose either a shared ancestor or a comparison scope.")
+    elif through or (scope and scope not in (BRANCHES if focus else ('full',))):
+        raise ValueError("Use focus with a branch or lineage, or compare two people.")
+    if recent and (compare or scope in LINES or scope in DIRECTIONS or (scope or "").startswith("direct-")):
+        raise ValueError("Recent only applies to full trees, branches and direct lines.")
+    if isinstance(expand, str):
+        expand = [expand]
+    if not isinstance(expand, (list, tuple)) or not all(isinstance(v, str) and v for v in expand):
+        raise ValueError("Use a name, ID or list of people to expand.")
+    if scope not in DIRECTIONS and (generations is not None or expand):
+        raise ValueError("Choose ancestors or descendants to use generations or expand.")
+    if generations is not None and generations != "all" and (type(generations) is not int or generations < 1):
+        raise ValueError("Use a positive number of generations or 'all'.")
+    return dict(language=language, matches=matches, focus=focus, compare=compare, through=through,
+                generations=generations, expand=expand,
+                scope=scope, partners=partners, recent=recent, filtered=filtered, anonymize=anonymize)

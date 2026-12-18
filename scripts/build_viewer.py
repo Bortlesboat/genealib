@@ -1,0 +1,145 @@
+"""Bundle Genealib as a single offline HTML page."""
+
+import argparse
+from base64 import b64encode
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+import re
+import sys
+
+from validate import DEMO, ROOT, read_tree
+from genealib._viewer import script_json, source_filenames, write_page
+
+SOURCE = ROOT / "scripts"
+VENDOR = SOURCE / "vendor"
+MODULES = (
+    "language_es", "language_ca", "language_ru", "language",
+    "gedcom_merge", "gedcom", "gedcom_matches", "match_dialog", "tree_export", "tree_pdf", "family_sheet", "tree_print",
+    "compact", "wildwood", "pedigree", "lineage", "kinship_es_ca", "kinship_ru", "tree_kinship",
+    "tree_search", "tree_history", "tree_selection", "reproduce", "map_places", "map_atlas", "map_core", "map_export", "map", "cards", "viewer", "open",
+)
+# A replaced example must never silently become part of the distributable page.
+EXAMPLE_SHA256 = "18419f14aa69efc68c0f32eeae5fd81ba09a9f8cea6a26986ee8de06e6fb51b1"
+EXAMPLES = ROOT / "examples"
+DEMO_SHA256 = {
+    "royals/britain.ged": "2d40f171ea7e7c3694f6323c65580b31078ce648bca4759757160852822cc6f3",
+    "royals/spain.ged": "e5001de63bc025b425b68b06acf1dde47373ce733848d3b0277e0013ae152721",
+    "royals/romanov.ged": "2f6d402723189c52a26702d294d6556422207b6e87783a8e0ea83fbe5348c466",
+    "kennedy/kennedy.ged": "2025d9c01d208d9b5e18bb29577f31898deafd6e06a810458bdd5cb566f150fa",
+}
+PORTRAITS_SHA256 = {
+    "royals": "db531d7b57cc37baf8c7f79fab7b8c5f4df27f1cf16839291cb53c1da9886d00",
+    "kennedy": "cf24e0ecb80788db0bcfb206846558f77b506e453c998735166ffa0bf78b341a",
+}
+
+
+def demo_portraits(text):
+    """Check the declared rights and source of each public demo image."""
+    credits = dict(re.findall(r"^0 @C(\d+)@ SOUR\n1 TITL (.+)\n(?=0 )", text, re.M))
+    names = set()
+    for record in re.split(r"^0 ", text, flags=re.M):
+        if not re.match(r"@[^@]+@ OBJE\n", record):
+            continue
+        media = re.match(r"@M(\d+)@ OBJE\n1 FILE ((?:portraits|documents)/\1\.webp)\n", record)
+        if not media or re.findall(r"^1 SOUR (.+)$", record, re.M) != [f"@C{media[1]}@"]:
+            raise ValueError("Expected a demo image with a matching Commons credit.")
+        image_id, name = media.groups()
+        kind = "document" if name.startswith("documents/") else "thumbnail"
+        if not re.fullmatch(
+            rf".+ / https://commons\.wikimedia\.org/\?curid={image_id} / Public domain"
+            r"(?: \(CC0\) / https://creativecommons\.org/publicdomain/zero/1\.0/)?"
+            rf" / (?:Cropped )?WebP {kind}", credits.get(image_id, "")
+        ):
+            raise ValueError(f"Expected public domain or CC0 credit for {name}.")
+        names.add(name)
+    # Reject additional file links and duplicate or orphaned credit records.
+    if (len(names) != len(re.findall(r"^\d+ FILE ", text, re.M))
+            or len(names) != len(re.findall(r"^0 @C\d+@ SOUR$", text, re.M))):
+        raise ValueError("Every demo image needs exactly one file and one credit.")
+    # The card preview shares the document's ID and credit. Verify both
+    # against the asset checksum and never auto-discover neighboring files.
+    return names | {name.replace("documents/", "portraits/") for name in names}
+
+
+def public_demos():
+    """Bundle only verified public images and their card previews."""
+    assets = {}
+    paths = {folder: set() for folder in PORTRAITS_SHA256}
+    for filename, digest in DEMO_SHA256.items():
+        path = EXAMPLES / filename
+        text = path.read_text(encoding="utf-8")
+        if sha256(text.encode()).hexdigest() != digest:
+            raise ValueError(f"Unexpected data in the {path.stem} demo.")
+        assets[path.stem] = script_json(text)
+        paths[path.parent.name].update(demo_portraits(text))
+    portraits = {}
+    for folder, names in paths.items():
+        checksum = sha256()
+        for name in sorted(names):
+            data = (EXAMPLES / folder / name).read_bytes()
+            checksum.update(sha256(data).digest())
+            encoded = b64encode(data).decode("ascii")
+            if portraits.setdefault(name, encoded) != encoded:
+                raise ValueError(f"Conflicting demo images for {name}.")
+        if checksum.hexdigest() != PORTRAITS_SHA256[folder]:
+            raise ValueError(f"Unexpected portrait data in {folder}. Restore the public demo images before building.")
+    assets["portraits"] = script_json(portraits)
+    return assets
+
+
+def build(tree=None):
+    sample = DEMO.read_text(encoding="utf-8")
+    if sha256(sample.encode()).hexdigest() != EXAMPLE_SHA256:
+        raise ValueError("Unexpected example data. Restore the fictional demo before building.")
+    fonts = {
+        "tree-" + family.lower(): b64encode((VENDOR / f"DejaVu{family}.ttf").read_bytes()).decode("ascii")
+        for family in ("Sans", "Serif")
+    }
+    assets = {
+        **public_demos(),
+        "styles": (SOURCE / "viewer.css").read_text(encoding="utf-8"),
+        "license": escape((ROOT / "LICENSE").read_text(encoding="utf-8"), quote=False),
+        "fonts": script_json(fonts),
+        "notices": script_json({name: (VENDOR / name).read_text(encoding="utf-8") for name in (
+            "dejavu-fonts-ttf-2.37.3.LICENSE", "jspdf-4.2.1.LICENSE", "svg2pdf.js-2.8.1.LICENSE", "map.LICENSE",
+        )}),
+        **{"map_" + layer: b64encode((VENDOR / f"map-{layer}.gz").read_bytes()).decode("ascii")
+           for layer in ("shapes", "names", "towns")},
+        "land": (VENDOR / "land.path").read_text(encoding="utf-8"),
+        "sample": script_json(sample),
+        "preload": script_json(tree),
+        "vendor": "\n".join((VENDOR / name).read_text(encoding="utf-8")
+                            for name in ("jspdf.umd.min.js", "svg2pdf.umd.min.js")),
+        "tour": "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("tour_lessons.js", "tour.js")),
+        "scripts": "\n".join((SOURCE / f"{name}.js").read_text(encoding="utf-8") for name in MODULES),
+    }
+    template = (SOURCE / "viewer.html.in").read_text(encoding="utf-8")
+    return re.sub(r"{{(\w+)}}", lambda match: assets[match[1]], template)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, nargs="+", help="Build a separate local page with one or more GEDCOM files.")
+    privacy = parser.add_mutually_exclusive_group()
+    privacy.add_argument("--filtered", action="store_true", help="Embed only eligible names and links.")
+    privacy.add_argument("--anonymize", action="store_true", help="Keep family links with private placeholders for living people.")
+    args = parser.parse_args()
+    if (args.filtered or args.anonymize) and not args.input:
+        parser.error("Privacy options require --input")
+    if args.input:
+        tree = read_tree(args.input, filtered=args.filtered, anonymize=args.anonymize)
+        tree["source"] = {"files": source_filenames(args.input, tree["privateEdition"])}
+        name = "anonymized.html" if args.anonymize else "filtered.html" if args.filtered else "index.html"
+        write_page(ROOT / "local" / name, build(tree))
+        print(f"Built local/{name}. This file contains personal data. Review it before sharing.")
+    else:
+        write_page(ROOT / "index.html", build(), public=True)
+        print("Built index.html with the public demo trees.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, RuntimeError) as error:
+        sys.exit(f"Build failed. {error}")

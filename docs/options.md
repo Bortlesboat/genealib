@@ -1,0 +1,124 @@
+# CLI flags and Python keywords
+
+Use this page to translate a viewer setting, command or Python call. The first column uses flags exactly as typed. Python arguments are keyword-only after the input and output paths. Defaults describe a fresh invocation.
+
+## Inputs and outputs
+
+| CLI | Python | Applies to and default |
+| --- | --- | --- |
+| `FILE [FILE ...]` | `source` | A path or an ordered sequence of paths. Required except for a map prompt. |
+| `-o`, `--output` | `output` | Required by `export_tree` and `export_map`. Optional for `view`. CLI `tree` and `map` can write reports instead. |
+| `--data` | `tree_data` or `map_data` | Tree or map JSON destination. Python returns the report directly. |
+| `--no-open` | `open_browser=False` | `view` only. Opening defaults to true. |
+| `-h`, `--help` | `help(genealib.tree_data)` | Get usage or a function’s docstring. |
+
+## Selection
+
+Use these with `tree`, `view` and `map` and the corresponding Python functions. Validation and coordinate prompts have no people selectors. A name must resolve to one person. Reuse a report ID only with the same inputs and import settings.
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--language` | `language` | `en` by default. Also `es`, `ca`, `ru`. Affects labels, translated records and searches. Also accepted for prompts. |
+| `--focus PERSON` | `focus` | One branch. Default scope becomes `branch`. |
+| `--compare FIRST SECOND` | `compare=(first, second)` | Second relative to first. Default becomes `all-paths`. Mutually exclusive with focus. |
+| `--scope` | `scope` | Explicit selection from the table below. |
+| `--through PERSON` | `through` | For a comparison, trace both paths to a specific shared ancestor. Omit scope. |
+| `--generations N` | `generations` | Positive integer or `"all"`. Only for ancestors or descendants. Defaults to 3. |
+| `--expand PERSON` | `expand` | Expand one visible person in the chosen direction. Repeat in order or pass a string, list or tuple. Default empty. |
+| `--partners`, `--no-partners` | `partners=True` or `False` | `None` lets the scope decide. Off for directional and chromosome views, on otherwise. |
+| `--recent` | `recent=True` | Off. Limit a full tree, `branch`, `blood-branch` or `direct` to people without recorded deaths and connecting ancestors. |
+
+### Accepted scopes
+
+| Selector | Values | Meaning |
+| --- | --- | --- |
+| Neither | `full` | Entire edition. |
+| Focus | `branch`, `blood-branch` | Branch with related households, or a branch following ancestry and descent without the extra in-law branches. |
+| Focus | `direct`, `direct-1`, `direct-2`, `direct-3`, `direct-4`, `direct-5` | Direct line and progressively wider layers of relatives. |
+| Focus | `ancestors`, `descendants` | One direction with depth and optional expansions. |
+| Focus | `chrY`, `chrMT`, `chrY-chrMT` | Paternal, maternal or combined recorded lineage. Spelling and case matter. |
+| Compare | `all-paths`, `nearest` | All connecting paths to shared ancestors or a shorter nearest connection. |
+| Compare | `shared-direct`, `shared-direct-1`, `shared-direct-2`, `shared-direct-3`, `shared-direct-4`, `shared-direct-5` | Shared line and progressively wider layers. |
+
+[See the differences on real branches](user_guide/relationships.md). To include an individual’s recorded partners in a directional view, set the partner switch explicitly. People required by a path can remain even with partners off.
+
+### Multiple files
+
+Choose at most one matching policy. The same choices work for tree and map imports. See [matching across files](user_guide/matching.md).
+
+| CLI | Python | Behavior |
+| --- | --- | --- |
+| `--match-none` | `matches="none"` or `()` | Default. Preserve automatic matches on shared identifiers. |
+| `--match LEFT RIGHT` | `matches=[("1:I1", "2:I8")]` | Accept reviewed pairs. Repeat the flag for each additional pair. |
+| `--match-all` | `matches="all"` | Select compatible suggestions. Tied alternatives can remain unresolved. |
+
+## Tree search and privacy
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--find TEXT` | `find` | Partial names and aliases in `tree` reports only. Empty by default. |
+| `--search TEXT` | `search` | Keyword in records or kinship terms. Empty by default. Also initializes regular tree HTML. Map search is different. |
+| `--search-scope` | `search_scope` | `all` across the privacy edition, or `visible` for the diagram. Applies to keyword search. |
+| `--filtered` | `filtered=True` | Off. Keep eligible deceased names and links only. |
+| `--anonymize` | `anonymize=True` | Off. Use numbered placeholders for people without confirmed deaths and retain eligible family structure. |
+| `--selection-only` | `selection_only=True` | Off. Embed only the diagram selection in tree HTML and discard the initial keyword query. |
+
+Choose one privacy mode at most. Both exclude manual matches, `--match-all`, recent filtering, chromosome views, media, portrait/profile content, the biography appendix and printed years. See [what each export contains](user_guide/sharing.md).
+
+## Tree appearance and export
+
+Use these with `tree -o`, `view`, `export_tree` and `view()`. They do not change the report. See [layout and print recipes](user_guide/trees.md).
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--layout` | `layout` | `standard`, `pedigree` or `wildwood`. Default `standard`. |
+| `--view` | `view` | `basic`, `dates-places` or `detailed`. Default `detailed`. |
+| `--width` | `width` | Integer percent from 60 to 250 in steps of 5. Default 100. |
+| `--font` | `font` | `default`, `Arial`, `Georgia`, `"Times New Roman"` or `Verdana`. |
+| `--compact`, `--no-compact` | `compact` | True. Wrap and pack branches in Standard. |
+| `--kinship-colors`, `--no-kinship-colors` | `kinship_colors` | True. Color cards by kinship when available. |
+| `--rounded` | `rounded` | False. Curve connections. |
+| `--diagonal` | `diagonal` | False. Allow sloping branches. |
+| `--junction-dots` | `junction_dots` | False. Mark line junctions. |
+| `--align-tips` | `align_tips` | False. Align the tips of Pedigree branches. |
+| `--oldest-at-bottom` | `oldest_at_bottom` | False. Reverse the direction of generations. |
+| `--mirror` | `mirror` | False. Reverse left and right. |
+| `--white-background` | `white_background` | False. Remove the dotted background. |
+| `--all-relationships` | `all_relationships` | False. Show every relationship on cards. |
+| `--media DIR` | `media` | No external media directory by default. Resolve referenced files under this root. |
+| `--content` | `content` | `tree` by default. `portraits` adds images and `profiles` includes biographies. |
+| `--appendix` | `appendix` | False. Append biographies to a detailed tree-only export outside Pedigree and print mode. |
+
+### Print layouts
+
+Only `tree` and `export_tree` offer print layouts. Set a PDF destination.
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--print-mode` | `print_mode` | None for a regular export. Choose `diagram`, `groups`, `families` or `book`. |
+| `--paper` | `paper` | `a4` or `a3`. Defaults to `a4`. |
+| `--years` | `years=True` | Off. Include birth and death years in `groups`. |
+
+## Map options
+
+The [selection](#selection) and [matching](#multiple-files) arguments also apply to maps. Most map filters accept one value. Combine filters to narrow the result.
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--event TAG` | `event` | GEDCOM tag, such as `BIRT` or `MARR`. All tags by default. |
+| `--century` | `century` | Integer 1 to 100 or `"unknown"`. No period filter by default. |
+| `--decade` | `decade` | Integer 100 to 9990 divisible by ten. Mutually exclusive with century. |
+| `--search TEXT` | `search` | Match a name, place or event type. Empty by default. |
+| `--place LABEL` | `place` | Exact displayed place or `"?"` for unlocated events. All places by default. |
+| `--person PERSON` | `person` | Name or ID. Repeat for a group or pass a string, list or tuple. Intersects the tree selection. |
+| `--reference PERSON` | `reference` | Set the origin for signed generations. Omitted by default. |
+| `--generation N` | `generation` | Requires reference. Negative for ancestors, positive for descendants, 0 for self, `"other"` for unassigned. |
+| `--bounds S W N E` | `bounds=((s, w), (n, e))` | Inclusive latitude/longitude corners. Python accepts copied bounds text too. Fit pins automatically by default. |
+| `--coordinates FILE.json` | `coordinates` | Load reviewed places for this run. Python also accepts a list of rows. |
+| `--exclude-place LABEL` | `exclude` | Omit exact original place labels from `missing` only. Repeat or pass a list to `map_data`. |
+| `--export-missing FILE.json` | `report["missing"]` | Write a location template. In Python read this list from `map_data`. |
+| `--title TEXT` | `title` | Nonempty printable export title. Defaults to localized “Family events”. |
+| `--detailed`, `--no-detailed` | `detailed` | True. Show rivers, regional boundaries and localized towns on the map. |
+| `--prompt json` or `--prompt gedcom` | `map_coordinate_prompt(gedcom=False)` or `gedcom=True` | Return instructions for a JSON template or a GEDCOM. |
+
+[Map recipes](user_guide/maps.md) show bounds, coordinate review and the difference between `generation` and `generations`.
