@@ -2,7 +2,7 @@
 
 # Genealib
 
-**[Open genealib.com](https://genealib.com/?lang=en)** | **[Documentation](https://genealib.com/docs/)**
+**[Open genealib.com](https://genealib.com/en/)** | **[Documentation](https://genealib.com/docs/)**
 
 **Your family tree stays private on your device.** Everything runs in your browser, with nothing to download or install. Genealib never uploads your files or keeps a copy.
 
@@ -28,7 +28,7 @@ Genealib lets you explore a family tree, find relatives, see places on a map and
 | [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Open **My Family Tree → View all trees**. Click the **Export tree** icon to the right of your tree. If **Download tree** appears, click it. |
 | [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Open your tree and choose **Family Trees → Export**. In the assistant, select **GEDCOM**, review the privacy filters, choose a filename and folder, then click **Apply**. |
 
-If you downloaded a ZIP file, unzip it first. On [genealib.com](https://genealib.com/?lang=en), click **Choose files** and select the `.ged` file. Genealib reads it locally in your browser.
+If you downloaded a ZIP file, unzip it first. On [genealib.com](https://genealib.com/en/), click **Choose files** and select the `.ged` file. Genealib reads it locally in your browser.
 
 **Where are my photos?** A GEDCOM can link to photos and documents. Save them separately if you want to keep them. Genealib doesn’t download them from the web.
 
@@ -77,7 +77,7 @@ Point your AI to this repository and its [example trees](examples/). Tell it wha
 
 > Look at https://github.com/davidbonet/genealib to see how a family tree file can be structured. Use my notes and any documents I attach to create a GEDCOM file for Genealib that I can download as `family.ged`. Leave unknown details out and ask me about conflicting information.
 
-Download `family.ged` from the chat. Open [genealib.com](https://genealib.com/?lang=en), click **Choose files** and select `family.ged` to check the names and relationships. Viewing, exploring, and exporting your tree in Genealib all happen locally in your browser.
+Download `family.ged` from the chat. Open [genealib.com](https://genealib.com/en/), click **Choose files** and select `family.ged` to check the names and relationships. Viewing, exploring, and exporting your tree in Genealib all happen locally in your browser.
 
 If you want your AI assistant to take care of it, the [Genealib CLI and Python library](#install-the-cli-and-python-library) are way more convenient and faster to iterate with. Your assistant can edit `family.ged`, check the relationships and export a fresh PDF after each change. You don’t even need to use browser tools.
 
@@ -252,7 +252,7 @@ Select a portrait to see its creator, source and public domain or CC0 notice. Th
 
 Before I add a new language to Genealib, I’d like a native or proficient speaker to review the translation, especially the kinship terms. You don’t need coding experience to help. [Get in touch through a GitHub issue](https://github.com/davidbonet/genealib/issues/new) or [open a pull request](https://github.com/davidbonet/genealib/compare).
 
-Use the globe button on the opening screen or beside **Forward** to choose [**English**](https://genealib.com/?lang=en), [**Español**](https://genealib.com/?lang=es), [**Català**](https://genealib.com/?lang=ca) or [**Русский**](https://genealib.com/?lang=ru). The current tree, selection, comparison, navigation history and search text stay in place. Genealib remembers only the language code when browser storage is available.
+Use the globe button on the opening screen or beside **Forward** to choose [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/) or [**Русский**](https://genealib.com/ru/). The current tree, selection, comparison, navigation history and search text stay in place. Genealib remembers only the language code when browser storage is available.
 
 To share Genealib in a specific language, choose it from the globe menu on genealib.com and copy the address from your browser. Opening the link leaves the recipient’s saved language unchanged.
 

@@ -58,7 +58,6 @@ const russianText = {
   'child carried by surrogate':'ребёнок, рождённый суррогатной матерью',
   'Use _GENEALIB_SEARCH_ONLY Y directly under a person’s NAME.':'Укажите _GENEALIB_SEARCH_ONLY Y непосредственно под NAME в записи человека.',
   'Use _GENEALIB_PARENT with another person’s ID and one valid ROLE.':'Для _GENEALIB_PARENT укажите идентификатор другого человека и одну допустимую роль ROLE.',
-  'Genealib – Family tree':'Genealib – Семейное древо',
   'Language':'Язык',
   'Genealib on GitHub':'Genealib на GitHub',
   'Documentation':'Документация',

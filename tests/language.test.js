@@ -55,7 +55,11 @@ test('language links override saved and browser preferences for this visit only'
   page.localStorage = {getItem:() => 'ru'};
   for (const code of supported) {
     assert.equal(page.startingLanguage('es', supported, '?from=mail&lang='+code), code);
+    assert.equal(page.startingLanguage(undefined, supported, '', '/'+code+'/'), code);
+    assert.equal(page.startingLanguage(undefined, supported, '?from=mail', '/'+code+'/index.html'), code);
   }
+  assert.equal(page.startingLanguage(undefined, supported, '', '/'), 'ru');
+  assert.equal(page.startingLanguage(undefined, supported, '', '/fr/'), 'ru');
   assert.equal(page.startingLanguage(undefined, supported, '?lang=CA'), 'ca');
   for (const query of ['?lang=', '?lang=invalid', '?lang=constructor', '?other=ca']) {
     assert.equal(page.startingLanguage('es', supported, query), 'es');
@@ -75,6 +79,13 @@ test('language selection updates the shareable URL without losing the current pa
   assert.equal(page.location.href, 'https://genealib.com/?from=mail&lang=ca#open');
   page.updateLanguageLink('en');
   assert.equal(page.location.href, 'https://genealib.com/?from=mail&lang=en#open');
+  const publicUrl = {content:'https://genealib.com/'};
+  page.updateLanguageLink('ca', publicUrl);
+  assert.equal(page.location.href, 'https://genealib.com/ca/?from=mail#open');
+  assert.equal(publicUrl.content, 'https://genealib.com/ca/');
+  page.updateLanguageLink('ru', publicUrl);
+  assert.equal(page.location.href, 'https://genealib.com/ru/?from=mail#open');
+  assert.equal(publicUrl.content, 'https://genealib.com/ru/');
   page.location = new URL('file:///family.html');
   page.updateLanguageLink('es');
   assert.equal(page.location.href, 'file:///family.html');
@@ -90,7 +101,7 @@ test('language menu follows Forward in the requested order and every locale cove
   assert.doesNotMatch(page,/\p{Regional_Indicator}/u);
   const labels = Array.from(page.matchAll(/>([^<>]+)<|(?:placeholder|title|aria-label|label)="([^"]+)"/g),
     match => (match[1] || match[2]).trim());
-  const shared = ['Genealib', 'GitHub', 'index.html', '{{license}}', ...choices.map(([,label]) => label), 'chrY &amp; chrMT', 'chrY', 'chrMT',
+  const shared = ['Genealib', 'GitHub', 'index.html', '{{page_head}}', '{{license}}', ...choices.map(([,label]) => label), 'chrY &amp; chrMT', 'chrY', 'chrMT',
     'Arial', 'Georgia', 'Times New Roman', 'Verdana', 'A4', 'A3', 'PDF', 'SVG', 'HTML', 'CLI', 'Python',
     'Enable JavaScript to open a tree.'];
   const tables = vm.runInContext('translations', ru);
@@ -116,7 +127,7 @@ test('the home page and all four READMEs link to the manual and each README open
     const file = guide.split('#')[0];
     const intro = read('../' + file).split('<details>')[0];
     assert.ok(intro.includes('](' + manual + ')'), file);
-    assert.ok(intro.includes('](https://genealib.com/?lang=' + language + ')'), file);
+    assert.ok(intro.includes('](https://genealib.com/' + language + '/)'), file);
   }
 });
 

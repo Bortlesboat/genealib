@@ -13,6 +13,16 @@ from genealib._viewer import script_json, source_filenames, write_page
 
 SOURCE = ROOT / "scripts"
 VENDOR = SOURCE / "vendor"
+PAGE_INFO = {
+    "en": dict(title="Genealib | Family tree", locale="en_US",
+               description="Explore your family tree in your browser. Your files stay on your device."),
+    "es": dict(title="Genealib | Árbol genealógico", locale="es_ES",
+               description="Explora tu árbol genealógico sin que tus archivos salgan de tu dispositivo."),
+    "ca": dict(title="Genealib | Arbre genealògic", locale="ca_ES",
+               description="Explora el teu arbre genealògic. Els fitxers es queden al teu dispositiu."),
+    "ru": dict(title="Genealib | Семейное древо", locale="ru_RU",
+               description="Изучайте семейное древо в браузере. Файлы остаются на вашем устройстве."),
+}
 MODULES = (
     "language_es", "language_ca", "language_ru", "language",
     "gedcom_merge", "gedcom", "gedcom_matches", "match_dialog", "tree_export", "tree_pdf", "family_sheet", "tree_print",
@@ -88,7 +98,7 @@ def public_demos():
     return assets
 
 
-def build(tree=None):
+def viewer_assets(tree=None):
     sample = DEMO.read_text(encoding="utf-8")
     if sha256(sample.encode()).hexdigest() != EXAMPLE_SHA256:
         raise ValueError("Unexpected example data. Restore the fictional demo before building.")
@@ -96,8 +106,9 @@ def build(tree=None):
         "tree-" + family.lower(): b64encode((VENDOR / f"DejaVu{family}.ttf").read_bytes()).decode("ascii")
         for family in ("Sans", "Serif")
     }
-    assets = {
+    return {
         **public_demos(),
+        "page_info": script_json(PAGE_INFO),
         "styles": (SOURCE / "viewer.css").read_text(encoding="utf-8"),
         "license": escape((ROOT / "LICENSE").read_text(encoding="utf-8"), quote=False),
         "fonts": script_json(fonts),
@@ -114,20 +125,52 @@ def build(tree=None):
         "tour": "\n".join((SOURCE / name).read_text(encoding="utf-8") for name in ("tour_lessons.js", "tour.js")),
         "scripts": "\n".join((SOURCE / f"{name}.js").read_text(encoding="utf-8") for name in MODULES),
     }
+
+
+def render_viewer(assets, *, site_path=None):
+    # Link previews read the original HTML before the viewer runs. Only the
+    # deployed pages have a public URL. Offline trees keep their own address.
+    language = site_path or "en"
+    info = PAGE_INFO[language]
+    head = [f'<title>{escape(info["title"])}</title>']
+    if site_path is not None:
+        url = "https://genealib.com/" + (site_path + "/" if site_path else "")
+        head.extend([
+            f'<meta name="description" content="{escape(info["description"])}">',
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="Genealib">',
+            f'<meta property="og:url" content="{url}">',
+            *(f'<meta property="og:{key}" content="{escape(value)}">' for key, value in info.items()),
+        ])
+    assets = dict(assets, page_lang=language, page_head="\n".join(head))
     template = (SOURCE / "viewer.html.in").read_text(encoding="utf-8")
     return re.sub(r"{{(\w+)}}", lambda match: assets[match[1]], template)
 
 
+def build(tree=None):
+    return render_viewer(viewer_assets(tree))
+
+
+def build_site(directory):
+    assets = viewer_assets()
+    for path in ("", *PAGE_INFO):
+        write_page(directory / path / "index.html", render_viewer(assets, site_path=path), public=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, nargs="+", help="Build a separate local page with one or more GEDCOM files.")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--input", type=Path, nargs="+", help="Build a separate local page with one or more GEDCOM files.")
+    output.add_argument("--site", type=Path, help="Build the public viewer and localized pages in this directory.")
     privacy = parser.add_mutually_exclusive_group()
     privacy.add_argument("--filtered", action="store_true", help="Embed only eligible names and links.")
     privacy.add_argument("--anonymize", action="store_true", help="Keep family links with private placeholders for living people.")
     args = parser.parse_args()
     if (args.filtered or args.anonymize) and not args.input:
         parser.error("Privacy options require --input")
-    if args.input:
+    if args.site:
+        build_site(args.site)
+    elif args.input:
         tree = read_tree(args.input, filtered=args.filtered, anonymize=args.anonymize)
         tree["source"] = {"files": source_filenames(args.input, tree["privateEdition"])}
         name = "anonymized.html" if args.anonymize else "filtered.html" if args.filtered else "index.html"

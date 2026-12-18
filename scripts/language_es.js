@@ -58,7 +58,6 @@ const spanishText = {
   'child carried by surrogate':'persona nacida por gestación subrogada',
   'Use _GENEALIB_SEARCH_ONLY Y directly under a person’s NAME.':'Usa _GENEALIB_SEARCH_ONLY Y directamente bajo NAME de una persona.',
   'Use _GENEALIB_PARENT with another person’s ID and one valid ROLE.':'Usa _GENEALIB_PARENT con el identificador de otra persona y un único ROLE válido.',
-  'Genealib – Family tree':'Genealib – Árbol genealógico',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib en GitHub',
   'Documentation':'Documentación',

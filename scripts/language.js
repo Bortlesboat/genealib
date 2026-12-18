@@ -106,7 +106,7 @@ function setGedcomHelp(element, text) {
 
 // Bind the original template once, before records, notes or media are inserted.
 // Keep the controls themselves in place, including selected options and inputs.
-function bindPageLanguage() {
+function bindPageLanguage(publicUrl) {
   const bindings = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -126,12 +126,19 @@ function bindPageLanguage() {
       bindings.push(() => node.setAttribute(attr, ui(source)));
     }
   }
-  const title = document.title;
+  const pages = JSON.parse(document.getElementById('page-info').textContent);
   const guide = document.getElementById('tree-guide');
   const downloadGuide = document.getElementById('download-guide');
   return () => {
     document.documentElement.lang = viewerLanguage;
-    document.title = ui(title);
+    const page = pages[viewerLanguage];
+    document.title = page.title;
+    if (publicUrl) {
+      document.querySelector('meta[name="description"]').content = page.description;
+      for (const [key,value] of Object.entries(page)) {
+        document.querySelector('meta[property="og:'+key+'"]').content = value;
+      }
+    }
     guide.href = 'https://github.com/davidbonet/genealib/blob/main/' + (treeGuide[viewerLanguage] || treeGuide.en);
     downloadGuide.href = new URL('#download-gedcom', guide.href);
     for (const apply of bindings) apply();
@@ -140,10 +147,12 @@ function bindPageLanguage() {
 
 const languageKey = 'genealib.language';
 
-function startingLanguage(initial, supported, search = '') {
+function startingLanguage(initial, supported, search = '', pathname = '') {
   // Opening a link or an exported view never changes the visitor's saved preference.
   const linked = new URLSearchParams(search).get('lang')?.toLowerCase();
   if (supported.includes(linked)) return linked;
+  const pathLanguage = pathname.match(/^\/([a-z]{2})\/(?:index\.html)?$/)?.[1];
+  if (supported.includes(pathLanguage)) return pathLanguage;
   if (supported.includes(initial)) return initial;
   try {
     const saved = localStorage.getItem(languageKey);
@@ -159,21 +168,31 @@ function startingLanguage(initial, supported, search = '') {
   return 'en';
 }
 
-function updateLanguageLink(code) {
+function updateLanguageLink(code, publicUrl) {
   if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
   const url = new URL(location.href);
-  url.searchParams.set('lang',code);
+  if (publicUrl) {
+    url.pathname = '/'+code+'/';
+    url.searchParams.delete('lang');
+    publicUrl.content = new URL(url.pathname,publicUrl.content).href;
+  } else {
+    url.searchParams.set('lang',code);
+  }
   try { history.replaceState(history.state,'',url); } catch {} // Some embedded viewers restrict navigation.
 }
 
 function wireLanguage(onChange,initialLanguage) {
-  const translatePage = bindPageLanguage();
+  const publicUrl = location.protocol !== 'file:' && document.querySelector('meta[property="og:url"]');
+  const translatePage = bindPageLanguage(publicUrl);
   const group = document.getElementById('language');
   const button = document.getElementById('language-button');
   const menu = document.getElementById('language-options');
   const choices = Array.from(menu.querySelectorAll('button'));
   document.querySelector('.welcome-tools').append(group);
-  viewerLanguage = startingLanguage(initialLanguage, choices.map(choice => choice.lang), location.search);
+  const supported = choices.map(choice => choice.lang);
+  viewerLanguage = startingLanguage(initialLanguage, supported, location.search, publicUrl ? location.pathname : '');
+  // Keep earlier ?lang= links working and make the address bar ready to share.
+  if (publicUrl && new URLSearchParams(location.search).has('lang')) updateLanguageLink(viewerLanguage,publicUrl);
   function apply() {
     translatePage();
     for (const choice of choices) choice.setAttribute('aria-checked', String(choice.lang === viewerLanguage));
@@ -194,7 +213,7 @@ function wireLanguage(onChange,initialLanguage) {
       close(true);
       // Only remember an explicit choice, even if it matches the detected language.
       try { localStorage.setItem(languageKey, choice.lang); } catch {}
-      updateLanguageLink(choice.lang);
+      updateLanguageLink(choice.lang,publicUrl);
       if (viewerLanguage === choice.lang) return;
       viewerLanguage = choice.lang;
       apply();

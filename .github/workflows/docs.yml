@@ -43,7 +43,11 @@ jobs:
           mkdir _site
           cp -R docs/_build/html _site/docs
           # Keep existing links to sample trees and illustrations working.
-          git archive HEAD index.html LICENSE CNAME examples docs/screenshots docs/github-download.svg | tar -x -C _site
+          git archive HEAD LICENSE CNAME examples docs/screenshots docs/github-download.svg | tar -x -C _site
+          python scripts/build_viewer.py --site _site
+          for lang in en es ca ru; do
+            grep -Fq "property=\"og:url\" content=\"https://genealib.com/$lang/\"" "_site/$lang/index.html"
+          done
           test -s _site/index.html
           test -s _site/docs/_static/custom.css
           test -s _site/docs/searchindex.js

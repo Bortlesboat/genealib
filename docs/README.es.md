@@ -2,7 +2,7 @@
 
 # Genealib
 
-**[Abre genealib.com](https://genealib.com/?lang=es)** | **[Documentación en inglés](https://genealib.com/docs/)**
+**[Abre genealib.com](https://genealib.com/es/)** | **[Documentación en inglés](https://genealib.com/docs/)**
 
 **Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. No hace falta descargar ni instalar nada. Genealib no envía tus archivos a ningún servidor ni guarda copias.
 
@@ -28,7 +28,7 @@ Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver l
 | [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Ve a **My Family Tree → View all trees**. Pulsa el icono **Export tree** a la derecha de tu árbol. Si aparece **Download tree**, púlsalo. |
 | [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Abre tu árbol y pulsa **Ctrl+E** (**⌘+E** en Mac) para exportarlo. En el asistente, selecciona **GEDCOM**, revisa los filtros de privacidad, elige el nombre y la carpeta del archivo y pulsa **Aplicar**. |
 
-Si has descargado un ZIP, descomprímelo primero. En [genealib.com](https://genealib.com/?lang=es), pulsa **Elegir archivos** y selecciona el archivo `.ged`. Genealib lo lee en tu navegador.
+Si has descargado un ZIP, descomprímelo primero. En [genealib.com](https://genealib.com/es/), pulsa **Elegir archivos** y selecciona el archivo `.ged`. Genealib lo lee en tu navegador.
 
 **¿Dónde están mis fotos?** El GEDCOM puede contener enlaces a fotos y documentos. Si quieres conservarlos, descárgalos por separado. Genealib no los descarga de internet.
 
@@ -77,7 +77,7 @@ Enséñale a tu IA este repositorio y sus [árboles de ejemplo](../examples/). C
 
 > Mira https://github.com/davidbonet/genealib para ver cómo se puede estructurar el archivo de un árbol genealógico. Usa mis notas y los documentos que adjunte para crear un archivo GEDCOM para Genealib que pueda descargar con el nombre de `family.ged`. Omite los datos que no se conozcan y pregúntame si encuentras información contradictoria.
 
-Descarga el archivo `family.ged` del chat. Abre [genealib.com](https://genealib.com/?lang=es), haz clic en **Elegir archivos** y selecciona `family.ged` para comprobar los nombres y los parentescos. Cuando ves, exploras o exportas tu árbol con Genealib, todo se hace en local, en tu navegador.
+Descarga el archivo `family.ged` del chat. Abre [genealib.com](https://genealib.com/es/), haz clic en **Elegir archivos** y selecciona `family.ged` para comprobar los nombres y los parentescos. Cuando ves, exploras o exportas tu árbol con Genealib, todo se hace en local, en tu navegador.
 
 Si quieres que se encargue tu asistente de IA, con [la CLI y la biblioteca de Python de Genealib](#instala-la-cli-y-la-biblioteca-de-python) es mucho más cómodo y rápido ir probando cambios. Tu asistente puede editar `family.ged`, comprobar los parentescos y exportar un PDF nuevo después de cada cambio. Ni siquiera necesitas usar herramientas de navegador.
 
@@ -252,7 +252,7 @@ Selecciona un retrato para ver su autor, su fuente y el aviso de dominio públic
 
 Antes de añadir un idioma a Genealib, me gustaría que un hablante nativo o alguien que lo domine revisara la traducción, sobre todo los términos de parentesco. No hace falta saber programar para echar una mano. Si te animas, [escríbeme en GitHub](https://github.com/davidbonet/genealib/issues/new) o [abre una pull request](https://github.com/davidbonet/genealib/compare).
 
-Usa el botón del globo terráqueo en la pantalla de inicio o junto a **Adelante** para elegir [**English**](https://genealib.com/?lang=en), [**Español**](https://genealib.com/?lang=es), [**Català**](https://genealib.com/?lang=ca) o [**Русский**](https://genealib.com/?lang=ru). Se conservan el árbol actual, la selección, la comparación, el historial de navegación y el texto de búsqueda. Si el navegador permite guardar datos, Genealib solo recuerda el código del idioma.
+Usa el botón del globo terráqueo en la pantalla de inicio o junto a **Adelante** para elegir [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/) o [**Русский**](https://genealib.com/ru/). Se conservan el árbol actual, la selección, la comparación, el historial de navegación y el texto de búsqueda. Si el navegador permite guardar datos, Genealib solo recuerda el código del idioma.
 
 Para compartir Genealib en un idioma concreto, elígelo en el menú del globo terráqueo de genealib.com y copia la dirección del navegador. Al abrir el enlace se conserva la preferencia de idioma de quien lo recibe.
 

@@ -58,7 +58,6 @@ const catalanText = {
   'child carried by surrogate':'persona nascuda per gestació subrogada',
   'Use _GENEALIB_SEARCH_ONLY Y directly under a person’s NAME.':'Fes servir _GENEALIB_SEARCH_ONLY Y directament sota NAME d’una persona.',
   'Use _GENEALIB_PARENT with another person’s ID and one valid ROLE.':'Fes servir _GENEALIB_PARENT amb l’identificador d’una altra persona i un únic ROLE vàlid.',
-  'Genealib – Family tree':'Genealib – Arbre genealògic',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib a GitHub',
   'Documentation':'Documentació',

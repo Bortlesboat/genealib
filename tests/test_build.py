@@ -32,6 +32,29 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(viewer.DEMO.read_text(encoding="utf-8").encode()).hexdigest(),
                          viewer.EXAMPLE_SHA256)
 
+    def test_language_links_have_localized_previews_before_javascript(self):
+        titles = {"en": "Family tree", "ca": "Arbre genealògic", "es": "Árbol genealógico", "ru": "Семейное древо"}
+        descriptions = set()
+        with tempfile.TemporaryDirectory() as folder:
+            viewer.build_site(Path(folder))
+            for path in ("", *titles):
+                lang = path or "en"
+                with (Path(folder) / path / "index.html").open("rb") as file:
+                    head, end, _ = file.read(300_000).partition(b"</head>")
+                self.assertTrue(end)
+                head = head.decode()
+                title = "Genealib | " + titles[lang]
+                self.assertIn(f'<html lang="{lang}">', head)
+                self.assertIn(f'<title>{title}</title>', head)
+                tags = dict(re.findall(r'<meta property="og:(\w+)" content="([^"]+)">', head))
+                self.assertEqual(tags["title"], title)
+                self.assertEqual(tags["url"], "https://genealib.com/" + (path + "/" if path else ""))
+                self.assertEqual(tags["locale"].split("_")[0], lang)
+                self.assertIn(f'<meta name="description" content="{tags["description"]}">', head)
+                descriptions.add(tags["description"])
+        self.assertEqual(len(descriptions), len(titles))
+        self.assertNotIn('property="og:url"', viewer.build().partition("</head>")[0])
+
     def test_standalone_pages_carry_the_license_and_dependency_notices(self):
         license_text = (viewer.ROOT / "LICENSE").read_text(encoding="utf-8")
         for tree in (None, viewer.read_tree(viewer.DEMO)):

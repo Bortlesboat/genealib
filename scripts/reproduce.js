@@ -2,6 +2,7 @@
 // the public examples. Never save the DOM of an already opened family.
 function selectionTemplate() {
   const shell = document.documentElement.cloneNode(true);
+  for (const meta of shell.querySelectorAll('meta[property^="og:"],meta[name="description"]')) meta.remove();
   shell.querySelector('#kennedy-tour')?.remove();
   for (const id of ['sample','britain','spain','romanov','kennedy','portraits','preload']) {
     shell.querySelector('#'+id).textContent = 'null';

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{page_lang}}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; base-uri 'none'; form-action 'none'">
-<title>Genealib – Family tree</title>
+{{page_head}}
 <style id="tree-styles">
 .link{stroke-linecap:square;fill:none;stroke:#647e6d;stroke-width:2.5}.link.union{stroke:#365d49;stroke-width:3}
 .link.rounded{stroke-linecap:round}
@@ -715,6 +715,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
 <form method="dialog"><button autofocus>Close</button></form>
 <div class="photo-body"></div>
 </dialog>
+<script id="page-info" type="application/json">{{page_info}}</script>
 <script id="third-party-notices" type="application/json">{{notices}}</script>
 <script id="tree-pdf-fonts" type="application/json">{{fonts}}</script>
 <script id="map-shapes" type="application/octet-stream">{{map_shapes}}</script>

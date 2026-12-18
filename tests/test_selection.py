@@ -169,7 +169,7 @@ class SelectionTests(unittest.TestCase):
             const menu = get('language-options');
             const saved = () => localStorage.getItem('genealib.language');
             const report = {
-              lang: document.documentElement.lang, heading: heading.textContent,
+              lang: document.documentElement.lang, heading: heading.textContent, title: document.title,
               visible: getComputedStyle(heading).visibility,
               checked: menu.querySelector('[aria-checked=true]').lang,
               guide: get('tree-guide').href, download: get('download-guide').href, detected: saved()
@@ -178,11 +178,14 @@ class SelectionTests(unittest.TestCase):
             report.confirmed = saved();
             menu.querySelector('[lang=es]').click();
             report.changed = [saved(), document.documentElement.lang, heading.textContent];
+            report.changedTitle = document.title;
             report.changedDownload = get('download-guide').href;
             send(report);
         """)
         self.assertEqual(result["lang"], "ca")
         self.assertEqual(result["heading"], "Explora un arbre genealògic")
+        self.assertEqual(result["title"], "Genealib | Arbre genealògic")
+        self.assertEqual(result["changedTitle"], "Genealib | Árbol genealógico")
         self.assertEqual(result["visible"], "visible")
         self.assertEqual(result["checked"], "ca")
         self.assertIn("README.ca.md#", result["guide"])
