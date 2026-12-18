@@ -7,14 +7,57 @@ const vm = require('node:vm');
 const {readGedcom,formatGedcomFacts} = require('../scripts/gedcom.js');
 const root = path.join(__dirname,'..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
-const scripts = ['language_es','language_ca','language_ru','language','tree_search','gedcom_merge','gedcom','cards'];
+const scripts = ['language_es','language_ca','language_ru','language_el','language','tree_search','gedcom_merge','gedcom','cards'];
 function runtime(extra = {}) {
   const context = vm.createContext(extra);
   for (const script of scripts) vm.runInContext(read('scripts/'+script+'.js'),context);
   return context;
 }
 const demos = ['britain','spain','romanov'].map(key => read('examples/royals/'+key+'.ged'));
-const languages = ['ca','en','es','ru'];
+const languages = ['ca','el','en','es','ru'];
+test('Greek Mythology keeps alternative genealogies visible without merging their parents', () => {
+  const c = runtime();
+  const source = read('examples/mythology/mythology.ged');
+  const tree = readGedcom(source,{strict:true});
+  const person = name => tree.people.find(p => p.name === name);
+  assert.equal(tree.people.length,101);
+  assert.equal(tree.families.length,43);
+  assert.ok(tree.people.every(p => !p.unnamed && p.nameForms.length === languages.length));
+  assert.equal(source.match(/^2 STAT CHALLENGED$/gm).length,11);
+  for (const lang of languages) {
+    formatGedcomFacts(tree,c.ui,lang);
+    assert.equal(new Set(tree.people.map(p => p.name)).size,tree.people.length,lang);
+  }
+  vm.runInContext("viewerLanguage='el'",c);
+  formatGedcomFacts(tree,c.ui,'el');
+  for (const p of tree.people) {
+    assert.match(p.name,/\p{Script=Greek}/u);
+    for (const note of p.notes) assert.doesNotMatch(note.text,/[A-Za-z]/,p.name);
+  }
+  const zeus = person('Δίας'), hera = person('Ήρα'), aphrodite = person('Αφροδίτη');
+  assert.equal(zeus.father,person('Κρόνος').id);
+  assert.equal(zeus.mother,person('Ρέα').id);
+  assert.deepEqual([hera.father,hera.mother],[zeus.father,zeus.mother]);
+  assert.equal(aphrodite.father,person('Ουρανός').id);
+  assert.equal(aphrodite.mother,undefined);
+  assert.ok(aphrodite.facts.includes('Πατέρας σε άλλη εκδοχή – Δίας'));
+  const amphitrite = person('Αμφιτρίτη'), doris = person('Δωρίδα');
+  assert.deepEqual([amphitrite.father,amphitrite.mother],[person('Νηρέας').id,doris.id]);
+  assert.deepEqual([doris.father,doris.mother],[person('Ωκεανός').id,person('Τηθύς').id]);
+  assert.ok(amphitrite.facts.includes('Πατέρας σε άλλη εκδοχή – Ωκεανός'));
+  assert.ok(amphitrite.facts.includes('Μητέρα σε άλλη εκδοχή – Τηθύς'));
+  assert.equal(tree.families.filter(f => f.children.includes(amphitrite.id)).length,1);
+  assert.ok(tree.families.some(f => f.partners.includes(amphitrite.id) && f.partners.includes(person('Ποσειδώνας').id)));
+  assert.ok(person('Άρτεμη').facts.includes('Δίδυμος αδελφός – Απόλλων'));
+  // The nine sisters share a single searchable card.
+  const muses = person('Μούσες');
+  assert.equal(muses.father,zeus.id);
+  assert.equal(muses.mother,person('Μνημοσύνη').id);
+  assert.ok(muses.searchNames.includes('Calliope'));
+  assert.ok(muses.searchNames.includes('Καλλιόπη'));
+  assert.equal(person('Καλλιόπη'),undefined);
+});
+
 const original = `0 HEAD
 1 GEDC
 2 VERS 7.0
@@ -150,20 +193,26 @@ test('the opening controls keep all sample trees and combinations searchable', a
     ([,value,checked]) => ({value,checked:Boolean(checked)}));
   const choices = inputs.map(box => box.value);
   assert.deepEqual(inputs.filter(box => box.checked).map(box => box.value),['britain','spain']);
-  assert.deepEqual(choices,['britain','spain','romanov','kennedy']);
+  assert.deepEqual(choices,['britain','spain','romanov','kennedy','mythology']);
   const assets = new Map(Array.from(page.matchAll(/<script id="(\w+)" type="application\/json">(.*?)<\/script>/g),
     ([,key,textContent]) => [key,{textContent}]));
   const kennedy = readGedcom(JSON.parse(assets.get('kennedy').textContent),{strict:true});
   const english = new Map(kennedy.people.map(p=>[p.name,[...p.notes.map(n=>n.text),...p.media.map(m=>m.title)]]));
   // Exercise the importer and real viewer model without drawing SVG cards.
-  for (const [keys,count,focus] of [
+  const historical = [
     [['britain'],759,'Elizabeth II'], [['spain'],741,'Juan Carlos I of Spain'],
     [['romanov'],292,'Nicholas II of Russia'], [['britain','spain'],1072],
     [['britain','romanov'],903], [['spain','romanov'],1012], [['britain','spain','romanov'],1214],
     [['kennedy'],166,'John F. Kennedy'], [['britain','kennedy'],925,'John F. Kennedy'],
     [['spain','kennedy'],907,'John F. Kennedy'], [['romanov','kennedy'],458,'John F. Kennedy'],
     [['britain','spain','kennedy'],1238], [['britain','romanov','kennedy'],1069],
-    [['spain','romanov','kennedy'],1178], [choices,1380]
+    [['spain','romanov','kennedy'],1178], [choices.slice(0,-1),1380]
+  ];
+  const myths = readGedcom(JSON.parse(assets.get('mythology').textContent),{strict:true});
+  const size = myths.people.length;
+  for (const [keys,count,focus] of [
+    ...historical, [['mythology'],size,'Zeus'],
+    ...historical.map(([keys,count,focus]) => [[...keys,'mythology'],count+size,focus ? 'Zeus' : undefined])
   ]) {
     const boxes = inputs.map(box => ({...box}));
     const nodes = Object.fromEntries(assets);
@@ -205,6 +254,7 @@ test('the opening controls keep all sample trees and combinations searchable', a
     assert.ok(nodes.welcome.hidden && !main.hidden);
     assert.equal(edition.length,keys.length);
     assert.equal(model.people.length,count);
+    assert.equal(model.initialView?.overview,keys.length === 1 && keys[0] === 'mythology' ? true : undefined);
     const person = model.people.find(p=>p.id===model.initialPerson);
     assert.equal(person.name,focus || 'Queen Victoria');
     if (keys.includes('britain') && keys.includes('spain')) {
@@ -313,8 +363,8 @@ test('all royal names, notes, events and portraits switch in place in any file o
     assert.ok(media.every(m => m.refs.length === 1));
     for (const person of tree.people) {
       assert.deepEqual(person.nameForms.map(f => f.lang).sort(),languages);
-      assert.ok(person.notes.every(n => n.translations?.text?.length === 4));
-      assert.ok(person.media.every(m => !m.caption || m.translations?.caption?.length === 4));
+      assert.ok(person.notes.every(n => n.translations?.text?.length === languages.length));
+      assert.ok(person.media.every(m => !m.caption || m.translations?.caption?.length === languages.length));
     }
     const originals = tree.people.map(p=>p.id);
     const find = name => tree.people.find(p=>p.nameForms.some(f=>f.name===name));
@@ -328,7 +378,8 @@ test('all royal names, notes, events and portraits switch in place in any file o
     assert.equal(george.notes.length,2);
     assert.equal(find('Catherine of Aragon').notes.length,1);
     const nicholas = find('Николай II');
-    const names = {es:'Nicolás II de Rusia',ca:'Nicolau II de Rússia',ru:'Николай II',en:'Nicholas II of Russia'};
+    const names = {es:'Nicolás II de Rusia',ca:'Nicolau II de Rússia',ru:'Николай II',
+      el:'Νικόλαος Β΄ της Ρωσίας',en:'Nicholas II of Russia'};
     for (const lang of languages) {
       vm.runInContext('viewerLanguage='+JSON.stringify(lang),ui);
       formatGedcomFacts(tree,ui.ui,lang);
@@ -342,13 +393,14 @@ test('all royal names, notes, events and portraits switch in place in any file o
       }
       if (lang === 'ru') assert.doesNotMatch(text.join(' ').replace(/\b[IVXLCDM]+\b/g,''),/[a-zA-Z]/);
       else assert.doesNotMatch(text.join(' '),/\p{Script=Cyrillic}/u);
+      if (lang === 'el') assert.doesNotMatch(text.join(' '),/\p{Script=Latin}/u);
       if (lang !== 'en') assert.doesNotMatch(text.join(' '),/Grand Duke|Grand Duchess|Prince of Wales|King of /);
       const signature = text.sort().join('\n');
       if (!expected.has(lang)) expected.set(lang,signature);
       assert.equal(signature,expected.get(lang));
       for (const e of tree.archive.events) {
-        if (e.place) assert.equal(e.translations.place.length,4);
-        if (e.customType) assert.equal(e.translations.customType.length,4);
+        if (e.place) assert.equal(e.translations.place.length,languages.length);
+        if (e.customType) assert.equal(e.translations.customType.length,languages.length);
       }
     }
   }

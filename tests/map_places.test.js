@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const {readGedcom,formatGedcomFacts} = require('../scripts/gedcom.js');
 
 const helpers = vm.createContext({});
-for (const file of ['language_es','language_ca','language_ru','language','map_places']) {
+for (const file of ['language_es','language_ca','language_ru','language_el','language','map_places']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../scripts',file+'.js'),'utf8'),helpers);
 }
 const {mapPlaceKey,missingMapPlaces,mapLocationsFile,readMapLocations,mapCoordinatePrompt} = helpers;
@@ -36,7 +36,7 @@ test('place exports contain only unique missing PLAC values, stable across inter
 2 PLAC Previously imported
 0 TRLR`);
   const imported = new Map([['Previously imported',[1,2]]]);
-  for (const lang of ['en','es','ca','ru']) {
+  for (const lang of ['en','es','ca','el','ru']) {
     formatGedcomFacts(tree,undefined,lang);
     const places = missingMapPlaces(tree.archive.events,imported);
     assert.deepEqual(JSON.parse(mapLocationsFile(places)), [
@@ -84,7 +84,7 @@ test('invalid, conflicting and already resolved coordinates cannot replace exist
 
 test('both prompts are localized and keep the file format identifiers unchanged', () => {
   const prompts = new Set();
-  for (const language of ['en','es','ca','ru']) {
+  for (const language of ['en','es','ca','el','ru']) {
     vm.runInContext('viewerLanguage = "'+language+'"',helpers);
     assert.match(mapCoordinatePrompt(false),/JSON.*place.*latitude.*longitude.*null.*UTF-8/);
     assert.match(mapCoordinatePrompt(true),/GEDCOM.*PLAC.*MAP.*LATI.*LONG.*UTF-8/);
@@ -94,5 +94,5 @@ test('both prompts are localized and keep the file format identifiers unchanged'
       prompts.add(prompt);
     }
   }
-  assert.equal(prompts.size,8);
+  assert.equal(prompts.size,10);
 });

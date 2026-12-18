@@ -167,7 +167,7 @@ function drawMapNames(ctx, atlas, view, reserve, labeled) {
   const {countries,regions,variants} = atlas.names;
   const {groups,name} = atlas.towns || {};
   const x0 = width/2-lon*dx, y0 = height/2+lat*scale;
-  const column = ['en','es','ru','ca'].indexOf(viewerLanguage);
+  const column = ['en','es','ru','ca','el'].indexOf(viewerLanguage);
   const display = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames([viewerLanguage],{type:'region',style:'short',fallback:'none'}) : null;
   function write(text,x,y,kind) {
@@ -205,7 +205,7 @@ function drawMapNames(ctx, atlas, view, reserve, labeled) {
       const x = x0+lng*dx, y = y0-latitude*scale;
       if (x < 0 || x > width || y < 0 || y > height) continue;
       const label = (iso && display?.of(iso)) || row[4+column] || row[4];
-      write(country ? label.toUpperCase() : label,x,y,country ? 'country' : 'region');
+      write(country ? label.toLocaleUpperCase(viewerLanguage) : label,x,y,country ? 'country' : 'region');
     }
   }
   const left = Math.max(0,Math.floor((lon-width/(2*dx))/2)+90);

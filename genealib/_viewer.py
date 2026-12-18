@@ -83,7 +83,7 @@ def standalone_page(tree):
             images = json.loads(data) if paths else {}
             return start + script_json({name: images[name] for name in sorted(paths) if name in images})
 
-        page = re.sub(r'(<script id="(sample|spain|britain|romanov|kennedy|portraits)" type="application/json">)([^<]*)',
+        page = re.sub(r'(<script id="(sample|spain|britain|romanov|kennedy|mythology|portraits)" type="application/json">)([^<]*)',
                       reduce_asset, page)
         page = re.sub(r'<script id="kennedy-tour">.*?</script>', '', page, flags=re.DOTALL)
     start = '<script id="preload" type="application/json">'
@@ -115,10 +115,11 @@ def _source_options(paths, inputs, matches, *, private=True, media=False):
     # Never resolve paths from personal GEDCOMs against the demo collection.
     page = (BASE / "index.html").read_text(encoding="utf-8")
     examples = {json.loads(data): key for key, data in re.findall(
-        r'<script id="(sample|spain|britain|romanov|kennedy)" type="application/json">(.*?)</script>', page)}
+        r'<script id="(sample|spain|britain|romanov|kennedy|mythology)" type="application/json">(.*?)</script>', page)}
     demo = not media and all(text in examples for text in inputs)
     if demo:
-        special = {"sample": "examples/demo.ged", "kennedy": "examples/kennedy/kennedy.ged"}
+        special = {"sample": "examples/demo.ged", "kennedy": "examples/kennedy/kennedy.ged",
+                   "mythology": "examples/mythology/mythology.ged"}
         files = [special.get(key, f"examples/royals/{key}.ged") for key in map(examples.get, inputs)]
     else:
         files = source_filenames(paths, private)

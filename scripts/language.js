@@ -1,7 +1,7 @@
 // English is the source language of the offline page. Only interface strings
 // and labels from the verified demos use this table. Imported text never does.
 let viewerLanguage = 'en';
-const translations = {es:spanishText, ca:catalanText, ru:russianText};
+const translations = {es:spanishText, ca:catalanText, ru:russianText, el:greekText};
 for (const table of Object.values(translations)) {
   for (const label of ['Direct line', 'Shared line']) {
     for (let n = 1; n <= 5; n++) table[label + ' + ' + n] = table[label] + ' + ' + n;
@@ -15,6 +15,8 @@ function ui(source, context) {
   if (context?.following) {
     const next = context.following;
     if (viewerLanguage === 'ca' && /^h?[aeiouàèéíïòóúü]/iu.test(next)) return word.replace(/de ?$/, 'd’');
+    if (viewerLanguage === 'el' && context.date && /^(before|after|FROM|until)$/.test(source)
+        && /^\p{Script=Greek}/u.test(next)) return word + ' τον';
     if (context.date && /^\d{1,2} /.test(next)) {
       if (viewerLanguage === 'es' && (source === 'FROM' || source === 'until')) return word + ' el';
       return word.replace(/ (de|a)$/, ' $1l');
@@ -22,11 +24,15 @@ function ui(source, context) {
   }
   if (!context?.month) return word;
   if (viewerLanguage === 'ru') return context.genitive ? genitiveMonths[source] : word;
+  if (viewerLanguage === 'el') {
+    if (context.day || context.between) return greekGenitiveMonths[source];
+    return context.genitive ? word.slice(0,-1) : word;
+  }
   const before = !context.day ? '' : viewerLanguage === 'ca' && /^[aeio]/.test(word) ? 'd’' : 'de ';
   return before + word + (context.year ? ' de' : '');
 }
 
-const nameLists = Object.fromEntries(['en','es','ca','ru'].map(lang => [lang,new Intl.ListFormat(lang)]));
+const nameLists = Object.fromEntries(['en',...Object.keys(translations)].map(lang => [lang,new Intl.ListFormat(lang)]));
 function uiNames(names) {
   return nameLists[viewerLanguage].format(names);
 }
@@ -61,6 +67,9 @@ const countForms = {
   ca: {pin:['marca','marques'], person:['persona','persones'], family:['família','famílies'], match:['coincidència','coincidències'], path:['camí','camins'],
     'connecting ancestor':['avantpassat d’enllaç','avantpassats d’enllaç'], record:['registre','registres'],
     event:['esdeveniment','esdeveniments'], page:['pàgina','pàgines'], sheet:['full','fulls']},
+  el: {pin:['πινέζα','πινέζες'], person:['πρόσωπο','πρόσωπα'], family:['οικογένεια','οικογένειες'], match:['αποτέλεσμα','αποτελέσματα'], path:['διαδρομή','διαδρομές'],
+    'connecting ancestor':['συνδετικός πρόγονος','συνδετικοί πρόγονοι'], record:['εγγραφή','εγγραφές'],
+    event:['γεγονός','γεγονότα'], page:['σελίδα','σελίδες'], sheet:['φύλλο','φύλλα']},
   ru: {pin:['метка','метки','меток'], person:['человек','человека','человек'], family:['семья','семьи','семей'], match:['совпадение','совпадения','совпадений'], path:['путь','пути','путей'],
     'connecting ancestor':['связующий предок','связующих предка','связующих предков'], record:['запись','записи','записей'],
     event:['событие','события','событий'], page:['страница','страницы','страниц'], sheet:['лист','листа','листов']}
@@ -80,6 +89,7 @@ const treeGuide = {
   en:'README.md#start-your-family-tree',
   es:'docs/README.es.md#empieza-tu-árbol-genealógico',
   ca:'docs/README.ca.md#comença-el-teu-arbre-genealògic',
+  el:'docs/README.el.md#ξεκινήστε-το-γενεαλογικό-σας-δέντρο',
   ru:'docs/README.ru.md#начните-составлять-своё-древо'
 };
 
@@ -88,6 +98,7 @@ const gedcomHelp = {
   en:'https://articles.familysearch.org/hc/en-us/articles/41700508794139-What-is-a-GEDCOM-file',
   es:'https://articles.familysearch.org/hc/es/articles/41700508794139--Qu%C3%A9-es-un-archivo-GEDCOM',
   ca:'https://ca.wikipedia.org/wiki/GEDCOM',
+  el:'https://gedcom.io/',
   ru:'https://www.familysearch.org/ru/blog/gedcomd-file-7-ru'
 };
 function setGedcomHelp(element, text) {

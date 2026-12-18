@@ -18,7 +18,7 @@ Use these with `tree`, `view` and `map` and the corresponding Python functions. 
 
 | CLI | Python | Meaning and default |
 | --- | --- | --- |
-| `--language` | `language` | `en` by default. Also `es`, `ca`, `ru`. Affects labels, translated records and searches. Also accepted for prompts. |
+| `--language` | `language` | `en` by default. Also `es` (Spanish), `ca` (Catalan), `ru` (Russian) and `el` (Greek). Affects labels, translated records and searches. Also accepted for prompts. |
 | `--focus PERSON` | `focus` | One branch. Default scope becomes `branch`. |
 | `--compare FIRST SECOND` | `compare=(first, second)` | Second relative to first. Default becomes `all-paths`. Mutually exclusive with focus. |
 | `--scope` | `scope` | Explicit selection from the table below. |

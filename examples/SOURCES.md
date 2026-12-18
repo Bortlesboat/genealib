@@ -6,6 +6,8 @@ The [Shriver branches](kennedy/CREDITS.md#two-lines-of-descent-for-sargent-shriv
 
 The [Bellmere family](demo.ged), its records and its places are fictional. The map coordinates are illustrative.
 
+The [Greek Mythology tree](mythology/CREDITS.md) draws its stories and relationships from public-domain ancient works. Its original retellings cite individual passages, including conflicting traditions. Online texts, encyclopedias and the linked family chart served as references only. The approximate settings use [Wikidata coordinates under CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). Its images come from The Met’s Open Access collection.
+
 The offline map uses [Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/). See [licenses and bundled assets](../README.md#license-and-bundled-assets) for the map data, software and fonts.
 
 ## How to read the citations
@@ -20,6 +22,8 @@ A citation identifies the source of a fact. It does not grant permission to repr
 | `commons.wikimedia.org` | Public domain or CC0 files only. [Commons reuse guidance](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) |
 | `creativecommons.org` | [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/) linked from credits |
 | `gedcom.io` | Format specification for the project’s own records |
+| `genealib.com` | Project documentation for Genealib’s own GEDCOM extensions |
+| `www.metmuseum.org` | Only [Open Access images of public-domain objects](https://www.metmuseum.org/policies/image-resources) released under CC0. [Terms of use](https://www.metmuseum.org/policies/terms-and-conditions) |
 
 ### References with conditions or exceptions
 
@@ -28,8 +32,11 @@ A citation identifies the source of a fact. It does not grant permission to repr
 | `danmarkshistorien.lex.dk` | [Restricted content notice](https://danmarkshistorien.lex.dk/.licenses/restricted) |
 | `elpais.com` | [Publisher’s rights](https://elpais.com/info/aviso-legal/) |
 | `en.wikipedia.org` | [Article text has attribution and share-alike terms](https://en.wikipedia.org/wiki/Wikipedia:Copyrights). Used for fact checks only |
+| `en.wikisource.org` | [1911 Britannica](https://en.wikisource.org/wiki/Wikisource:Project_disclaimers/1911_Encyclop%C3%A6dia_Britannica) for a later account of Charon’s parents. No transcription or editorial material copied |
 | `fasg.org` | [Henry Project limits reproduction](https://fasg.org/projects/henryproject/2001faq.htm). Citations identify individual genealogical questions |
 | `msa.maryland.gov` | [Archives reproduction policy](https://msa.maryland.gov/msa/refserv/html/use.html). Biographies used to check names, dates and service in the Maryland convention |
+| `penelope.uchicago.edu` | LacusCurtius edition of Diodorus 5.55–57 for fact checks on Rhodes only. No use of the site’s editions, notes or photographs in the tree |
+| `www.theoi.com` | [Theoi Project](https://www.theoi.com/) and its `ftp.theoi.com` mirror carry a copyright notice. Only used to check ancient passage references, names and stories. No text, translations, genealogies or images copied |
 | `www.cambridge.org` | [Publication permissions](https://www.cambridge.org/core/services/seeking-permission-to-use-copyrighted-material) |
 | `www.casareal.es` | [Commercial use restrictions](https://www.casareal.es/ES/Paginas/aviso-legal.aspx) |
 | `www.chateauversailles.fr` | [Personal and educational use conditions](https://www.chateauversailles.fr/mentions-legales) |
@@ -92,7 +99,7 @@ These sites are cited for historical facts only. No permission to reproduce thei
 
 ## Images
 
-The [Kennedy](kennedy/CREDITS.md#portraits) and [royal](royals/CREDITS.md#using-the-images) credit tables link each image to its Wikimedia Commons page and list its creator and reuse terms. The examples use only public domain or CC0 images. [Rules for reproductions vary by jurisdiction](https://commons.wikimedia.org/wiki/Commons:When_to_use_the_PD-Art_tag), and [CC0 does not waive other people’s privacy, publicity or trademark rights](https://creativecommons.org/publicdomain/zero/1.0/).
+The [Kennedy](kennedy/CREDITS.md#portraits), [royal](royals/CREDITS.md#using-the-images) and [Greek Mythology](mythology/CREDITS.md#portraits) credit tables link each image to its Wikimedia Commons page and list its creator and reuse terms. The examples use only public domain or CC0 images. [Rules for reproductions vary by jurisdiction](https://commons.wikimedia.org/wiki/Commons:When_to_use_the_PD-Art_tag), and [CC0 does not waive other people’s privacy, publicity or trademark rights](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ### Portraits and group photographs
 

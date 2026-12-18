@@ -34,7 +34,31 @@ assert len(result["people"]) == 3
 
 A selector such as `focus` first accepts a generated ID. Otherwise it tries a normalized exact name, then the name picker. Multiple hits raise an ambiguity error. Unknown names also raise an error. A lookup with `find` simply returns the candidates.
 
-Repeat the lookup if you change the order of the files, the records, the privacy settings or [matching](matching.md). Use the same language for both steps. The code `es` selects Spanish, `ca` Catalan, `ru` Russian and `en` English. With translated data the same person's displayed name can change.
+Repeat the lookup if you change the order of the files, the records, the privacy settings or [matching](matching.md). Use the same language for both steps. The code `es` selects Spanish, `ca` Catalan, `ru` Russian, `el` Greek and `en` English. With translated data the same person's displayed name can change.
+
+## Find the Muses in Greek
+
+The Greek Mythology example opens with all 101 cards in view and Zeus selected. Open **Tree controls** to search for another name. The nine Muses share one card. You can find it by the group name or by the name of any sister. A Greek search accepts upper or lower case, optional accents and either form of lowercase sigma at the end of a word.
+
+```sh
+genealib tree examples/mythology/mythology.ged --language el --find ΜΟΥΣΕΣ
+```
+
+Use a translated name in either language to select a person. Compare Zeus and Hera to see how Genealib represents more than one relationship for a pair.
+
+```python
+import genealib
+
+myths = "examples/mythology/mythology.ged"
+names = genealib.tree_data(myths, language="el", find="μουσεσ")["people"]
+assert [person["name"] for person in names] == ["Μούσες"]
+calliope = genealib.tree_data(myths, language="el", find="Καλλιόπη")["people"]
+assert calliope[0]["id"] == names[0]["id"]
+pair = genealib.tree_data(myths, language="el", compare=("Zeus", "Ήρα"))
+print(pair["comparison"]["description"])
+```
+
+Some myths give a figure different parents. The example records alternatives in the notes and marks disputed child links with `STAT CHALLENGED`. Those links are excluded from the relationships in the diagram. See the [sources and choices for Greek Mythology](https://github.com/davidbonet/genealib/blob/main/examples/mythology/CREDITS.md).
 
 ## Find a document, place or phrase
 

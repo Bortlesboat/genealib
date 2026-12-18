@@ -234,6 +234,17 @@ p.description small{display:block;font-size:.84em;margin-top:.2em}
 .note-photos figcaption{font-size:.82em;line-height:1.35;margin-top:.3em}.note-photos figcaption p{margin:.25em 0 0}
 .person{cursor:zoom-in}.kinship-colors .selected:not([data-kinship]) rect{stroke:#a94825;stroke-width:4;fill:#fff2d5}
 .selected .name{text-decoration:underline}
+@media screen{
+  #tree .tracing :is(.link,.joint,.family):not([data-connected]){opacity:.16}
+  #tree .tracing .link[data-connected]{stroke-width:3.5;mask-image:var(--trace-mask,none);mask-origin:view-box}
+  #tree .tracing.monochrome .link[data-connected]{stroke:#202020}
+  #tree .tracing .person[data-connected] > rect{stroke-width:3}
+  #tree .tracing .person.selected > rect{stroke-width:5}
+  #tree .tracing.monochrome .selected > rect{stroke:#161616;fill:#eee}
+  /* Keep each card opaque over any branches that end behind it. */
+  #tree .tracing .person:not([data-connected],[data-word-match],:hover,:focus-within) > rect{stroke-opacity:.3}
+  #tree .tracing .person:not([data-connected],[data-word-match],:hover,:focus-within) > :not(rect){opacity:.35}
+}
 .person.pedigree{cursor:pointer}
 .person.pedigree:is(:hover,:focus-visible) rect{stroke-width:4}
 .kinship-button{cursor:pointer}
@@ -359,7 +370,7 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .archive-actions{justify-content:space-between;padding-bottom:4px}
 #tree-controls .archive-actions button{height:2rem;font-size:.82rem}
 #tree-controls .archive-actions>div+div button{border-color:transparent;color:#30563f;background:#ecf2e9}
-#tree-controls .archive-actions>div+div button:hover{border-color:#688975}
+#tree-controls .archive-actions>div+div button:enabled:hover{background:#e8f0e8;border-color:#688975}
 #tree-controls #demo-controls{position:relative;padding-inline-end:2rem}
 #demo-controls[aria-expanded=true]::after{transform:translateY(-30%) rotate(225deg)}
 @media(min-width:64.01rem){
@@ -403,6 +414,7 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .word-result .description small::before{content:"Source – ";font-weight:650}
 :lang(es) .word-result .description small::before{content:"Fuente – "}
 :lang(ca) .word-result .description small::before{content:"Font – "}
+:lang(el) .word-result .description small::before{content:"Πηγή – "}
 :lang(ru) .word-result .description small::before{content:"Источник – "}
 #archive-panel{width:min(76rem,96vw)}
 .tool-panel{font-size:.91rem;background:#f8f8f1}
@@ -610,7 +622,7 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
   :root{background:white}
   main{max-width:none;padding:10mm}
   #tree-controls,nav,.key,#archive-details,dialog,.full-tree-only,#pdf-status,#svg-status,.tree-scroll,#word-results{display:none}
-  .kinship-hit,.kinship-more{display:none}
+  .kinship-hit,.kinship-more,.card-action{display:none}
   .viewport{height:auto;overflow:visible;border:none;background:white}
   .stage{width:100%}.stage svg{width:100%!important;height:auto!important;max-height:160mm}
   .bridge-gap{stroke:white}
@@ -630,7 +642,7 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 #welcome .intro{margin-bottom:1.35rem;text-wrap:balance}
 #welcome .brand{margin:0;font-weight:600;color:#315b46;font-size:1.05rem}
 #welcome h1,#drop h2,#tour-title{font-weight:550;line-height:1.15;margin:.5em 0;text-wrap:balance}
-#welcome h1{max-width:27rem;margin-inline:auto;font-size:clamp(2rem,6vw,2.625rem)}
+#welcome h1{max-width:27rem;margin-inline:auto;font-size:clamp(min(2rem,9vw),6vw,2.625rem)}
 .file-notice{max-width:42rem;margin:0 auto .8rem;padding:.85rem 1rem;background:#e4eee6;border-radius:10px;text-wrap:balance}
 #welcome .file-notice p{margin:0;color:#2c4939;font-size:.9rem}
 #welcome .file-notice p+p{margin-top:.4rem}
@@ -654,11 +666,11 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 #welcome button{padding:.68em 1.1em;font-weight:600;font-size:.94rem}
 #choose,#open-combined{background:#315b46;color:white;border-color:#315b46}
 #choose:hover,#open-combined:enabled:hover{background:#234634}
-#welcome .demo-trees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,2vw,1rem)}
+#welcome .demo-trees{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.5rem,1.25vw,.8rem)}
 #welcome .demo-trees button{display:flex;flex-direction:column;align-items:center;gap:.3rem;
 padding:1.15rem .5rem 1rem;border:1px solid #bbc9ba;border-radius:10px;background:#fffdf6;text-wrap:balance}
 #welcome .demo-trees button:hover{border-color:#427259;background:#f5fbf3}
-.demo-faces{display:flex;align-items:center;justify-content:center;margin-bottom:.25rem;--size:min(6.6vw,3.5rem)}
+.demo-faces{display:flex;align-items:center;justify-content:center;margin-bottom:.25rem;--size:min(5.6vw,3.125rem)}
 .demo-faces img{width:var(--size);height:var(--size);border-radius:50%;object-fit:cover;object-position:50% 27%;
 border:2px solid #fffdf6;background:#eee9db;box-shadow:0 0 0 1px #28433826}
 .demo-faces img+img{margin-left:calc(var(--size)*-.21)}
@@ -672,14 +684,15 @@ border:2px solid #fffdf6;background:#eee9db;box-shadow:0 0 0 1px #28433826}
 #combine fieldset div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1rem;margin:0 auto .6rem}
 #combine label{display:flex;align-items:center;gap:.25rem;padding:.45rem 0;cursor:pointer}
 #combine input{width:1rem;height:1rem}
-@media(max-width:46rem){
+@media(max-width:49rem){
   #welcome .demo-trees{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #welcome .demo-trees button:last-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:1rem}
   .demo-faces{--size:min(9vw,3.5rem)}
   .demo-name{font-size:clamp(1.1rem,2.9vw,1.25rem)}
 }
 @media(max-width:32rem){
   #welcome .demo-trees{grid-template-columns:1fr}
-  #welcome .demo-trees button{flex-direction:row;justify-content:flex-start;gap:1rem;padding:.55rem .85rem}
+  #welcome .demo-trees button,#welcome .demo-trees button:last-child{flex-direction:row;justify-content:flex-start;gap:1rem;padding:.55rem .85rem}
   .demo-faces{--size:min(10vw,2.65rem);margin:0}
   .demo-name{text-align:left}
   #combine fieldset div{flex-direction:column;width:fit-content;max-width:100%;text-align:left}

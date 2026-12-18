@@ -45,7 +45,7 @@ jobs:
           # Keep existing links to sample trees and illustrations working.
           git archive HEAD LICENSE CNAME examples docs/screenshots docs/github-download.svg | tar -x -C _site
           python scripts/build_viewer.py --site _site
-          for lang in en es ca ru; do
+          for lang in en es ca ru el; do
             grep -Fq "property=\"og:url\" content=\"https://genealib.com/$lang/\"" "_site/$lang/index.html"
           done
           test -s _site/index.html

@@ -136,12 +136,13 @@ function packSingleTree(edges, cards, rank, partners, familyCards, padding, opti
     const [a,b] = parents, block = household.get(a);
     const port = b ? pair(a,b)?.x : block.offsets.get(a);
     if (port === undefined || block.groups.length >= 2) return null;
-    const group = {port, children:[], partner:Boolean(b), label:!cards.has(a)};
+    const group = {port, children:[], family:{parents,children}, partner:Boolean(b), label:!cards.has(a)};
     block.groups.push(group);
     for (const id of children) {
       const child = household.get(id);
       if (child.entry) return null;
       child.entry = id;
+      child.incoming = group.family;
       group.children.push(child);
     }
   }
@@ -443,8 +444,8 @@ function placeCompactTree(root, cards, rootX, width, height, target) {
   function line(route, x1, y1, x2, y2, kind = 'descent') {
     if (x1 !== x2 || y1 !== y2) wires.push({route,kind,x1,y1,x2,y2});
   }
-  function fork(x, start, y, ends, radius, forkClearance) {
-    const route = {x, fan:radius, forkClearance};
+  function fork(family, x, start, y, ends, radius, forkClearance) {
+    const route = {family, x, fan:radius, forkClearance};
     const ports = [x, ...ends.map(end => end.x)];
     const left = Math.min(...ports), right = Math.max(...ports);
     if (left === right) {
@@ -453,7 +454,10 @@ function placeCompactTree(root, cards, rootX, width, height, target) {
     }
     line(route,x,start,x,y);
     line(route,left,y,right,y);
-    for (const end of ends) line(route,end.x,y,end.x,end.y);
+    for (const end of ends) {
+      line(route,end.x,y,end.x,end.y);
+      if (end.y !== y) wires.at(-1).children = end.children;
+    }
     for (const cx of new Set(ports)) {
       if ((left < cx && cx < right) || (cx === x && ends.some(end => end.x === x))) joints.push({cx,cy:y,route});
     }
@@ -466,9 +470,9 @@ function placeCompactTree(root, cards, rootX, width, height, target) {
       couples.push([pair.a, pair.b, y]);
       line(pair, position.get(pair.a).x, y, position.get(pair.b).x, y, 'union');
     }
-    for (const {port, partner, label, columns, x:offset} of block.groups) {
+    for (const {port, partner, label, columns, family, x:offset} of block.groups) {
       const source = x + port, start = label ? y + 8 : y;
-      if (partner) joints.push({cx:source, cy:y});
+      if (partner) joints.push({cx:source, cy:y, route:family});
       const ends = [];
       const first = columns[0].items[0].row;
       for (const column of columns) {
@@ -487,7 +491,7 @@ function placeCompactTree(root, cards, rootX, width, height, target) {
         for (const [index,child] of items.entries()) {
           const {entry,offsets,row} = child;
           const childX = center + (child.centerOffset || 0);
-          const end = {x:spread(child,childX)+offsets.get(entry), y:row.y};
+          const end = {x:spread(child,childX)+offsets.get(entry), y:row.y, children:[entry]};
           const reach = (cards.get(entry)?.width || 0)/2 - 12;
           if (items.length === 1 && columns.length === 1 && Math.abs(source - end.x) <= reach) end.x = source;
           if (index && Math.abs(spine - end.x) <= reach) end.x = spine;
@@ -495,16 +499,16 @@ function placeCompactTree(root, cards, rootX, width, height, target) {
           if (!index) ends.push(end);
           else {
             const turn = row.top - compactStep + 6;
-            if (index === 1) ends.push({x:spine, y:turn});
+            if (index === 1) ends.push({x:spine, y:turn, children:items.slice(1).map(b => b.entry)});
             if (index < items.length-1) {
-              joints.push({cx:spine, cy:turn});
-              line({}, spine, turn, spine, items[index+1].row.top - compactStep + 6);
+              joints.push({cx:spine, cy:turn, route:family});
+              line({family}, spine, turn, spine, items[index+1].row.top - compactStep + 6);
             }
-            fork(spine,turn,turn,[end],compactStep-12);
+            fork({parents:family.parents,children:[entry]},spine,turn,turn,[end],compactStep-12);
           }
         }
       }
-      fork(source,start,block.forkY ?? first.top - first.gap/2,ends,first.gap/2 - 7,first.gap/2);
+      fork(family,source,start,block.forkY ?? first.top - first.gap/2,ends,first.gap/2 - 7,first.gap/2);
     }
   }
   return {width:width*stretch, height, position, wires, joints, couples};
@@ -568,6 +572,7 @@ function continueBranches(routes, rows, rank, cards, position, edges, relays) {
       for (let i=rank.get(parent)+1; i<=start; i++) {
         const id = branchRelay(position.get(parent).x,i,rows,rank,cards,relays);
         cards.get(id).origin = parent;
+        cards.get(id).family = {parents:[parent],children};
         edges.push([source,id,1]);
         source = id;
       }
@@ -584,6 +589,7 @@ function continueBranches(routes, rows, rank, cards, position, edges, relays) {
       const x = further.reduce((sum,child) =>
         sum + from + (position.get(child).x-from)*(i-start)/(rank.get(child)-start), 0)/further.length;
       const id = branchRelay(x,i,rows,rank,cards,relays);
+      cards.get(id).family = {parents,children:further};
       for (const parent of sources) edges.push([parent,id,1]);
       sources = [id];
       pending = further;
@@ -797,7 +803,7 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
   const treeWidth = adjustable ? options.treeWidth ?? 100 : 100;
   const gap = compact ? 18 : 64;
   const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
-  const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,compact);
+  const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,compact,options);
   const groups = networkHouseholds(edges,initial,partners,plan,gap,families.routes);
   if (byYear) wildwoodFamilyYears(groups,options.birthYears);
   const bands = new Map();

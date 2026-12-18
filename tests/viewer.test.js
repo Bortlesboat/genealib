@@ -93,7 +93,7 @@ const sample = `0 HEAD
 `;
 const tree = readGedcom(sample,{strict:true});
 const api = vm.createContext({});
-for (const name of ['language_es','language_ca','language_ru','language','kinship_es_ca','kinship_ru','tree_kinship','compact','wildwood','pedigree','lineage','tree_export','family_sheet','tree_print','tree_search','map_core','map']) {
+for (const name of ['language_es','language_ca','language_ru','language_el','language','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','compact','wildwood','pedigree','lineage','tree_export','family_sheet','tree_print','tree_search','map_core','map']) {
   vm.runInContext(read('scripts/'+name+'.js'),api);
 }
 const graph = api.makeKinshipGraph(tree.links);
@@ -129,14 +129,14 @@ test('the bundled page has no preload or remote dependencies', () => {
   for (const [,code] of scripts) new vm.Script(code);
 });
 
-test('every Kennedy tour stop has live examples and instructions in all four languages', () => {
+test('every Kennedy tour stop has live examples and instructions in all five languages', () => {
   const script = read('index.html').match(/<script id="kennedy-tour">([\s\S]*?)<\/script>/)[1];
   const people = readGedcom(historical('kennedy')).people;
   const byName = new Map(people.map(p => [p.name,p.id]));
   const {steps,lessons} = vm.runInNewContext(script + '\n({steps:kennedySteps(byName),lessons:kennedyLessons})',{byName});
   const keys = Array.from(steps,s => s.key);
   assert.equal(keys.length,new Set(keys).size);
-  for (const lang of ['en','es','ca','ru']) {
+  for (const lang of ['en','es','ca','el','ru']) {
     assert.deepEqual(Object.keys(lessons[lang]),keys);
     for (const key of keys) {
       const copy = lessons[lang][key];
@@ -170,7 +170,7 @@ test('the offline Bellmere demo is text-only and its three generations are searc
     assert.ok(record.notes.length);
     return record.notes[0];
   });
-  for (const [language,query] of Object.entries({en:'blue ledger',es:'libro de cuentas azul',ca:'llibre de comptes blau',ru:'счетов'})) {
+  for (const [language,query] of Object.entries({en:'blue ledger',es:'libro de cuentas azul',ca:'llibre de comptes blau',ru:'счетов',el:'μπλε κατάστιχο'})) {
     const localized = readGedcom(ged,{language});
     const hits = localized.people.filter(p => p.notes.some(n => n.text.includes(query)));
     assert.deepEqual(hits.map(p => p.id),[find('Arthur Bellmere'),find('Edith Harrow'),leo,ruth].map(p => p.id));
@@ -180,17 +180,17 @@ test('the offline Bellmere demo is text-only and its three generations are searc
   }
 });
 
-test('historical demo buttons use the same titles in the viewer', () => {
+test('public demo buttons use the same titles in the viewer', () => {
   const page = read('scripts/viewer.html.in');
   for (const [key,title] of [['britain','British monarchy'],['spain','Spanish monarchy'],
-    ['romanov','Romanov dynasty'],['kennedy','Kennedy family']]) {
+    ['romanov','Romanov dynasty'],['kennedy','Kennedy family'],['mythology','Greek Mythology']]) {
     const button = page.split('id="demo-'+key+'">')[1].split('</button>')[0];
     assert.equal(button.replace(/<[^>]*>/g,'').trim(),title);
     assert.ok(read('scripts/open.js').includes("source:'"+key+"', label:'"+title+"'"));
   }
 });
 
-test('historical demos use the shared importer, local portraits and traceable sources', () => {
+test('public demos use the shared importer, local portraits and traceable sources', () => {
   const page = read('index.html');
   const credits = read('examples/royals/CREDITS.md');
   function asset(id) {
@@ -207,7 +207,7 @@ test('historical demos use the shared importer, local portraits and traceable so
     assert.equal(image.toString('ascii',8,12),'WEBP');
   }
   const covers = Array.from(page.matchAll(/data-cover="(\d+)"/g), match => 'portraits/'+match[1]+'.webp');
-  assert.equal(covers.length,12);
+  assert.equal(covers.length,15);
   for (const path of covers) assert.ok(portraits[path]);
   const unpictured = {
     britain:[
@@ -556,8 +556,26 @@ test('historical demos use the shared importer, local portraits and traceable so
   }
   assert.equal(images.length,42);
   assert.ok(bytes<45000);
-  assert.deepEqual(covers.slice(-3).map(path=>images.find(m=>m.path===path)?.title),
+  assert.deepEqual(covers.slice(9,12).map(path=>images.find(m=>m.path===path)?.title),
     ['Robert F. Kennedy','John F. Kennedy','Ted Kennedy']);
+  const myths = asset('mythology');
+  assert.equal(myths,read('examples/mythology/mythology.ged'));
+  const mythImages = readGedcom(myths,{strict:true}).people.flatMap(p=>p.media);
+  assert.equal(mythImages.length,14);
+  assert.deepEqual(covers.slice(12).map(path=>mythImages.find(m=>m.path===path)?.title),
+    ['Athena','Zeus','Poseidon']);
+  for (const {path,title,refs} of mythImages) {
+    assert.ok(!referenced.has(path),title);
+    referenced.add(path);
+    const image = Buffer.from(portraits[path],'base64');
+    assert.deepEqual(image,fs.readFileSync(root+'/examples/mythology/'+path));
+    assert.equal(image.toString('ascii',12,16),'VP8 ');
+    assert.equal(image.readUInt32LE(16)+20,image.length);
+    assert.ok(image.readUInt16LE(26)<=132 && image.readUInt16LE(28)<=164,title);
+    assert.ok(image.length<=1000,title);
+    assert.ok(refs[0].includes('https://commons.wikimedia.org/?curid='+path.match(/\d+/)[0]));
+    assert.ok(refs[0].includes('Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/'));
+  }
   assert.deepEqual(referenced,new Set(Object.keys(portraits)));
   const filtered = readGedcom(raw,{strict:true,filtered:true});
   assert.ok(filtered.people.some(p=>p.name==='Ted Kennedy'));
@@ -1107,7 +1125,7 @@ test('condensing repeated ancestry on cards preserves every distinct relationshi
   const distinct = routes => Array.from(api.distinctKinshipLabels(routes),r => r.description);
   const previous = vm.runInContext('viewerLanguage',api);
   try {
-    for (const language of ['en','es','ca','ru']) {
+    for (const language of ['en','es','ca','el','ru']) {
       vm.runInContext('viewerLanguage = '+JSON.stringify(language),api);
       const all = labels(false), cards = labels(true);
       assert.ok(cards.length < all.length);
@@ -1629,11 +1647,16 @@ test('royal cards fit each relationship on one row and can show the count or the
     const button = rows.find(row => row.class === 'kinship-button');
     const terms = (button ? button.children : rows).filter(row => row.class === 'kinship-label');
     const expected = showAll ? labels : labels.slice(0, 1);
-    assert.deepEqual(Array.from(terms, row => row.text), Array.from(expected, label => label.term));
+    const seen = new Set(), repeated = new Set();
+    for (const {term} of expected) {
+      if (seen.has(term)) repeated.add(term);
+      seen.add(term);
+    }
+    assert.deepEqual(Array.from(terms, row => row.text),
+      Array.from(expected, label => repeated.has(label.term) ? label.description : label.term));
     if (showAll) assert.equal(button, undefined);
     for (const row of terms) assert.ok(width >= context.measureText(row.text).width + 16);
     const [term] = terms;
-    assert.equal(term.text, labels[0].term);
     const count = term.children[0]?.text || '';
     assert.ok(width >= context.measureText(term.text + count).width + 16);
     if (button) {
@@ -1643,7 +1666,7 @@ test('royal cards fit each relationship on one row and can show the count or the
       assert.ok(button['aria-label'].includes('All relationships (' + labels.length + ')'));
     }
     return {labels, term:term.text, count, button, height, names:rows.filter(row => row.class === 'name'),
-      routes:rows.filter(row => row.class === 'kinship-route').map(row => row.text).join(' ')};
+      routes:terms.map(row => row.text).join('\n')};
   }
   const mary = cardFor('Felipe II', 'María I de Inglaterra');
   assert.equal(mary.term, 'late wife');
@@ -3032,6 +3055,26 @@ test('historical layouts draw every person once and preserve family links', () =
   }
 });
 
+test('extra partners balance around a shared parent without losing childless unions', () => {
+  const mates = [...'abcdefg'];
+  const edges = mates.flatMap(id => [['p',id,0], ...('abcf'.includes(id) ? [['p',id+id,1],[id,id+id,1]] : [])]);
+  const people = new Set(edges.flatMap(([a,b]) => [a,b]));
+  const {partners} = api.makeKinshipGraph(edges);
+  const cards = new Map([...people].map(id => [id,{width:90,height:40,labelHeight:16}]));
+  for (const mode of [{},{wildwood:true},{pedigree:true}]) {
+    const args = [people,edges,cards,partners,null,{compact:true,...mode}];
+    const original = api.partnerLayoutCost(api.routeComparison(...args));
+    const layout = api.layoutComparison(...args);
+    const improved = api.partnerLayoutCost(layout);
+    assert.ok(improved.crossings < original.crossings);
+    assert.ok(improved.span < original.span);
+    assert.equal(layout.couples.length,mates.length);
+    const x = id => layout.position.get(id).x;
+    const left = mates.filter(id => x(id) < x('p')).length;
+    assert.ok(Math.abs(mates.length - 2*left) <= 1);
+  }
+});
+
 test('each of Henry VIII’s marriages gets one label and one line, including when children are shown', () => {
   for (const inverted of [false,true]) {
     const {wires,couples,joints,id,families,key,facts} = historicalLayout('britain','Henry VIII',{inverted});
@@ -3055,6 +3098,29 @@ test('each of Henry VIII’s marriages gets one label and one line, including wh
         assert.ok(stem && joints.some(j => j.cy === y && j.cx === stem.x1));
       }
     }
+  }
+});
+
+test('independent parent groups need separate entries while a large sibling group shares one stem', () => {
+  const parents = [...'abcde'], children = [...'123456789'];
+  const people = new Set([...parents,'middle',...children]);
+  const edges = [...parents.map(p => [p,'middle',1]),...children.map(c => ['middle',c,1])];
+  const parentGroups = new Map([['middle',parents.map(id => [id])]]);
+  for (const pedigree of [false,true]) {
+    const cards = new Map([...people].map(id => [id,{width:82,height:44}]));
+    const draw = () => api.layoutComparison(people,edges,cards,new Map(),null,{compact:true,parentGroups,pedigree});
+    const {connectionWidths} = draw();
+    assert.deepEqual([...connectionWidths.keys()],['middle']);
+    cards.get('middle').width = connectionWidths.get('middle');
+    const {position,wires,connectionWidths:remaining} = draw();
+    assert.equal(remaining.size,0);
+    const {x,y} = position.get('middle');
+    const entries = wires.filter(w => w.kind === 'descent' && w.y2 === (pedigree ? y : y-22)
+      && w.route.children.includes('middle'));
+    const xs = entries.map(w => w.x1).sort((a,b) => a-b);
+    assert.equal(xs.length,parents.length);
+    assert.ok(xs.slice(1).every((point,i) => point-xs[i] >= 24));
+    if (pedigree) assert.ok(entries.every(w => Math.abs(w.x2-x) <= 22));
   }
 });
 

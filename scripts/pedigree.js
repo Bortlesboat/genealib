@@ -433,7 +433,7 @@ function pedigreeLayout(panels, cards, partners, familyCards, options) {
     const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
     // Use the network's crossing-aware household order for reconnecting
     // families, then let each independent fork follow the file's child order.
-    const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,true);
+    const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,true,options);
     const levels = [...people].filter(id => cards.has(id)).map(id => initial.get(id));
     const first = Math.min(...levels), last = Math.max(...levels);
     const rows = Array.from({length:last-first+1},()=>[]);
@@ -473,6 +473,7 @@ function pedigreeLayout(panels, cards, partners, familyCards, options) {
         const point = position.get(id);
         const relay = branchRelay(point.x,level,rows,rank,sizes,relays);
         position.set(relay,point);
+        sizes.get(relay).family = {parents:fork.parents,children:[id]};
         extensions.push({parents:[relay],children:[id]});
         return relay;
       });

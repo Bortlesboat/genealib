@@ -12,7 +12,6 @@
 .link.grandparent{stroke:#795684;stroke-width:2.5;stroke-dasharray:6 4}
 .link.paternal{stroke:#365d49}.link.maternal{stroke:#795684}
 .kinship-label{font-size:12px;fill:#67446f}
-.kinship-route{font-size:11px;fill:#526659}
 .bridge-gap{fill:none;stroke:#fffdf5;stroke-width:7}.joint{fill:#365d49}
 .family-question{font-weight:600;font-size:21px;fill:#24392c;pointer-events:none}
 .person{fill:#fffdf6}
@@ -109,16 +108,23 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
       </span>
       <span class="demo-name">Kennedy family</span>
     </button>
+    <button type="button" id="demo-mythology">
+      <span class="demo-faces" aria-hidden="true">
+        <img data-cover="60425806" alt=""><img data-cover="61206252" alt=""><img data-cover="60409720" alt="">
+      </span>
+      <span class="demo-name">Greek Mythology</span>
+    </button>
   </div>
   <details id="combine">
     <summary>Combine sample trees</summary>
     <fieldset>
-      <legend>Choose at least two trees. The Kennedys appear separately from the royal families.</legend>
+      <legend>Choose at least two trees. The royal families connect. The Kennedys and Greek Mythology each appear separately.</legend>
       <div>
         <label><input type="checkbox" value="britain" checked> British monarchy</label>
         <label><input type="checkbox" value="spain" checked> Spanish monarchy</label>
         <label><input type="checkbox" value="romanov"> Romanov dynasty</label>
         <label><input type="checkbox" value="kennedy"> Kennedy family</label>
+        <label><input type="checkbox" value="mythology"> Greek Mythology</label>
       </div>
       <button id="open-combined" type="button">Open combined tree</button>
     </fieldset>
@@ -219,6 +225,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <button type="button" role="menuitemradio" lang="es" aria-checked="false" tabindex="-1">Español</button>
         <button type="button" role="menuitemradio" lang="ca" aria-checked="false" tabindex="-1">Català</button>
         <button type="button" role="menuitemradio" lang="ru" aria-checked="false" tabindex="-1">Русский</button>
+        <button type="button" role="menuitemradio" lang="el" aria-checked="false" tabindex="-1">Ελληνικά</button>
       </div>
     </div>
   </div>
@@ -746,6 +753,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
 <script id="spain" type="application/json">{{spain}}</script>
 <script id="romanov" type="application/json">{{romanov}}</script>
 <script id="kennedy" type="application/json">{{kennedy}}</script>
+<script id="mythology" type="application/json">{{mythology}}</script>
 <script id="portraits" type="application/json">{{portraits}}</script>
 <script id="preload" type="application/json">{{preload}}</script>
 <script>

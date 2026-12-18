@@ -8,6 +8,7 @@ include index.html
 include scripts/language_es.js
 include scripts/language_ca.js
 include scripts/language_ru.js
+include scripts/language_el.js
 include scripts/language.js
 include scripts/gedcom_merge.js
 include scripts/gedcom.js
@@ -15,6 +16,7 @@ include scripts/gedcom_matches.js
 include scripts/tree_search.js
 include scripts/kinship_es_ca.js
 include scripts/kinship_ru.js
+include scripts/kinship_el.js
 include scripts/tree_kinship.js
 include scripts/map_places.js
 include scripts/map_atlas.js

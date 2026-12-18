@@ -6,7 +6,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 const {readGedcom} = require('../scripts/gedcom.js');
 const api = vm.createContext({});
-for (const name of ['language_es','language_ca','language_ru','language','kinship_es_ca','kinship_ru','tree_kinship','tree_search']) {
+for (const name of ['language_es','language_ca','language_ru','language_el','language','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','tree_search']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../scripts', name + '.js'),'utf8'), api);
 }
 
@@ -260,7 +260,7 @@ test('Charles III and Queen Sofía have the same relationships in every viewer l
   const files = ['spain','britain'].map(key =>
     fs.readFileSync(path.join(__dirname,'../examples/royals',key+'.ged'),'utf8'));
   let charles, sofia, expected;
-  for (const language of ['en','ca','es','ru']) inLanguage(language, () => {
+  for (const language of ['en','ca','es','ru','el']) inLanguage(language, () => {
     const tree = readGedcom(files,{strict:true,language});
     const graph = api.treeKinshipGraph(tree);
     charles ??= tree.people.find(p => p.name === 'Charles III').id;
@@ -294,7 +294,7 @@ test('in-law wording through different spouses does not change the count', () =>
   const {compare} = fixture({parent:M,son:M,daughter:F,partner:F},[
     ['parent',null,['son','daughter']],['son','partner',[],wedding],['partner','daughter',[],wedding]
   ]);
-  for (const language of ['en','ca','es','ru']) inLanguage(language, () => {
+  for (const language of ['en','ca','es','ru','el']) inLanguage(language, () => {
     const {labels} = compare('partner','parent');
     assert.equal(labels.length,1);
     if (language === 'ru') assert.equal(labels[0].term,'свёкор / тесть');
@@ -376,13 +376,13 @@ test('condensed comparisons keep distinct intermediate relatives in each languag
     ['other',null,['otherParent']],[null,'otherParent',['b']]
   ]);
   const name = key => tree.people.find(person=>person.id===key).name;
-  for (const lang of ['en','es','ca','ru']) inLanguage(lang, () => {
+  for (const lang of ['en','es','ca','el','ru']) inLanguage(lang, () => {
     for (const [a,b,sex] of [['a','b','M'],['b','a','F']]) {
       const full = api.kinshipLabels(id(a),id(b),graph,sex,name);
       const result = compare(a,b,'all-paths');
       assert.deepEqual(result.labels.map(r=>r.description),api.distinctKinshipLabels(full).map(r=>r.description));
       assert.equal(result.labels.length,1);
-      assert.equal(result.labels[0].term.split(' / ').length,lang === 'ca' || lang === 'es' ? 2 : 1);
+      assert.equal(result.labels[0].term.split(' / ').length,['ca','es','el'].includes(lang) ? 2 : 1);
       assert.equal(result.edges.length,11);
     }
   });
@@ -935,5 +935,33 @@ test('Spanish and Catalan label partners, in-laws, godparents and multiple birth
     roles.pair('a','b','padrina','fillol');
     roles.pair('a','c','bessona dizigòtica','bessó dizigòtic');
     assert.equal(roles.compare('b','c','all-paths').description,'No hi consta cap vincle');
+  });
+});
+
+test('Greek kinship names the intermediary and keeps both sides of the family distinct', () => {
+  inLanguage('el', () => {
+    const {pair,terms} = fixture({root:M,a:M,b:F,anna:F,nikos:M,other:F,child:F,son:M,unknown:U}, [
+      ['root',null,['a','b']],['a',null,['anna']], [null,'b',['nikos']],
+      ['nikos','other',['child','unknown'],wedding],['nikos','anna',['son']]
+    ]);
+    assert.ok(terms('anna','nikos').includes('πρώτος ξάδελφος από την πλευρά του πατέρα'));
+    assert.ok(terms('nikos','anna').includes('πρώτη ξαδέλφη από την πλευρά της μητέρας'));
+    assert.ok(terms('child','anna').includes('πρώτη ξαδέλφη του πατέρα'));
+    assert.ok(terms('anna','child').includes('κόρη του πρώτου ξαδέλφου από την πλευρά του πατέρα'));
+    assert.ok(terms('child','son').includes('ετεροθαλής αδελφός από τον ίδιο πατέρα'));
+    assert.ok(terms('unknown','nikos').includes('πατέρας'));
+    assert.ok(terms('nikos','unknown').includes('παιδί'));
+    pair('other','b','πεθερά','νύφη');
+    pair('nikos','other','σύζυγος','σύζυγος');
+    assert.equal(api.kinshipTerm({up:3,down:0,side:'maternal'},'F'),'προγιαγιά από την πλευρά της μητέρας');
+    assert.equal(api.kinshipTerm({up:0,down:1,kind:'adoptive'},'F'),'θετή κόρη');
+    assert.equal(api.kinshipTerm({up:1,down:0,kind:'foster'},'M'),'ανάδοχος πατέρας');
+    assert.equal(api.kinshipTerm({up:1,down:0,kind:'step'},'F'),'μητριά');
+    assert.equal(api.greekAssociation('godparent','M'),'νονός');
+    assert.equal(api.greekAssociation('twin','F'),'δίδυμη αδελφή');
+    assert.equal(api.greekAssociation('identical triplet','M'),'μονοζυγωτικός τρίδυμος αδελφός');
+    assert.equal(api.greekAssociation('fraternal twin','F'),'ετεροζυγωτική δίδυμη αδελφή');
+    assert.equal(api.kinshipTerm({up:2,down:3},'U'),'παιδί του πρώτου ξαδέλφου ή της πρώτης ξαδέλφης');
+    assert.equal(api.partnerTerm('survivor','F'),'χήρα');
   });
 });

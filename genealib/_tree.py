@@ -47,7 +47,9 @@ def tree_data(source, *, language="en", matches=(), filtered=False, anonymize=Fa
               generations=None, expand=(), find="", search="", search_scope="all"):
     """Return the selection, relationships, events, biographies and match suggestions.
 
-    Pass a path or an ordered sequence of paths. Search names with ``find``
+    Pass a path or an ordered sequence of paths. Set ``language`` to ``en``,
+    ``es``, ``ca``, ``ru`` or ``el`` for localized labels, kinship and available
+    GEDCOM translations. Search names with ``find``
     before passing an exact name or report ID to ``focus`` or a pair to
     ``compare``. For ancestors or descendants choose a positive generation
     count (default 3) or ``"all"``. Expand visible people in order.

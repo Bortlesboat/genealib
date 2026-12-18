@@ -112,7 +112,8 @@ def main():
     counts = {"sh": 0, "python": 0, "notebook": 0, "skipped": 0}
     with TemporaryDirectory() as directory:
         work = Path(directory)
-        for name in ("demo.ged", "kennedy/kennedy.ged", "royals/britain.ged", "royals/spain.ged"):
+        for name in ("demo.ged", "kennedy/kennedy.ged", "mythology/mythology.ged",
+                     "royals/britain.ged", "royals/spain.ged"):
             source = DOCS.parent / "examples" / name
             target = work / "examples" / name
             target.parent.mkdir(parents=True, exist_ok=True)

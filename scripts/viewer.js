@@ -314,7 +314,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const compareCollapse = document.querySelector('#compare-collapse');
   const compareScope = document.querySelector('#compare-scope');
   const compareOptions = [null, null];
-  let selected = model.initialPerson || '', visiblePeople = null;
+  let selected = model.initialPerson || '', visiblePeople = null, tracing = false;
   const count = document.querySelector('#tree-count');
   function fullCount() {
     return countLabel(model.people.length, 'person') + ', ' + countLabel(model.families.length, 'family');
@@ -700,11 +700,16 @@ async function mountViewer(model, edition, source, template, guided = false) {
   }
   kinshipColors.checked = kinshipColors.defaultChecked;
   kinshipColors.onchange = applyKinshipColors;
-  function selectPerson(card) {
+  function traceConnections(enabled) {
+    tracing = enabled && Boolean(selected);
+    highlightTreeConnections(svg, tracing && selected, diagramView.graph.partners);
+  }
+  function selectPerson(card, trace = tracing) {
     const old = svg.querySelector('.selected');
     if (old) old.classList.remove('selected');
     if (card) card.classList.add('selected');
     selected = card ? card.dataset.person || card.id : '';
+    traceConnections(trace);
     const anchor = branchOption || peopleOptions.get(selected);
     if (anchor !== relationshipAnchor) {
       hideRelationshipTooltip();
@@ -740,7 +745,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       return svg.querySelector('#' + CSS.escape(id));
     }
     navigation.remember();
-    selectPerson(card);
+    selectPerson(card, true);
     if (zoom) zoomToCard(card);
     navigation.save();
     return card;
@@ -947,6 +952,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   async function changeScope(option, selection = selected, nextScope = comparison ? 'branch' : scope,
     nextComparison = null, nextDegree = directDegree, direction = null) {
     navigation.remember();
+    tracing = false;
     relationshipAnchor = null;
     hideRelationshipTooltip();
     if (direction || scope !== nextScope || branchOption !== option) {
@@ -1510,7 +1516,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
       if(dragged && e.detail) { e.preventDefault(); e.stopPropagation(); }
       return;
     }
-    if(!card || dragged) return;
+    if(dragged) return;
+    if(!card) return traceConnections(false);
     if(card.classList.contains('pedigree')) return openPedigreePerson(card);
     if(!e.target.closest('.card-info') || (overview && e.target.closest('summary'))) focusPerson(card);
   };
@@ -1556,7 +1563,12 @@ async function mountViewer(model, edition, source, template, guided = false) {
   viewport.addEventListener('pointerleave', hideRelationshipTooltip);
   viewport.addEventListener('scroll', hideRelationshipTooltip, {passive:true});
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') hideRelationshipTooltip();
+    if (event.key === 'Escape') {
+      hideRelationshipTooltip();
+      if (tracing && !document.querySelector('dialog[open]') && suggestions.hidden && !event.defaultPrevented) {
+        traceConnections(false);
+      }
+    }
   });
   window.addEventListener('resize',()=>{if(overview) fit(); else syncHorizontalScroll()});
   viewport.classList.add('ready');
@@ -1568,10 +1580,11 @@ async function mountViewer(model, edition, source, template, guided = false) {
   }
   function currentFrame() {
     const open = Array.from(branchDrawing?.querySelectorAll('.card-info[open]') || [], disclosureKey);
-    return {overview, zoom, x:viewport.scrollLeft, y:viewport.scrollTop, open,
+    return {overview, zoom, tracing, x:viewport.scrollLeft, y:viewport.scrollTop, open,
       expanded:compareCollapse.getAttribute('aria-expanded') === 'true'};
   }
   function restoreFrame(frame) {
+    if (frame.tracing !== tracing) traceConnections(frame.tracing);
     if (comparison) expandComparison(frame.expanded);
     if (frame.open.length && !branchDrawing) branchDrawing = relationshipDrawing('detailed');
     const open = new Set(frame.open);
@@ -1679,8 +1692,19 @@ async function mountViewer(model, edition, source, template, guided = false) {
   // A generated page starts with the same controls and rendering paths as
   // an interactive selection. All input names were resolved to internal IDs.
   const preset = model.preset;
-  if (!preset) await showView({focus: Boolean(model.initialPerson)});
-  else {
+  if (!preset) {
+    const initial = model.initialView;
+    if (initial) {
+      viewPicker.value = initial.view;
+      fontPicker.value = initial.font;
+      appliedWidth = widthSlider.value = String(initial.width);
+      junctionDots.checked = initial.junctionDots;
+      whiteBackground.checked = initial.whiteBackground;
+      kinshipColors.checked = initial.kinshipColors;
+    }
+    await showView({focus: Boolean(model.initialPerson) && !initial?.overview});
+    if (initial?.overview && !treeControls.classList.contains('collapsed')) controlsToggle.onclick();
+  } else {
     for (const [control,value] of [
       [recent,preset.recent],[showPartners,preset.partners],[compactLayout,preset.compact],
       [diagonalBranches,preset.diagonal],[roundedBranches,preset.rounded],[junctionDots,preset.junction_dots],

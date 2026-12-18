@@ -4,7 +4,7 @@ function selectionTemplate() {
   const shell = document.documentElement.cloneNode(true);
   for (const meta of shell.querySelectorAll('meta[property^="og:"],meta[name="description"]')) meta.remove();
   shell.querySelector('#kennedy-tour')?.remove();
-  for (const id of ['sample','britain','spain','romanov','kennedy','portraits','preload']) {
+  for (const id of ['sample','britain','spain','romanov','kennedy','mythology','portraits','preload']) {
     shell.querySelector('#'+id).textContent = 'null';
   }
   // Defer serializing the bundled fonts, map and scripts until a save.

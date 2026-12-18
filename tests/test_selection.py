@@ -148,7 +148,7 @@ class SelectionTests(unittest.TestCase):
     def test_only_selected_demo_images_survive_and_credits_stay_with_them(self):
         page = genealib.export_tree(SPAIN, self.folder / "royals.html", focus="Felipe VI", scope="ancestors",
                                     generations=1, selection_only=True).read_text(encoding="utf-8")
-        for key in ("sample", "britain", "spain", "romanov", "kennedy"):
+        for key in ("sample", "britain", "spain", "romanov", "kennedy", "mythology"):
             self.assertIsNone(payload(page, key))
         self.assertNotIn('id="kennedy-tour"', page)
         tree = payload(page)
@@ -160,6 +160,143 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(set(payload(page, "portraits")), expected | {s.replace("documents/", "portraits/") for s in expected})
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_mythology_overview_and_interactive_connections(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            get('language-options').querySelector('[lang=en]').click();
+            await get('demo-mythology').onclick();
+            const tree = get('tree'), layout = get('tree-layout');
+            const card = name => tree.querySelector('.person[aria-label="' + name + '"]');
+            const click = name => card(name).dispatchEvent(new MouseEvent('click', {bubbles:true}));
+            const names = () => Array.from(tree.querySelectorAll('.person[data-connected]'),
+                c => c.getAttribute('aria-label')).sort();
+            const box = tree.querySelector('svg').getBoundingClientRect();
+            const start = [count(), get('demo-controls').getAttribute('aria-expanded'),
+                layout.value, get('view-mode').value, get('tree-font').value, get('tree-width').value,
+                get('compact-layout').checked, get('junction-dots').checked, get('white-background').checked,
+                get('kinship-colors').checked, card('Zeus').classList.contains('selected'), names(),
+                box.width <= tree.clientWidth+1 && box.height <= tree.clientHeight+1];
+            click('Zeus');
+            const views = [];
+            for (const mode of ['standard','wildwood','pedigree','aligned']) {
+                if (mode === 'aligned') {
+                    get('align-tips').checked = true;
+                    await get('align-tips').onchange();
+                } else {
+                    layout.value = mode;
+                    await layout.onchange();
+                }
+                views.push([names(), Boolean(tree.querySelector('.link.union[data-connected]')),
+                    Boolean(tree.querySelector('.link.descent[data-connected]')),
+                    Boolean(tree.querySelector('.joint[data-connected]')),
+                    getComputedStyle(tree.querySelector('.link:not([data-connected])')).opacity < 0.5]);
+            }
+            click('Apollo');
+            await pause();
+            const child = names();
+            document.querySelector('dialog[open]').close();
+            document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'}));
+            const cleared = names();
+            layout.value = 'standard';
+            await layout.onchange();
+            click('Athena');
+            const single = names();
+            tree.click();
+            send({start,views,child,cleared,single,after:names(),links:tree.querySelectorAll('[data-connected]').length});
+        """)
+        self.assertEqual(result["start"], [101, "false", "standard", "basic", "Verdana, sans-serif", "85",
+                                           True, True, True, False, True, [], True])
+        for names, union, descent, dot, faded in result["views"]:
+            self.assertEqual(names, result["views"][0][0])
+            self.assertTrue({"Zeus", "Cronus", "Rhea", "Hera", "Alcmene", "Mnemosyne", "Athena", "Muses"} <= set(names))
+            self.assertNotIn("Hades", names)
+            self.assertNotIn("Aphrodite", names)
+            self.assertTrue(union and descent and dot and faded)
+        self.assertEqual(result["child"], ["Apollo", "Leto", "Zeus"])
+        self.assertEqual(result["single"], ["Athena", "Zeus"])
+        self.assertEqual(result["cleared"], [])
+        self.assertEqual(result["after"], [])
+        self.assertEqual(result["links"], 0)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_mythology_cards_keep_aliases_and_kinship_paths_together(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            get('language-options').querySelector('[lang=en]').click();
+            await get('demo-mythology').onclick();
+            get('filter-branch').click();
+            await pause();
+            get('view-mode').value = 'detailed';
+            await get('view-mode').onchange();
+            const all = get('all-card-relationships');
+            all.checked = true;
+            await all.onchange();
+            await document.fonts.ready;
+            const views = [];
+            for (const mode of ['standard','wildwood']) {
+                get('tree-layout').value = mode;
+                await get('tree-layout').onchange();
+                const tree = get('tree').querySelector('.stage > svg');
+                const lines = [...tree.querySelectorAll('.person .fact,.person .kinship-label')];
+                const fits = line => line.getComputedTextLength() <=
+                    line.closest('.person').querySelector('rect').width.baseVal.value - 12;
+                views.push([lines.some(l => l.textContent === 'Also known as – Mountains'),
+                    lines.some(l => l.textContent === 'Father in another account – Zeus'),
+                    lines.some(l => l.textContent.includes('first cousin once removed (2 up, 3 down) via Gaia')),
+                    lines.every(fits), Boolean(tree.querySelector('.card-info .gallery-link'))]);
+            }
+            send(views);
+        """)
+        for view in result:
+            self.assertEqual(view, [True] * 5)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_crowded_cards_reserve_room_for_crossing_arches(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            get('language-options').querySelector('[lang=en]').click();
+            await get('demo-mythology').onclick();
+            const svg = () => get('tree').querySelector('.stage > svg');
+            const card = (name, root=svg()) => root.querySelector('.person[aria-label="' + name + '"]');
+            const width = node => Number(node.querySelector('rect').getAttribute('width'));
+            const measure = name => {
+                const person = card(name), w = width(person);
+                const {e:x,f:y} = person.transform.baseVal.getItem(0).matrix;
+                const bottom = y + person.querySelector('rect').height.baseVal.value/2;
+                const ports = Array.from(svg().querySelectorAll('line.link'))
+                    .filter(line => Math.abs(line.y1.baseVal.value-bottom) < 0.01)
+                    .map(line => line.x1.baseVal.value-x)
+                    .filter(dx => Math.abs(dx) <= w/2).sort((a,b) => a-b);
+                return [w,ports];
+            };
+            const original = width(card('Hermes'));
+            get('filter-branch').click();
+            await pause();
+            const views = [];
+            for (const mode of ['standard','wildwood']) {
+                get('tree-layout').value = mode;
+                await get('tree-layout').onchange();
+                views.push([measure('Zeus'),measure('Hermes')]);
+            }
+            const file = await makeTreeSvg(svg(),'Tree',[],new Map()).text();
+            const exported = new DOMParser().parseFromString(file,'image/svg+xml');
+            const saved = width(card('Hermes',exported));
+            get('tree-layout').value = 'standard';
+            await get('tree-layout').onchange();
+            get('clear-branch').click();
+            await pause();
+            send({views,saved,original,restored:width(card('Hermes'))});
+        """)
+        for view in result["views"]:
+            for width, ports in view:
+                self.assertGreaterEqual(len(ports), 4)
+                self.assertGreaterEqual(width, 24 * (len(ports) - 1) + 16)
+                self.assertTrue(all(b-a >= 23.99 for a, b in zip(ports, ports[1:])), ports)
+        self.assertEqual(result["saved"], result["views"][-1][1][0])
+        self.assertGreater(result["saved"], result["original"])
+        self.assertEqual(result["restored"], result["original"])
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_homepage_detects_language_and_only_remembers_explicit_choices(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8").replace("<body>", """<body><script>
             Object.defineProperty(navigator, 'languages', {value:['fr-FR','ca-ES','es-ES']});
@@ -167,7 +304,7 @@ class SelectionTests(unittest.TestCase):
         result = run_viewer(page, """
             const heading = document.querySelector('#welcome h1');
             const menu = get('language-options');
-            const fonts = await document.fonts.load('550 13.12px Inter', 'Català Łódź Русский');
+            const fonts = await document.fonts.load('550 13.12px Inter', 'Català Łódź Русский Ελληνικά Ζεύς Ἀθήνη');
             const labels = [get('language-button'), ...menu.querySelectorAll('button'),
                             ...document.querySelectorAll('.demo-trees .demo-name')];
             const saved = () => localStorage.getItem('genealib.language');
@@ -190,7 +327,7 @@ class SelectionTests(unittest.TestCase):
             report.changedDownload = get('download-guide').href;
             send(report);
         """)
-        self.assertEqual(result["fonts"], ["loaded"] * 3)
+        self.assertEqual(result["fonts"], ["loaded"] * 5)
         self.assertTrue(result["labelStyle"])
         self.assertEqual(result["lang"], "ca")
         self.assertEqual(result["heading"], "Explora un arbre genealògic")
@@ -270,7 +407,10 @@ class SelectionTests(unittest.TestCase):
             get('close-tree').onclick = () => { report.home = true; };
             await next();
             await get('tour-back').onclick();
+            get('close-tree').onclick = () => { report.exitHome = true; };
             get('tour-exit').click();
+            // The home navigation was intercepted. Escape returns to the open tree.
+            document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape'}));
             report.misplaced = controls.filter((id,i) => get(id).parentNode !== parents[i]);
             report.restored = get('tree-controls').contains(get('language')) &&
               get('tour-guide').hidden && !get('tree-controls').inert;
@@ -292,6 +432,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["finishLabel"], "Back to home")
         self.assertTrue(result["help"])
         self.assertTrue(result["home"])
+        self.assertTrue(result["exitHome"])
         self.assertIn("1950", result["year"])
         self.assertEqual(result["files"], ["application/pdf", "image/svg+xml"] * 2)
         self.assertEqual(result["misplaced"], [])

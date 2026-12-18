@@ -1,4 +1,4 @@
-[English](README.md) | [Español](docs/README.es.md) | [Català](docs/README.ca.md) | [Русский](docs/README.ru.md) | [Don’t see your language?](#language)
+[English](README.md) | [Español](docs/README.es.md) | [Català](docs/README.ca.md) | [Русский](docs/README.ru.md) | [Ελληνικά](docs/README.el.md) | [Don’t see your language?](#language)
 
 # Genealib
 
@@ -149,7 +149,7 @@ Sharing an address is a clue. A birth record, a will or even a newspaper death n
 
 ## Just looking / wanna see some examples and how it works first
 
-Choose a sample tree on the opening screen. All five work offline. Select **Fit tree** for an overview or choose a name to zoom in. On narrow screens, the controls wrap onto extra rows.
+Choose a sample tree on the opening screen. All six work offline. Select **Fit tree** for an overview or choose a name to zoom in. On narrow screens, the controls wrap onto extra rows.
 
 | Demo | People | Families | Try it |
 | --- | ---: | ---: | --- |
@@ -157,11 +157,20 @@ Choose a sample tree on the opening screen. All five work offline. Select **Fit 
 | [Spanish monarchy](examples/royals/spain.ged) | 741 | 408 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
 | [Romanov dynasty](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
 | [Kennedy family](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
+| [Greek Mythology](examples/mythology/mythology.ged) | 101 | 43 | Compare Zeus and Hera to see how they are both siblings and spouses. |
 | [Fictional Bellmere family](examples/demo.ged) | 8 | 3 | Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. |
 
-Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys appear as a separate group. With all four selected, **Fit tree** shows both groups on the same canvas, with 1,380 people, 675 families and 710 images.
+Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,481 people, 718 family groups and 724 images.
 
-Combinations with at least two royal trees open on Queen Victoria. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
+Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
+
+### Explore Greek Mythology
+
+Greek Mythology opens with the whole tree in view and Zeus selected. Click Zeus to trace his family. Open **Tree controls** and switch **View** from **Basic** to **Detailed** for portraits and stories.
+
+Search for `Calliope` or `Καλλιόπη` to open one card for all nine Muses. Open Aphrodite’s card to see how one account of her birth starts with sea foam and another gives her Zeus and Dione as parents.
+
+Names are available in all five languages. The stories are in English and Greek and include violence and incest. The diagram follows one version of each lineage. The notes describe alternatives, marked with `STAT CHALLENGED` in the file so they do not count toward kinship. [Sources and image credits](examples/mythology/CREDITS.md)
 
 ### Explore the Kennedy family
 
@@ -244,19 +253,19 @@ The Romanov demo includes all eight children of Alexander II and Marie of Hesse,
 
 The branches in exile include Vera Konstantinovna in the United States, Olga Alexandrovna’s family in Canada, the family of Roman Petrovich and the line through Vladimir Kirillovich to Maria Vladimirovna and George Mikhailovich. The [sources and portrait credits](examples/royals/CREDITS.md#the-extended-romanov-families) explain the selection.
 
-The Bellmeres are a fictional family of eight across three generations. All the places, events and records are invented. The map pins are illustrative. Open **Details** on Leo Bellmere’s card to read his birth register entry. Select the marriage between Arthur Bellmere and Edith Harrow to read their 1906 entry. The biographies and family notes are available in all four languages.
+The Bellmeres are a fictional family of eight across three generations. All the places, events and records are invented. The map pins are illustrative. Open **Details** on Leo Bellmere’s card to read his birth register entry. Select the marriage between Arthur Bellmere and Edith Harrow to read their 1906 entry. The biographies and family notes are available in all five languages.
 
-Select a portrait to see its creator, source and public domain or CC0 notice. The links open external sites only when you follow them. The credit lists for the [royal families](examples/royals/CREDITS.md) and [Kennedys](examples/kennedy/CREDITS.md) cover every image, including those on the opening screen. SVG metadata and the PDF subject preserve this information for readers.
+Select a portrait to see its creator, source and public domain or CC0 notice. The links open external sites only when you follow them. The credit lists for the [royal families](examples/royals/CREDITS.md), [Kennedys](examples/kennedy/CREDITS.md) and [Greek Mythology](examples/mythology/CREDITS.md) cover every image, including those on the opening screen. SVG metadata and the PDF subject preserve this information for readers.
 
 ## Language
 
 Before I add a new language to Genealib, I’d like a native or proficient speaker to review the translation, especially the kinship terms. You don’t need coding experience to help. [Get in touch through a GitHub issue](https://github.com/davidbonet/genealib/issues/new) or [open a pull request](https://github.com/davidbonet/genealib/compare).
 
-Use the globe button on the opening screen or beside **Forward** to choose [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/) or [**Русский**](https://genealib.com/ru/). The current tree, selection, comparison, navigation history and search text stay in place. Genealib remembers only the language code when browser storage is available.
+Use the globe button on the opening screen or beside **Forward** to choose [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/), [**Русский**](https://genealib.com/ru/) or [**Ελληνικά**](https://genealib.com/el/). The current tree, selection, comparison, navigation history and search text stay in place. Genealib remembers only the language code when browser storage is available.
 
 To share Genealib in a specific language, choose it from the globe menu on genealib.com and copy the address from your browser. Opening the link leaves the recipient’s saved language unchanged.
 
-The interface, dates, relationship search, diagrams and printouts follow the selected language. The royal demos also include names, places, notes, reign labels and portrait captions in all four languages. Source titles and original credits keep their published wording. Search for `Nicholas II` in the Romanov tree, then switch languages. Genealib finds the same person using any of the [name translations in his record](examples/royals/romanov.ged#L2424-L2432) and displays his name in the selected language.
+The interface, dates, relationship search, diagrams and printouts follow the selected language. The royal demos also include names, places, notes, reign labels and portrait captions in all five languages. Source titles and original credits keep their published wording. Search for `Nicholas II` in the Romanov tree, then switch languages. Genealib finds the same person using any of the [name translations in his record](examples/royals/romanov.ged#L2798-L2808) and displays his name in the selected language.
 
 The Kennedy GEDCOM is in English only. Its names, places, notes and portrait titles stay in English when you switch languages, including in combined trees.
 
@@ -282,7 +291,7 @@ For your own files, Genealib reads [GEDCOM 7](https://gedcom.io/specifications/F
 
 </details>
 
-An exact language match takes precedence, followed by a matching base language or regional variant. The original value is the fallback. Genealib never generates a translation. A second `NAME` records a separate name and can have translations of its own. The royal demos use the `_TRAN` extension declared in their headers for custom event types and media titles. The Bellmere example uses the same extension for occupations.
+An exact language match takes precedence, followed by a matching base language or regional variant. The original value is the fallback. Genealib never generates a translation. A second `NAME` records a separate name and can have translations of its own. The royal demos use the `_TRAN` extension declared in their headers for custom event types and media titles. The Bellmere example uses the same extension for occupations. Greek Mythology also uses `_TRAN` for facts, their types and relationship descriptions under `ASSO.ROLE.PHRASE`.
 
 To try a relationship search, select Leo Bellmere in the fictional example and choose **Show branch**. Search for `first cousin` to find Ruth Mercer.
 
@@ -416,6 +425,8 @@ When separate records identify a child's birth parents without a recorded partne
 
 An explicit birth and an explicit adoption for the same parent and child trigger a **Conflicting parentage** warning. The link stays visible in the tree and is excluded from genetic estimates. A missing pedigree in another file does not contradict an adoption.
 
+Click a card or a pedigree symbol to highlight the person’s visible parents, partners, children and connecting lines. The rest of the tree fades. Click empty space or press **Esc** to clear the highlight. This works in all three layouts, even with **Kinship colors** off.
+
 Choose **Standard**, **Pedigree** or **Wildwood tree** under **Layout**. In all three layouts, **Oldest at bottom** puts earlier generations below their descendants, so branches grow upward.
 
 Use **Flip horizontally** to swap the left and right sides of the whole tree while keeping text and photos upright. You can combine it with **Oldest at bottom**. SVG and PDF diagrams use the same orientation.
@@ -438,7 +449,7 @@ When unrelated families have birth dates, Standard and Wildwood place them side 
 
 All three layouts support multiple marriages and branches that reconnect. Each partner pair has its own line, with extra lines routed below the row when partners cannot sit side by side. When a branch spans several rows, it passes between the intervening households.
 
-Turn on **Junction dots** to mark where branches join. Dots are off by default in all three layouts. PDF and SVG diagrams follow this setting.
+Turn on **Junction dots** to mark where branches join. Dots start off unless you open Greek Mythology on its own. PDF and SVG diagrams follow this setting.
 
 Turn on **White background** beside **Font** for a plain white tree without the dotted grid. It keeps kinship colors and applies to all three layouts, SVG exports and PDF diagrams.
 
@@ -760,7 +771,7 @@ The checked-in page is ready to use. To rebuild it from the sources in `scripts/
 python3 scripts/build_viewer.py
 ```
 
-The default build checks SHA-256 digests for all five GEDCOM files and the ordered set of referenced images and previews in each demo directory. It also checks that every historical demo image has a matching Commons credit declaring public domain or CC0. Each distinct image is embedded once. The default build never looks for a personal tree. The validator and tests use Node.js 18 or later. Install the Python package to test the CLI and API. Set `GENEALIB_TEST_RENDER=1` to include tree exports with local Chrome or Chromium.
+The default build checks SHA-256 digests for all six GEDCOM files and the ordered set of referenced images and previews in each demo directory. It also checks that every historical demo image has a matching Commons credit declaring public domain or CC0. Each distinct image is embedded once. The default build never looks for a personal tree. The validator and tests use Node.js 18 or later. Install the Python package to test the CLI and API. Set `GENEALIB_TEST_RENDER=1` to include tree exports with local Chrome or Chromium.
 
 ```sh
 python3 scripts/validate.py examples/demo.ged
@@ -768,8 +779,10 @@ python3 scripts/validate.py examples/royals/britain.ged
 python3 scripts/validate.py examples/royals/spain.ged
 python3 scripts/validate.py examples/royals/romanov.ged
 python3 scripts/validate.py examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/mythology/mythology.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged examples/mythology/mythology.ged
 node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```

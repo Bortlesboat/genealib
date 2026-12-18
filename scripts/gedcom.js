@@ -240,7 +240,7 @@ function dateText(raw, translate) {
     .replace(/\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g, (month, offset, text) => {
       const prefix = text.slice(0,offset);
       return translate(month, {month:true, day:/\d $/.test(prefix), year:/^ \d/.test(text.slice(offset+3)),
-        genitive:/(?:\d|BEF|AFT|TO|FROM) $/.test(prefix)});
+        between:text.startsWith('BET '), genitive:/(?:\d|BEF|AFT|TO|FROM) $/.test(prefix)});
     })
     .replace(/^(ABT|BEF|AFT|EST|CAL|TO|FROM) (.+)$/, (_,code,date) => {
       const prefix = translate(qualifiers[code], {date:true, following:date});
@@ -322,8 +322,9 @@ function formatGedcomFacts(tree, translate = text => text, language = '') {
   for (const [parent,child] of tree.relations.conflicts || []) {
     records.get(child).facts.push(translate('Conflicting parentage') + ' – ' + records.get(parent).name);
   }
-  for (const [id, other, label, code, custom] of tree.relations.associations) {
-    const role = custom ? label : translate(associationNames.get(code) || (code ? label : 'Associate'));
+  for (const [id, other, label, code, custom, forms] of tree.relations.associations) {
+    const role = forms ? formFor(forms,language).value
+      : custom ? label : translate(associationNames.get(code) || (code ? label : 'Associate'));
     records.get(id).facts.push(role + ' – ' + records.get(other).name);
   }
 }
@@ -722,7 +723,8 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
       const other = byKey.get(link.value);
       if (!other || other === person) continue;
       const role = first(link,'ROLE');
-      const custom = valueOfTag(role,'PHRASE') || valueOfTag(link,'RELA');
+      const phrase = valueOfTag(role,'PHRASE') ? first(role,'PHRASE') : first(link,'RELA');
+      const custom = phrase?.value;
       const label = custom || associationNames.get(role?.value) || role?.value || 'Associate';
       const placement = /^(step|adoptive|adopted|foster)[-_ ]*(parent|father|mother|child|son|daughter)$/i.exec(label.trim());
       if (placement) {
@@ -731,7 +733,12 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         claim(child ? person.id : other.id, child ? other.id : person.id, kind);
       }
       if (filtered) continue;
-      relations.associations.push([person.id, other.id, label, role?.value || '', Boolean(custom)]);
+      // Recognize relationships from the original phrase in every language.
+      // Optional translations only change the label in the person's facts.
+      const association = [person.id, other.id, label, role?.value || '', Boolean(custom)];
+      const forms = formsOf(phrase);
+      if (forms) association.push(forms);
+      relations.associations.push(association);
       const pair = [person.id,other.id];
       if (/^(sibling|brother|sister)$/i.test(label)) {
         pair.sort();

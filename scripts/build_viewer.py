@@ -24,25 +24,29 @@ PAGE_INFO = {
                description="Explora el teu arbre genealògic. Els fitxers es queden al teu dispositiu."),
     "ru": dict(title="Genealib | Семейное древо", locale="ru_RU",
                description="Изучайте семейное древо в браузере. Файлы остаются на вашем устройстве."),
+    "el": dict(title="Genealib | Γενεαλογικό δέντρο", locale="el_GR",
+               description="Εξερευνήστε το γενεαλογικό σας δέντρο στο πρόγραμμα περιήγησης. Τα αρχεία σας μένουν στη συσκευή σας."),
 }
 MODULES = (
-    "language_es", "language_ca", "language_ru", "language",
+    "language_es", "language_ca", "language_ru", "language_el", "language",
     "gedcom_merge", "gedcom", "gedcom_matches", "match_dialog", "tree_export", "tree_pdf", "family_sheet", "tree_print",
-    "compact", "wildwood", "pedigree", "lineage", "kinship_es_ca", "kinship_ru", "tree_kinship",
+    "compact", "wildwood", "pedigree", "lineage", "kinship_es_ca", "kinship_ru", "kinship_el", "tree_kinship",
     "tree_search", "tree_history", "tree_selection", "reproduce", "map_places", "map_atlas", "map_core", "map_export", "map", "cards", "viewer", "open",
 )
 # A replaced example must never silently become part of the distributable page.
-EXAMPLE_SHA256 = "18419f14aa69efc68c0f32eeae5fd81ba09a9f8cea6a26986ee8de06e6fb51b1"
+EXAMPLE_SHA256 = "22d209497ec7000a70700531b23e023b87fce1dc5861ba896d08a411385fb67e"
 EXAMPLES = ROOT / "examples"
 DEMO_SHA256 = {
-    "royals/britain.ged": "2d40f171ea7e7c3694f6323c65580b31078ce648bca4759757160852822cc6f3",
-    "royals/spain.ged": "e5001de63bc025b425b68b06acf1dde47373ce733848d3b0277e0013ae152721",
-    "royals/romanov.ged": "2f6d402723189c52a26702d294d6556422207b6e87783a8e0ea83fbe5348c466",
+    "royals/britain.ged": "3abf92f6f986e660d0b55145f9df945a88205ab76f67ce05b045a383c9421881",
+    "royals/spain.ged": "f046a625e41212d9101029c287359aa3bd9726e632b65659f979136f6e20bece",
+    "royals/romanov.ged": "046d8fc6a2438fd47f4cab80e0266b42e1efe85418bc87f3ff2428699cff7ecb",
     "kennedy/kennedy.ged": "2025d9c01d208d9b5e18bb29577f31898deafd6e06a810458bdd5cb566f150fa",
+    "mythology/mythology.ged": "f0796e1a10bb75cfcc444ac5c491739cd4471e959c4956a8cd45b718788f60ab",
 }
 PORTRAITS_SHA256 = {
     "royals": "db531d7b57cc37baf8c7f79fab7b8c5f4df27f1cf16839291cb53c1da9886d00",
     "kennedy": "cf24e0ecb80788db0bcfb206846558f77b506e453c998735166ffa0bf78b341a",
+    "mythology": "dc8ec1d47ad2bca5c24d10bf6a06ddd8b08ca7327be68295839434d229704c64",
 }
 
 

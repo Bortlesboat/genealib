@@ -329,7 +329,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
     if (!known.has(b)) {
       const left = a.height >= b.height;
       // Bound the possible generation differences at the first meeting.
-      // Only Spanish and Catalan need this range to choose a relative's sex.
+      // Some languages need this range to choose a relative's sex.
       let min = Infinity, max = -Infinity;
       for (const {parent,steps} of (left ? a : b).parents) {
         const range = left ? meeting(parent,b) : meeting(a,parent);
@@ -357,7 +357,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
     let seen = prefixes.get(key);
     let changed = !seen;
     if (!seen) prefixes.set(key, seen = []);
-    // A Spanish or Catalan label can depend on the sex of one intermediate
+    // A Spanish, Catalan or Greek label can depend on the sex of one intermediate
     // relative. Keep an example of each possible sex at every generation.
     const diff = left.depth - right.depth;
     for (let gap = diff + range[0]; gap <= diff + range[1]; gap++) {
@@ -479,6 +479,7 @@ function kinshipForm(sex, male, female, neutral) {
 const kinshipLanguages = {
   es: spanishKinship,
   ca: catalanKinship,
+  el: greekKinship,
   ru: {
     term: (route,sex) => russianKinshipTerm(route,sex),
     partner: russianPartnerTerm, affinity: russianAffinity, association: russianAssociation,

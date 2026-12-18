@@ -96,6 +96,8 @@ def _manual_links(text, page):
     """Keep links usable from llms-full.txt after combining nested source pages."""
     def rewrite(match):
         path, _, fragment = match[1].partition("#")
+        if "://" in path:
+            return match[0]
         target = PurePosixPath(path)
         if target.suffix in {".md", ".ipynb"}:
             path = urljoin(page, str(target.with_suffix(".html")))

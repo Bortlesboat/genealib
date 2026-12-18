@@ -57,7 +57,7 @@ def map_coordinate_prompt(*, language="en", gedcom=False):
     calls a geocoding service. Unsupported language codes raise ``ValueError``.
     """
     if language not in LANGUAGES:
-        raise ValueError("Language must be en, es, ca or ru.")
+        raise ValueError("Language must be en, es, ca, ru or el.")
     with _engine() as engine:
         return engine.call("((language, gedcom) => { viewerLanguage = language; return mapCoordinatePrompt(gedcom); })",
                            language, gedcom)

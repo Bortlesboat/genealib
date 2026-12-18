@@ -7,8 +7,8 @@ from ._viewer import BASE
 
 SCRIPTS = BASE / "scripts"
 VENDOR = SCRIPTS / "vendor"
-MODULES = ("language_es", "language_ca", "language_ru", "language", "gedcom_merge",
-           "gedcom", "gedcom_matches", "tree_search", "kinship_es_ca", "kinship_ru",
+MODULES = ("language_es", "language_ca", "language_ru", "language_el", "language", "gedcom_merge",
+           "gedcom", "gedcom_matches", "tree_search", "kinship_es_ca", "kinship_ru", "kinship_el",
            "tree_kinship", "map_places", "map_atlas", "map_core", "lineage", "tree_selection", "tree_batch", "map_batch")
 
 # MiniRacer has no DOM. The atlas decodes short UTF-8 strings. The PDF library
@@ -56,7 +56,7 @@ def _inputs(paths):
     return [path.read_text(encoding="utf-8-sig") for path in paths]
 
 
-LANGUAGES = ("en", "es", "ca", "ru")
+LANGUAGES = ("en", "es", "ca", "ru", "el")
 LINES = ("chrY", "chrMT", "chrY-chrMT")
 DIRECTIONS = ("ancestors", "descendants")
 BRANCHES = ("branch", "blood-branch", "direct", *("direct-" + str(i) for i in range(1, 6)), *DIRECTIONS, *LINES)
@@ -70,7 +70,7 @@ def _pair(values):
 def _selection(language, matches, focus, compare, through, scope, partners, recent,
                filtered=False, anonymize=False, generations=None, expand=()):
     if language not in LANGUAGES:
-        raise ValueError("Language must be en, es, ca or ru.")
+        raise ValueError("Language must be en, es, ca, ru or el.")
     if matches == "none":
         matches = ()
     if matches != "all" and (not isinstance(matches, (list, tuple)) or not all(map(_pair, matches))):

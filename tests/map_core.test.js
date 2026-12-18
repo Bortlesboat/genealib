@@ -41,7 +41,7 @@ test('the browser vector writer reproduces the installed API example from viewer
   const source = file => fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   const vendor = file => fs.readFileSync(path.join(__dirname,'../scripts/vendor',file));
   const runtime = vm.createContext({TextDecoder,jspdf:require('../scripts/vendor/jspdf.umd.min.js')});
-  for (const file of ['language_ca','language_es','language_ru','language','gedcom','tree_search',
+  for (const file of ['language_ca','language_es','language_ru','language_el','language','gedcom','tree_search',
                       'map','map_core','map_atlas','map_export']) {
     vm.runInContext(source('scripts/'+file+'.js'),runtime);
   }

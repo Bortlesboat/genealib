@@ -411,9 +411,9 @@ function wildwoodTree(blocks, root, padding, {birthYears = new Map(), rounded, d
   spaceWildwoodRows(rows, width, naturalWidth);
   const bottom = routeWildwoodRows(rows, width, padding, rounded && !diagonal ? 12 : 6);
   const position = new Map(), wires = [], joints = [], couples = [];
-  function stem(x1, y1, x2, y2, through = false, bias = 0) {
+  function stem(route, x1, y1, x2, y2, through = false, bias = 0) {
     if (x1 === x2 && y1 === y2) return;
-    const wire = {kind:'descent',flow:true,through,bias,x1,y1,x2,y2};
+    const wire = {route,kind:'descent',flow:true,through,bias,x1,y1,x2,y2};
     wires.push(wire);
     return wire;
   }
@@ -426,18 +426,19 @@ function wildwoodTree(blocks, root, padding, {birthYears = new Map(), rounded, d
       const x = padding + slot.x, top = slot.top + 6;
       if (source) {
         const from = padding + slot.from;
-        const wire = stem(from,source.bottom,slot.show ? x+entry : padding+slot.upper,slot.top,false,slot.bias);
+        const wire = stem(block.incoming,from,source.bottom,slot.show ? x+entry : padding+slot.upper,slot.top,false,slot.bias);
+        if (slot.show) wire.children = [block.entry];
         incoming.push(wire);
         if (source.through && source.next.length === 1) joinWildwoodStems(source.through,wire,source);
       }
       if (!slot.show) {
-        slot.through = stem(padding+slot.upper,slot.top,padding+slot.lower,slot.bottom,true);
+        slot.through = stem(block.incoming,padding+slot.upper,slot.top,padding+slot.lower,slot.bottom,true);
         passing.push(slot.through);
         joinWildwoodStems(incoming.at(-1),slot.through,slot);
         continue;
       }
       const y = center + slot.offsetY;
-      if (source) stem(x+entry,top-6,x+entry,y);
+      if (source) stem({parents:block.incoming.parents,children:[block.entry]},x+entry,top-6,x+entry,y);
       for (const [id,offset] of block.offsets) position.set(id, {x:x+offset,y,rowEdge:top});
       for (const pair of block.pairs) {
         couples.push([pair.a,pair.b,y]);
@@ -445,8 +446,8 @@ function wildwoodTree(blocks, root, padding, {birthYears = new Map(), rounded, d
       }
       for (const group of block.groups) {
         const start = x+group.port;
-        if (group.partner) joints.push({cx:start,cy:y});
-        stem(start,group.label ? y+8 : y,start,slot.bottom);
+        if (group.partner) joints.push({cx:start,cy:y,route:group.family});
+        stem(group.family,start,group.label ? y+8 : y,start,slot.bottom);
       }
     }
     fanWildwoodForks(incoming, joints);
@@ -490,7 +491,7 @@ function fanWildwoodForks(wires, joints) {
       continue;
     }
     // Mark the actual split, which may be several rows past the parents.
-    joints.push({cx:x,cy:wires[i].y1});
+    joints.push({cx:x,cy:wires[i].y1,route:wires[i].route});
     for (const sign of [-1,1]) {
       const side = wires.slice(i,end).filter(w => (w.x2-x)*sign > 0);
       if (sign < 0) side.reverse();
@@ -536,13 +537,13 @@ function spaceWildwoodCurves(strips) {
 }
 
 function drawWildwoodBranches(panel, wires, rounded, diagonal) {
-  for (const {kind,cut,ax,bx,bias=0,x1,y1,x2,y2} of wires) {
+  for (const {route,children,kind,cut,ax,bx,bias=0,x1,y1,x2,y2} of wires) {
     if (rounded && kind === 'union' && !cut) continue; // Drawn by the couple's arch.
     if (rounded && !diagonal && ax !== undefined && (x1 !== x2 || ax !== x1 || bx !== x2)) {
       const dy = y2-y1;
       const d = 'M'+x1+' '+y1+'C'+ax+' '+(y1+dy*(1/3+bias))+' '+bx+' '+(y2+dy*(bias-1/3))+' '+x2+' '+y2;
-      panel.append(treeSvgElement('path',{class:'link rounded descent',d}));
-    } else panel.append(treeSvgElement('line',{class:'link '+kind,x1,y1,x2,y2}));
+      panel.append(treeConnection(treeSvgElement('path',{class:'link rounded descent',d}),route,children));
+    } else panel.append(treeConnection(treeSvgElement('line',{class:'link '+kind,x1,y1,x2,y2}),route,children));
   }
 }
 

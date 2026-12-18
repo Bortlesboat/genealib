@@ -1,4 +1,4 @@
-[English](../README.md) | [Español](README.es.md) | [Català](README.ca.md) | [Русский](README.ru.md) | [Hi trobes a faltar algun idioma?](#idioma)
+[English](../README.md) | [Español](README.es.md) | [Català](README.ca.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [Hi trobes a faltar algun idioma?](#idioma)
 
 # Genealib
 
@@ -149,7 +149,7 @@ Compartir domicili és una pista. Una partida de naixement, un testament o fins 
 
 ## Només hi vols fer un cop d’ull? / Vols veure primer uns quants exemples i com funciona?
 
-Tria un exemple a la pantalla d’inici. Tots cinc funcionen sense connexió. Prem **Ajusta l’arbre** per veure’n el conjunt o selecciona un nom per ampliar la zona on apareix. En pantalles estretes, els controls es reparteixen en més files.
+Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Prem **Ajusta l’arbre** per veure’n el conjunt o selecciona un nom per ampliar la zona on apareix. En pantalles estretes, els controls es reparteixen en més files.
 
 | Exemple | Persones | Famílies | Què pots provar |
 | --- | ---: | ---: | --- |
@@ -157,11 +157,20 @@ Tria un exemple a la pantalla d’inici. Tots cinc funcionen sense connexió. Pr
 | [Monarquia espanyola](../examples/royals/spain.ged) | 741 | 408 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
 | [Dinastia Romànov](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
 | [Família Kennedy](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
+| [Mitologia grega](../examples/mythology/mythology.ged) | 101 | 43 | Compara Zeus i Hera, germans i esposos. |
 | [Família Bellmere (fictícia)](../examples/demo.ged) | 8 | 3 | Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. |
 
-Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy apareixen com un grup a part. Si selecciones els quatre arbres, **Ajusta l’arbre** mostra tots dos grups en un mateix espai, amb 1380 persones, 675 famílies i 710 imatges.
+Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1481 persones, 718 grups familiars i 724 imatges.
 
-Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
+Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
+
+### Explora la mitologia grega
+
+La mitologia grega s’obre amb tot l’arbre a la vista i Zeus seleccionat. Fes clic a Zeus per seguir els seus vincles familiars. Obre **Controls de l’arbre** i canvia la **Vista** de **Bàsica** a **Detallada** per veure els retrats i llegir les històries.
+
+Cerca `Cal·líope` o `Καλλιόπη` per obrir la fitxa que comparteixen les nou muses. Obre la fitxa d’Afrodita. En una versió neix de l’escuma del mar i en una altra és filla de Zeus i Dione.
+
+Els noms són en els cinc idiomes. Els relats són en anglès i grec i inclouen episodis de violència i incest. El diagrama segueix una versió de cada genealogia. Les notes en recullen d’altres, marcades amb `STAT CHALLENGED` al fitxer per excloure-les del càlcul del parentiu. [Fonts i crèdits de les imatges](../examples/mythology/CREDITS.md)
 
 ### Explora la família Kennedy
 
@@ -244,19 +253,19 @@ L’exemple dels Romànov inclou els vuit fills d’Alexandre II i Maria de Hess
 
 Les branques a l’exili inclouen Vera Konstantínovna als Estats Units, la família d’Olga Aleksàndrovna al Canadà, la de Roman Petróvitx i la línia de Vladímir Kiríl·lovitx fins a Maria Vladímirovna i Jordi Mikhàilovitx. Les [fonts i els crèdits dels retrats](../examples/royals/CREDITS.md#the-extended-romanov-families) expliquen la selecció.
 
-Els Bellmere són una família fictícia de vuit persones i tres generacions. Tots els llocs, fets i documents són inventats. Les coordenades del mapa són il·lustratives. Obre **Detalls** a la fitxa de Leo Bellmere per llegir la inscripció del seu naixement. Selecciona el matrimoni d’Arthur Bellmere i Edith Harrow per llegir l’acta de 1906. Les biografies i les notes familiars estan disponibles en els quatre idiomes.
+Els Bellmere són una família fictícia de vuit persones i tres generacions. Tots els llocs, fets i documents són inventats. Les coordenades del mapa són il·lustratives. Obre **Detalls** a la fitxa de Leo Bellmere per llegir la inscripció del seu naixement. Selecciona el matrimoni d’Arthur Bellmere i Edith Harrow per llegir l’acta de 1906. Les biografies i les notes familiars estan disponibles en els cinc idiomes.
 
-Selecciona un retrat per veure’n l’autor, la font i l’avís de domini públic o CC0. Els enllaços només obren llocs externs quan hi fas clic. Les llistes de crèdits de les [famílies reials](../examples/royals/CREDITS.md) i dels [Kennedy](../examples/kennedy/CREDITS.md) inclouen totes les imatges, també les de la pantalla d’inici. Les metadades de l’SVG i el camp de l’assumpte del PDF conserven aquesta informació.
+Selecciona un retrat per veure’n l’autor, la font i l’avís de domini públic o CC0. Els enllaços només obren llocs externs quan hi fas clic. Les llistes de crèdits de les [famílies reials](../examples/royals/CREDITS.md), dels [Kennedy](../examples/kennedy/CREDITS.md) i de la [mitologia grega](../examples/mythology/CREDITS.md) inclouen totes les imatges, també les de la pantalla d’inici. Les metadades de l’SVG i el camp de l’assumpte del PDF conserven aquesta informació.
 
 ## Idioma
 
 Abans d’afegir un idioma a Genealib, m’agradaria que un parlant nadiu o algú que el domini revisés la traducció, sobretot els termes de parentiu. No cal saber programar per donar-hi un cop de mà. Si t’hi animes, [escriu-me a GitHub](https://github.com/davidbonet/genealib/issues/new) o [obre una pull request](https://github.com/davidbonet/genealib/compare).
 
-Fes servir el botó del globus terraqüi de la pantalla d’inici o del costat d’**Endavant** per triar [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/) o [**Русский**](https://genealib.com/ru/). Es mantenen l’arbre actual, la selecció, la comparació, l’historial de navegació i el text de cerca. Si el navegador permet desar dades, Genealib només recorda el codi de l’idioma.
+Fes servir el botó del globus terraqüi de la pantalla d’inici o del costat d’**Endavant** per triar [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/), [**Русский**](https://genealib.com/ru/) o [**Ελληνικά**](https://genealib.com/el/). Es mantenen l’arbre actual, la selecció, la comparació, l’historial de navegació i el text de cerca. Si el navegador permet desar dades, Genealib només recorda el codi de l’idioma.
 
 Per compartir Genealib en un idioma concret, tria’l al menú de la bola del món de genealib.com i copia l’adreça del navegador. Obrir l’enllaç no canvia la preferència d’idioma de qui el rep.
 
-La interfície, les dates, la cerca per parentiu, els diagrames i les impressions s’adapten a l’idioma triat. Els exemples de les cases reials també inclouen noms, llocs, notes, indicacions dels regnats i peus de retrat en els quatre idiomes. Els títols de les fonts i els crèdits originals conserven el text publicat. Cerca `Nicolau II` a l’arbre dels Romànov i canvia d’idioma. Genealib reconeix totes les [formes del nom que consten a la seva fitxa](../examples/royals/romanov.ged#L2424-L2432) i mostra la de l’idioma triat.
+La interfície, les dates, la cerca per parentiu, els diagrames i les impressions s’adapten a l’idioma triat. Els exemples de les cases reials també inclouen noms, llocs, notes, indicacions dels regnats i peus de retrat en els cinc idiomes. Els títols de les fonts i els crèdits originals conserven el text publicat. Cerca `Nicolau II` a l’arbre dels Romànov i canvia d’idioma. Genealib reconeix totes les [formes del nom que consten a la seva fitxa](../examples/royals/romanov.ged#L2798-L2808) i mostra la de l’idioma triat.
 
 El GEDCOM dels Kennedy només està en anglès. Quan canvies d’idioma, els noms, els llocs, les notes i els títols dels retrats es mantenen en anglès, també als arbres combinats.
 
@@ -282,7 +291,7 @@ Als teus fitxers, Genealib llegeix les traduccions de [GEDCOM 7](https://gedcom.
 
 </details>
 
-Té prioritat la coincidència exacta de l’idioma, seguida d’una coincidència amb l’idioma base o una variant regional. Si no n’hi ha cap, es fa servir el valor original. Genealib no genera traduccions. Un segon `NAME` registra un altre nom i pot tenir traduccions pròpies. Els exemples de les cases reials fan servir l’extensió `_TRAN`, declarada a les capçaleres, per als tipus d’esdeveniments personalitzats i els títols dels fitxers multimèdia. L’exemple dels Bellmere fa servir la mateixa extensió per als oficis.
+Té prioritat la coincidència exacta de l’idioma, seguida d’una coincidència amb l’idioma base o una variant regional. Si no n’hi ha cap, es fa servir el valor original. Genealib no genera traduccions. Un segon `NAME` registra un altre nom i pot tenir traduccions pròpies. Els exemples de les cases reials fan servir l’extensió `_TRAN`, declarada a les capçaleres, per als tipus d’esdeveniments personalitzats i els títols dels fitxers multimèdia. L’exemple dels Bellmere fa servir la mateixa extensió per als oficis. La mitologia grega també fa servir `_TRAN` per als fets, els tipus de fets i les descripcions de relacions a `ASSO.ROLE.PHRASE`.
 
 Per provar la cerca per parentiu, selecciona Leo Bellmere a l’exemple fictici i tria **Mostra la branca**. Cerca `cosina germana` per trobar Ruth Mercer.
 
@@ -418,6 +427,8 @@ Si els pares biològics figuren en registres separats i no consta que fossin par
 
 Si per a un mateix progenitor i un mateix fill consten explícitament tant el naixement com l’adopció, apareix l’avís **Filiació contradictòria**. El vincle continua visible a l’arbre i s’exclou de les estimacions genètiques. Que un altre fitxer no especifiqui el tipus de filiació no contradiu l’adopció.
 
+Fes clic en una fitxa o en un símbol del pedigrí per ressaltar els pares, les parelles i els fills visibles de la persona i les línies que els uneixen. La resta de l’arbre queda atenuada. Fes clic en un espai buit o prem **Esc** per treure el ressaltat. Funciona en les tres distribucions.
+
 A **Distribució**, tria **Estàndard**, **Diagrama de pedigrí** o **Arbre Wildwood**. En tots tres casos, **Avantpassats a baix** situa les generacions anteriors sota els descendents perquè les branques creixin cap amunt.
 
 Fes servir **Capgira horitzontalment** per intercanviar els costats esquerre i dret de tot l’arbre sense invertir el text ni les fotos. Pots combinar aquesta opció amb **Avantpassats a baix**. Els diagrames SVG i PDF conserven l’orientació triada.
@@ -440,7 +451,7 @@ Quan hi ha dates de naixement de famílies sense parentiu entre si, les distribu
 
 Les tres distribucions admeten diversos matrimonis i branques que es tornen a unir. Cada parella té una línia pròpia. Quan els seus membres no poden quedar de costat, les línies addicionals passen per sota de la fila. Les branques que abasten diverses files passen entre els nuclis familiars intermedis.
 
-Activa **Punts d’unió** per marcar on s’uneixen les branques. Els punts estan desactivats per defecte a les tres distribucions. Els diagrames PDF i SVG respecten aquesta opció.
+Activa **Punts d’unió** per marcar on s’uneixen les branques. Els punts estan desactivats per defecte, excepte quan obres només la mitologia grega. Els diagrames PDF i SVG respecten aquesta opció.
 
 Activa **Fons blanc** al costat de **Tipus de lletra** per veure l’arbre sobre un fons blanc llis, sense la quadrícula de punts. Es mantenen els colors de parentiu. L’opció s’aplica a les tres distribucions i als diagrames SVG i PDF.
 
@@ -762,7 +773,7 @@ La pàgina inclosa al repositori està a punt per fer servir. Per tornar-la a ge
 python3 scripts/build_viewer.py
 ```
 
-Per defecte, el procés comprova els valors SHA-256 dels cinc fitxers GEDCOM i del conjunt ordenat d’imatges i miniatures referenciades a cada carpeta d’exemples. També comprova que cada imatge històrica tingui un crèdit corresponent de Wikimedia Commons que indiqui domini públic o CC0. Cada imatge diferent s’incrusta una sola vegada. El procés per defecte no cerca mai cap arbre personal. El validador i les proves requereixen Node.js 18 o posterior. Instal·la el paquet de Python per provar la CLI i l’API. Defineix `GENEALIB_TEST_RENDER=1` per incloure les exportacions d’arbres amb Chrome o Chromium.
+Per defecte, el procés comprova els valors SHA-256 dels sis fitxers GEDCOM i del conjunt ordenat d’imatges i miniatures referenciades a cada carpeta d’exemples. També comprova que cada imatge històrica tingui un crèdit corresponent de Wikimedia Commons que indiqui domini públic o CC0. Cada imatge diferent s’incrusta una sola vegada. El procés per defecte no cerca mai cap arbre personal. El validador i les proves requereixen Node.js 18 o posterior. Instal·la el paquet de Python per provar la CLI i l’API. Defineix `GENEALIB_TEST_RENDER=1` per incloure les exportacions d’arbres amb Chrome o Chromium.
 
 ```sh
 python3 scripts/validate.py examples/demo.ged
@@ -770,8 +781,10 @@ python3 scripts/validate.py examples/royals/britain.ged
 python3 scripts/validate.py examples/royals/spain.ged
 python3 scripts/validate.py examples/royals/romanov.ged
 python3 scripts/validate.py examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/mythology/mythology.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged examples/mythology/mythology.ged
 node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```

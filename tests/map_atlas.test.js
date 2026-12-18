@@ -64,7 +64,7 @@ test('town longitude index and zoom thresholds cover the entire dataset', async 
       }
     }
   }
-  assert.equal(count,237807);
+  assert.equal(count,237848);
 });
 
 async function labels(lang,lon,lat,scale,occupied = []) {
@@ -102,8 +102,10 @@ test('Spanish city and province labels agree on Lleida and Girona', async () => 
 });
 
 test('place names use the selected language where translations exist', async () => {
-  for (const [lang,expected] of [['en','Moscow'],['es','Moscú'],['ca','Moscou'],['ru','Москва']]) {
+  for (const [lang,expected] of [['en','Moscow'],['es','Moscú'],['ca','Moscou'],['ru','Москва'],['el','Μόσχα']]) {
     assert.ok((await labels(lang,37.62,55.75,100)).includes(expected),expected);
   }
+  assert.ok((await labels('el',23.73,37.98,100)).includes('Αθήνα'));
+  assert.ok((await labels('el',23.73,37.98,12)).includes('ΕΛΛΑΔΑ'));
   assert.ok((await labels('ru',30.31,59.94,100)).includes('Санкт-Петербург'));
 });

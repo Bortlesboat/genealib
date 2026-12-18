@@ -13,6 +13,7 @@ import zipfile
 
 VENDOR = Path(__file__).resolve().parent / "vendor"
 # The order and formats below are shared with map_atlas.js.
+LANGUAGES = ("es", "ru", "ca", "el")
 LAYERS = ("land", "lakes", "rivers_lake_centerlines", "admin_1_states_provinces_lines",
           "admin_0_boundary_lines_land")
 
@@ -91,7 +92,8 @@ def geography(folder):
 
 
 def label(row, name):
-    return [name, *(other if other != name else "" for other in (row["NAME_ES"], row["NAME_RU"]))]
+    variants = (row.get("NAME_" + lang.upper(), "") for lang in LANGUAGES)
+    return [name, *(other if other != name else "" for other in variants)]
 
 
 def areas(folder, country):
@@ -119,12 +121,12 @@ def areas(folder, country):
 def local_names(folder, codes):
     """Supplement Natural Earth with modern GeoNames spellings where available."""
     spellings = {}
-    for cc in ("AD", "BY", "DE", "ES", "FR", "GB", "IT", "PT", "RU"):
+    for cc in ("AD", "BY", "CY", "DE", "ES", "FR", "GB", "GR", "IT", "PT", "RU"):
         with zipfile.ZipFile(folder / "alternatenames" / (cc + ".zip")) as archive:
             for line in archive.open(cc + ".txt"):
                 fields = line.decode("utf-8").rstrip("\r\n").split("\t")
                 _, code, lang, text, preferred, short, slang, historic, _, end = fields
-                if code not in codes or lang not in ("es", "ru", "ca") or not text:
+                if code not in codes or lang not in LANGUAGES or not text:
                     continue
                 if (short and not preferred) or slang or historic or end:
                     continue
@@ -134,7 +136,7 @@ def local_names(folder, codes):
         # Ignore ambiguous alternatives unless the source flags a preferred one.
         candidates = preferred or names
         if len(candidates) == 1:
-            yield code, ("es", "ru", "ca").index(lang), next(iter(candidates))
+            yield code, LANGUAGES.index(lang), next(iter(candidates))
 
 
 def settlements(folder):
@@ -155,9 +157,9 @@ def settlements(folder):
         row = names.get(code)
         if (row and row["ISO_A2"] == fields[8] and abs(float(row["LONGITUDE"])-x) < .2
                 and abs(float(row["LATITUDE"])-y) < .2):
-            labels[code] = label(row, name)[1:] + [""]
+            labels[code] = label(row, name)[1:]
         else:
-            labels[code] = ["", "", ""]
+            labels[code] = [""] * len(LANGUAGES)
         groups.setdefault(rank, []).append((round(x*1000), round(y*1000), name, code))
     for code, column, text in local_names(folder, labels):
         if not labels[code][column]:

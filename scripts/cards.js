@@ -63,7 +63,9 @@ function photoFigure(item, original = false, inline = false) {
     const download = htmlElement('a',ui('Download original'));
     download.href = item.url;
     download.download = item.filename;
-    caption.append(' – ', download);
+    const action = htmlElement('span',' – ','card-action');
+    action.append(download);
+    caption.append(action);
   }
   figure.append(caption);
   return figure;
@@ -153,7 +155,7 @@ function renderGroups(tree) {
   for (const id of expanded) document.getElementById(id).open = true;
 }
 
-// Reserve the widest complete term before wrapping the name and facts.
+// Keep the whole relationship, including any distinguishing path, on one line.
 function kinshipCardLabels(labels, context, showAll, font) {
   if (!labels?.length) return [];
   context.font = '13px ' + (font || 'Inter, sans-serif');
@@ -162,10 +164,10 @@ function kinshipCardLabels(labels, context, showAll, font) {
   const counts = new Map();
   for (const {term} of visible) counts.set(term, (counts.get(term) || 0) + 1);
   return visible.map(({term, description}) => {
-    const width = context.measureText(term).width + (more ? 8 + context.measureText('+' + more).width : 0);
     // Two paths can have the same term but different shared ancestors.
-    const route = counts.get(term) > 1 ? description.slice(term.length).trim() : '';
-    return {style:'kinship-label', text:term, more, route, width:Math.ceil(width), height:more ? 24 : 18};
+    const text = counts.get(term) > 1 ? description || term : term;
+    const width = context.measureText(text).width + (more ? 8 + context.measureText('+' + more).width : 0);
+    return {style:'kinship-label', text, more, width:Math.ceil(width), height:more ? 24 : 18};
   });
 }
 
@@ -209,8 +211,9 @@ function pedigreeCard(person, context, font) {
 
 function cardFactory(incoming, font) {
   const context = document.createElement('canvas').getContext('2d');
+  const factFont = '12px ' + (font || 'Inter, sans-serif');
   function lines(text, name, limit) {
-    context.font = name ? '15px ' + (font || 'Georgia, serif') : '12px ' + (font || 'Inter, sans-serif');
+    context.font = name ? '15px ' + (font || 'Georgia, serif') : factFont;
     if (name) return treeCardLines(text, context, limit, true).map(row => ({...row, style:'name'}));
     return wrapTreeSvgText(text, line => context.measureText(line).width <= limit)
       .map((line, i) => ({text:line, width:Math.ceil(context.measureText(line).width),
@@ -222,7 +225,15 @@ function cardFactory(incoming, font) {
     const detailed = view === 'detailed';
     let facts = view === 'basic' ? record.basic : view === 'dates-places' ? record.places : record.facts;
     const terms = kinshipCardLabels(labels, context, showAll, font);
-    const limit = Math.max(compact ? (person ? 112 : 88) : 230, ...terms.map(row => row.width));
+    let limit = Math.max(compact ? (person ? 112 : 88) : 230, ...terms.map(row => row.width));
+    // Aliases and named relationships use “label – name” in every language.
+    // Reserve their width before wrapping the person's name and other facts.
+    if (person && facts === record.facts) {
+      context.font = factFont;
+      for (const fact of facts) {
+        if (fact.includes(' – ')) limit = Math.max(limit, Math.ceil(context.measureText(fact).width));
+      }
+    }
     const ancestors = [];
     if (record.ancestorGroups) {
       // An existing parent line must never run through an annotation.
@@ -236,14 +247,7 @@ function cardFactory(incoming, font) {
     }
     const rows = person ? lines(record.name, true, endpoint ? Math.max(limit, 230) : limit) : [];
     const factLimit = terms.length || endpoint ? Math.max(limit, ...rows.map(row => row.width)) : limit;
-    for (const term of terms) {
-      rows.push(term);
-      if (term.route) {
-        for (const line of lines(term.route, false, factLimit)) {
-          rows.push({...line, style:'kinship-route', height:15, baseline:7});
-        }
-      }
-    }
+    rows.push(...terms);
     for (const fact of facts) rows.push(...lines(fact, false, factLimit));
     const photos = detailed ? record.media.filter(item => item.url && !item.pdf).slice(0,3) : [];
     const photoHeight = photos.length ? 76 : 0;
@@ -294,15 +298,15 @@ function cardFactory(incoming, font) {
     }
     for (const row of rows) {
       content.append(row.style === 'kinship-label' ? kinshipCardRow(row, record.name, width, y)
-        : treeSvgElement('text',{class:row.style, y:y+(row.baseline ?? step-4), 'text-anchor':'middle'},row.text));
+        : treeSvgElement('text',{class:row.style, y:y+step-4, 'text-anchor':'middle'},row.text));
       y += row.height || step;
     }
     if (info) {
       const body = treeSvgElement('foreignObject',{x:10-width/2,y,width:width-20,height:25});
       const details = htmlElement('details','','card-info');
-      details.append(htmlElement('summary',ui('Details')));
+      details.append(htmlElement('summary',ui('Details'),'card-action'));
       addNotes(details,record.notes);
-      const gallery = htmlElement('p','','description');
+      const gallery = htmlElement('p','','description card-action');
       gallery.append(localLink(record.media.length ? ui('Photos and documents') : ui('Biography'),'profile-'+record.id,'gallery-link'));
       details.append(gallery);
       body.append(details);

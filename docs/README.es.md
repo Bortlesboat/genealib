@@ -1,4 +1,4 @@
-[English](../README.md) | [Español](README.es.md) | [Català](README.ca.md) | [Русский](README.ru.md) | [¿Echas en falta algún idioma?](#idioma)
+[English](../README.md) | [Español](README.es.md) | [Català](README.ca.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [¿Echas en falta algún idioma?](#idioma)
 
 # Genealib
 
@@ -149,7 +149,7 @@ Compartir domicilio es una pista. Una partida de nacimiento, un testamento o inc
 
 ## ¿Solo vienes a curiosear? / ¿Quieres ver primero unos ejemplos y cómo funciona?
 
-Elige un ejemplo en la pantalla de inicio. Los cinco funcionan sin conexión. Pulsa **Ajustar árbol** para ver el conjunto o selecciona un nombre para acercarte. En pantallas estrechas, los controles se reparten en varias filas.
+Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pulsa **Ajustar árbol** para ver el conjunto o selecciona un nombre para acercarte. En pantallas estrechas, los controles se reparten en varias filas.
 
 | Ejemplo | Personas | Familias | Qué puedes probar |
 | --- | ---: | ---: | --- |
@@ -157,11 +157,20 @@ Elige un ejemplo en la pantalla de inicio. Los cinco funcionan sin conexión. Pu
 | [Monarquía española](../examples/royals/spain.ged) | 741 | 408 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
 | [Dinastía Románov](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
 | [Familia Kennedy](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
+| [Mitología griega](../examples/mythology/mythology.ged) | 101 | 43 | Compara a Zeus y Hera, hermanos y esposos. |
 | [Familia Bellmere (ficticia)](../examples/demo.ged) | 8 | 3 | Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. |
 
-Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy aparecen como un grupo aparte. Si seleccionas los cuatro árboles, **Ajustar árbol** muestra ambos grupos en el mismo espacio, con 1380 personas, 675 familias y 710 imágenes.
+Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1481 personas, 718 grupos familiares y 724 imágenes.
 
-Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
+Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
+
+### Explora la mitología griega
+
+La mitología griega se abre con todo el árbol a la vista y Zeus seleccionado. Haz clic en Zeus para seguir sus vínculos familiares. Abre **Controles del árbol** y cambia la **Vista** de **Básica** a **Detallada** para ver los retratos y leer las historias.
+
+Busca `Calíope` o `Καλλιόπη` para abrir la ficha que comparten las nueve musas. Abre la ficha de Afrodita. En una versión nace de la espuma del mar y en otra es hija de Zeus y Dione.
+
+Los nombres están en los cinco idiomas. Los relatos están en inglés y griego e incluyen episodios de violencia e incesto. El diagrama sigue una versión de cada genealogía. Las notas recogen otras versiones, marcadas con `STAT CHALLENGED` en el archivo para excluirlas del cálculo del parentesco. [Fuentes y créditos de las imágenes](../examples/mythology/CREDITS.md)
 
 ### Explora la familia Kennedy
 
@@ -244,19 +253,19 @@ El ejemplo de los Románov incluye a los ocho hijos de Alejandro II y María de 
 
 Las ramas en el exilio incluyen a Vera Konstantínovna en Estados Unidos, la familia de Olga Aleksándrovna en Canadá, la de Román Petróvich y la línea que va de Vladímir Kiríllovich a María Vladímirovna y Jorge Mijáilovich. Las [fuentes y los créditos de los retratos](../examples/royals/CREDITS.md#the-extended-romanov-families) explican la selección.
 
-Los Bellmere son una familia ficticia de ocho personas y tres generaciones. Todos los lugares, hechos y documentos son inventados. Las coordenadas del mapa son ilustrativas. Abre **Detalles** en la ficha de Leo Bellmere para leer su inscripción de nacimiento. Selecciona el matrimonio de Arthur Bellmere y Edith Harrow para leer el acta de 1906. Las biografías y las notas familiares están disponibles en los cuatro idiomas.
+Los Bellmere son una familia ficticia de ocho personas y tres generaciones. Todos los lugares, hechos y documentos son inventados. Las coordenadas del mapa son ilustrativas. Abre **Detalles** en la ficha de Leo Bellmere para leer su inscripción de nacimiento. Selecciona el matrimonio de Arthur Bellmere y Edith Harrow para leer el acta de 1906. Las biografías y las notas familiares están disponibles en los cinco idiomas.
 
-Selecciona un retrato para ver su autor, su fuente y el aviso de dominio público o CC0. Los enlaces solo abren sitios externos cuando los sigues. Las listas de créditos de las [familias reales](../examples/royals/CREDITS.md) y de los [Kennedy](../examples/kennedy/CREDITS.md) cubren todas las imágenes, incluidas las de la pantalla de inicio. Los metadatos del SVG y el campo de asunto del PDF conservan esta información.
+Selecciona un retrato para ver su autor, su fuente y el aviso de dominio público o CC0. Los enlaces solo abren sitios externos cuando los sigues. Las listas de créditos de las [familias reales](../examples/royals/CREDITS.md), de los [Kennedy](../examples/kennedy/CREDITS.md) y de la [mitología griega](../examples/mythology/CREDITS.md) cubren todas las imágenes, incluidas las de la pantalla de inicio. Los metadatos del SVG y el campo de asunto del PDF conservan esta información.
 
 ## Idioma
 
 Antes de añadir un idioma a Genealib, me gustaría que un hablante nativo o alguien que lo domine revisara la traducción, sobre todo los términos de parentesco. No hace falta saber programar para echar una mano. Si te animas, [escríbeme en GitHub](https://github.com/davidbonet/genealib/issues/new) o [abre una pull request](https://github.com/davidbonet/genealib/compare).
 
-Usa el botón del globo terráqueo en la pantalla de inicio o junto a **Adelante** para elegir [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/) o [**Русский**](https://genealib.com/ru/). Se conservan el árbol actual, la selección, la comparación, el historial de navegación y el texto de búsqueda. Si el navegador permite guardar datos, Genealib solo recuerda el código del idioma.
+Usa el botón del globo terráqueo en la pantalla de inicio o junto a **Adelante** para elegir [**English**](https://genealib.com/en/), [**Español**](https://genealib.com/es/), [**Català**](https://genealib.com/ca/), [**Русский**](https://genealib.com/ru/) o [**Ελληνικά**](https://genealib.com/el/). Se conservan el árbol actual, la selección, la comparación, el historial de navegación y el texto de búsqueda. Si el navegador permite guardar datos, Genealib solo recuerda el código del idioma.
 
 Para compartir Genealib en un idioma concreto, elígelo en el menú del globo terráqueo de genealib.com y copia la dirección del navegador. Al abrir el enlace se conserva la preferencia de idioma de quien lo recibe.
 
-La interfaz, las fechas, la búsqueda de parentescos, los diagramas y las impresiones se adaptan al idioma elegido. Los ejemplos de las casas reales también incluyen nombres, lugares, notas, indicaciones de reinados y pies de retrato en los cuatro idiomas. Los títulos de las fuentes y los créditos originales conservan el texto publicado. Busca `Nicolás II` en el árbol de los Románov y cambia de idioma. Genealib reconoce todas las [versiones del nombre que figuran en su ficha](../examples/royals/romanov.ged#L2424-L2432) y muestra la del idioma elegido.
+La interfaz, las fechas, la búsqueda de parentescos, los diagramas y las impresiones se adaptan al idioma elegido. Los ejemplos de las casas reales también incluyen nombres, lugares, notas, indicaciones de reinados y pies de retrato en los cinco idiomas. Los títulos de las fuentes y los créditos originales conservan el texto publicado. Busca `Nicolás II` en el árbol de los Románov y cambia de idioma. Genealib reconoce todas las [versiones del nombre que figuran en su ficha](../examples/royals/romanov.ged#L2798-L2808) y muestra la del idioma elegido.
 
 El GEDCOM de los Kennedy solo está en inglés. Al cambiar de idioma, los nombres, lugares, notas y títulos de retratos siguen en inglés, incluso en los árboles combinados.
 
@@ -282,7 +291,7 @@ En tus propios archivos, Genealib lee las traducciones de [GEDCOM 7](https://ged
 
 </details>
 
-Tiene prioridad la coincidencia exacta de idioma. Después se busca el mismo idioma base o una variante regional. Si no hay coincidencias, se usa el valor original. Genealib no genera traducciones. Un segundo `NAME` registra otro nombre y admite sus propias traducciones. Los ejemplos de las casas reales usan la extensión `_TRAN`, declarada en sus cabeceras, para los tipos de eventos personalizados y los títulos de los archivos multimedia. El ejemplo de los Bellmere usa la misma extensión para los oficios.
+Tiene prioridad la coincidencia exacta de idioma. Después se busca el mismo idioma base o una variante regional. Si no hay coincidencias, se usa el valor original. Genealib no genera traducciones. Un segundo `NAME` registra otro nombre y admite sus propias traducciones. Los ejemplos de las casas reales usan la extensión `_TRAN`, declarada en sus cabeceras, para los tipos de eventos personalizados y los títulos de los archivos multimedia. El ejemplo de los Bellmere usa la misma extensión para los oficios. La mitología griega también usa `_TRAN` para los hechos, sus tipos y las descripciones de relaciones en `ASSO.ROLE.PHRASE`.
 
 Para probar la búsqueda por parentesco, selecciona a Leo Bellmere en el ejemplo ficticio y pulsa **Mostrar rama**. Busca `prima hermana` para encontrar a Ruth Mercer.
 
@@ -416,6 +425,8 @@ Si los padres biológicos figuran en registros separados y no consta una relaci�
 
 Si para el mismo progenitor y el mismo hijo constan de forma explícita tanto el nacimiento como la adopción, aparece el aviso **Filiación contradictoria**. El vínculo sigue visible en el árbol y se excluye de las estimaciones genéticas. La ausencia del tipo de filiación en otro archivo no contradice una adopción.
 
+Haz clic en una ficha o en un símbolo del pedigrí para resaltar los padres, las parejas y los hijos visibles de esa persona y las líneas que los unen. El resto del árbol se atenúa. Haz clic en un espacio vacío o pulsa **Esc** para quitar el resaltado. Funciona en las tres distribuciones.
+
 En **Distribución**, elige **Estándar**, **Diagrama de pedigrí** o **Árbol Wildwood**. En los tres casos, **Antepasados abajo** sitúa las generaciones anteriores debajo de sus descendientes y las ramas crecen hacia arriba.
 
 Usa **Voltear horizontalmente** para intercambiar los lados izquierdo y derecho de todo el árbol sin invertir el texto ni las fotos. Puedes combinarlo con **Antepasados abajo**. Los diagramas SVG y PDF mantienen la orientación elegida.
@@ -438,7 +449,7 @@ Cuando hay fechas de nacimiento para familias sin parentesco entre sí, las dist
 
 Las tres distribuciones admiten varios matrimonios y ramas que vuelven a unirse. Cada pareja tiene su propia línea. Cuando sus miembros no pueden quedar juntos, las líneas adicionales pasan por debajo de la fila. Las ramas que abarcan varias filas pasan entre las familias intermedias.
 
-Activa **Puntos de unión** para marcar dónde se unen las ramas. Los puntos están desactivados de forma predeterminada en las tres distribuciones. Los diagramas PDF y SVG respetan este ajuste.
+Activa **Puntos de unión** para marcar dónde se unen las ramas. Los puntos están desactivados de forma predeterminada, salvo cuando abres solo la mitología griega. Los diagramas PDF y SVG respetan este ajuste.
 
 Activa **Fondo blanco** junto a **Fuente** para ver el árbol sobre un fondo blanco liso sin la cuadrícula de puntos. Se conservan los colores de parentesco. La opción se aplica a las tres distribuciones y a los diagramas SVG y PDF.
 
@@ -760,7 +771,7 @@ La página incluida en el repositorio está lista para usar. Para volver a gener
 python3 scripts/build_viewer.py
 ```
 
-La generación predeterminada comprueba los valores SHA-256 de los cinco archivos GEDCOM y del conjunto ordenado de imágenes y miniaturas referenciadas en cada carpeta de ejemplos. También comprueba que cada imagen histórica tenga un crédito correspondiente de Wikimedia Commons que indique dominio público o CC0. Cada imagen distinta se incrusta una sola vez. El proceso predeterminado nunca busca un árbol personal. El validador y las pruebas requieren Node.js 18 o posterior. Instala el paquete de Python para probar la CLI y la API. Define `GENEALIB_TEST_RENDER=1` para incluir las exportaciones de árboles con Chrome o Chromium.
+La generación predeterminada comprueba los valores SHA-256 de los seis archivos GEDCOM y del conjunto ordenado de imágenes y miniaturas referenciadas en cada carpeta de ejemplos. También comprueba que cada imagen histórica tenga un crédito correspondiente de Wikimedia Commons que indique dominio público o CC0. Cada imagen distinta se incrusta una sola vez. El proceso predeterminado nunca busca un árbol personal. El validador y las pruebas requieren Node.js 18 o posterior. Instala el paquete de Python para probar la CLI y la API. Define `GENEALIB_TEST_RENDER=1` para incluir las exportaciones de árboles con Chrome o Chromium.
 
 ```sh
 python3 scripts/validate.py examples/demo.ged
@@ -768,8 +779,10 @@ python3 scripts/validate.py examples/royals/britain.ged
 python3 scripts/validate.py examples/royals/spain.ged
 python3 scripts/validate.py examples/royals/romanov.ged
 python3 scripts/validate.py examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/mythology/mythology.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged
 python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged
+python3 scripts/validate.py examples/royals/britain.ged examples/royals/spain.ged examples/royals/romanov.ged examples/kennedy/kennedy.ged examples/mythology/mythology.ged
 node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```

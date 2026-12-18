@@ -10,7 +10,7 @@ function pickerPeople(people) {
 }
 
 function searchWords(text) {
-  return text.toLocaleLowerCase(viewerLanguage).normalize('NFD').replace(/\p{M}|['’·]/gu, '')
+  return foldTreeText(text).replace(/['·]/gu, '')
     .match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
@@ -48,7 +48,9 @@ function personPickerMatches(index, terms, included) {
 // Search the text already published in this edition. The original cards keep
 // their full facts and gallery links even when the active drawing is compact.
 function foldTreeText(text) {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[‘’]/g, "'");
+  // Greek sigma changes shape at the end of a word. Match partial names
+  // and aliases across all languages, preserving offsets for highlights.
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ').replace(/[‘’]/g, "'");
 }
 
 function treeSearchField(source) {

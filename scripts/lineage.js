@@ -72,6 +72,79 @@ function copyTreeCard(source, size, inverted = false) {
     ancestorHeight:Number(card.dataset.ancestorHeight || 0)};
 }
 
+// Retain only the visible family IDs behind each stroke. Branches can
+// share a stem or pass over one another without joining. Coordinates alone
+// cannot tell which person a stroke belongs to. Keep the IDs out of exports.
+const treeConnections = new WeakMap();
+function treeConnection(node, route, children, fork, joint) {
+  if (!route) return node;
+  const family = route.family || route;
+  const parents = family.parents || (Array.isArray(route) ? route.slice(2) : [route.a,route.b]);
+  treeConnections.set(node,{parents,children:children || family.children || [],fork,joint});
+  return node;
+}
+
+function highlightTreeConnections(drawing, id, partners) {
+  if (drawing.classList.contains('tracing')) {
+    drawing.classList.remove('tracing');
+    for (const node of drawing.querySelectorAll('[data-connected]')) {
+      node.removeAttribute('data-connected');
+      node.style.removeProperty('--trace-mask');
+    }
+  }
+  if (!id) return;
+  const people = new Set([id]), unions = new Set(), shared = new Map();
+  const links = drawing.querySelectorAll('.link, .joint, .family');
+  const pair = parents => parents.slice().sort().join(',');
+  for (const node of links) {
+    const family = treeConnections.get(node);
+    if (!family) continue;
+    const {parents, children} = family;
+    if (parents.includes(id)) {
+      for (const child of children) people.add(child);
+      for (const parent of parents) {
+        if (parent === id || (children.length && !partners.get(id)?.has(parent))) continue;
+        people.add(parent);
+        if (!shared.has(parent)) shared.set(parent,new Set());
+        for (const child of children) shared.get(parent).add(child);
+      }
+    } else if (children.includes(id)) {
+      for (const parent of parents) people.add(parent);
+      if (parents.length === 2) unions.add(pair(parents));
+    }
+  }
+  if (people.size < 2) return;
+  // The partner line can be separate from the descent. Parents on
+  // different rows may also have individual stems up to their join.
+  for (const node of links) {
+    const family = treeConnections.get(node);
+    if (!family) continue;
+    const {parents, children, fork, joint} = family;
+    const fromParent = parents.includes(id);
+    const otherChildren = shared.get(parents[0]);
+    const child = children.includes(id) ? id : otherChildren && children.find(c => otherChildren.has(c));
+    if (!fromParent && !child && (children.length || !unions.has(pair(parents)))) continue;
+    // Keep just the part of a shared sibling bar between this child's
+    // drop and the parent stem, including any crossing bridges along it.
+    if (!fromParent && child && fork?.ends.has(child)) {
+      const end = fork.ends.get(child);
+      const left = Math.min(fork.x,end)-2, right = Math.max(fork.x,end)+2;
+      if (joint !== undefined) {
+        if (joint < left || joint > right) continue;
+      } else {
+        const dim = 'rgba(0,0,0,.12)';
+        node.style.setProperty('--trace-mask','linear-gradient(to right,'+dim+' '+left+'px,black '+left+
+          'px,black '+right+'px,'+dim+' '+right+'px)');
+      }
+    }
+    node.setAttribute('data-connected','');
+  }
+  for (const card of drawing.querySelectorAll('.person')) {
+    if (people.has(card.dataset.person || card.id)) card.setAttribute('data-connected','');
+  }
+  drawing.classList.add('tracing');
+}
+
 function renderLineage(lineage, sourceCards, disclosureSizes, label, {compact, rounded, diagonal, inverted, mirrored, pedigree, treeWidth = 100} = {}) {
   const element = treeSvgElement;
   const {anchor, paternal, maternal, combined} = lineage;
@@ -111,9 +184,9 @@ function renderLineage(lineage, sourceCards, disclosureSizes, label, {compact, r
       const nextY = y - descent * rowStep;
       const y1 = nextY + descent * (cards.get(id).height/2 + (cards.get(id).labelHeight || 0));
       const y2 = y - descent * cards.get(child).height/2;
-      panel.append(rounded && !diagonal && x !== nextX
+      panel.append(treeConnection(rounded && !diagonal && x !== nextX
         ? branchCurve(className, nextX, y1, x, y2)
-        : element('line', {class:'link ' + className, x1:nextX, y1, x2:x, y2}));
+        : element('line', {class:'link ' + className, x1:nextX, y1, x2:x, y2}), {parents:[id],children:[child]}));
       placements.push([id, nextX, nextY]);
       x = nextX;
       y = nextY;
@@ -157,6 +230,30 @@ function connectedPanels(people, edges) {
   return panels.sort((a,b) => b.people.size - a.people.size);
 }
 
+// A sibling fork takes one connection however many children it has.
+// Partners joined at the sides need no room under the card.
+function fitConnectionWidths(cards, widths) {
+  let changed = false;
+  for (const [id,width] of widths || []) {
+    const item = cards.get(id);
+    if (!item || item.width >= width) continue;
+    item.width = width;
+    changed = true;
+    if (item.card.dataset.pedigreeWidth) {
+      item.card.dataset.pedigreeWidth = width;
+      continue;
+    }
+    const rect = item.card.querySelector('rect');
+    rect.setAttribute('x',-width/2);
+    rect.setAttribute('width',width);
+    for (const hit of item.card.querySelectorAll('.kinship-hit')) {
+      hit.setAttribute('x',6-width/2);
+      hit.setAttribute('width',width-12);
+    }
+  }
+  return changed;
+}
+
 function renderComparison(comparison, first, second, sourceCards, disclosureSizes, label, partners, familyCards = null, options = {}) {
   const {people, edges, common, connectors} = comparison;
   const {inverted} = options;
@@ -168,7 +265,13 @@ function renderComparison(comparison, first, second, sourceCards, disclosureSize
   }
   const cards = new Map(Array.from(people).filter(id => sourceCards.has(id))
     .map(id => [id, copyTreeCard(sourceCards.get(id), disclosureSizes?.get(id), inverted)]));
-  const {position, width, height, wires, joints, couples, adjustable, questions} = layoutComparison(people, edges, cards, partners, familyCards, options);
+  // Only the clones for this drawing grow. Repack the rows with their
+  // new widths, since a different wrap can change which unions need rails.
+  let layout;
+  do {
+    layout = layoutComparison(people, edges, cards, partners, familyCards, options);
+  } while (fitConnectionWidths(cards,layout.connectionWidths));
+  const {position, width, height, wires, joints, couples, adjustable, questions} = layout;
   const drawing = treeSvgElement('svg', {role: disclosureSizes ? 'group' : 'img', 'aria-label': label,
     width, height, viewBox: '0 0 ' + width + ' ' + height});
   const panel = treeSvgElement('g', {transform: 'translate(0 0)'});
@@ -212,7 +315,7 @@ function renderComparison(comparison, first, second, sourceCards, disclosureSize
         const bend = (inverted ? -1 : 1) * Math.min(14, (rightEdge-leftEdge) / 3,
           (cards.get(a)?.height || 16)/3, (cards.get(b)?.height || 16)/3);
         const arm = dx => 'M' + apex + ' ' + unionY + 'q' + dx*0.7 + ' 0 ' + dx + ' ' + bend;
-        panel.prepend(treeSvgElement('path', {class:'link union rounded', d:arm(leftEdge-apex) + arm(rightEdge-apex)}));
+        panel.prepend(treeConnection(treeSvgElement('path', {class:'link union rounded', d:arm(leftEdge-apex) + arm(rightEdge-apex)}), {a,b}));
       }
       if (!fam) continue;
       const node = fam.node.cloneNode(true);
@@ -221,7 +324,7 @@ function renderComparison(comparison, first, second, sourceCards, disclosureSize
       const hit = node.querySelector('.family-hit');
       if (inverted && hit) hit.setAttribute('y', fam.height - Number(hit.getAttribute('height')));
       node.setAttribute('transform', 'translate(' + midX + ' ' + y + ')');
-      panel.append(node);
+      panel.append(treeConnection(node,{a,b}));
     }
   }
   return drawing;
@@ -403,9 +506,34 @@ function mirrorTreeLayout({width, position, wires, joints, couples, questions = 
   for (const pair of couples) if (pair[3] !== undefined) pair[3] = reflect(pair[3]);
 }
 
-// Route once in the usual direction, then apply either or both reflections.
+// For a crowded household, try keeping additional partners close as well
+// as the usual child-centered order. Compare actual routed crossings, since
+// a shorter marriage line can send the children across another branch.
+function partnerLayoutCost({wires}) {
+  let crossings = 0, span = 0;
+  for (const cuts of comparisonCrossings(wires).values()) crossings += cuts.length;
+  for (const w of wires) if (w.kind === 'union') span += Math.abs(w.x2-w.x1);
+  return {crossings,span};
+}
+
 function layoutComparison(people, edges, cards, partners, familyCards = null, options = {}) {
-  const layout = routeComparison(people, edges, cards, partners, familyCards, options);
+  const arrange = settings => routeComparison(people, edges, cards, partners, familyCards, settings);
+  let layout = arrange(options);
+  // Only re-route trees with non-adjacent partners. Bound the additional
+  // work on larger diagrams, where crossing detection gets expensive.
+  if (people.size <= 1000 && layout.couples?.some(pair => pair[3] !== undefined)) {
+    let best = partnerLayoutCost(layout);
+    const alternatives = [{partnerWeight:2}];
+    if (people.size <= 180) alternatives.push({partnerWeight:2,balancePartners:true},{partnerWeight:1},{partnerWeight:4});
+    for (const variant of alternatives) {
+      const candidate = arrange({...options,...variant});
+      const cost = partnerLayoutCost(candidate);
+      if (cost.crossings < best.crossings || (cost.crossings === best.crossings && cost.span < best.span)) {
+        layout = candidate;
+        best = cost;
+      }
+    }
+  }
   if (familyCards && [...familyCards.values()].some(card => card.gaps)) {
     cutPartnerLines(layout,cards,familyCards,options.pedigree);
   }
@@ -441,7 +569,7 @@ function routeComparison(people, edges, cards, partners, familyCards, options = 
   if (compact || wildwood) return compactTree(people, edges, cards, partners, familyCards, padding, options);
   // Try several repeatable orders. A different initial order can keep a
   // family together even when successive layout sweeps settle in a local optimum.
-  const attempts = people.size > 700 ? 1 : people.size > 350 ? 2 : people.size > 180 ? 8 : 36;
+  const attempts = options.partnerWeight || people.size > 700 ? 1 : people.size > 350 ? 2 : people.size > 180 ? 8 : 36;
   let best, bestCrossings = Infinity, bestLength = Infinity;
   for (let attempt = 0; attempt < attempts; attempt++) {
     let seed = attempt;
@@ -472,7 +600,7 @@ function routeComparison(people, edges, cards, partners, familyCards, options = 
     for (const [id,level] of firstChild) rank.set(id,level-1);
     const min = Math.min(...rank.values()), max = Math.max(...rank.values());
     const families = comparisonFamilies(orderedEdges, cards, rank, false, options.parentGroups);
-    const {position, width, household} = placeComparisonCards(orderedEdges, cards, rank, partners, families, padding, familyCards, compact);
+    const {position, width, household} = placeComparisonCards(orderedEdges, cards, rank, partners, families, padding, familyCards, compact, options);
     const rows = Array.from({length:max-min+1},()=>[]);
     for (const block of new Set(household.values())) {
       if (cards.has(block.offsets.keys().next().value)) rows[block.level-min].push(block);
@@ -563,7 +691,7 @@ function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards 
     if (!rows.has(level)) rows.set(level, []);
     rows.get(level).push(block);
   }
-  return {rows, household};
+  return {rows, household, pairs};
 }
 
 function fitComparisonRow(row, preferred, gap, width) {
@@ -650,16 +778,35 @@ function comparisonDetour(exit, entry, blocked) {
     .reduce((nearest, x) => Math.abs(x - midpoint) < Math.abs(nearest - midpoint) ? x : nearest, Infinity);
 }
 
-function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, familyCards = null, compact = false) {
+function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, familyCards = null, compact = false,
+  {partnerWeight = 0, balancePartners} = {}) {
   const gap = compact ? 18 : 64;
-  const {rows, household} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact);
+  const {rows, household, pairs} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact);
   const blocks = Array.from(rows.values()).flat();
   const cardX = id => household.get(id).x + household.get(id).offsets.get(id);
+  // A card has room for only two adjacent partners. Count each additional
+  // union once, including marriages without children and implicit couples.
+  const separatePairs = new Map();
+  if (partnerWeight) for (const [a,b] of pairs) {
+    if (household.get(a) !== household.get(b)) separatePairs.set([a,b].sort().join(','),[a,b]);
+  }
   for (const [a, b, steps] of edges) {
     const first = household.get(a), second = household.get(b);
-    if (first === second) continue;
+    if (first === second || (partnerWeight && !steps && first.level === second.level)) continue;
     first.links.push({here: a, there: b, peer: second, weight: steps === 1 ? 1 : 0.35});
     second.links.push({here: b, there: a, peer: first, weight: steps === 1 ? 1 : 0.35});
+  }
+  for (const [a,b] of separatePairs.values()) {
+    const first = household.get(a), second = household.get(b);
+    first.links.push({here:a, there:b, peer:second, weight:partnerWeight, partner:true});
+    second.links.push({here:b, there:a, peer:first, weight:partnerWeight, partner:true});
+  }
+  const centers = new Map();
+  if (balancePartners) for (const block of blocks) {
+    const peers = new Set(block.links.filter(link => link.partner).map(link => link.peer));
+    if (peers.size < 2) continue;
+    if (!centers.has(block.level)) centers.set(block.level,[]);
+    centers.get(block.level).push({block,peers});
   }
   const levels = [...rows.keys()].sort((a, b) => a - b);
   const byLevel = new Map(levels.map(level => [level, routes.filter(route => route.level === level)]));
@@ -667,6 +814,7 @@ function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, f
   const meanWidth = widths.reduce((sum, width) => sum + width, 0) / (widths.length || 1);
   function cost() {
     let score = 0;
+    for (const [a,b] of separatePairs.values()) score += partnerWeight * Math.abs(cardX(a)-cardX(b));
     for (const group of byLevel.values()) {
       const tracks = group.map(({parents, children}) => {
         const origins = parents.map(cardX), targets = children.map(cardX);
@@ -698,7 +846,8 @@ function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, f
       const row = rows.get(level), preferred = new Map();
       for (const block of row) {
         const primary = block.links.filter(({peer}) => sweep % 2 ? peer.level < level : peer.level > level);
-        const links = sweep >= 9 || !primary.length ? block.links : primary;
+        const links = sweep >= 9 || !primary.length ? block.links :
+          partnerWeight ? primary.concat(block.links.filter(link => link.partner)) : primary;
         if (!links.length) {
           preferred.set(block, block.x);
           continue;
@@ -719,6 +868,14 @@ function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, f
         preferred.set(block, (sum - offset) / weight);
       }
       row.sort((a, b) => preferred.get(a) - preferred.get(b));
+      // Tied preferences (especially childless partners) otherwise put
+      // everyone on one side. Preserve the order between partners.
+      for (const {block,peers} of centers.get(level) || []) {
+        const rest = row.filter(other => peers.has(other));
+        row.splice(row.indexOf(block),1);
+        const middle = Math.floor((rest.length+sweep%2)/2);
+        row.splice(row.indexOf(rest[middle]),0,block);
+      }
       fitComparisonRow(row, preferred, gap);
     }
     const score = cost();
@@ -734,14 +891,18 @@ function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, f
   return {position, width: Math.ceil(right - left + 2 * padding), household};
 }
 
+const bridgeRadius = 10;
+const minimumExitGap = 2*bridgeRadius + 4;
+const connectionGap = minimumExitGap + 2;
+
 // Reserve a card's partner exits together so avoiding a busy column
 // cannot reverse their order. First leave room for the remaining exits
 // on the right, then fit each one as close to its preferred x as possible.
 function unionExits(center, width, count, occupied) {
   const inset = Math.max(0, width/2 - 8);
-  const span = Math.min((count-1)*26, 2*inset);
+  const span = Math.min((count-1)*connectionGap, 2*inset);
   const columns = Array.from(occupied?.keys() || [])
-    .filter(x => Math.abs(x-center) < inset+24).sort((a,b) => a-b);
+    .filter(x => Math.abs(x-center) < inset+minimumExitGap).sort((a,b) => a-b);
   const reverse = columns.slice().reverse();
   function clear(x, step) {
     for (const column of step < 0 ? reverse : columns) {
@@ -749,12 +910,16 @@ function unionExits(center, width, count, occupied) {
     }
     return x;
   }
-  for (const gap of [24, 16, 12, 8, 6, 4, 2, 1, 0]) {
+  // A passing column can move an exit, but must not compress a whole
+  // row of arches to the clearance available beside that one column.
+  const fits = 2*inset >= (count-1)*connectionGap;
+  for (const gap of [minimumExitGap, 16, 12, 8, 6, 4, 2, 1, 0]) {
+    const pitch = fits ? minimumExitGap : gap;
     const exits = [];
     let right = center + inset;
     for (let i=count-1; i>=0; i--) {
       exits[i] = clear(right, -gap);
-      right = exits[i]-gap;
+      right = exits[i]-pitch;
     }
     if (exits[0] < center-inset) continue;
     let left = center - inset;
@@ -763,7 +928,7 @@ function unionExits(center, width, count, occupied) {
       const target = Math.max(left, Math.min(preferred, exits[i]));
       const a = clear(target, -gap), b = clear(target, gap);
       exits[i] = a >= left && target-a <= b-target ? a : b;
-      left = exits[i]+gap;
+      left = exits[i]+pitch;
     }
     return exits;
   }
@@ -771,7 +936,7 @@ function unionExits(center, width, count, occupied) {
 
 // Nest short unions inside long ones. At a shared card the nearest partner
 // leaves from the outside edge, so the longer lines can pass underneath.
-function placeUnionRails(rails, position, cards, occupied) {
+function placeUnionRails(rails, position, cards, occupied, ports) {
   const rows = new Map(), ends = new Map();
   const x = id => position.get(id).x;
   for (const rail of rails) {
@@ -787,7 +952,7 @@ function placeUnionRails(rails, position, cards, occupied) {
     const other = rail => id === rail.a ? rail.b : rail.a;
     list.sort((a,b) => Number(a.a === id) - Number(b.a === id) || x(other(b))-x(other(a)));
     const card = cards.get(id);
-    const exits = unionExits(x(id), card?.labelHeight ? card.height : card?.width ?? 48,
+    const exits = ports.get(id) || unionExits(x(id), card?.labelHeight ? card.height : card?.width ?? 48,
       list.length, occupied.get(list[0].level));
     for (const [i,rail] of list.entries()) {
       rail[id === rail.a ? 'left' : 'right'] = exits[i];
@@ -813,8 +978,6 @@ function placeUnionRails(rails, position, cards, occupied) {
   }
   return rows;
 }
-
-const bridgeRadius = 10;
 
 // Keep the family text above its own line, clear of descending stems and bridges.
 function unionLabelX(rail, wires) {
@@ -943,6 +1106,16 @@ function centerParentJoins(routes, rows, order, position, rank, cards, partners,
 function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing},
   {routes, parentsByChild} = comparisonFamilies(edges, cards, rank), familyCards = null) {
   const tracks = new Map(), occupied = new Map();
+  const connectionWidths = new Map(), railPorts = new Map(), cardPorts = new Map();
+  const upperFans = new Map(), lowerFans = new Map();
+  function allowSpace(id, count, fans) {
+    if (count < 3) return;
+    const width = (count-1)*connectionGap + 24;
+    if (width > Math.max(cards.get(id).width,connectionWidths.get(id) || 0)) connectionWidths.set(id,width);
+    // A pedigree symbol keeps its standard dimensions. Fan the lines out
+    // within its column before the first crossing, outside the name.
+    if (pedigree) fans.set(id,Math.ceil(width/4));
+  }
   function reserve(level, x, route) {
     if (!occupied.has(level)) occupied.set(level, new Map());
     const uses = occupied.get(level);
@@ -970,6 +1143,8 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     // An invisible continuation has no card to cover a change of column.
     // Both segments must meet at the exact point reserved for this row.
     if (cards.get(id)?.height === 0) return position.get(id).x;
+    const point = cardPorts.get(id)?.get(route);
+    if (point !== undefined) return point;
     if (pedigree) return reserveX(level,position.get(id).x,8,route);
     const inset = Math.max(0, (cards.get(id)?.width || 48) / 2 - 8);
     return reserveX(level, position.get(id).x, inset, route, preferred);
@@ -1029,6 +1204,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     }
   }
   for (const [id, branches] of entries) {
+    allowSpace(id,branches.length,upperFans);
     const origin = route => route.parents.reduce((sum, parent) =>
       sum + (position.get(parent)?.x ?? position.get(id).x), 0)/route.parents.length;
     branches.sort((a,b) => origin(a) - origin(b));
@@ -1040,7 +1216,8 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
       const x = position.get(id).x;
       const branches = entries.get(id);
       if (branches?.length > 1) {
-        const gap = Math.min(32, Math.max(0, (pedigree ? 36 : cards.get(id).width) - 16)/(branches.length - 1));
+        const span = pedigree && !upperFans.has(id) ? 36 : cards.get(id).width;
+        const gap = Math.min(32, Math.max(0,span-16)/(branches.length-1));
         return x + gap * (branches.indexOf(route) - (branches.length - 1)/2);
       }
       if (!fixed.get(level)?.some(([other,owner]) => owner !== route && Math.abs(x-other) < bridgeRadius+2)) return x;
@@ -1090,6 +1267,49 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
       route.x = reserveX(route.level,(low+high)/2,Math.max(0,(high-low)/2),route,preferred);
     } else route.x = reserveX(route.level, midpoint, room, route, preferred);
   }
+  // Allocate all exits of a busy card together. Otherwise the first
+  // descents take the middle and leave the last unions a sliver at one end.
+  const unions = [], bypasses = [], exits = new Map();
+  function addExit(id,route) {
+    if (!cards.get(id)?.height) return;
+    if (!exits.has(id)) exits.set(id,[]);
+    exits.get(id).push(route);
+  }
+  for (const route of routes) {
+    if (!route.couple) for (const id of route.parents) addExit(id,route);
+  }
+  for (const route of skipped) {
+    const {parent,child,steps} = route;
+    if (!steps && rank.get(parent) === rank.get(child)) {
+      if (!joined.has([parent,child].sort().join(',')) && !registerUnion(parent,child)) {
+        unions.push([position.get(parent),position.get(child),parent,child]);
+      }
+      continue;
+    }
+    addExit(parent,route);
+    if (!steps) addExit(child,route);
+  }
+  for (const rail of rails) {
+    addExit(rail.a,rail);
+    addExit(rail.b,rail);
+  }
+  for (const [id,list] of exits) {
+    if (list.length < 3) continue;
+    allowSpace(id,list.length,lowerFans);
+    const center = position.get(id).x, level = rank.get(id);
+    const points = unionExits(center,cards.get(id).width,list.length,occupied.get(level));
+    const middle = list.filter(route => route.a === undefined);
+    const left = list.filter(r => r.a !== undefined && position.get(r.a === id ? r.b : r.a).x < center).length;
+    // Keep left and right union rails nested around the other descents.
+    const targets = route => route.targets ? branchCenter(route.targets) :
+      position.get(route.parent === id ? route.child : route.parent).x;
+    middle.sort((a,b) => targets(a)-targets(b));
+    const ports = new Map();
+    for (const [i,route] of middle.entries()) ports.set(route,points[left+i]);
+    cardPorts.set(id,ports);
+    railPorts.set(id,points.slice(0,left).concat(points.slice(left+middle.length)));
+    for (const x of points) reserve(level,x,null);
+  }
   const siblingForks = new Map();
   for (const route of routes) {
     const {parents, children, level, couple} = route;
@@ -1122,17 +1342,13 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     if (parents.length === 2 && !couple) route.track.upper = [Math.min(...origins), Math.max(...origins)];
   }
 
-  const unions = [], bypasses = [];
   for (const route of skipped) {
     const {parent, child, steps} = route;
-    const a = position.get(parent), b = position.get(child);
+    const b = position.get(child);
     const from = rank.get(parent), to = rank.get(child);
-    if (!steps && from === to) {
-      // A branch can include both the partner link and their shared children.
-      if (joined.has([parent, child].sort().join(','))) continue;
-      if (!registerUnion(parent, child)) unions.push([a, b, parent, child]);
-      continue;
-    }
+    if (steps === 0) route.family = {parents:[parent,child]};
+    if (steps === 1) route.family = {parents:[parent],children:[child]};
+    if (!steps && from === to) continue;
     if (!steps) route.facts = familyCards?.get([parent,child].sort().join(','));
     const targetGap = steps === 0 ? to : to - 1;
     const fork = siblingForks.get(parent);
@@ -1230,7 +1446,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
       upperSpace.set(level, Math.max(upperSpace.get(level) || 0, (track.lane + 1) * spacing));
     }
   }
-  const railSpace = placeUnionRails(rails, position, cards, occupied);
+  const railSpace = placeUnionRails(rails, position, cards, occupied, railPorts);
   const gaps = new Map([[min - 1, padding]]), tops = new Map();
   let nextTop = padding + (trackSpace.has(min - 1) ? trackSpace.get(min - 1) + 22 : 0);
   for (let level = min; level <= max; level++) {
@@ -1243,11 +1459,11 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
       }
     }
     const tallest = Math.max(16, ...row.map(id => cards.get(id)?.height || 16), maxFamAbove * 2);
-    const above = Math.max(tallest/2, ...row.map(id => cardTopExtent(cards.get(id))));
+    const above = Math.max(tallest/2, ...row.map(id => cardTopExtent(cards.get(id)) + (upperFans.get(id) || 0)));
     tops.set(level, nextTop);
     const stagger = offsets ? Math.max(0, ...row.map(id => offsets.get(id) || 0)) : 0;
     for (const id of row) position.get(id).y = nextTop + above + (offsets?.get(id) || 0);
-    const labels = pedigree ? Math.max(0,...row.map(id => cards.get(id).labelHeight || 0)) : 0;
+    const labels = pedigree ? Math.max(0,...row.map(id => (cards.get(id).labelHeight || 0) + (lowerFans.get(id) || 0))) : 0;
     const rowBottom = nextTop + above + stagger + tallest/2 + labels;
     for (const rail of railSpace.get(level)?.rails || []) rail.y += rowBottom;
     gaps.set(level, rowBottom + (railSpace.get(level)?.height || 0) + clearance + (upperSpace.get(level) || 0));
@@ -1256,20 +1472,43 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
   const height = (pedigree ? gaps.get(max)-clearance : nextTop) + padding;
   for (const [id, point] of position) point.rowEdge = tops.get(rank.get(id));
   const trackY = track => gaps.get(track.level) + track.offset;
-  const bottom = id => position.get(id).y + (cards.get(id)?.height ?? 16) / 2 + (cards.get(id)?.labelHeight || 0);
-  const top = id => position.get(id).y - (cards.get(id)?.height ?? 16) / 2;
+  const bottom = id => position.get(id).y + (cards.get(id)?.height ?? 16) / 2 + (cards.get(id)?.labelHeight || 0) + (lowerFans.get(id) || 0);
+  const top = id => position.get(id).y - (cards.get(id)?.height ?? 16) / 2 - (upperFans.get(id) || 0);
   if (tipSpacing) distributePedigreeTips(tipSpacing,{routes,rails,bypasses,position,cards,bottom,top,trackY});
   const wires = [], joints = [], childEntries = new Map(), couples = [];
+  // Aligning pedigree tips can put a continuation inside another one.
+  // Resolve both layers before the temporary cards leave the layout.
+  function endpoints(ids, side) {
+    return ids.flatMap(id => {
+      const family = cards.get(id)?.family;
+      return family ? endpoints(family[side],side) : [id];
+    });
+  }
   function wire(route, kind, x1, y1, x2, y2) {
     if (x1 !== x2 || y1 !== y2) wires.push({route, kind, x1, y1, x2, y2});
   }
+  function fanX(id,x) {
+    const center = position.get(id).x;
+    return center + (x-center)*(pedigreeSize-8)/(cards.get(id).width-16);
+  }
+  function fanOut(route,id,x,kind) {
+    if (!lowerFans.has(id)) return;
+    const y = cards.get(id).labelHeight ? bottom(id)-lowerFans.get(id) : position.get(id).y;
+    wire(route,kind,fanX(id,x),y,x,bottom(id));
+  }
   function unionEnd(route, id, x, y) {
+    fanOut(route,id,x,'union');
     wire(route, 'union', x, bottom(id), x, y);
     if (route.facts?.gaps?.[id]) wires.at(-1).gap = route.facts.gaps[id];
   }
   function finish(route, child, x, y) {
-    const end = pedigree ? position.get(child).y : top(child);
+    const end = pedigree && !upperFans.has(child) ? position.get(child).y : top(child);
+    if (upperFans.has(child)) {
+      wire(route,'descent',x,end,fanX(child,x),position.get(child).y);
+      wires.at(-1).children = [child];
+    }
     wire(route, 'descent', x, y, x, end);
+    if (y !== end) wires.at(-1).children = endpoints([child],'children');
     if (y >= end) return;
     const key = child + ',' + x;
     if (!childEntries.has(key)) childEntries.set(key, []);
@@ -1278,12 +1517,14 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
 
   for (const route of routes) {
     const {parents, children, origins, targets, couple, track} = route;
+    route.family = {parents:endpoints(parents,'parents'),children:endpoints(children,'children')};
     const y = trackY(track);
     if (track.siblings) {
       route.x = siblingLabelX(track, tracks.get(track.level), bypasses);
       position.set(parents[0], {x:route.x, y:y-32, rowEdge:y-46});
     }
     const {x} = route;
+    if (!couple && !track.siblings) parents.forEach((id,i) => fanOut(route,id,origins[i],'descent'));
     let start = bottom(parents[0]);
     if (parents.length === 2) {
       if (route.rail) {
@@ -1294,7 +1535,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
         else parents.forEach((id, i) => wire(route, 'descent', origins[i], bottom(id), origins[i], start));
         wire(route, couple ? 'union' : 'descent', origins[0], start, origins[1], start);
       }
-      joints.push({cx: x, cy: start});
+      joints.push({cx: x, cy: start, route});
     }
     if (targets.length === 1 && x === targets[0]) {
       finish(route, children[0], x, start);
@@ -1337,8 +1578,10 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     const kind = steps === 2 ? 'grandparent' : steps === 0 ? 'union' : 'descent';
     const a = trackY(track), b = trackY(entry);
     if (!route.fork) {
-      if (steps) wire(route, kind, exitX, bottom(parent), exitX, a);
-      else unionEnd(route,parent,exitX,a);
+      if (steps) {
+        fanOut(route,parent,exitX,kind);
+        wire(route, kind, exitX, bottom(parent), exitX, a);
+      } else unionEnd(route,parent,exitX,a);
       wire(route, kind, exitX, a, track === entry ? entryX : side, a);
     }
     if (track !== entry) {
@@ -1369,13 +1612,13 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     for (const stem of rest) {
       main.joins.set(stem.route, stem.y1);
       if (!joints.some(joint => joint.cx === stem.x1 && joint.cy === stem.y1)) {
-        joints.push({cx: stem.x1, cy: stem.y1});
+        joints.push({cx: stem.x1, cy: stem.y1, route:stem.route});
       }
       absorbed.add(stem);
     }
   }
   return {width: Math.max(width, ...bypasses.map(({side}) => side + padding)), height,
-    wires: absorbed.size ? wires.filter(wire => !absorbed.has(wire)) : wires, joints, couples};
+    wires: absorbed.size ? wires.filter(wire => !absorbed.has(wire)) : wires, joints, couples, connectionWidths};
 }
 
 function branchX({x1,y1,x2,y2}, y) {
@@ -1520,6 +1763,7 @@ function slantComparisonBranches(layout, cards, familyCards, pedigree) {
     } else {
       bar.x1 = left;
       bar.x2 = right;
+      route.x = x2;
       layout.joints = layout.joints.filter(j => j.route !== route || (left < j.cx && j.cx < right));
       if (!drops.some(w => w.x1 === x2)) layout.joints.push({route,cx:x2,cy:y});
     }
@@ -1609,16 +1853,16 @@ function branchCurve(kind, x1, y1, x2, y2, fan = false) {
 
 // Across a narrow row gap, a single very wide cubic looks square at
 // both ends. Give each turn its own radius and join the two tangents.
-function roundedBranchStep(panel, x, start, target, end) {
+function roundedBranchStep(panel, route, x, start, target, end) {
   const middle = (start + end)/2;
   const dy = middle-start, dx = Math.sign(target-x)*Math.abs(dy)*1.5;
-  const arc = (x1,y1,ax,ay,bx,by,x2,y2) => panel.append(treeSvgElement('path', {
+  const arc = (x1,y1,ax,ay,bx,by,x2,y2) => panel.append(treeConnection(treeSvgElement('path', {
     class:'link rounded descent', d:'M'+x1+' '+y1+'C'+ax+' '+ay+' '+bx+' '+by+' '+x2+' '+y2
-  }));
+  }),route));
   // Cubic quarter ellipses, with a horizontal tangent at the midpoint.
   const k = 0.5523;
   arc(x,start,x,start+k*dy,x+(1-k)*dx,middle,x+dx,middle);
-  panel.append(treeSvgElement('line',{class:'link descent', x1:x+dx,y1:middle,x2:target-dx,y2:middle}));
+  panel.append(treeConnection(treeSvgElement('line',{class:'link descent', x1:x+dx,y1:middle,x2:target-dx,y2:middle}),route));
   arc(target-dx,middle,target-(1-k)*dx,middle,target,end-k*dy,target,end);
 }
 
@@ -1649,8 +1893,8 @@ function roundCompactCorners(panel, links, rail, crossings, trimmed) {
     trimmed.set(stem, incoming ? {...stem,y2:ty} : {...stem,y1:ty});
     // Keep the entire turn relative to its start so it moves with the
     // bar when a details card in an earlier row expands.
-    panel.append(treeSvgElement('path', {class:'link rounded descent',
-      d:'M'+x+' '+ty+'q0 '+(y-ty)+' '+(tx-x)+' '+(y-ty)}));
+    panel.append(treeConnection(treeSvgElement('path', {class:'link rounded descent',
+      d:'M'+x+' '+ty+'q0 '+(y-ty)+' '+(tx-x)+' '+(y-ty)}),route,stem.children));
   }
   trimmed.set(rail,bar);
 }
@@ -1688,21 +1932,23 @@ function drawBranchForks(panel, wires, crossings, inverted, trimmed, diagonal, m
     // Keep a sibling bar when a wide fan would merge into parallel strokes.
     if (diagonal && (!stem || drops.length < 2 || route.track?.siblings ||
         drops.some(w => Math.abs(w.x1-x) > 5*depth))) continue;
-    const vertical = (x, y1, y2) => {
-      if (y1 !== y2) panel.append(treeSvgElement('line', {class:'link descent', x1:x, x2:x, y1, y2}));
+    const append = (node, children) => panel.append(treeConnection(node,route,children));
+    const vertical = (x, y1, y2, children) => {
+      if (y1 !== y2) append(treeSvgElement('line', {class:'link descent', x1:x, x2:x, y1, y2}),children);
     };
     if (stem) vertical(x, stem.y1, start);
-    for (const {x1:target, y2} of drops) vertical(target, target === x ? start : end, y2);
+    for (const {x1:target, y2, children} of drops) vertical(target, target === x ? start : end, y2, children);
+    const byX = new Map(drops.map(drop => [drop.x1,drop.children]));
     for (const sign of [-1,1]) {
       const side = drops.map(d => (d.x1-x)*sign).filter(dx => dx > 0).sort((a,b) => a-b);
       if (diagonal) {
-        for (const dx of side) panel.append(treeSvgElement('line',
-          {class:'link descent', x1:x, y1:start, x2:x+sign*dx, y2:end}));
+        for (const dx of side) append(treeSvgElement('line',
+          {class:'link descent', x1:x, y1:start, x2:x+sign*dx, y2:end}),byX.get(x+sign*dx));
         continue;
       }
       const span = side.at(-1);
       if (drops.length === 1 && span > 2*depth) {
-        roundedBranchStep(panel,x,start,x+sign*span,end);
+        roundedBranchStep(panel,route,x,start,x+sign*span,end);
         continue;
       }
       const shared = span > 2*depth || side.some((dx,i) => i && dx - side[i-1] < span/3);
@@ -1713,15 +1959,15 @@ function drawBranchForks(panel, wires, crossings, inverted, trimmed, diagonal, m
         if (shared) {
           const turn = dx - Math.min((dx - (side[i-1] || 0))/2, depth*1.5);
           const nextX = x + sign*turn, nextY = start + (end-start)*0.32*(turn/span)**2;
-          panel.append(treeSvgElement('line', {class:'link descent', x1:px, y1:py, x2:nextX, y2:nextY}));
+          append(treeSvgElement('line', {class:'link descent', x1:px, y1:py, x2:nextX, y2:nextY}));
           px = nextX;
           py = nextY;
-          if (i < side.length-1) markJunction(px,py);
+          if (i < side.length-1) markJunction(px,py,route);
         }
-        panel.append(branchCurve('descent', px, py, x + dx*sign, end, drops.length > 1));
+        append(branchCurve('descent', px, py, x + dx*sign, end, drops.length > 1),byX.get(x + dx*sign));
       }
     }
-    if (drops.length > 1) markJunction(x,start);
+    if (drops.length > 1) markJunction(x,start,route);
     drawn.add(route);
   }
   return drawn;
@@ -1752,7 +1998,7 @@ function drawDiagonalBridges(panel, wire, crossings) {
     previous = at+r;
   }
   if (length > previous+1e-6) path += 'L'+x2+' '+y2;
-  panel.append(treeSvgElement('path',{class:'link '+kind,d:path}));
+  panel.append(treeConnection(treeSvgElement('path',{class:'link '+kind,d:path}),wire.route,wire.children));
 }
 
 function unionSpanKey(x1,x2,y) {
@@ -1761,13 +2007,20 @@ function unionSpanKey(x1,x2,y) {
 
 function drawComparisonWires(panel, wires, joints, rounded, inverted = false, {diagonal, pedigree, junctionDots} = {}) {
   const bridgedUnions = new Set();
+  // Record the final coordinates after mirroring and diagonal routing.
+  const forks = new Map();
+  for (const {route,kind,children,x1} of wires) {
+    if (kind !== 'descent' || !children || !route?.fan) continue;
+    if (!forks.has(route)) forks.set(route,{x:route.x,ends:new Map()});
+    for (const id of children) forks.get(route).ends.set(id,x1);
+  }
   // Crossing bridges still need the junction coordinates when dots are off.
-  function markJunction(cx,cy) {
-    if (junctionDots) panel.append(treeSvgElement('circle', {class:'joint', cx, cy, r:3.5}));
+  function markJunction(cx,cy,route) {
+    if (junctionDots) panel.append(treeConnection(treeSvgElement('circle', {class:'joint', cx, cy, r:3.5}),route,undefined,forks.get(route),cx));
   }
   if (wires.some(wire => wire.flow)) {
     drawWildwoodBranches(panel, wires, rounded, diagonal);
-    for (const {cx,cy} of joints) markJunction(cx,cy);
+    for (const {cx,cy,route} of joints) markJunction(cx,cy,route);
     return bridgedUnions;
   }
   const crossings = comparisonCrossings(wires);
@@ -1783,8 +2036,9 @@ function drawComparisonWires(panel, wires, joints, rounded, inverted = false, {d
     bridgedUnions.add(unionSpanKey(x1,x2,y1));
     return true;
   });
-  const line = ({kind, x1, y1, x2, y2}) =>
-    panel.append(treeSvgElement('line', {class: 'link ' + kind, x1, y1, x2, y2}));
+  const line = ({kind, x1, y1, x2, y2, route, children}) =>
+    panel.append(treeConnection(treeSvgElement('line', {class: 'link ' + kind, x1, y1, x2, y2}),route,children,
+      kind === 'descent' && y1 === y2 ? forks.get(route) : undefined));
   const diagonalCuts = new Map();
   for (const wire of wires) {
     const {route, x1, y1, x2, y2} = wire;
@@ -1796,7 +2050,7 @@ function drawComparisonWires(panel, wires, joints, rounded, inverted = false, {d
       const dy = inverted ? -route.bend : route.bend;
       const dx = x1 === route.left ? route.bend : -route.bend;
       const d = 'M'+x1+' '+y1+'V'+(y2-dy)+'q0 '+dy+' '+dx+' '+dy;
-      panel.append(treeSvgElement('path', {class:'link union rounded', d}));
+      panel.append(treeConnection(treeSvgElement('path', {class:'link union rounded', d}),route));
     } else line(trimmed.get(wire) || wire);
   }
   for (const wire of wires) {
@@ -1832,7 +2086,8 @@ function drawComparisonWires(panel, wires, joints, rounded, inverted = false, {d
       panel.append(treeSvgElement('path', {class: 'bridge-gap', d: 'M' + start + ' ' + y1 + arc}));
       path += 'H' + start + arc;
     }
-    if (path) panel.append(treeSvgElement('path', {class:'link '+kind, d:'M'+left+' '+y1+path+'H'+right}));
+    if (path) panel.append(treeConnection(treeSvgElement('path', {class:'link '+kind, d:'M'+left+' '+y1+path+'H'+right}),
+      wire.route,undefined,kind === 'descent' ? forks.get(wire.route) : undefined));
     else line(bend ? {...wire,x1:left,x2:right} : segment);
   }
   // Paint the clearance and the arch over the completed horizontal lines.
@@ -1841,7 +2096,7 @@ function drawComparisonWires(panel, wires, joints, rounded, inverted = false, {d
     else line(wire);
   }
   for (const {cx,cy,route} of joints) {
-    if (!drawn.has(route)) markJunction(cx,cy);
+    if (!drawn.has(route)) markJunction(cx,cy,route);
   }
   return bridgedUnions;
 }

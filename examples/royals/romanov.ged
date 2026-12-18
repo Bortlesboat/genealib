@@ -15,6 +15,8 @@
 3 LANG es
 2 TRAN Andrei Kobila
 3 LANG ca
+2 TRAN Αντρέι Κομπίλα
+3 LANG el
 2 SOUR @SQ1963985@
 2 SOUR @KOSTROMA@
 1 EXID Q1963985
@@ -28,6 +30,8 @@
 3 LANG es
 2 TRAN El 1347, el boiar Andrei Kobila va anar a Tver per acompanyar la promesa del gran príncep Simeó l’Orgullós.
 3 LANG ca
+2 TRAN Το 1347 ο βογιάρος Αντρέι Κομπίλα πήγε στο Τβερ για να συνοδεύσει τη νύφη του μεγάλου πρίγκιπα Συμεών του Υπερήφανου.
+3 LANG el
 2 SOUR @SQ1963985@
 2 SOUR @KOSTROMA@
 1 FAMS @F1@
@@ -39,6 +43,8 @@
 3 LANG es
 2 TRAN Fiódor Koixka
 3 LANG ca
+2 TRAN Φιόντορ Κόσκα
+3 LANG el
 2 SOUR @SQ3649822@
 2 SOUR @KOSTROMA@
 1 EXID Q3649822
@@ -55,6 +61,8 @@
 3 LANG es
 2 TRAN Ivan Koixkin
 3 LANG ca
+2 TRAN Ιβάν Κόσκιν
+3 LANG el
 2 SOUR @SQ6096259@
 2 SOUR @KOSTROMA@
 1 EXID Q6096259
@@ -71,6 +79,8 @@
 3 LANG es
 2 TRAN Zakhari Koixkin
 3 LANG ca
+2 TRAN Ζαχάρι Κόσκιν
+3 LANG el
 2 SOUR @SQ8065062@
 2 SOUR @KOSTROMA@
 1 EXID Q8065062
@@ -87,6 +97,8 @@
 3 LANG es
 2 TRAN Iuri Koixkin
 3 LANG ca
+2 TRAN Γιούρι Κόσκιν
+3 LANG el
 2 SOUR @SQ4534870@
 2 SOUR @KOSTROMA@
 1 EXID Q4534870
@@ -103,6 +115,8 @@
 3 LANG es
 2 TRAN Roman Iúrievitx Zakharin-Koixkin
 3 LANG ca
+2 TRAN Ρομάν Γιούριεβιτς Ζαχάριν
+3 LANG el
 2 SOUR @SQ4397050@
 2 SOUR @KOSTROMA@
 1 EXID Q4397050
@@ -116,6 +130,8 @@
 3 LANG es
 2 TRAN El cognom Romànov prové del nom de Roman Iúrievitx. El seu besnet Miquel va ser el primer tsar de la dinastia.
 3 LANG ca
+2 TRAN Το επώνυμο Ρομάνοφ προέρχεται από το μικρό όνομα του Ρομάν Γιούριεβιτς. Ο δισέγγονός του Μιχαήλ ήταν ο πρώτος τσάρος της δυναστείας.
+3 LANG el
 2 SOUR @SQ4397050@
 2 SOUR @KOSTROMA@
 1 FAMC @F5@
@@ -128,6 +144,8 @@
 3 LANG es
 2 TRAN Nikita Romànovitx Zakharin-Iúriev
 3 LANG ca
+2 TRAN Νικήτας Ρομάνοβιτς
+3 LANG el
 2 SOUR @SQ2328037@
 2 SOUR @KOSTROMA@
 1 EXID Q2328037
@@ -146,6 +164,8 @@
 3 LANG es
 2 TRAN Fiódor Nikítitx Romànov (patriarca Filaret)
 3 LANG ca
+2 TRAN Φιλάρετος, πατριάρχης Μόσχας
+3 LANG el
 2 SOUR @SQ547759@
 1 EXID Q547759
 2 TYPE https://www.wikidata.org/
@@ -159,6 +179,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -174,6 +196,8 @@
 3 LANG es
 2 TRAN Ksénia Xestova
 3 LANG ca
+2 TRAN Ξένια Σεστόβα
+3 LANG el
 2 SOUR @SQ1606335@
 1 EXID Q1606335
 2 TYPE https://www.wikidata.org/
@@ -187,6 +211,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -201,6 +227,8 @@
 3 LANG es
 2 TRAN Miquel I de Rússia
 3 LANG ca
+2 TRAN Μιχαήλ Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ181915@
 1 EXID Q181915
 2 TYPE https://www.wikidata.org/
@@ -214,6 +242,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -227,6 +257,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -239,6 +271,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1613 TO 1645
 2 SOUR @RULERS@
 1 NOTE В 1613 году Земский собор избрал шестнадцатилетнего Михаила Романова на царство.
@@ -248,6 +282,8 @@
 3 LANG es
 2 TRAN El 1613, el Zemski Sobor va elegir tsar Miquel Romànov, de setze anys.
 3 LANG ca
+2 TRAN Το 1613 η συνέλευση των τάξεων, γνωστή ως Ζέμσκι Σομπόρ, εξέλεξε τσάρο τον δεκαεξάχρονο Μιχαήλ Ρομάνοφ.
+3 LANG el
 2 SOUR @SQ181915@
 2 SOUR @PRLIB@
 1 OBJE @M119968396@
@@ -261,6 +297,8 @@
 3 LANG es
 2 TRAN Eudòxia Streixneva
 3 LANG ca
+2 TRAN Ευδοκία Στρέσνεβα
+3 LANG el
 2 SOUR @SQ255429@
 1 EXID Q255429
 2 TYPE https://www.wikidata.org/
@@ -277,6 +315,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -291,6 +331,8 @@
 3 LANG es
 2 TRAN Aleix I de Rússia
 3 LANG ca
+2 TRAN Αλέξιος Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ7731@
 1 EXID Q7731
 2 TYPE https://www.wikidata.org/
@@ -304,6 +346,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -317,6 +361,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -329,6 +375,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1645 TO 1676
 2 SOUR @RULERS@
 1 NOTE Два сына Алексея Михайловича от разных браков, Иван и Пётр, вместе венчались на царство в 1682 году.
@@ -338,6 +386,8 @@
 3 LANG es
 2 TRAN Ivan i Pere, fills d’Aleix I de matrimonis diferents, van ser coronats tsars plegats el 1682.
 3 LANG ca
+2 TRAN Ο Ιβάν και ο Πέτρος, γιοι του Αλεξίου Α΄ από διαφορετικούς γάμους, στέφθηκαν μαζί τσάροι το 1682.
+3 LANG el
 2 SOUR @SQ7731@
 2 SOUR @PRLIB@
 1 OBJE @M8319300@
@@ -352,6 +402,8 @@
 3 LANG es
 2 TRAN Maria Miloslàvskaia
 3 LANG ca
+2 TRAN Μαρία Μιλοσλάβσκαγια
+3 LANG el
 2 SOUR @SQ259907@
 1 EXID Q259907
 2 TYPE https://www.wikidata.org/
@@ -365,6 +417,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -378,6 +432,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -392,6 +448,8 @@
 3 LANG es
 2 TRAN Natàlia Naríxkina
 3 LANG ca
+2 TRAN Ναταλία Ναρίσκινα
+3 LANG el
 2 SOUR @SQ241797@
 1 EXID Q241797
 2 TYPE https://www.wikidata.org/
@@ -405,6 +463,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -418,6 +478,8 @@
 4 LANG es
 3 TRAN Kremlin de Moscou
 4 LANG ca
+3 TRAN Κρεμλίνο της Μόσχας
+4 LANG el
 3 MAP
 4 LATI N55.752
 4 LONG E37.618
@@ -432,6 +494,8 @@
 3 LANG es
 2 TRAN Sofia Alekséievna
 3 LANG ca
+2 TRAN Σοφία Αλεξέγιεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ233987@
 1 EXID Q233987
 2 TYPE https://www.wikidata.org/
@@ -445,6 +509,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -458,6 +524,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -470,6 +538,8 @@
 4 LANG es
 3 _TRAN Regència
 4 LANG ca
+3 _TRAN Αντιβασιλεία
+4 LANG el
 2 DATE FROM 1682 TO 1689
 2 SOUR @RULERS@
 1 NOTE С 1682 по 1689 год Софья правила от имени младших братьев Ивана V и Петра I.
@@ -479,6 +549,8 @@
 3 LANG es
 2 TRAN Del 1682 al 1689, Sofia va governar en nom dels seus germans petits, Ivan V i Pere I.
 3 LANG ca
+2 TRAN Από το 1682 έως το 1689 η Σοφία κυβέρνησε εξ ονόματος των μικρότερων αδελφών της, του Ιβάν Ε΄ και του Πέτρου Α΄.
+3 LANG el
 2 SOUR @SQ233987@
 2 SOUR @PRLIB@
 1 OBJE @M173259123@
@@ -491,6 +563,8 @@
 3 LANG es
 2 TRAN Teodor III de Rússia
 3 LANG ca
+2 TRAN Φιόντορ Γ΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ184868@
 1 EXID Q184868
 2 TYPE https://www.wikidata.org/
@@ -504,6 +578,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -517,6 +593,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -529,6 +607,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1676 TO 1682
 2 SOUR @RULERS@
 1 OBJE @M37241275@
@@ -541,6 +621,8 @@
 3 LANG es
 2 TRAN Ivan V de Rússia
 3 LANG ca
+2 TRAN Ιβάν Ε΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ183698@
 1 EXID Q183698
 2 TYPE https://www.wikidata.org/
@@ -554,6 +636,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -567,6 +651,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -579,6 +665,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1682 TO 1696
 2 SOUR @RULERS@
 1 NOTE Дочь Ивана V Анна Иоанновна и его правнук Иван VI занимали российский престол один за другим.
@@ -588,6 +676,8 @@
 3 LANG es
 2 TRAN Anna, filla d’Ivan V, i Ivan VI, besnet d’Ivan V, van ocupar successivament el tron rus.
 3 LANG ca
+2 TRAN Η κόρη του Ιβάν Ε΄, η Άννα, και ο δισέγγονός του Ιβάν ΣΤ΄ βασίλεψαν διαδοχικά.
+3 LANG el
 2 SOUR @SQ183698@
 2 SOUR @PRLIB@
 1 OBJE @M46440009@
@@ -601,6 +691,8 @@
 3 LANG es
 2 TRAN Praskóvia Saltikova
 3 LANG ca
+2 TRAN Πρασκόβια Σαλτικόβα
+3 LANG el
 2 SOUR @SQ256222@
 1 EXID Q256222
 2 TYPE https://www.wikidata.org/
@@ -614,6 +706,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -627,6 +721,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -641,6 +737,8 @@
 3 LANG es
 2 TRAN Caterina Ivànovna
 3 LANG ca
+2 TRAN Πριγκίπισσα Αικατερίνη Ιβάνοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ2334456@
 1 EXID Q2334456
 2 TYPE https://www.wikidata.org/
@@ -654,6 +752,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -667,6 +767,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -682,6 +784,8 @@
 3 LANG es
 2 TRAN Carles Leopold de Mecklenburg-Schwerin
 3 LANG ca
+2 TRAN Κάρολος Λεοπόλδος, δούκας του Μεκλεμβούργου-Σβερίν
+3 LANG el
 2 SOUR @SQ682701@
 1 EXID Q682701
 2 TYPE https://www.wikidata.org/
@@ -695,6 +799,8 @@
 4 LANG es
 3 TRAN Grabow
 4 LANG ca
+3 TRAN Γκράμποβ
+4 LANG el
 3 MAP
 4 LATI N53.28
 4 LONG E11.553
@@ -708,6 +814,8 @@
 4 LANG es
 3 TRAN Dömitz
 4 LANG ca
+3 TRAN Ντέμιτς
+4 LANG el
 3 MAP
 4 LATI N53.138
 4 LONG E11.263
@@ -722,6 +830,8 @@
 3 LANG es
 2 TRAN Anna Ivànovna de Rússia
 3 LANG ca
+2 TRAN Άννα Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ160165@
 1 EXID Q160165
 2 TYPE https://www.wikidata.org/
@@ -735,6 +845,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -748,6 +860,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -760,6 +874,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1730 TO 1740
 2 SOUR @RULERS@
 1 OBJE @M121749@
@@ -772,6 +888,8 @@
 3 LANG es
 2 TRAN Anna Leopóldovna de Rússia
 3 LANG ca
+2 TRAN Άννα Λεοπόλντοβνα
+3 LANG el
 2 SOUR @SQ159651@
 1 EXID Q159651
 2 TYPE https://www.wikidata.org/
@@ -785,6 +903,8 @@
 4 LANG es
 3 TRAN Rostock
 4 LANG ca
+3 TRAN Ρόστοκ
+4 LANG el
 3 MAP
 4 LATI N54.083
 4 LONG E12.133
@@ -798,6 +918,8 @@
 4 LANG es
 3 TRAN Kholmogori
 4 LANG ca
+3 TRAN Χολμογκόρι
+4 LANG el
 3 MAP
 4 LATI N64.225
 4 LONG E41.65
@@ -810,6 +932,8 @@
 4 LANG es
 3 _TRAN Regència
 4 LANG ca
+3 _TRAN Αντιβασιλεία
+4 LANG el
 2 DATE FROM 1740 TO 1741
 2 SOUR @REGENT@
 1 OBJE @M9482764@
@@ -823,6 +947,8 @@
 3 LANG es
 2 TRAN Antoni Ulric de Brunsvic
 3 LANG ca
+2 TRAN Δούκας Αντώνιος Ούλριχ του Μπράουνσβαϊγκ
+3 LANG el
 2 SOUR @SQ64243@
 1 EXID Q64243
 2 TYPE https://www.wikidata.org/
@@ -836,6 +962,8 @@
 4 LANG es
 3 TRAN Bevern
 4 LANG ca
+3 TRAN Μπέβερν
+4 LANG el
 3 MAP
 4 LATI N51.857
 4 LONG E9.496
@@ -849,6 +977,8 @@
 4 LANG es
 3 TRAN Kholmogori
 4 LANG ca
+3 TRAN Χολμογκόρι
+4 LANG el
 3 MAP
 4 LATI N64.225
 4 LONG E41.65
@@ -863,6 +993,8 @@
 3 LANG es
 2 TRAN Ivan VI de Rússia
 3 LANG ca
+2 TRAN Ιβάν ΣΤ΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ151781@
 1 EXID Q151781
 2 TYPE https://www.wikidata.org/
@@ -876,6 +1008,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -889,6 +1023,8 @@
 4 LANG es
 3 TRAN Xlisselburg
 4 LANG ca
+3 TRAN Σλίσελμπουργκ
+4 LANG el
 3 MAP
 4 LATI N59.945
 4 LONG E31.035
@@ -901,6 +1037,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1740 TO 1741
 2 SOUR @RULERS@
 1 NOTE Ивану было всего несколько месяцев, когда в 1740 году он стал императором. В следующем году власть перешла к Елизавете Петровне.
@@ -910,6 +1048,8 @@
 3 LANG es
 2 TRAN Ivan només tenia uns mesos quan va esdevenir emperador el 1740. Elisabet va prendre el poder l’any següent.
 3 LANG ca
+2 TRAN Ο Ιβάν ήταν μόλις λίγων μηνών όταν έγινε αυτοκράτορας το 1740. Την επόμενη χρονιά η Ελισάβετ ανέλαβε την εξουσία.
+3 LANG el
 2 SOUR @SQ151781@
 2 SOUR @PRLIB@
 1 OBJE @M28167185@
@@ -922,6 +1062,8 @@
 3 LANG es
 2 TRAN Pere I de Rússia, el Gran
 3 LANG ca
+2 TRAN Μέγας Πέτρος
+3 LANG el
 2 SOUR @SQ8479@
 1 EXID Q8479
 2 TYPE https://www.wikidata.org/
@@ -935,6 +1077,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -948,6 +1092,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -960,6 +1106,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1682 TO 1725
 2 SOUR @RULERS@
 1 NOTE Пётр делил престол с Иваном V до смерти брата в 1696 году. В 1721 году Пётр принял титул императора.
@@ -969,6 +1117,8 @@
 3 LANG es
 2 TRAN Pere va compartir el tron amb el seu germà Ivan V fins que Ivan va morir el 1696. El 1721, Pere va adoptar el títol d’emperador.
 3 LANG ca
+2 TRAN Ο Πέτρος μοιραζόταν τον θρόνο με τον αδελφό του Ιβάν Ε΄ έως τον θάνατο του Ιβάν το 1696. Το 1721 ο Πέτρος πήρε τον τίτλο του αυτοκράτορα.
+3 LANG el
 2 SOUR @SQ8479@
 2 SOUR @PRLIB@
 1 OBJE @M3227131@
@@ -983,6 +1133,8 @@
 3 LANG es
 2 TRAN Eudòxia Lopúkhina
 3 LANG ca
+2 TRAN Ευδοκία Λοπουχινά
+3 LANG el
 2 SOUR @SQ240145@
 1 EXID Q240145
 2 TYPE https://www.wikidata.org/
@@ -996,6 +1148,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -1009,6 +1163,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -1023,6 +1179,8 @@
 3 LANG es
 2 TRAN Tsarévitx Aleksei Petróvitx
 3 LANG ca
+2 TRAN Αλεξέι Πετρόβιτς, τσαρέβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ313319@
 1 EXID Q313319
 2 TYPE https://www.wikidata.org/
@@ -1036,6 +1194,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -1049,6 +1209,8 @@
 4 LANG es
 3 TRAN Fortalesa de Sant Pere i Sant Pau, Sant Petersburg
 4 LANG ca
+3 TRAN Φρούριο Πέτρου και Παύλου, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1064,6 +1226,8 @@
 3 LANG es
 2 TRAN Carlota Cristina de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Καρλόττα Χριστίνα του Μπράουνσβαϊγκ-Λύνεμπουργκ
+3 LANG el
 2 SOUR @SQ257541@
 1 EXID Q257541
 2 TYPE https://www.wikidata.org/
@@ -1077,6 +1241,8 @@
 4 LANG es
 3 TRAN Wolfenbüttel
 4 LANG ca
+3 TRAN Βόλφενμπυτελ
+4 LANG el
 3 MAP
 4 LATI N52.162
 4 LONG E10.537
@@ -1090,6 +1256,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1104,6 +1272,8 @@
 3 LANG es
 2 TRAN Pere II de Rússia
 3 LANG ca
+2 TRAN Πέτρος Β΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ160227@
 1 EXID Q160227
 2 TYPE https://www.wikidata.org/
@@ -1117,6 +1287,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1130,6 +1302,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -1142,6 +1316,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1727 TO 1730
 2 SOUR @RULERS@
 1 NOTE Пётр II был внуком Петра I по отцовской линии. С его смертью в 1730 году пресеклась прямая мужская линия Михаила Романова.
@@ -1151,6 +1327,8 @@
 3 LANG es
 2 TRAN Pere II era net de Pere I per part de pare. Amb la seva mort el 1730 es va extingir la línia masculina directa de Miquel Romànov.
 3 LANG ca
+2 TRAN Ο Πέτρος Β΄ ήταν εγγονός του Πέτρου Α΄ από την πλευρά του πατέρα του. Με τον θάνατό του το 1730 έσβησε η απευθείας ανδρική γραμμή του Μιχαήλ Ρομάνοφ.
+3 LANG el
 2 SOUR @SQ160227@
 2 SOUR @PRLIB@
 1 OBJE @M2242826@
@@ -1163,6 +1341,8 @@
 3 LANG es
 2 TRAN Caterina I de Rússia
 3 LANG ca
+2 TRAN Αικατερίνη Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ15208@
 1 EXID Q15208
 2 TYPE https://www.wikidata.org/
@@ -1179,6 +1359,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1191,6 +1373,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1725 TO 1727
 2 SOUR @RULERS@
 1 NOTE Дочери Екатерины и Петра, Анна и Елизавета, родились до венчания родителей в Петербурге в 1712 году.
@@ -1200,6 +1384,8 @@
 3 LANG es
 2 TRAN Anna i Elisabet, filles de Caterina i Pere, van néixer abans del casament religiós dels seus pares a Sant Petersburg el 1712.
 3 LANG ca
+2 TRAN Οι κόρες της Αικατερίνης και του Πέτρου, η Άννα και η Ελισάβετ, γεννήθηκαν πριν από τον θρησκευτικό γάμο των γονέων τους στην Αγία Πετρούπολη το 1712.
+3 LANG el
 2 SOUR @SQ15208@
 2 SOUR @WEDDING@
 1 OBJE @M2074479@
@@ -1212,6 +1398,8 @@
 3 LANG es
 2 TRAN Anna Petrovna
 3 LANG ca
+2 TRAN Άννα Πετρόβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ153319@
 1 EXID Q153319
 2 TYPE https://www.wikidata.org/
@@ -1225,6 +1413,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -1238,6 +1428,8 @@
 4 LANG es
 3 TRAN Kiel
 4 LANG ca
+3 TRAN Κίελο
+4 LANG el
 3 MAP
 4 LATI N54.323
 4 LONG E10.139
@@ -1249,6 +1441,8 @@
 3 LANG es
 2 TRAN Anna Petrovna i el duc Carles Frederic van ser els pares de Pere III. D’aquesta parella descendeix la branca Holstein-Gottorp-Romànov.
 3 LANG ca
+2 TRAN Η Άννα Πετρόβνα και ο δούκας Κάρολος Φρειδερίκος ήταν οι γονείς του Πέτρου Γ΄. Από αυτό το ζευγάρι κατάγεται ο κλάδος Χόλσταϊν-Γκότορπ-Ρομάνοφ.
+3 LANG el
 2 SOUR @SQ153319@
 2 SOUR @PRLIB@
 1 OBJE @M98811655@
@@ -1262,6 +1456,8 @@
 3 LANG es
 2 TRAN Carles Frederic de Holstein-Gottorp
 3 LANG ca
+2 TRAN Κάρολος Φρειδερίκος, δούκας του Σλέσβιχ-Χόλσταϊν-Γκότορπ
+3 LANG el
 2 SOUR @SQ57852@
 1 EXID Q57852
 2 TYPE https://www.wikidata.org/
@@ -1275,6 +1471,8 @@
 4 LANG es
 3 TRAN Estocolm
 4 LANG ca
+3 TRAN Στοκχόλμη
+4 LANG el
 3 MAP
 4 LATI N59.329
 4 LONG E18.069
@@ -1288,6 +1486,8 @@
 4 LANG es
 3 TRAN Rümpel
 4 LANG ca
+3 TRAN Ρύμπελ
+4 LANG el
 3 MAP
 4 LATI N53.783
 4 LONG E10.35
@@ -1302,6 +1502,8 @@
 3 LANG es
 2 TRAN Elisabet I de Rússia
 3 LANG ca
+2 TRAN Ελισάβετ Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ130752@
 1 EXID Q130752
 2 TYPE https://www.wikidata.org/
@@ -1315,6 +1517,8 @@
 4 LANG es
 3 TRAN Kolómenskoie
 4 LANG ca
+3 TRAN Κολομένσκογιε
+4 LANG el
 3 MAP
 4 LATI N55.668
 4 LONG E37.667
@@ -1328,6 +1532,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1340,6 +1546,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1741 TO 1762
 2 SOUR @RULERS@
 1 NOTE После Елизаветы на престол вступил её племянник Пётр III, сын её сестры Анны.
@@ -1349,6 +1557,8 @@
 3 LANG es
 2 TRAN A Elisabet la va succeir el seu nebot Pere III, fill de la seva germana Anna.
 3 LANG ca
+2 TRAN Την Ελισάβετ διαδέχθηκε ο ανιψιός της Πέτρος Γ΄, γιος της αδελφής της Άννας.
+3 LANG el
 2 SOUR @SQ130752@
 2 SOUR @PRLIB@
 1 OBJE @M10599585@
@@ -1361,6 +1571,8 @@
 3 LANG es
 2 TRAN Pere III de Rússia
 3 LANG ca
+2 TRAN Πέτρος Γ΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ151789@
 1 EXID Q151789
 2 TYPE https://www.wikidata.org/
@@ -1374,6 +1586,8 @@
 4 LANG es
 3 TRAN Kiel
 4 LANG ca
+3 TRAN Κίελο
+4 LANG el
 3 MAP
 4 LATI N54.323
 4 LONG E10.139
@@ -1387,6 +1601,8 @@
 4 LANG es
 3 TRAN Ropxa
 4 LANG ca
+3 TRAN Ρόψα
+4 LANG el
 3 MAP
 4 LATI N59.729
 4 LONG E29.863
@@ -1399,6 +1615,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM JAN 1762 TO JUL 1762
 2 SOUR @PETER@
 2 SOUR @CATHERINE@
@@ -1413,6 +1631,8 @@
 3 LANG es
 2 TRAN Caterina II de Rússia, la Gran
 3 LANG ca
+2 TRAN Μεγάλη Αικατερίνη
+3 LANG el
 2 SOUR @SQ36450@
 1 EXID Q36450
 2 TYPE https://www.wikidata.org/
@@ -1426,6 +1646,8 @@
 4 LANG es
 3 TRAN Stettin (Szczecin)
 4 LANG ca
+3 TRAN Στέτιν (Στσέτσιν)
+4 LANG el
 3 MAP
 4 LATI N53.425
 4 LONG E14.555
@@ -1439,6 +1661,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1451,6 +1675,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1762 TO 1796
 2 SOUR @RULERS@
 1 NOTE В 1762 году Екатерина свергла своего мужа Петра III и стала императрицей.
@@ -1460,6 +1686,8 @@
 3 LANG es
 2 TRAN El 1762, Caterina va destronar el seu marit, Pere III, i va esdevenir emperadriu.
 3 LANG ca
+2 TRAN Το 1762 η Αικατερίνη ανέτρεψε τον σύζυγό της Πέτρο Γ΄ και έγινε αυτοκράτειρα.
+3 LANG el
 2 SOUR @SQ36450@
 2 SOUR @CATHERINE@
 1 OBJE @M4724494@
@@ -1472,6 +1700,8 @@
 3 LANG es
 2 TRAN Pau I de Rússia
 3 LANG ca
+2 TRAN Παύλος Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ15189@
 1 EXID Q15189
 2 TYPE https://www.wikidata.org/
@@ -1485,6 +1715,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1498,6 +1730,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1510,6 +1744,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1796 TO 1801
 2 SOUR @RULERS@
 1 NOTE В 1797 году Павел изменил порядок престолонаследия. Из его сыновей императорами стали Александр I и Николай I.
@@ -1519,6 +1755,8 @@
 3 LANG es
 2 TRAN Pau va canviar l’ordre de successió el 1797. Dos dels seus fills, Alexandre I i Nicolau I, van ser emperadors.
 3 LANG ca
+2 TRAN Ο Παύλος άλλαξε τη σειρά διαδοχής το 1797. Δύο γιοι του, ο Αλέξανδρος Α΄ και ο Νικόλαος Α΄, έγιναν αυτοκράτορες.
+3 LANG el
 2 SOUR @SQ15189@
 2 SOUR @PRLIB@
 1 OBJE @M1464201@
@@ -1532,6 +1770,8 @@
 3 LANG es
 2 TRAN Maria Fiódorovna (Sofia Dorotea de Württemberg)
 3 LANG ca
+2 TRAN Μαρία Φιοντόροβνα (Σοφία Δωροθέα της Βυρτεμβέργης)
+3 LANG el
 2 SOUR @SQ57632@
 1 EXID Q57632
 2 TYPE https://www.wikidata.org/
@@ -1545,6 +1785,8 @@
 4 LANG es
 3 TRAN Stettin (Szczecin)
 4 LANG ca
+3 TRAN Στέτιν (Στσέτσιν)
+4 LANG el
 3 MAP
 4 LATI N53.425
 4 LONG E14.555
@@ -1558,6 +1800,8 @@
 4 LANG es
 3 TRAN Palau d’Hivern, Sant Petersburg
 4 LANG ca
+3 TRAN Χειμερινά Ανάκτορα, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.94
 4 LONG E30.314
@@ -1573,6 +1817,8 @@
 3 LANG es
 2 TRAN Alexandre I de Rússia
 3 LANG ca
+2 TRAN Αλέξανδρος Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ15193@
 1 EXID Q15193
 2 TYPE https://www.wikidata.org/
@@ -1586,6 +1832,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1599,6 +1847,8 @@
 4 LANG es
 3 TRAN Taganrog
 4 LANG ca
+3 TRAN Ταγκανρόγκ
+4 LANG el
 3 MAP
 4 LATI N47.233
 4 LONG E38.9
@@ -1611,6 +1861,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1801 TO 1825
 2 SOUR @RULERS@
 1 NOTE В 1812 году, когда армия Наполеона вторглась в Россию, Александр I объявил войскам о начале войны.
@@ -1620,6 +1872,8 @@
 3 LANG es
 2 TRAN Quan l’exèrcit de Napoleó va envair Rússia el 1812, Alexandre I va anunciar a les seves tropes l’inici de la guerra.
 3 LANG ca
+2 TRAN Όταν ο στρατός του Ναπολέοντα εισέβαλε στη Ρωσία το 1812, ο Αλέξανδρος Α΄ ανακοίνωσε στα στρατεύματά του την έναρξη του πολέμου.
+3 LANG el
 2 SOUR @SQ15193@
 2 SOUR @WAR@
 1 OBJE @M35317554@
@@ -1633,6 +1887,8 @@
 3 LANG es
 2 TRAN Lluïsa de Baden
 3 LANG ca
+2 TRAN Ελισάβετ Αλεξέγιεβνα
+3 LANG el
 2 SOUR @SQ168664@
 1 EXID Q168664
 2 TYPE https://www.wikidata.org/
@@ -1646,6 +1902,8 @@
 4 LANG es
 3 TRAN Karlsruhe
 4 LANG ca
+3 TRAN Καρλσρούη
+4 LANG el
 3 MAP
 4 LATI N49.017
 4 LONG E8.4
@@ -1659,6 +1917,8 @@
 4 LANG es
 3 TRAN Beliov
 4 LANG ca
+3 TRAN Μπελιόφ
+4 LANG el
 3 MAP
 4 LATI N53.8
 4 LONG E36.133
@@ -1673,6 +1933,8 @@
 3 LANG es
 2 TRAN Gran duc Constantí Pàvlovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Κωνσταντίνος Πάβλοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ161106@
 1 EXID Q161106
 2 TYPE https://www.wikidata.org/
@@ -1686,6 +1948,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -1699,6 +1963,8 @@
 4 LANG es
 3 TRAN Vítebsk
 4 LANG ca
+3 TRAN Βιτέμπσκ
+4 LANG el
 3 MAP
 4 LATI N55.183
 4 LONG E30.167
@@ -1713,6 +1979,8 @@
 3 LANG es
 2 TRAN Nicolau I de Rússia
 3 LANG ca
+2 TRAN Νικόλαος Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ130734@
 1 EXID Q130734
 2 TYPE https://www.wikidata.org/
@@ -1726,6 +1994,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -1739,6 +2009,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1751,6 +2023,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1825 TO 1855
 2 SOUR @RULERS@
 1 OBJE @M15395279@
@@ -1764,6 +2038,8 @@
 3 LANG es
 2 TRAN Alexandra Fiódorovna (Carlota de Prússia)
 3 LANG ca
+2 TRAN Αλεξάνδρα Φιοντόροβνα (Καρλόττα της Πρωσίας)
+3 LANG el
 2 SOUR @SQ57207@
 1 EXID Q57207
 2 TYPE https://www.wikidata.org/
@@ -1777,6 +2053,8 @@
 4 LANG es
 3 TRAN Charlottenburg
 4 LANG ca
+3 TRAN Σαρλότενμπουργκ
+4 LANG el
 3 MAP
 4 LATI N52.521
 4 LONG E13.296
@@ -1790,6 +2068,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -1805,6 +2085,8 @@
 3 LANG es
 2 TRAN Alexandre II de Rússia
 3 LANG ca
+2 TRAN Αλέξανδρος Β΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ83171@
 1 EXID Q83171
 2 TYPE https://www.wikidata.org/
@@ -1818,6 +2100,8 @@
 4 LANG es
 3 TRAN Petit Palau de Nicolau, Moscou
 4 LANG ca
+3 TRAN Μικρό Ανάκτορο του Νικολάου, Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.619
@@ -1831,6 +2115,8 @@
 4 LANG es
 3 TRAN Palau d’Hivern, Sant Petersburg
 4 LANG ca
+3 TRAN Χειμερινά Ανάκτορα, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.94
 4 LONG E30.314
@@ -1843,6 +2129,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1855 TO 1881
 2 SOUR @RULERS@
 1 NOTE В 1861 году Александр II подписал манифест об отмене крепостного права.
@@ -1852,6 +2140,8 @@
 3 LANG es
 2 TRAN El 1861, Alexandre II va signar el manifest que abolia la servitud.
 3 LANG ca
+2 TRAN Το 1861 ο Αλέξανδρος Β΄ υπέγραψε το μανιφέστο για την κατάργηση της δουλοπαροικίας.
+3 LANG el
 2 SOUR @SQ83171@
 2 SOUR @REFORM@
 1 OBJE @M22232770@
@@ -1865,6 +2155,8 @@
 3 LANG es
 2 TRAN Maria de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Μαρία Αλεξάντροβνα της Ρωσίας (Μαρία της Έσσης)
+3 LANG el
 2 SOUR @SQ155585@
 1 EXID Q155585
 2 TYPE https://www.wikidata.org/
@@ -1878,6 +2170,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -1891,6 +2185,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -1906,6 +2202,8 @@
 3 LANG es
 2 TRAN Gran duc Miquel Nikolàievitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Μιχαήλ Νικολάγεβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ161199@
 1 EXID Q161199
 2 TYPE https://www.wikidata.org/
@@ -1919,6 +2217,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -1932,6 +2232,8 @@
 4 LANG es
 3 TRAN Cannes
 4 LANG ca
+3 TRAN Κάννες
+4 LANG el
 3 MAP
 4 LATI N43.553
 4 LONG E7.021
@@ -1947,6 +2249,8 @@
 3 LANG es
 2 TRAN Cecília de Baden
 3 LANG ca
+2 TRAN Πριγκίπισσα Καικιλία της Βάδης
+3 LANG el
 2 SOUR @SQ234055@
 1 EXID Q234055
 2 TYPE https://www.wikidata.org/
@@ -1960,6 +2264,8 @@
 4 LANG es
 3 TRAN Karlsruhe
 4 LANG ca
+3 TRAN Καρλσρούη
+4 LANG el
 3 MAP
 4 LATI N49.017
 4 LONG E8.4
@@ -1973,6 +2279,8 @@
 4 LANG es
 3 TRAN Khàrkiv
 4 LANG ca
+3 TRAN Χάρκιβ
+4 LANG el
 3 MAP
 4 LATI N49.992
 4 LONG E36.231
@@ -1987,6 +2295,8 @@
 3 LANG es
 2 TRAN Albert de Saxònia-Coburg i Gotha
 3 LANG ca
+2 TRAN Πρίγκιπας Αλβέρτος
+3 LANG el
 2 SOUR @SQ152245@
 1 EXID Q152245
 2 TYPE https://www.wikidata.org/
@@ -2000,6 +2310,8 @@
 4 LANG es
 3 TRAN Palau de Rosenau
 4 LANG ca
+3 TRAN Ανάκτορο Ρόζεναου
+4 LANG el
 3 MAP
 4 LATI N50.298
 4 LONG E11.023
@@ -2013,6 +2325,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -2028,6 +2342,8 @@
 3 LANG es
 2 TRAN Victòria del Regne Unit
 3 LANG ca
+2 TRAN Βασίλισσα Βικτωρία
+3 LANG el
 2 SOUR @SQ9439@
 1 EXID Q9439
 2 TYPE https://www.wikidata.org/
@@ -2041,6 +2357,8 @@
 4 LANG es
 3 TRAN Palau de Kensington
 4 LANG ca
+3 TRAN Ανάκτορο του Κένσινγκτον
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.188
@@ -2054,6 +2372,8 @@
 4 LANG es
 3 TRAN Casa d’Osborne
 4 LANG ca
+3 TRAN Έπαυλη Όσμπορν
+4 LANG el
 3 MAP
 4 LATI N50.751
 4 LONG W1.27
@@ -2066,6 +2386,8 @@
 4 LANG es
 3 _TRAN Regnat al Regne Unit
 4 LANG ca
+3 _TRAN Βασιλεία στο Ηνωμένο Βασίλειο
+4 LANG el
 2 DATE FROM 1837 TO 1901
 2 SOUR @BRITISH@
 1 OBJE @M6640482@
@@ -2079,6 +2401,8 @@
 3 LANG es
 2 TRAN Alexandre III de Rússia
 3 LANG ca
+2 TRAN Αλέξανδρος Γ΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ120180@
 1 EXID Q120180
 2 TYPE https://www.wikidata.org/
@@ -2092,6 +2416,8 @@
 4 LANG es
 3 TRAN Palau Anítxkov, Sant Petersburg
 4 LANG ca
+3 TRAN Ανάκτορο Ανίτσκοφ, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.933
 4 LONG E30.34
@@ -2105,6 +2431,8 @@
 4 LANG es
 3 TRAN Palau de Livàdia, Livàdia
 4 LANG ca
+3 TRAN Ανάκτορο της Λιβαδειάς, Λιβαδειά
+4 LANG el
 3 MAP
 4 LATI N44.468
 4 LONG E34.144
@@ -2117,6 +2445,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1881 TO 1894
 2 SOUR @RULERS@
 1 OBJE @M129659134@
@@ -2130,6 +2460,8 @@
 3 LANG es
 2 TRAN Maria Fiódorovna (Dagmar de Dinamarca)
 3 LANG ca
+2 TRAN Μαρία Φιοντόροβνα (Δάγμαρ της Δανίας)
+3 LANG el
 2 SOUR @SQ153601@
 1 EXID Q153601
 2 TYPE https://www.wikidata.org/
@@ -2143,6 +2475,8 @@
 4 LANG es
 3 TRAN Palau Groc, Copenhaguen
 4 LANG ca
+3 TRAN Κίτρινο Ανάκτορο
+4 LANG el
 3 MAP
 4 LATI N55.683
 4 LONG E12.593
@@ -2156,6 +2490,8 @@
 4 LANG es
 3 TRAN Hvidøre
 4 LANG ca
+3 TRAN Χβιντέρε
+4 LANG el
 3 MAP
 4 LATI N55.772
 4 LONG E12.594
@@ -2171,6 +2507,8 @@
 3 LANG es
 2 TRAN Gran duc Sergi Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Σεργκέι Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ248900@
 1 EXID Q248900
 2 TYPE https://www.wikidata.org/
@@ -2184,6 +2522,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2197,6 +2537,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -2212,6 +2554,8 @@
 3 LANG es
 2 TRAN Elisabet de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Πριγκίπισσα Ελισάβετ της Έσσης και παρά τω Ρήνω
+3 LANG el
 2 SOUR @SQ58063@
 1 EXID Q58063
 2 TYPE https://www.wikidata.org/
@@ -2225,6 +2569,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -2238,6 +2584,8 @@
 4 LANG es
 3 TRAN Alapàievsk
 4 LANG ca
+3 TRAN Αλαπάγεφσκ
+4 LANG el
 3 MAP
 4 LATI N57.85
 4 LONG E61.7
@@ -2253,6 +2601,8 @@
 3 LANG es
 2 TRAN Lluís IV, gran duc de Hessen
 3 LANG ca
+2 TRAN Λουδοβίκος Δ΄, μέγας δούκας της Έσσης
+3 LANG el
 2 SOUR @SQ164498@
 1 EXID Q164498
 2 TYPE https://www.wikidata.org/
@@ -2266,6 +2616,8 @@
 4 LANG es
 3 TRAN Palau del príncep Carles, Darmstadt
 4 LANG ca
+3 TRAN Ανάκτορο του πρίγκιπα Καρόλου, Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.865
 4 LONG E8.653
@@ -2279,6 +2631,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -2294,6 +2648,8 @@
 3 LANG es
 2 TRAN Alícia del Regne Unit
 3 LANG ca
+2 TRAN Πριγκίπισσα Αλίκη
+3 LANG el
 2 SOUR @SQ155566@
 1 EXID Q155566
 2 TYPE https://www.wikidata.org/
@@ -2307,6 +2663,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -2320,6 +2678,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -2335,6 +2695,8 @@
 3 LANG es
 2 TRAN Gran duc Alexandre Mikhaílovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Αλέξανδρος Μιχαήλοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ464626@
 1 EXID Q464626
 2 TYPE https://www.wikidata.org/
@@ -2348,6 +2710,8 @@
 4 LANG es
 3 TRAN Tiflis (Tbilissi)
 4 LANG ca
+3 TRAN Τιφλίδα (Τμπιλίσι)
+4 LANG el
 3 MAP
 4 LATI N41.722
 4 LONG E44.792
@@ -2361,6 +2725,8 @@
 4 LANG es
 3 TRAN Roquebrune-Cap-Martin
 4 LANG ca
+3 TRAN Ροκμπρύν-Καπ-Μαρτέν
+4 LANG el
 3 MAP
 4 LATI N43.757
 4 LONG E7.474
@@ -2376,6 +2742,8 @@
 3 LANG es
 2 TRAN Gran duquessa Xènia Aleksàndrovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Ξένια Αλεξάντροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ165113@
 1 EXID Q165113
 2 TYPE https://www.wikidata.org/
@@ -2389,6 +2757,8 @@
 4 LANG es
 3 TRAN Palau Anítxkov, Sant Petersburg
 4 LANG ca
+3 TRAN Ανάκτορο Ανίτσκοφ, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.933
 4 LONG E30.34
@@ -2402,6 +2772,8 @@
 4 LANG es
 3 TRAN Hampton Court
 4 LANG ca
+3 TRAN Χάμπτον Κορτ
+4 LANG el
 3 MAP
 4 LATI N51.403
 4 LONG W0.337
@@ -2413,6 +2785,8 @@
 3 LANG es
 2 TRAN El marit de Xènia, Alexandre Mikhaílovitx, era cosí germà del pare de Xènia, Alexandre III.
 3 LANG ca
+2 TRAN Ο σύζυγος της Ξένιας, ο Αλέξανδρος Μιχαήλοβιτς, ήταν πρώτος εξάδελφος του πατέρα της Αλεξάνδρου Γ΄.
+3 LANG el
 2 SOUR @SQ165113@
 2 SOUR @SQ464626@
 2 SOUR @SQ161199@
@@ -2429,6 +2803,8 @@
 3 LANG es
 2 TRAN Nicolau II de Rússia
 3 LANG ca
+2 TRAN Νικόλαος Β΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ40787@
 1 EXID Q40787
 2 TYPE https://www.wikidata.org/
@@ -2442,6 +2818,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2455,6 +2833,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2467,6 +2847,8 @@
 4 LANG es
 3 _TRAN Regnat a Rússia
 4 LANG ca
+3 _TRAN Βασιλεία στη Ρωσία
+4 LANG el
 2 DATE FROM 1894 TO 1917
 2 SOUR @RULERS@
 1 NOTE В 1917 году Николай II отрёкся от престола. В июле 1918 года в Екатеринбурге его расстреляли вместе с женой и пятью детьми.
@@ -2476,6 +2858,8 @@
 3 LANG es
 2 TRAN Nicolau II va abdicar el 1917. El juliol del 1918 va ser afusellat a Iekaterinburg juntament amb la seva esposa i els seus cinc fills.
 3 LANG ca
+2 TRAN Ο Νικόλαος Β΄ παραιτήθηκε από τον θρόνο το 1917. Τον Ιούλιο του 1918 εκτελέστηκε με πυροβολισμούς στην Αικατερινούπολη μαζί με τη σύζυγό του και τα πέντε παιδιά τους.
+3 LANG el
 2 SOUR @SQ40787@
 2 SOUR @PRLIB@
 2 SOUR @FAMILY@
@@ -2490,6 +2874,8 @@
 3 LANG es
 2 TRAN Alexandra Fiódorovna (Alix de Hessen)
 3 LANG ca
+2 TRAN Αλεξάνδρα Φιοντόροβνα (Αλίκη της Έσσης)
+3 LANG el
 2 SOUR @SQ152094@
 1 EXID Q152094
 2 TYPE https://www.wikidata.org/
@@ -2503,6 +2889,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -2516,6 +2904,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2527,6 +2917,8 @@
 3 LANG es
 2 TRAN Alexandra i la seva germana gran, Elisabet, eren netes de la reina Victòria. Elisabet es va casar amb Sergi Aleksàndrovitx, oncle de Nicolau II.
 3 LANG ca
+2 TRAN Η Αλεξάνδρα και η μεγαλύτερη αδελφή της Ελισάβετ ήταν εγγονές της βασίλισσας Βικτωρίας. Η Ελισάβετ παντρεύτηκε τον Σεργκέι Αλεξάντροβιτς, θείο του Νικολάου Β΄.
+3 LANG el
 2 SOUR @SQ152094@
 2 SOUR @SQ58063@
 2 SOUR @SQ155566@
@@ -2543,6 +2935,8 @@
 3 LANG es
 2 TRAN Gran duc Alexandre Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Αλέξανδρος Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ619068@
 1 EXID Q619068
 2 TYPE https://www.wikidata.org/
@@ -2556,6 +2950,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2569,6 +2965,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -2582,6 +2980,8 @@
 3 LANG es
 2 TRAN Gran duc Jordi Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Γεώργιος Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ170293@
 1 EXID Q170293
 2 TYPE https://www.wikidata.org/
@@ -2595,6 +2995,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2608,6 +3010,8 @@
 4 LANG es
 3 TRAN Abastumani
 4 LANG ca
+3 TRAN Αμπαστουμάνι
+4 LANG el
 3 MAP
 4 LATI N41.752
 4 LONG E42.833
@@ -2621,6 +3025,8 @@
 3 LANG es
 2 TRAN Gran duc Miquel Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Μιχαήλ Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ154444@
 1 EXID Q154444
 2 TYPE https://www.wikidata.org/
@@ -2634,6 +3040,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2647,6 +3055,8 @@
 4 LANG es
 3 TRAN Perm
 4 LANG ca
+3 TRAN Περμ
+4 LANG el
 3 MAP
 4 LATI N58.014
 4 LONG E56.249
@@ -2658,6 +3068,8 @@
 3 LANG es
 2 TRAN El 15 de març de 1917, Nicolau II va abdicar a favor del seu germà Miquel. L’endemà, Miquel va declarar que només acceptaria el poder si així ho decidia el poble mitjançant una Assemblea Constituent.
 3 LANG ca
+2 TRAN Στις 15 Μαρτίου 1917 ο Νικόλαος Β΄ παραιτήθηκε υπέρ του αδελφού του Μιχαήλ. Την επόμενη μέρα ο Μιχαήλ δήλωσε ότι θα δεχόταν την εξουσία μόνο αν τον επέλεγε ο λαός μέσω Συντακτικής Συνέλευσης.
+3 LANG el
 2 SOUR @SQ154444@
 2 SOUR @ABDICATION@
 2 SOUR @ASSEMBLY@
@@ -2671,6 +3083,8 @@
 3 LANG es
 2 TRAN Gran duquessa Olga Aleksàndrovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Όλγα Αλεξάντροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ163176@
 1 EXID Q163176
 2 TYPE https://www.wikidata.org/
@@ -2684,6 +3098,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -2697,6 +3113,8 @@
 4 LANG es
 3 TRAN Toronto
 4 LANG ca
+3 TRAN Τορόντο
+4 LANG el
 3 MAP
 4 LATI N43.67
 4 LONG W79.387
@@ -2708,6 +3126,8 @@
 3 LANG es
 2 TRAN El 1948 Olga i Nikolai Kulikovski van anar de Dinamarca al Canadà amb els seus fills Tíkhon i Guri i les famílies de tots dos.
 3 LANG ca
+2 TRAN Το 1948 η Όλγα και ο Νικολάι Κουλικόφσκι έφυγαν από τη Δανία για τον Καναδά μαζί με τους γιους τους Τίχωνα και Γκούρι και τις οικογένειές τους.
+3 LANG el
 2 SOUR @KULIK@
 1 OBJE @M7817820@
 1 FAMC @F27@
@@ -2721,6 +3141,8 @@
 3 LANG es
 2 TRAN Gran duquessa Olga Nikolàievna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Όλγα Νικολάγεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ113584@
 1 EXID Q113584
 2 TYPE https://www.wikidata.org/
@@ -2734,6 +3156,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -2747,6 +3171,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2761,6 +3187,8 @@
 3 LANG es
 2 TRAN Gran duquessa Tatiana Nikolàievna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Τατιάνα Νικολάγεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ158148@
 1 EXID Q158148
 2 TYPE https://www.wikidata.org/
@@ -2774,6 +3202,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -2787,6 +3217,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2801,6 +3233,8 @@
 3 LANG es
 2 TRAN Gran duquessa Maria Nikolàievna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Μαρία Νικολάγεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ155422@
 1 EXID Q155422
 2 TYPE https://www.wikidata.org/
@@ -2814,6 +3248,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -2827,6 +3263,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2840,6 +3278,8 @@
 3 LANG es
 2 TRAN Gran duquessa Anastàsia Nikolàievna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Αναστασία Νικολάγεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ151130@
 1 EXID Q151130
 2 TYPE https://www.wikidata.org/
@@ -2853,6 +3293,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -2866,6 +3308,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2880,6 +3324,8 @@
 3 LANG es
 2 TRAN Tsarévitx Aleksei Nikolàievitx
 3 LANG ca
+2 TRAN Αλεξέι Νικολάγεβιτς, τσαρέβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ154045@
 1 EXID Q154045
 2 TYPE https://www.wikidata.org/
@@ -2893,6 +3339,8 @@
 4 LANG es
 3 TRAN Peterhof
 4 LANG ca
+3 TRAN Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.883
 4 LONG E29.9
@@ -2906,6 +3354,8 @@
 4 LANG es
 3 TRAN Iekaterinburg
 4 LANG ca
+3 TRAN Αικατερινούπολη
+4 LANG el
 3 MAP
 4 LATI N56.836
 4 LONG E60.613
@@ -2920,6 +3370,8 @@
 3 LANG es
 2 TRAN Cristià IX de Dinamarca
 3 LANG ca
+2 TRAN Χριστιανός Θ΄ της Δανίας
+3 LANG el
 2 SOUR @SQ151305@
 1 EXID Q151305
 2 TYPE https://www.wikidata.org/
@@ -2933,6 +3385,8 @@
 4 LANG es
 3 TRAN Castell de Gottorp
 4 LANG ca
+3 TRAN Κάστρο του Γκότορπ
+4 LANG el
 3 MAP
 4 LATI N54.512
 4 LONG E9.541
@@ -2946,6 +3400,8 @@
 4 LANG es
 3 TRAN Amalienborg
 4 LANG ca
+3 TRAN Αμάλιενμποργκ
+4 LANG el
 3 MAP
 4 LATI N55.684
 4 LONG E12.593
@@ -2958,6 +3414,8 @@
 4 LANG es
 3 _TRAN Regnat a Dinamarca
 4 LANG ca
+3 _TRAN Βασιλεία στη Δανία
+4 LANG el
 2 DATE FROM 1863 TO 1906
 2 SOUR @DANISH@
 1 NOTE Дочь Кристиана IX и Луизы Александра стала королевой Великобритании. Их сын Вильгельм стал королём Греции Георгом I, а дочь Дагмар стала российской императрицей Марией Фёдоровной.
@@ -2967,6 +3425,8 @@
 3 LANG es
 2 TRAN Entre els fills de Cristià IX i Lluïsa, Alexandra va ser reina del Regne Unit, Guillem va regnar a Grècia com a Jordi I i Dagmar va esdevenir l’emperadriu Maria Fiódorovna de Rússia.
 3 LANG ca
+2 TRAN Από τα παιδιά του Χριστιανού Θ΄ και της Λουίζας, η Αλεξάνδρα έγινε βασίλισσα του Ηνωμένου Βασιλείου, ο Γουλιέλμος έγινε Γεώργιος Α΄ της Ελλάδας και η Δάγμαρ έγινε αυτοκράτειρα της Ρωσίας με το όνομα Μαρία Φιοντόροβνα.
+3 LANG el
 2 SOUR @SQ151305@
 2 SOUR @DANISH@
 1 OBJE @M120197342@
@@ -2980,6 +3440,8 @@
 3 LANG es
 2 TRAN Lluïsa de Hessen-Kassel
 3 LANG ca
+2 TRAN Λουίζα της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ166028@
 1 EXID Q166028
 2 TYPE https://www.wikidata.org/
@@ -2993,6 +3455,8 @@
 4 LANG es
 3 TRAN Kassel
 4 LANG ca
+3 TRAN Κάσσελ
+4 LANG el
 3 MAP
 4 LATI N51.316
 4 LONG E9.498
@@ -3006,6 +3470,8 @@
 4 LANG es
 3 TRAN Palau de Bernstorff
 4 LANG ca
+3 TRAN Ανάκτορο Μπέρνστορφ
+4 LANG el
 3 MAP
 4 LATI N55.758
 4 LONG E12.552
@@ -3021,6 +3487,8 @@
 3 LANG es
 2 TRAN Eduard VII del Regne Unit
 3 LANG ca
+2 TRAN Εδουάρδος Ζ΄
+3 LANG el
 2 SOUR @SQ20875@
 1 EXID Q20875
 2 TYPE https://www.wikidata.org/
@@ -3034,6 +3502,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -3047,6 +3517,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -3059,6 +3531,8 @@
 4 LANG es
 3 _TRAN Regnat al Regne Unit
 4 LANG ca
+3 _TRAN Βασιλεία στο Ηνωμένο Βασίλειο
+4 LANG el
 2 DATE FROM 1901 TO 1910
 2 SOUR @BRITISH@
 1 OBJE @M66100901@
@@ -3072,6 +3546,8 @@
 3 LANG es
 2 TRAN Alexandra de Dinamarca
 3 LANG ca
+2 TRAN Αλεξάνδρα της Δανίας
+3 LANG el
 2 SOUR @SQ152260@
 1 EXID Q152260
 2 TYPE https://www.wikidata.org/
@@ -3085,6 +3561,8 @@
 4 LANG es
 3 TRAN Palau Groc, Copenhaguen
 4 LANG ca
+3 TRAN Κίτρινο Ανάκτορο
+4 LANG el
 3 MAP
 4 LATI N55.683
 4 LONG E12.593
@@ -3098,6 +3576,8 @@
 4 LANG es
 3 TRAN Palau de Sandringham
 4 LANG ca
+3 TRAN Έπαυλη Σάντρινγκαμ
+4 LANG el
 3 MAP
 4 LATI N52.83
 4 LONG E0.514
@@ -3113,6 +3593,8 @@
 3 LANG es
 2 TRAN Jordi V del Regne Unit
 3 LANG ca
+2 TRAN Γεώργιος Ε΄
+3 LANG el
 2 SOUR @SQ269412@
 1 EXID Q269412
 2 TYPE https://www.wikidata.org/
@@ -3126,6 +3608,8 @@
 4 LANG es
 3 TRAN Marlborough House
 4 LANG ca
+3 TRAN Μέγαρο Μάρλμπορο
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.136
@@ -3139,6 +3623,8 @@
 4 LANG es
 3 TRAN Palau de Sandringham
 4 LANG ca
+3 TRAN Έπαυλη Σάντρινγκαμ
+4 LANG el
 3 MAP
 4 LATI N52.83
 4 LONG E0.514
@@ -3151,6 +3637,8 @@
 4 LANG es
 3 _TRAN Regnat al Regne Unit
 4 LANG ca
+3 _TRAN Βασιλεία στο Ηνωμένο Βασίλειο
+4 LANG el
 2 DATE FROM 1910 TO 1936
 2 SOUR @BRITISH@
 1 NOTE Георг V и Николай II были двоюродными братьями по матери. Их матери Александра и Дагмар были сёстрами.
@@ -3160,6 +3648,8 @@
 3 LANG es
 2 TRAN Jordi V i Nicolau II eren cosins germans per part de mare. Les seves mares, Alexandra i Dagmar, eren germanes.
 3 LANG ca
+2 TRAN Ο Γεώργιος Ε΄ και ο Νικόλαος Β΄ ήταν πρώτα εξαδέλφια από τις μητέρες τους, την Αλεξάνδρα και τη Δάγμαρ, που ήταν αδελφές.
+3 LANG el
 2 SOUR @SQ269412@
 2 SOUR @DANISH@
 2 SOUR @SQ40787@
@@ -3176,6 +3666,8 @@
 3 LANG es
 2 TRAN Anastassia Romànovna
 3 LANG ca
+2 TRAN Αναστασία Ρομάνοβνα
+3 LANG el
 2 SOUR @SQ260663@
 1 EXID Q260663
 2 TYPE https://www.wikidata.org/
@@ -3189,6 +3681,8 @@
 4 LANG es
 3 TRAN Kolómenskoie
 4 LANG ca
+3 TRAN Κολομένσκογιε
+4 LANG el
 3 MAP
 4 LATI N55.668
 4 LONG E37.667
@@ -3200,6 +3694,8 @@
 3 LANG es
 2 TRAN Anastassia era germana de Nikita Romànovitx. El fill d’Anastassia, el tsar Teodor I, i el de Nikita, el futur patriarca Filaret, eren cosins germans.
 3 LANG ca
+2 TRAN Η Αναστασία ήταν αδελφή του Νικήτα Ρομάνοβιτς. Ο γιος της, ο τσάρος Φιόντορ Α΄, και ο γιος του Νικήτα, ο μετέπειτα πατριάρχης Φιλάρετος, ήταν πρώτα εξαδέλφια.
+3 LANG el
 2 SOUR @SQ260663@
 2 SOUR @FEODOR@
 2 SOUR @SQ4397050@
@@ -3216,6 +3712,8 @@
 3 LANG es
 2 TRAN Ivan IV de Rússia, el Terrible
 3 LANG ca
+2 TRAN Ιβάν ο Τρομερός
+3 LANG el
 2 SOUR @SQ7996@
 1 EXID Q7996
 2 TYPE https://www.wikidata.org/
@@ -3229,6 +3727,8 @@
 4 LANG es
 3 TRAN Kolómenskoie
 4 LANG ca
+3 TRAN Κολομένσκογιε
+4 LANG el
 3 MAP
 4 LATI N55.668
 4 LONG E37.667
@@ -3242,6 +3742,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -3254,6 +3756,8 @@
 4 LANG es
 3 _TRAN Regnat com a tsar de Rússia
 4 LANG ca
+3 _TRAN Βασιλεία ως τσάρος της Ρωσίας
+4 LANG el
 2 DATE FROM 1547 TO 1584
 2 SOUR @IVAN@
 2 SOUR @RULERS@
@@ -3267,6 +3771,8 @@
 3 LANG es
 2 TRAN Teodor I de Rússia
 3 LANG ca
+2 TRAN Φιόντορ Α΄ της Ρωσίας
+3 LANG el
 2 SOUR @SQ186321@
 1 EXID Q186321
 2 TYPE https://www.wikidata.org/
@@ -3283,6 +3789,8 @@
 4 LANG es
 3 TRAN Moscou
 4 LANG ca
+3 TRAN Μόσχα
+4 LANG el
 3 MAP
 4 LATI N55.751
 4 LONG E37.617
@@ -3295,6 +3803,8 @@
 4 LANG es
 3 _TRAN Regnat com a tsar de Rússia
 4 LANG ca
+3 _TRAN Βασιλεία ως τσάρος της Ρωσίας
+4 LANG el
 2 DATE FROM 1584 TO 1598
 2 SOUR @FEODOR@
 2 SOUR @RULERS@
@@ -3308,6 +3818,8 @@
 3 LANG es
 2 TRAN Gran duquessa Alexandra Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Αλεξάνδρα Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ233471@
 1 EXID Q233471
 2 TYPE https://www.wikidata.org/
@@ -3324,6 +3836,8 @@
 4 LANG es
 3 TRAN Buda
 4 LANG ca
+3 TRAN Βούδα
+4 LANG el
 3 MAP
 4 LATI N47.467
 4 LONG E19.05
@@ -3338,6 +3852,8 @@
 3 LANG es
 2 TRAN Gran duquessa Helena Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Ελένη Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ234442@
 1 EXID Q234442
 2 TYPE https://www.wikidata.org/
@@ -3351,6 +3867,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3364,6 +3882,8 @@
 4 LANG es
 3 TRAN Ludwigslust
 4 LANG ca
+3 TRAN Λούντβιχσλουστ
+4 LANG el
 3 MAP
 4 LATI N53.333
 4 LONG E11.502
@@ -3378,6 +3898,8 @@
 3 LANG es
 2 TRAN Gran duquessa Maria Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Μαρία Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ166198@
 1 EXID Q166198
 2 TYPE https://www.wikidata.org/
@@ -3391,6 +3913,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -3404,6 +3928,8 @@
 4 LANG es
 3 TRAN Palau de Belvedere, Weimar
 4 LANG ca
+3 TRAN Ανάκτορο Μπελβεντέρε, Βαϊμάρη
+4 LANG el
 3 MAP
 4 LATI N50.949
 4 LONG E11.349
@@ -3419,6 +3945,8 @@
 3 LANG es
 2 TRAN Caterina Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Αικατερίνη Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ234257@
 1 EXID Q234257
 2 TYPE https://www.wikidata.org/
@@ -3432,6 +3960,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -3445,6 +3975,8 @@
 4 LANG es
 3 TRAN Stuttgart
 4 LANG ca
+3 TRAN Στουτγάρδη
+4 LANG el
 3 MAP
 4 LATI N48.778
 4 LONG E9.18
@@ -3459,6 +3991,8 @@
 3 LANG es
 2 TRAN Gran duquessa Olga Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Όλγα Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ3350444@
 1 EXID Q3350444
 2 TYPE https://www.wikidata.org/
@@ -3472,6 +4006,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3485,6 +4021,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3499,6 +4037,8 @@
 3 LANG es
 2 TRAN Anna Pàvlovna de Rússia
 3 LANG ca
+2 TRAN Άννα Πάβλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ160800@
 1 EXID Q160800
 2 TYPE https://www.wikidata.org/
@@ -3512,6 +4052,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3525,6 +4067,8 @@
 4 LANG es
 3 TRAN La Haia
 4 LANG ca
+3 TRAN Χάγη
+4 LANG el
 3 MAP
 4 LATI N52.08
 4 LONG E4.31
@@ -3536,6 +4080,8 @@
 3 LANG es
 2 TRAN El 1816, Anna Pàvlovna es va casar amb el futur Guillem II dels Països Baixos.
 3 LANG ca
+2 TRAN Το 1816 η Άννα Πάβλοβνα παντρεύτηκε τον μελλοντικό Γουλιέλμο Β΄ των Κάτω Χωρών.
+3 LANG el
 2 SOUR @SQ160800@
 2 SOUR @DUTCH@
 1 OBJE @M217345@
@@ -3549,6 +4095,8 @@
 3 LANG es
 2 TRAN Gran duc Miquel Pàvlovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Μιχαήλ Πάβλοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ371731@
 1 EXID Q371731
 2 TYPE https://www.wikidata.org/
@@ -3562,6 +4110,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3575,6 +4125,8 @@
 4 LANG es
 3 TRAN Varsòvia
 4 LANG ca
+3 TRAN Βαρσοβία
+4 LANG el
 3 MAP
 4 LATI N52.23
 4 LONG E21.011
@@ -3589,6 +4141,8 @@
 3 LANG es
 2 TRAN Maria Nikolàievna, duquessa de Leuchtenberg
 3 LANG ca
+2 TRAN Μαρία Νικολάγεβνα, δούκισσα του Λόιχτενμπεργκ
+3 LANG el
 2 SOUR @SQ234052@
 1 EXID Q234052
 2 TYPE https://www.wikidata.org/
@@ -3602,6 +4156,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -3615,6 +4171,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3629,6 +4187,8 @@
 3 LANG es
 2 TRAN Olga Nikolàievna, reina de Württemberg
 3 LANG ca
+2 TRAN Όλγα Νικολάγεβνα, βασίλισσα της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ234926@
 1 EXID Q234926
 2 TYPE https://www.wikidata.org/
@@ -3642,6 +4202,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3655,6 +4217,8 @@
 4 LANG es
 3 TRAN Friedrichshafen
 4 LANG ca
+3 TRAN Φρίντριχσχαφεν
+4 LANG el
 3 MAP
 4 LATI N47.654
 4 LONG E9.479
@@ -3669,6 +4233,8 @@
 3 LANG es
 2 TRAN Gran duquessa Alexandra Nikolàievna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Αλεξάνδρα Νικολάγεβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ238478@
 1 EXID Q238478
 2 TYPE https://www.wikidata.org/
@@ -3682,6 +4248,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -3695,6 +4263,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -3709,6 +4279,8 @@
 3 LANG es
 2 TRAN Gran duc Constantí Nikolàievitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Κωνσταντίνος Νικολάγεβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ446724@
 1 EXID Q446724
 2 TYPE https://www.wikidata.org/
@@ -3722,6 +4294,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3735,6 +4309,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -3750,6 +4326,8 @@
 3 LANG es
 2 TRAN Gran duc Nicolau Nikolàievitx de Rússia, el Vell
 3 LANG ca
+2 TRAN Μέγας δούκας Νικόλαος Νικολάγεβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ163863@
 1 EXID Q163863
 2 TYPE https://www.wikidata.org/
@@ -3763,6 +4341,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -3776,6 +4356,8 @@
 4 LANG es
 3 TRAN Alupka
 4 LANG ca
+3 TRAN Αλούπκα
+4 LANG el
 3 MAP
 4 LATI N44.42
 4 LONG E34.043
@@ -3791,6 +4373,8 @@
 3 LANG es
 2 TRAN Piotr Petróvitx
 3 LANG ca
+2 TRAN Πιοτρ Πετρόβιτς
+3 LANG el
 2 SOUR @SQ4386209@
 1 EXID Q4386209
 2 TYPE https://www.wikidata.org/
@@ -3804,6 +4388,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3817,6 +4403,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3828,6 +4416,8 @@
 3 LANG es
 2 TRAN El 1718, Pere I va nomenar hereu el seu fill petit, Piotr Petróvitx. El tsarévitx va morir l’any següent.
 3 LANG ca
+2 TRAN Ο Πέτρος Α΄ όρισε διάδοχο τον μικρό του γιο Πιοτρ Πετρόβιτς το 1718. Ο τσαρέβιτς πέθανε τον επόμενο χρόνο.
+3 LANG el
 2 SOUR @SQ4386209@
 2 SOUR @HERMITAGE@
 1 OBJE @M3211957@
@@ -3840,6 +4430,8 @@
 3 LANG es
 2 TRAN Natàlia Petrovna
 3 LANG ca
+2 TRAN Ναταλία Πετρόβνα
+3 LANG el
 2 SOUR @SQ2839457@
 1 EXID Q2839457
 2 TYPE https://www.wikidata.org/
@@ -3853,6 +4445,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3866,6 +4460,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -3880,6 +4476,8 @@
 3 LANG es
 2 TRAN Jordi I de Grècia
 3 LANG ca
+2 TRAN Γεώργιος Α΄ της Ελλάδας
+3 LANG el
 2 SOUR @SQ17142@
 1 EXID Q17142
 2 TYPE https://www.wikidata.org/
@@ -3893,6 +4491,8 @@
 4 LANG es
 3 TRAN Copenhaguen
 4 LANG ca
+3 TRAN Κοπεγχάγη
+4 LANG el
 3 MAP
 4 LATI N55.676
 4 LONG E12.569
@@ -3906,6 +4506,8 @@
 4 LANG es
 3 TRAN Tessalònica
 4 LANG ca
+3 TRAN Θεσσαλονίκη
+4 LANG el
 3 MAP
 4 LATI N40.64
 4 LONG E22.936
@@ -3918,6 +4520,8 @@
 4 LANG es
 3 _TRAN Regnat a Grècia
 4 LANG ca
+3 _TRAN Βασιλεία στην Ελλάδα
+4 LANG el
 2 DATE FROM 1863 TO 1913
 2 SOUR @DANISH@
 2 SOUR @SQ17142@
@@ -3932,6 +4536,8 @@
 3 LANG es
 2 TRAN Olga Konstantínovna de Rússia
 3 LANG ca
+2 TRAN Όλγα Κωνσταντίνοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ155178@
 1 EXID Q155178
 2 TYPE https://www.wikidata.org/
@@ -3945,6 +4551,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -3958,6 +4566,8 @@
 4 LANG es
 3 TRAN Roma
 4 LANG ca
+3 TRAN Ρώμη
+4 LANG el
 3 MAP
 4 LATI N41.893
 4 LONG E12.483
@@ -3969,6 +4579,8 @@
 3 LANG es
 2 TRAN Olga, neta de Nicolau I, es va casar amb Jordi I de Grècia. El seu fill Andreu es va casar amb Alícia de Battenberg, neboda de l’emperadriu Alexandra Fiódorovna.
 3 LANG ca
+2 TRAN Η Όλγα, εγγονή του Νικολάου Α΄, παντρεύτηκε τον Γεώργιο Α΄ της Ελλάδας. Ο γιος τους Ανδρέας παντρεύτηκε την Αλίκη του Μπάττενμπεργκ, ανιψιά της αυτοκράτειρας Αλεξάνδρας Φιοντόροβνα.
+3 LANG el
 2 SOUR @SQ155178@
 2 SOUR @GREEK@
 2 SOUR @SQ446724@
@@ -3987,6 +4599,8 @@
 3 LANG es
 2 TRAN Alexandra de Saxònia-Altenburg
 3 LANG ca
+2 TRAN Πριγκίπισσα Αλεξάνδρα της Σαξονίας-Άλτενμπουργκ
+3 LANG el
 2 SOUR @SQ57950@
 1 EXID Q57950
 2 TYPE https://www.wikidata.org/
@@ -4000,6 +4614,8 @@
 4 LANG es
 3 TRAN Altenburg
 4 LANG ca
+3 TRAN Άλτενμπουργκ
+4 LANG el
 3 MAP
 4 LATI N50.985
 4 LONG E12.433
@@ -4013,6 +4629,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4028,6 +4646,8 @@
 3 LANG es
 2 TRAN Andreu de Grècia i Dinamarca
 3 LANG ca
+2 TRAN Πρίγκιπας Ανδρέας της Ελλάδας και της Δανίας
+3 LANG el
 2 SOUR @SQ156531@
 1 EXID Q156531
 2 TYPE https://www.wikidata.org/
@@ -4041,6 +4661,8 @@
 4 LANG es
 3 TRAN Palau de Tatoi
 4 LANG ca
+3 TRAN Ανάκτορα Τατοΐου
+4 LANG el
 3 MAP
 4 LATI N38.163
 4 LONG E23.792
@@ -4054,6 +4676,8 @@
 4 LANG es
 3 TRAN Hotel Métropole, Mònaco
 4 LANG ca
+3 TRAN Ξενοδοχείο Μετροπόλ, Μονακό
+4 LANG el
 3 MAP
 4 LATI N43.741
 4 LONG E7.427
@@ -4069,6 +4693,8 @@
 3 LANG es
 2 TRAN Guillem II dels Països Baixos
 3 LANG ca
+2 TRAN Γουλιέλμος Β΄ των Κάτω Χωρών
+3 LANG el
 2 SOUR @SQ154287@
 1 EXID Q154287
 2 TYPE https://www.wikidata.org/
@@ -4082,6 +4708,8 @@
 4 LANG es
 3 TRAN La Haia
 4 LANG ca
+3 TRAN Χάγη
+4 LANG el
 3 MAP
 4 LATI N52.08
 4 LONG E4.31
@@ -4095,6 +4723,8 @@
 4 LANG es
 3 TRAN Tilburg
 4 LANG ca
+3 TRAN Τίλμπουργκ
+4 LANG el
 3 MAP
 4 LATI N51.557
 4 LONG E5.091
@@ -4107,6 +4737,8 @@
 4 LANG es
 3 _TRAN Regnat als Països Baixos
 4 LANG ca
+3 _TRAN Βασιλεία στις Κάτω Χώρες
+4 LANG el
 2 DATE FROM 1840 TO 1849
 2 SOUR @DUTCH@
 1 OBJE @M9656678@
@@ -4119,6 +4751,8 @@
 3 LANG es
 2 TRAN Princesa Irina Aleksàndrovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Ειρήνη Αλεξάντροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ234230@
 1 EXID Q234230
 2 TYPE https://www.wikidata.org/
@@ -4132,6 +4766,8 @@
 4 LANG es
 3 TRAN Gran Palau de Peterhof
 4 LANG ca
+3 TRAN Μεγάλο Ανάκτορο του Πέτερχοφ
+4 LANG el
 3 MAP
 4 LATI N59.885
 4 LONG E29.909
@@ -4145,6 +4781,8 @@
 4 LANG es
 3 TRAN Districte XVI de París
 4 LANG ca
+3 TRAN 16ο διαμέρισμα του Παρισιού
+4 LANG el
 3 MAP
 4 LATI N48.864
 4 LONG E2.276
@@ -4156,6 +4794,8 @@
 3 LANG es
 2 TRAN Irina, filla de Xènia Aleksàndrovna i neboda de Nicolau II, es va casar amb Fèliks Iussúpov el 1914. Els Iussúpov van marxar de Rússia el 1919.
 3 LANG ca
+2 TRAN Η Ειρήνη, κόρη της Ξένιας Αλεξάντροβνα και ανιψιά του Νικολάου Β΄, παντρεύτηκε τον Φέλιξ Γιουσούποφ το 1914. Οι Γιουσούποφ έφυγαν από τη Ρωσία το 1919.
+3 LANG el
 2 SOUR @SQ234230@
 2 SOUR @SQ165113@
 2 SOUR @SQ40787@
@@ -4171,6 +4811,8 @@
 3 LANG es
 2 TRAN Fèliks Iussúpov
 3 LANG ca
+2 TRAN Φέλιξ Γιουσούποφ
+3 LANG el
 2 SOUR @SQ312997@
 1 EXID Q312997
 2 TYPE https://www.wikidata.org/
@@ -4184,6 +4826,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4197,6 +4841,8 @@
 4 LANG es
 3 TRAN Districte XVI de París
 4 LANG ca
+3 TRAN 16ο διαμέρισμα του Παρισιού
+4 LANG el
 3 MAP
 4 LATI N48.864
 4 LONG E2.276
@@ -4211,6 +4857,8 @@
 3 LANG es
 2 TRAN Princesa Irina Felíksovna Iussúpova
 3 LANG ca
+2 TRAN Πριγκίπισσα Ειρήνη Φέλιξοβνα Γιουσούποβα, 9η πριγκίπισσα Γιουσούποφ
+3 LANG el
 2 SOUR @SQ3154370@
 1 EXID Q3154370
 2 TYPE https://www.wikidata.org/
@@ -4224,6 +4872,8 @@
 4 LANG es
 3 TRAN Palau Iussúpov del Moika, Sant Petersburg
 4 LANG ca
+3 TRAN Ανάκτορο Γιουσούποφ στον Μόικα, Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.929
 4 LONG E30.299
@@ -4237,6 +4887,8 @@
 4 LANG es
 3 TRAN Cormeilles-en-Parisis
 4 LANG ca
+3 TRAN Κορμέιγ-αν-Παριζί
+4 LANG el
 3 MAP
 4 LATI N48.973
 4 LONG E2.201
@@ -4248,6 +4900,8 @@
 3 LANG es
 2 TRAN La filla d’Irina Aleksàndrovna i Fèliks Iussúpov va rebre el nom de la seva mare. La van batejar la primavera del 1915 a la capella privada del palau Iussúpov del Moika.
 3 LANG ca
+2 TRAN Η Ειρήνη Αλεξάντροβνα και ο Φέλιξ Γιουσούποφ έδωσαν στην κόρη τους το όνομα της μητέρας της. Βαφτίστηκε την άνοιξη του 1915 στο ιδιωτικό παρεκκλήσι του ανακτόρου Γιουσούποφ στον Μόικα.
+3 LANG el
 2 SOUR @SQ3154370@
 2 SOUR @YUSUPOV@
 1 FAMC @F39@
@@ -4259,6 +4913,8 @@
 3 LANG es
 2 TRAN Victòria de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Βικτωρία της Έσσης
+3 LANG el
 2 SOUR @SQ57658@
 1 EXID Q57658
 2 TYPE https://www.wikidata.org/
@@ -4272,6 +4928,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -4285,6 +4943,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -4300,6 +4960,8 @@
 3 LANG es
 2 TRAN Lluís de Battenberg
 3 LANG ca
+2 TRAN Πρίγκιπας Λουδοβίκος του Μπάττενμπεργκ
+3 LANG el
 2 SOUR @SQ57468@
 1 EXID Q57468
 2 TYPE https://www.wikidata.org/
@@ -4313,6 +4975,8 @@
 4 LANG es
 3 TRAN Graz
 4 LANG ca
+3 TRAN Γκρατς
+4 LANG el
 3 MAP
 4 LATI N47.071
 4 LONG E15.439
@@ -4326,6 +4990,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -4341,6 +5007,8 @@
 3 LANG es
 2 TRAN Alícia de Battenberg
 3 LANG ca
+2 TRAN Πριγκίπισσα Αλίκη του Μπάττενμπεργκ
+3 LANG el
 2 SOUR @SQ116062@
 1 EXID Q116062
 2 TYPE https://www.wikidata.org/
@@ -4354,6 +5022,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -4367,6 +5037,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -4382,6 +5054,8 @@
 3 LANG es
 2 TRAN Constantí I de Grècia
 3 LANG ca
+2 TRAN Κωνσταντίνος Α΄ της Ελλάδας
+3 LANG el
 2 SOUR @SQ152099@
 1 EXID Q152099
 2 TYPE https://www.wikidata.org/
@@ -4395,6 +5069,8 @@
 4 LANG es
 3 TRAN Atenes
 4 LANG ca
+3 TRAN Αθήνα
+4 LANG el
 3 MAP
 4 LATI N37.984
 4 LONG E23.728
@@ -4408,6 +5084,8 @@
 4 LANG es
 3 TRAN Palerm
 4 LANG ca
+3 TRAN Παλέρμο
+4 LANG el
 3 MAP
 4 LATI N38.116
 4 LONG E13.361
@@ -4419,6 +5097,8 @@
 3 LANG es
 2 TRAN Constantí va regnar a Grècia del 1913 al 1917 i del 1920 al 1922. El seu germà petit Andreu va ser el pare de Felip d’Edimburg.
 3 LANG ca
+2 TRAN Ο Κωνσταντίνος βασίλεψε στην Ελλάδα από το 1913 έως το 1917 και ξανά από το 1920 έως το 1922. Ο μικρότερος αδελφός του Ανδρέας ήταν πατέρας του πρίγκιπα Φιλίππου.
+3 LANG el
 2 SOUR @GREEKKINGS@
 2 SOUR @PHILIP@
 1 OBJE @M119803716@
@@ -4432,6 +5112,8 @@
 3 LANG es
 2 TRAN Sofia de Prússia
 3 LANG ca
+2 TRAN Σοφία της Πρωσίας
+3 LANG el
 2 SOUR @SQ155822@
 1 EXID Q155822
 2 TYPE https://www.wikidata.org/
@@ -4445,6 +5127,8 @@
 4 LANG es
 3 TRAN Potsdam
 4 LANG ca
+3 TRAN Πότσδαμ
+4 LANG el
 3 MAP
 4 LATI N52.401
 4 LONG E13.059
@@ -4458,6 +5142,8 @@
 4 LANG es
 3 TRAN Frankfurt del Main
 4 LANG ca
+3 TRAN Φρανκφούρτη επί του Μάιν
+4 LANG el
 3 MAP
 4 LATI N50.111
 4 LONG E8.682
@@ -4473,6 +5159,8 @@
 3 LANG es
 2 TRAN Pau I de Grècia
 3 LANG ca
+2 TRAN Παύλος Α΄ της Ελλάδας
+3 LANG el
 2 SOUR @SQ155394@
 1 EXID Q155394
 2 TYPE https://www.wikidata.org/
@@ -4486,6 +5174,8 @@
 4 LANG es
 3 TRAN Atenes
 4 LANG ca
+3 TRAN Αθήνα
+4 LANG el
 3 MAP
 4 LATI N37.984
 4 LONG E23.728
@@ -4499,6 +5189,8 @@
 4 LANG es
 3 TRAN Palau de Tatoi
 4 LANG ca
+3 TRAN Ανάκτορα Τατοΐου
+4 LANG el
 3 MAP
 4 LATI N38.163
 4 LONG E23.792
@@ -4511,6 +5203,8 @@
 4 LANG es
 3 _TRAN Regnat a Grècia
 4 LANG ca
+3 _TRAN Βασιλεία στην Ελλάδα
+4 LANG el
 2 DATE FROM 1947 TO 1964
 2 SOUR @GREEKKINGS@
 2 SOUR @SQ155394@
@@ -4521,6 +5215,8 @@
 3 LANG es
 2 TRAN Pau i Frederica es van casar a Atenes el 1938. La seva filla gran, Sofia, va ser reina d’Espanya i és la mare de Felip VI.
 3 LANG ca
+2 TRAN Ο Παύλος και η Φρειδερίκη παντρεύτηκαν στην Αθήνα το 1938. Η μεγαλύτερη κόρη τους Σοφία έγινε βασίλισσα της Ισπανίας και είναι μητέρα του Φιλίππου ΣΤ΄.
+3 LANG el
 2 SOUR @GREEKKINGS@
 2 SOUR @SOFIAES@
 1 OBJE @M11578708@
@@ -4534,6 +5230,8 @@
 3 LANG es
 2 TRAN Frederica de Hannover
 3 LANG ca
+2 TRAN Φρειδερίκη του Ανόβερου
+3 LANG el
 2 SOUR @SQ61351@
 1 EXID Q61351
 2 TYPE https://www.wikidata.org/
@@ -4547,6 +5245,8 @@
 4 LANG es
 3 TRAN Blankenburg (Harz)
 4 LANG ca
+3 TRAN Μπλάνκενμπουργκ (Χαρτς)
+4 LANG el
 3 MAP
 4 LATI N51.795
 4 LONG E10.962
@@ -4561,6 +5261,8 @@
 4 LANG es
 3 TRAN Madrid
 4 LANG ca
+3 TRAN Μαδρίτη
+4 LANG el
 3 MAP
 4 LATI N40.417
 4 LONG W3.703
@@ -4576,6 +5278,8 @@
 3 LANG es
 2 TRAN Felip d’Edimburg
 3 LANG ca
+2 TRAN Πρίγκιπας Φίλιππος
+3 LANG el
 2 SOUR @SQ80976@
 1 EXID Q80976
 2 TYPE https://www.wikidata.org/
@@ -4589,6 +5293,8 @@
 4 LANG es
 3 TRAN Corfú
 4 LANG ca
+3 TRAN Κέρκυρα
+4 LANG el
 3 MAP
 4 LATI N39.6
 4 LONG E19.87
@@ -4602,6 +5308,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -4612,6 +5320,8 @@
 3 LANG es
 2 TRAN La seva àvia Victòria de Hessen era neta de la reina Victòria. Els seus fills descendeixen de la reina tant per part de pare com de mare.
 3 LANG ca
+2 TRAN Η γιαγιά του Βικτωρία της Έσσης ήταν εγγονή της βασίλισσας Βικτωρίας. Τα παιδιά του κατάγονται από τη βασίλισσα και από τους δύο γονείς τους.
+3 LANG el
 2 SOUR @SQ80976@
 1 OBJE @M104869498@
 1 FAMC @F38@
@@ -4624,6 +5334,8 @@
 3 LANG es
 2 TRAN Elisabet II del Regne Unit
 3 LANG ca
+2 TRAN Ελισάβετ Β΄
+3 LANG el
 2 SOUR @SQ9682@
 1 EXID Q9682
 2 TYPE https://www.wikidata.org/
@@ -4637,6 +5349,8 @@
 4 LANG es
 3 TRAN 17 Bruton Street
 4 LANG ca
+3 TRAN Οδός Μπρούτον 17
+4 LANG el
 3 MAP
 4 LATI N51.51
 4 LONG W0.146
@@ -4649,6 +5363,8 @@
 4 LANG es
 3 TRAN Castell de Balmoral
 4 LANG ca
+3 TRAN Κάστρο του Μπαλμόραλ
+4 LANG el
 3 MAP
 4 LATI N57.041
 4 LONG W3.23
@@ -4659,6 +5375,8 @@
 3 LANG es
 2 TRAN Elisabet i Felip eren rebesnets de la reina Victòria, ella per la branca d’Eduard VII i ell per la de la princesa Alícia.
 3 LANG ca
+2 TRAN Η Ελισάβετ και ο Φίλιππος ήταν τρισέγγονα της βασίλισσας Βικτωρίας, η πρώτη από τον Εδουάρδο Ζ΄ και ο δεύτερος από την πριγκίπισσα Αλίκη.
+3 LANG el
 2 SOUR @SQ9682@
 1 OBJE @M123184842@
 1 FAMC @F70@
@@ -4671,6 +5389,8 @@
 3 LANG es
 2 TRAN Carles III del Regne Unit
 3 LANG ca
+2 TRAN Κάρολος Γ΄
+3 LANG el
 2 SOUR @SQ43274@
 1 EXID Q43274
 2 TYPE https://www.wikidata.org/
@@ -4684,6 +5404,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -4694,6 +5416,8 @@
 3 LANG es
 2 TRAN Carles era el més gran dels quatre fills d’Elisabet II i el príncep Felip. Va succeir la seva mare el 2022.
 3 LANG ca
+2 TRAN Ο Κάρολος ήταν ο μεγαλύτερος από τα τέσσερα παιδιά της Ελισάβετ Β΄ και του πρίγκιπα Φιλίππου. Διαδέχθηκε τη μητέρα του το 2022.
+3 LANG el
 2 SOUR @SQ43274@
 2 SOUR @WINDSOR@
 1 OBJE @M134250832@
@@ -4706,6 +5430,8 @@
 3 LANG es
 2 TRAN Gran duquessa Alexandra Aleksàndrovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Αλεξάνδρα Αλεξάντροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ620933@
 1 EXID Q620933
 2 TYPE https://www.wikidata.org/
@@ -4719,6 +5445,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4732,6 +5460,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4746,6 +5476,8 @@
 3 LANG es
 2 TRAN Nicolau Aleksàndrovitx, tsarévitx de Rússia
 3 LANG ca
+2 TRAN Νικόλαος Αλεξάντροβιτς, τσαρέβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ445399@
 1 EXID Q445399
 2 TYPE https://www.wikidata.org/
@@ -4759,6 +5491,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -4772,6 +5506,8 @@
 4 LANG es
 3 TRAN Niça
 4 LANG ca
+3 TRAN Νίκαια της Γαλλίας
+4 LANG el
 3 MAP
 4 LATI N43.702
 4 LONG E7.268
@@ -4783,6 +5519,8 @@
 3 LANG es
 2 TRAN Nicolau estava promès amb la princesa Dagmar de Dinamarca. Després de la mort de Nicolau, ella es va casar amb el seu germà, el futur Alexandre III.
 3 LANG ca
+2 TRAN Ο Νικόλαος αρραβωνιάστηκε την πριγκίπισσα Δάγμαρ της Δανίας. Μετά τον θάνατό του εκείνη παντρεύτηκε τον αδελφό του, τον μελλοντικό Αλέξανδρο Γ΄.
+3 LANG el
 2 SOUR @FMGRUS@
 1 OBJE @M121252477@
 1 FAMC @F23@
@@ -4794,6 +5532,8 @@
 3 LANG es
 2 TRAN Gran duc Vladímir Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Βλαδίμηρος Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ312819@
 1 EXID Q312819
 2 TYPE https://www.wikidata.org/
@@ -4807,6 +5547,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4820,6 +5562,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4835,6 +5579,8 @@
 3 LANG es
 2 TRAN Gran duc Aleksei Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Αλεξέι Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ315726@
 1 EXID Q315726
 2 TYPE https://www.wikidata.org/
@@ -4848,6 +5594,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4861,6 +5609,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -4875,6 +5625,8 @@
 3 LANG es
 2 TRAN Maria Aleksàndrovna de Rússia, duquessa d’Edimburg
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Μαρία Αλεξάντροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ158154@
 1 EXID Q158154
 2 TYPE https://www.wikidata.org/
@@ -4888,6 +5640,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -4901,6 +5655,8 @@
 4 LANG es
 3 TRAN Zúric
 4 LANG ca
+3 TRAN Ζυρίχη
+4 LANG el
 3 MAP
 4 LATI N47.374
 4 LONG E8.541
@@ -4912,6 +5668,8 @@
 3 LANG es
 2 TRAN El 1874 Maria es va casar amb Alfred, fill de la reina Victòria i del príncep Albert, al Palau d’Hivern de Sant Petersburg.
 3 LANG ca
+2 TRAN Το 1874 η Μαρία παντρεύτηκε τον Αλφρέδο, γιο της βασίλισσας Βικτωρίας και του πρίγκιπα Αλβέρτου, στα Χειμερινά Ανάκτορα της Αγίας Πετρούπολης.
+3 LANG el
 2 SOUR @RCTALF@
 1 OBJE @M42285246@
 1 FAMC @F23@
@@ -4924,6 +5682,8 @@
 3 LANG es
 2 TRAN Gran duc Pau Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Παύλος Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ372964@
 1 EXID Q372964
 2 TYPE https://www.wikidata.org/
@@ -4937,6 +5697,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -4950,6 +5712,8 @@
 4 LANG es
 3 TRAN Fortalesa de Sant Pere i Sant Pau
 4 LANG ca
+3 TRAN Φρούριο Πέτρου και Παύλου
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4966,6 +5730,8 @@
 3 LANG es
 2 TRAN Príncep Andreu Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Αντρέι Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ764785@
 1 EXID Q764785
 2 TYPE https://www.wikidata.org/
@@ -4979,6 +5745,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -4992,6 +5760,8 @@
 4 LANG es
 3 TRAN Faversham
 4 LANG ca
+3 TRAN Φάβερσαμ
+4 LANG el
 3 MAP
 4 LATI N51.318
 4 LONG E0.893
@@ -5003,6 +5773,8 @@
 3 LANG es
 2 TRAN El 1979 Andreu i els seus germans Dmitri i Vassili van participar en la fundació de l’Associació de la Família Romànov.
 3 LANG ca
+2 TRAN Το 1979 ο Αντρέι και οι αδελφοί του Ντμίτρι και Βασίλι συνέβαλαν στην ίδρυση της Ένωσης της Οικογένειας Ρομάνοφ.
+3 LANG el
 2 SOUR @RFAFOUND@
 1 OBJE @M98592625@
 1 FAMC @F29@
@@ -5015,6 +5787,8 @@
 3 LANG es
 2 TRAN Príncep Fiódor Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Φιόντορ Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ961833@
 1 EXID Q961833
 2 TYPE https://www.wikidata.org/
@@ -5028,6 +5802,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -5046,6 +5822,8 @@
 3 LANG es
 2 TRAN Príncep Nikita Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Νικήτας Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ277611@
 1 EXID Q277611
 2 TYPE https://www.wikidata.org/
@@ -5059,6 +5837,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -5072,6 +5852,8 @@
 4 LANG es
 3 TRAN Canes
 4 LANG ca
+3 TRAN Κάννες
+4 LANG el
 3 MAP
 4 LATI N43.553
 4 LONG E7.021
@@ -5086,6 +5868,8 @@
 3 LANG es
 2 TRAN Príncep Dmitri Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Ντμίτρι Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ428885@
 1 EXID Q428885
 2 TYPE https://www.wikidata.org/
@@ -5099,6 +5883,8 @@
 4 LANG es
 3 TRAN Gattxina
 4 LANG ca
+3 TRAN Γκάτσινα
+4 LANG el
 3 MAP
 4 LATI N59.568
 4 LONG E30.123
@@ -5112,6 +5898,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -5126,6 +5914,8 @@
 3 LANG es
 2 TRAN Príncep Rostislav Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Ροστισλάβ Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ1060210@
 1 EXID Q1060210
 2 TYPE https://www.wikidata.org/
@@ -5142,6 +5932,8 @@
 4 LANG es
 3 TRAN Canes
 4 LANG ca
+3 TRAN Κάννες
+4 LANG el
 3 MAP
 4 LATI N43.553
 4 LONG E7.021
@@ -5156,6 +5948,8 @@
 3 LANG es
 2 TRAN Príncep Vassili Aleksàndrovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Βασίλι Αλεξάντροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ1019229@
 1 EXID Q1019229
 2 TYPE https://www.wikidata.org/
@@ -5169,6 +5963,8 @@
 4 LANG es
 3 TRAN Palau de Gàttxina
 4 LANG ca
+3 TRAN Ανάκτορο της Γκάτσινα
+4 LANG el
 3 MAP
 4 LATI N59.564
 4 LONG E30.108
@@ -5182,6 +5978,8 @@
 4 LANG es
 3 TRAN Woodside, Califòrnia
 4 LANG ca
+3 TRAN Γούντσαϊντ, Καλιφόρνια
+4 LANG el
 3 MAP
 4 LATI N37.43
 4 LONG W122.254
@@ -5196,6 +5994,8 @@
 3 LANG es
 2 TRAN Alfred del Regne Unit
 3 LANG ca
+2 TRAN Πρίγκιπας Αλφρέδος
+3 LANG el
 2 SOUR @SQ158143@
 1 EXID Q158143
 2 TYPE https://www.wikidata.org/
@@ -5209,6 +6009,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -5222,6 +6024,8 @@
 4 LANG es
 3 TRAN Palau de Rosenau
 4 LANG ca
+3 TRAN Ανάκτορο Ρόζεναου
+4 LANG el
 3 MAP
 4 LATI N50.298
 4 LONG E11.023
@@ -5237,6 +6041,8 @@
 3 LANG es
 2 TRAN Alfred, príncep hereu de Saxònia-Coburg i Gotha
 3 LANG ca
+2 TRAN Αλφρέδος, κληρονομικός πρίγκιπας της Σαξονίας-Κοβούργου και Γκότα
+3 LANG el
 2 SOUR @SQ62477@
 1 EXID Q62477
 2 TYPE https://www.wikidata.org/
@@ -5250,6 +6056,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -5263,6 +6071,8 @@
 4 LANG es
 3 TRAN Meran
 4 LANG ca
+3 TRAN Μεράνο
+4 LANG el
 3 MAP
 4 LATI N46.67
 4 LONG E11.159
@@ -5277,6 +6087,8 @@
 3 LANG es
 2 TRAN Maria d’Edimburg, reina de Romania
 3 LANG ca
+2 TRAN Μαρία της Ρουμανίας
+3 LANG el
 2 SOUR @SQ57666@
 1 EXID Q57666
 2 TYPE https://www.wikidata.org/
@@ -5290,6 +6102,8 @@
 4 LANG es
 3 TRAN Eastwell Park
 4 LANG ca
+3 TRAN Ίστγουελ Παρκ
+4 LANG el
 3 MAP
 4 LATI N51.192
 4 LONG E0.885
@@ -5303,6 +6117,8 @@
 4 LANG es
 3 TRAN Castell de Peleș
 4 LANG ca
+3 TRAN Κάστρο Πέλες
+4 LANG el
 3 MAP
 4 LATI N45.36
 4 LONG E25.543
@@ -5317,6 +6133,8 @@
 3 LANG es
 2 TRAN Victòria Melita de Saxònia-Coburg i Gotha
 3 LANG ca
+2 TRAN Βικτωρία Μελίτη της Σαξονίας-Κοβούργου και Γκότα
+3 LANG el
 2 SOUR @SQ164500@
 1 EXID Q164500
 2 TYPE https://www.wikidata.org/
@@ -5330,6 +6148,8 @@
 4 LANG es
 3 TRAN Palau de Sant Antoni
 4 LANG ca
+3 TRAN Ανάκτορο Σαν Αντόν
+4 LANG el
 3 MAP
 4 LATI N35.896
 4 LONG E14.447
@@ -5343,6 +6163,8 @@
 4 LANG es
 3 TRAN Amorbach
 4 LANG ca
+3 TRAN Άμορμπαχ
+4 LANG el
 3 MAP
 4 LATI N49.644
 4 LONG E9.222
@@ -5354,6 +6176,8 @@
 3 LANG es
 2 TRAN Victòria Melita i el seu segon marit, Ciril Vladímirovitx, eren cosins germans. Alexandre II era el seu avi.
 3 LANG ca
+2 TRAN Η Βικτωρία Μελίτη και ο δεύτερος σύζυγός της Κύριλλος Βλαντιμίροβιτς ήταν πρώτα εξαδέλφια. Είχαν κοινό παππού τον Αλέξανδρο Β΄.
+3 LANG el
 2 SOUR @FMGRUS@
 2 SOUR @MELITA@
 1 OBJE @M39821687@
@@ -5368,6 +6192,8 @@
 3 LANG es
 2 TRAN Alexandra de Saxònia-Coburg i Gotha
 3 LANG ca
+2 TRAN Πριγκίπισσα Αλεξάνδρα της Σαξονίας-Κοβούργου και Γκότα
+3 LANG el
 2 SOUR @SQ61345@
 1 EXID Q61345
 2 TYPE https://www.wikidata.org/
@@ -5381,6 +6207,8 @@
 4 LANG es
 3 TRAN Coburg
 4 LANG ca
+3 TRAN Κόμπουργκ
+4 LANG el
 3 MAP
 4 LATI N50.258
 4 LONG E10.958
@@ -5394,6 +6222,8 @@
 4 LANG es
 3 TRAN Schwäbisch Hall
 4 LANG ca
+3 TRAN Σβέμπις Χαλ
+4 LANG el
 3 MAP
 4 LATI N49.112
 4 LONG E9.738
@@ -5408,6 +6238,8 @@
 3 LANG es
 2 TRAN Beatriu de Saxònia-Coburg i Gotha
 3 LANG ca
+2 TRAN Πριγκίπισσα Βεατρίκη της Σαξονίας-Κοβούργου και Γκότα
+3 LANG el
 2 SOUR @SQ235597@
 1 EXID Q235597
 2 TYPE https://www.wikidata.org/
@@ -5421,6 +6253,8 @@
 4 LANG es
 3 TRAN Eastwell Park
 4 LANG ca
+3 TRAN Ίστγουελ Παρκ
+4 LANG el
 3 MAP
 4 LATI N51.192
 4 LONG E0.885
@@ -5434,6 +6268,8 @@
 4 LANG es
 3 TRAN Sanlúcar de Barrameda
 4 LANG ca
+3 TRAN Σανλούκαρ δε Μπαραμέδα
+4 LANG el
 3 MAP
 4 LATI N36.779
 4 LONG W6.354
@@ -5448,6 +6284,8 @@
 3 LANG es
 2 TRAN Ernest Lluís, gran duc de Hessen
 3 LANG ca
+2 TRAN Ερνέστος Λουδοβίκος, μέγας δούκας της Έσσης
+3 LANG el
 2 SOUR @SQ57507@
 1 EXID Q57507
 2 TYPE https://www.wikidata.org/
@@ -5461,6 +6299,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -5474,6 +6314,8 @@
 4 LANG es
 3 TRAN Castell de Wolfsgarten
 4 LANG ca
+3 TRAN Ανάκτορο Βόλφσγκαρτεν
+4 LANG el
 3 MAP
 4 LATI N49.98
 4 LONG E8.639
@@ -5489,6 +6331,8 @@
 3 LANG es
 2 TRAN Elisabet de Hessen, filla d’Ernest Lluís
 3 LANG ca
+2 TRAN Πριγκίπισσα Ελισάβετ της Έσσης, κόρη του Ερνέστου Λουδοβίκου
+3 LANG el
 2 SOUR @SQ70850@
 1 EXID Q70850
 2 TYPE https://www.wikidata.org/
@@ -5502,6 +6346,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -5515,6 +6361,8 @@
 4 LANG es
 3 TRAN Skierniewice
 4 LANG ca
+3 TRAN Σκιερνιεβίτσε
+4 LANG el
 3 MAP
 4 LATI N51.957
 4 LONG E20.143
@@ -5529,6 +6377,8 @@
 3 LANG es
 2 TRAN Maria Pàvlovna la Gran, de Mecklenburg-Schwerin
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Μαρία Πάβλοβνα η Πρεσβύτερη
+3 LANG el
 2 SOUR @SQ231463@
 1 EXID Q231463
 2 TYPE https://www.wikidata.org/
@@ -5542,6 +6392,8 @@
 4 LANG es
 3 TRAN Ludwigslust
 4 LANG ca
+3 TRAN Λούντβιχσλουστ
+4 LANG el
 3 MAP
 4 LATI N53.333
 4 LONG E11.502
@@ -5555,6 +6407,8 @@
 4 LANG es
 3 TRAN Contrexéville
 4 LANG ca
+3 TRAN Κοντρεξεβίλ
+4 LANG el
 3 MAP
 4 LATI N48.184
 4 LONG E5.896
@@ -5569,6 +6423,8 @@
 3 LANG es
 2 TRAN Gran duc Alexandre Vladímirovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Αλέξανδρος Βλαντιμίροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ2834124@
 1 EXID Q2834124
 2 TYPE https://www.wikidata.org/
@@ -5582,6 +6438,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -5596,6 +6454,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -5610,6 +6470,8 @@
 3 LANG es
 2 TRAN Gran duc Ciril Vladímirovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Κύριλλος Βλαντιμίροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ160948@
 1 EXID Q160948
 2 TYPE https://www.wikidata.org/
@@ -5623,6 +6485,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -5636,6 +6500,8 @@
 4 LANG es
 3 TRAN Neuilly-sur-Seine
 4 LANG ca
+3 TRAN Νεϊγί-συρ-Σεν
+4 LANG el
 3 MAP
 4 LATI N48.887
 4 LONG E2.268
@@ -5651,6 +6517,8 @@
 3 LANG es
 2 TRAN Gran duc Borís Vladímirovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Βόρις Βλαντιμίροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ373048@
 1 EXID Q373048
 2 TYPE https://www.wikidata.org/
@@ -5664,6 +6532,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -5677,6 +6547,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -5691,6 +6563,8 @@
 3 LANG es
 2 TRAN Gran duc Andreu Vladímirovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Αντρέι Βλαντιμίροβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ502763@
 1 EXID Q502763
 2 TYPE https://www.wikidata.org/
@@ -5704,6 +6578,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -5717,6 +6593,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -5731,6 +6609,8 @@
 3 LANG es
 2 TRAN Gran duquessa Helena Vladímirovna de Rússia
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Ελένη Βλαντιμίροβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ232483@
 1 EXID Q232483
 2 TYPE https://www.wikidata.org/
@@ -5744,6 +6624,8 @@
 4 LANG es
 3 TRAN Tsàrskoie Seló
 4 LANG ca
+3 TRAN Τσάρσκογιε Σελό
+4 LANG el
 3 MAP
 4 LATI N59.723
 4 LONG E30.416
@@ -5757,6 +6639,8 @@
 4 LANG es
 3 TRAN Atenes
 4 LANG ca
+3 TRAN Αθήνα
+4 LANG el
 3 MAP
 4 LATI N37.984
 4 LONG E23.728
@@ -5771,6 +6655,8 @@
 3 LANG es
 2 TRAN Maria Kiríl·lovna Romànova
 3 LANG ca
+2 TRAN Μαρία Κυρίλλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ778200@
 1 EXID Q778200
 2 TYPE https://www.wikidata.org/
@@ -5784,6 +6670,8 @@
 4 LANG es
 3 TRAN Coburg
 4 LANG ca
+3 TRAN Κόμπουργκ
+4 LANG el
 3 MAP
 4 LATI N50.258
 4 LONG E10.958
@@ -5797,6 +6685,8 @@
 4 LANG es
 3 TRAN Madrid
 4 LANG ca
+3 TRAN Μαδρίτη
+4 LANG el
 3 MAP
 4 LATI N40.417
 4 LONG W3.703
@@ -5811,6 +6701,8 @@
 3 LANG es
 2 TRAN Kira Kiríl·lovna Romànova
 3 LANG ca
+2 TRAN Κίρα Κυρίλλοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ237341@
 1 EXID Q237341
 2 TYPE https://www.wikidata.org/
@@ -5824,6 +6716,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -5841,6 +6735,8 @@
 3 LANG es
 2 TRAN Vladímir Kiríl·lovitx Romànov
 3 LANG ca
+2 TRAN Βλαδίμηρος Κυρίλλοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ382226@
 1 EXID Q382226
 2 TYPE https://www.wikidata.org/
@@ -5854,6 +6750,8 @@
 4 LANG es
 3 TRAN Porvoo
 4 LANG ca
+3 TRAN Πόρβοο
+4 LANG el
 3 MAP
 4 LATI N60.393
 4 LONG E25.664
@@ -5867,6 +6765,8 @@
 4 LANG es
 3 TRAN Miami
 4 LANG ca
+3 TRAN Μαϊάμι
+4 LANG el
 3 MAP
 4 LATI N25.774
 4 LONG W80.194
@@ -5878,6 +6778,8 @@
 3 LANG es
 2 TRAN Vladímir va néixer a Porvoo, a Finlàndia. Els seus pares eren nets d’Alexandre II, l’un per la branca del seu fill Vladímir i l’altra per la de la seva filla Maria.
 3 LANG ca
+2 TRAN Ο Βλαδίμηρος γεννήθηκε στο Πόρβοο της Φινλανδίας. Και οι δύο γονείς του ήταν εγγόνια του Αλεξάνδρου Β΄, ο ένας από τον γιο του αυτοκράτορα Βλαδίμηρο και η άλλη από την κόρη του Μαρία.
+3 LANG el
 2 SOUR @VLAD@
 2 SOUR @FMGRUS@
 1 OBJE @M77543907@
@@ -5891,6 +6793,8 @@
 3 LANG es
 2 TRAN Leònida Bagration de Mukhrani
 3 LANG ca
+2 TRAN Λεονίντα Μπαγκρατιόν του Μουχράνι
+3 LANG el
 2 SOUR @SQ788565@
 1 EXID Q788565
 2 TYPE https://www.wikidata.org/
@@ -5904,6 +6808,8 @@
 4 LANG es
 3 TRAN Tbilisi
 4 LANG ca
+3 TRAN Τιφλίδα
+4 LANG el
 3 MAP
 4 LATI N41.722
 4 LONG E44.792
@@ -5917,6 +6823,8 @@
 4 LANG es
 3 TRAN Madrid
 4 LANG ca
+3 TRAN Μαδρίτη
+4 LANG el
 3 MAP
 4 LATI N40.417
 4 LONG W3.703
@@ -5931,6 +6839,8 @@
 3 LANG es
 2 TRAN Maria Vladímirovna Romànova
 3 LANG ca
+2 TRAN Μαρία Βλαντιμίροβνα Ρομάνοβα
+3 LANG el
 2 SOUR @SQ538532@
 1 EXID Q538532
 2 TYPE https://www.wikidata.org/
@@ -5944,6 +6854,8 @@
 4 LANG es
 3 TRAN Madrid
 4 LANG ca
+3 TRAN Μαδρίτη
+4 LANG el
 3 MAP
 4 LATI N40.417
 4 LONG W3.703
@@ -5958,6 +6870,8 @@
 3 LANG es
 2 TRAN Francesc Guillem de Prússia
 3 LANG ca
+2 TRAN Πρίγκιπας Φραγκίσκος Γουλιέλμος της Πρωσίας
+3 LANG el
 2 SOUR @SQ64217@
 1 EXID Q64217
 2 TYPE https://www.wikidata.org/
@@ -5971,6 +6885,8 @@
 4 LANG es
 3 TRAN Grünberg, avui Zielona Góra
 4 LANG ca
+3 TRAN Γκρύνμπεργκ, σημερινή Ζιελόνα Γκούρα
+4 LANG el
 3 MAP
 4 LATI N51.94
 4 LONG E15.505
@@ -5984,6 +6900,8 @@
 3 LANG es
 2 TRAN Jordi Mikhàilovitx Romànov
 3 LANG ca
+2 TRAN Γεώργιος Μιχαήλοβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ2468206@
 1 EXID Q2468206
 2 TYPE https://www.wikidata.org/
@@ -5997,6 +6915,8 @@
 4 LANG es
 3 TRAN Madrid
 4 LANG ca
+3 TRAN Μαδρίτη
+4 LANG el
 3 MAP
 4 LATI N40.417
 4 LONG W3.703
@@ -6010,6 +6930,8 @@
 3 LANG es
 2 TRAN Alexandra de Grècia i Dinamarca
 3 LANG ca
+2 TRAN Πριγκίπισσα Αλεξάνδρα της Ελλάδας και της Δανίας
+3 LANG el
 2 SOUR @SQ232728@
 1 EXID Q232728
 2 TYPE https://www.wikidata.org/
@@ -6023,6 +6945,8 @@
 4 LANG es
 3 TRAN Corfú
 4 LANG ca
+3 TRAN Κέρκυρα
+4 LANG el
 3 MAP
 4 LATI N39.6
 4 LONG E19.87
@@ -6041,6 +6965,8 @@
 3 LANG es
 2 TRAN Gran duquessa Maria Pàvlovna la Jove
 3 LANG ca
+2 TRAN Μεγάλη δούκισσα Μαρία Πάβλοβνα η Νεότερη
+3 LANG el
 2 SOUR @SQ235438@
 1 EXID Q235438
 2 TYPE https://www.wikidata.org/
@@ -6054,6 +6980,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6067,6 +6995,8 @@
 4 LANG es
 3 TRAN Mainau
 4 LANG ca
+3 TRAN Μάιναου
+4 LANG el
 3 MAP
 4 LATI N47.705
 4 LONG E9.195
@@ -6081,6 +7011,8 @@
 3 LANG es
 2 TRAN Gran duc Dmitri Pàvlovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Ντμίτρι Πάβλοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ372954@
 1 EXID Q372954
 2 TYPE https://www.wikidata.org/
@@ -6097,6 +7029,8 @@
 4 LANG es
 3 TRAN Davos
 4 LANG ca
+3 TRAN Νταβός
+4 LANG el
 3 MAP
 4 LATI N46.809
 4 LONG E9.84
@@ -6111,6 +7045,8 @@
 3 LANG es
 2 TRAN Princesa Olga Palei
 3 LANG ca
+2 TRAN Πριγκίπισσα Όλγα Παλέι
+3 LANG el
 2 SOUR @SQ265478@
 1 EXID Q265478
 2 TYPE https://www.wikidata.org/
@@ -6124,6 +7060,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6137,6 +7075,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6151,6 +7091,8 @@
 3 LANG es
 2 TRAN Príncep Vladímir Palei
 3 LANG ca
+2 TRAN Πρίγκιπας Βλαδίμηρος Παλέι
+3 LANG el
 2 SOUR @SQ700060@
 1 EXID Q700060
 2 TYPE https://www.wikidata.org/
@@ -6164,6 +7106,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6177,6 +7121,8 @@
 4 LANG es
 3 TRAN Alapàievsk
 4 LANG ca
+3 TRAN Αλαπάγεφσκ
+4 LANG el
 3 MAP
 4 LATI N57.85
 4 LONG E61.7
@@ -6191,6 +7137,8 @@
 3 LANG es
 2 TRAN Princesa Irina Palei
 3 LANG ca
+2 TRAN Πριγκίπισσα Ειρήνη Παλέι
+3 LANG el
 2 SOUR @SQ375275@
 1 EXID Q375275
 2 TYPE https://www.wikidata.org/
@@ -6204,6 +7152,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6222,6 +7172,8 @@
 3 LANG es
 2 TRAN Princesa Natàlia Palei
 3 LANG ca
+2 TRAN Πριγκίπισσα Ναταλία Παλέι
+3 LANG el
 2 SOUR @SQ254675@
 1 EXID Q254675
 2 TYPE https://www.wikidata.org/
@@ -6235,6 +7187,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6248,6 +7202,8 @@
 4 LANG es
 3 TRAN Nova York
 4 LANG ca
+3 TRAN Νέα Υόρκη
+4 LANG el
 3 MAP
 4 LATI N40.713
 4 LONG W74.006
@@ -6262,6 +7218,8 @@
 3 LANG es
 2 TRAN Miquel Fiódorovitx Romànov
 3 LANG ca
+2 TRAN Πρίγκιπας Μιχαήλ Φιοντόροβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ3309617@
 1 EXID Q3309617
 2 TYPE https://www.wikidata.org/
@@ -6275,6 +7233,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6288,6 +7248,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6301,6 +7263,8 @@
 3 LANG es
 2 TRAN Elisabet de Sasso Ruffo
 3 LANG ca
+2 TRAN Ελιζαμπέτα ντι Σάσο Ρούφο
+3 LANG el
 2 SOUR @SQ5920858@
 1 EXID Q5920858
 2 TYPE https://www.wikidata.org/
@@ -6318,6 +7282,8 @@
 4 LANG es
 3 TRAN Palau de Hampton Court
 4 LANG ca
+3 TRAN Ανάκτορο Χάμπτον Κορτ
+4 LANG el
 3 MAP
 4 LATI N51.403
 4 LONG W0.337
@@ -6332,6 +7298,8 @@
 3 LANG es
 2 TRAN Xènia Andréievna Romànova
 3 LANG ca
+2 TRAN Ξένια Αντρέγεβνα Ρομάνοβα
+3 LANG el
 2 SOUR @SQ4397226@
 1 EXID Q4397226
 2 TYPE https://www.wikidata.org/
@@ -6345,6 +7313,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -6361,6 +7331,8 @@
 3 LANG es
 2 TRAN Miquel Andréievitx Romànov
 3 LANG ca
+2 TRAN Μιχαήλ Αντρέγεβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ3308867@
 1 EXID Q3308867
 2 TYPE https://www.wikidata.org/
@@ -6374,6 +7346,8 @@
 4 LANG es
 3 TRAN Versalles
 4 LANG ca
+3 TRAN Βερσαλλίες
+4 LANG el
 3 MAP
 4 LATI N48.805
 4 LONG E2.135
@@ -6387,6 +7361,8 @@
 4 LANG es
 3 TRAN Sydney
 4 LANG ca
+3 TRAN Σίδνεϊ
+4 LANG el
 3 MAP
 4 LATI S33.868
 4 LONG E151.21
@@ -6400,6 +7376,8 @@
 3 LANG es
 2 TRAN Andreu Andréievitx Romànov
 3 LANG ca
+2 TRAN Αντρέι Αντρέγεβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ2339401@
 1 EXID Q2339401
 2 TYPE https://www.wikidata.org/
@@ -6413,6 +7391,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -6427,6 +7407,8 @@
 3 LANG es
 2 TRAN Andreu va néixer a Londres. El 1948 es va traslladar als Estats Units per invitació del seu oncle Vassili i es va establir a Califòrnia.
 3 LANG ca
+2 TRAN Ο Αντρέι γεννήθηκε στο Λονδίνο. Το 1948 ο θείος του Βασίλι τον προσκάλεσε στις Ηνωμένες Πολιτείες, όπου εγκαταστάθηκε στην Καλιφόρνια.
+3 LANG el
 2 SOUR @RFASC@
 1 FAMC @F52@
 0 @Q682770@ INDI
@@ -6437,6 +7419,8 @@
 3 LANG es
 2 TRAN Pere Aleksàndrovitx d’Oldenburg
 3 LANG ca
+2 TRAN Δούκας Πέτρος Αλεξάντροβιτς του Όλντενμπουργκ
+3 LANG el
 2 SOUR @SQ682770@
 1 EXID Q682770
 2 TYPE https://www.wikidata.org/
@@ -6450,6 +7434,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6463,6 +7449,8 @@
 4 LANG es
 3 TRAN Biarritz
 4 LANG ca
+3 TRAN Μπιαρίτς
+4 LANG el
 3 MAP
 4 LATI N43.481
 4 LONG W1.557
@@ -6477,6 +7465,8 @@
 3 LANG es
 2 TRAN Nikolai Kulikovski
 3 LANG ca
+2 TRAN Νικολάι Κουλικόφσκι
+3 LANG el
 2 SOUR @SQ829235@
 1 EXID Q829235
 2 TYPE https://www.wikidata.org/
@@ -6495,6 +7485,8 @@
 4 LANG es
 3 TRAN Cooksville, Ontario
 4 LANG ca
+3 TRAN Κούκσβιλ, Οντάριο
+4 LANG el
 3 MAP
 4 LATI N43.58
 4 LONG W79.616
@@ -6510,6 +7502,8 @@
 3 LANG es
 2 TRAN Tíkhon Kulikovski
 3 LANG ca
+2 TRAN Τίχων Κουλικόφσκι
+3 LANG el
 2 SOUR @SQ4246276@
 1 EXID Q4246276
 2 TYPE https://www.wikidata.org/
@@ -6526,6 +7520,8 @@
 4 LANG es
 3 TRAN Toronto
 4 LANG ca
+3 TRAN Τορόντο
+4 LANG el
 3 MAP
 4 LATI N43.67
 4 LONG W79.387
@@ -6540,6 +7536,8 @@
 3 LANG es
 2 TRAN Guri Kulikovski
 3 LANG ca
+2 TRAN Γκούρι Κουλικόφσκι
+3 LANG el
 2 SOUR @SQ4246270@
 1 EXID Q4246270
 2 TYPE https://www.wikidata.org/
@@ -6553,6 +7551,8 @@
 4 LANG es
 3 TRAN Novomínskaia
 4 LANG ca
+3 TRAN Νοβομίνσκαγια
+4 LANG el
 3 MAP
 4 LATI N46.316
 4 LONG E38.959
@@ -6566,6 +7566,8 @@
 4 LANG es
 3 TRAN Brookville, Ontario
 4 LANG ca
+3 TRAN Μπρούκβιλ, Οντάριο
+4 LANG el
 3 MAP
 4 LATI N43.532
 4 LONG W80.046
@@ -6580,6 +7582,8 @@
 3 LANG es
 2 TRAN Alexandra d’Oldenburg
 3 LANG ca
+2 TRAN Δούκισσα Αλεξάνδρα του Όλντενμπουργκ
+3 LANG el
 2 SOUR @SQ58001@
 1 EXID Q58001
 2 TYPE https://www.wikidata.org/
@@ -6593,6 +7597,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6610,6 +7616,8 @@
 3 LANG es
 2 TRAN Gran duc Nicolau Nikolàievitx el Jove
 3 LANG ca
+2 TRAN Μέγας δούκας Νικόλαος Νικολάγεβιτς ο Νεότερος
+3 LANG el
 2 SOUR @SQ160869@
 1 EXID Q160869
 2 TYPE https://www.wikidata.org/
@@ -6623,6 +7631,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6636,6 +7646,8 @@
 4 LANG es
 3 TRAN Antibes
 4 LANG ca
+3 TRAN Αντίμπ
+4 LANG el
 3 MAP
 4 LATI N43.58
 4 LONG E7.123
@@ -6650,6 +7662,8 @@
 3 LANG es
 2 TRAN Gran duc Pere Nikolàievitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Πέτρος Νικολάγεβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ446676@
 1 EXID Q446676
 2 TYPE https://www.wikidata.org/
@@ -6663,6 +7677,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -6676,6 +7692,8 @@
 4 LANG es
 3 TRAN Antibes
 4 LANG ca
+3 TRAN Αντίμπ
+4 LANG el
 3 MAP
 4 LATI N43.58
 4 LONG E7.123
@@ -6690,6 +7708,8 @@
 3 LANG es
 2 TRAN Milica de Montenegro
 3 LANG ca
+2 TRAN Πριγκίπισσα Μιλίτσα του Μαυροβουνίου
+3 LANG el
 2 SOUR @SQ233552@
 1 EXID Q233552
 2 TYPE https://www.wikidata.org/
@@ -6703,6 +7723,8 @@
 4 LANG es
 3 TRAN Cetinje
 4 LANG ca
+3 TRAN Τσέτινιε
+4 LANG el
 3 MAP
 4 LATI N42.389
 4 LONG E18.925
@@ -6716,6 +7738,8 @@
 4 LANG es
 3 TRAN Alexandria
 4 LANG ca
+3 TRAN Αλεξάνδρεια
+4 LANG el
 3 MAP
 4 LATI N31.198
 4 LONG E29.892
@@ -6730,6 +7754,8 @@
 3 LANG es
 2 TRAN Princesa Marina Petrovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Μαρίνα Πετρόβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ1078179@
 1 EXID Q1078179
 2 TYPE https://www.wikidata.org/
@@ -6743,6 +7769,8 @@
 4 LANG es
 3 TRAN Niça
 4 LANG ca
+3 TRAN Νίκαια της Γαλλίας
+4 LANG el
 3 MAP
 4 LATI N43.702
 4 LONG E7.268
@@ -6756,6 +7784,8 @@
 4 LANG es
 3 TRAN Six-Fours-les-Plages
 4 LANG ca
+3 TRAN Σι-Φουρ-λε-Πλαζ
+4 LANG el
 3 MAP
 4 LATI N43.093
 4 LONG E5.839
@@ -6767,6 +7797,8 @@
 3 LANG es
 2 TRAN Marina i la seva germana Nadejda van ser dues de les set persones que van fundar l’Associació de la Família Romànov el 1979.
 3 LANG ca
+2 TRAN Η Μαρίνα και η αδελφή της Ναντέζντα ήταν ανάμεσα στα επτά ιδρυτικά μέλη της Ένωσης της Οικογένειας Ρομάνοφ το 1979.
+3 LANG el
 2 SOUR @RFAFOUND@
 1 OBJE @M150468262@
 1 FAMC @F56@
@@ -6778,6 +7810,8 @@
 3 LANG es
 2 TRAN Príncep Roman Petróvitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Ρομάν Πετρόβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ512800@
 1 EXID Q512800
 2 TYPE https://www.wikidata.org/
@@ -6791,6 +7825,8 @@
 4 LANG es
 3 TRAN Palau de Znamenka
 4 LANG ca
+3 TRAN Ανάκτορο Ζνάμενκα
+4 LANG el
 3 MAP
 4 LATI N59.877
 4 LONG E29.965
@@ -6804,6 +7840,8 @@
 4 LANG es
 3 TRAN Roma
 4 LANG ca
+3 TRAN Ρώμη
+4 LANG el
 3 MAP
 4 LATI N41.893
 4 LONG E12.483
@@ -6819,6 +7857,8 @@
 3 LANG es
 2 TRAN Princesa Nadejda Petrovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Ναντέζντα Πετρόβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ1049387@
 1 EXID Q1049387
 2 TYPE https://www.wikidata.org/
@@ -6832,6 +7872,8 @@
 4 LANG es
 3 TRAN Palau de Dülber
 4 LANG ca
+3 TRAN Ανάκτορο Ντιούλμπερ
+4 LANG el
 3 MAP
 4 LATI N44.429
 4 LONG E34.094
@@ -6845,6 +7887,8 @@
 4 LANG es
 3 TRAN Chantilly
 4 LANG ca
+3 TRAN Σαντιγί
+4 LANG el
 3 MAP
 4 LATI N49.187
 4 LONG E2.461
@@ -6859,6 +7903,8 @@
 3 LANG es
 2 TRAN Princesa Sofia Petrovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Σοφία Πετρόβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ75324749@
 1 EXID Q75324749
 2 TYPE https://www.wikidata.org/
@@ -6872,6 +7918,8 @@
 4 LANG es
 3 TRAN Palau de Dülber
 4 LANG ca
+3 TRAN Ανάκτορο Ντιούλμπερ
+4 LANG el
 3 MAP
 4 LATI N44.429
 4 LONG E34.094
@@ -6886,6 +7934,8 @@
 4 LANG es
 3 TRAN Palau de Dülber
 4 LANG ca
+3 TRAN Ανάκτορο Ντιούλμπερ
+4 LANG el
 3 MAP
 4 LATI N44.429
 4 LONG E34.094
@@ -6900,6 +7950,8 @@
 3 LANG es
 2 TRAN Comtessa Praskóvia Xereméteva
 3 LANG ca
+2 TRAN Κόμισσα Πρασκόβια Σερεμέτεβα
+3 LANG el
 2 SOUR @SQ61637775@
 1 EXID Q61637775
 2 TYPE https://www.wikidata.org/
@@ -6919,6 +7971,8 @@
 3 LANG es
 2 TRAN Nicolau Romànovitx Romànov
 3 LANG ca
+2 TRAN Νικόλαος Ρομάνοβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ661504@
 1 EXID Q661504
 2 TYPE https://www.wikidata.org/
@@ -6932,6 +7986,8 @@
 4 LANG es
 3 TRAN Antibes
 4 LANG ca
+3 TRAN Αντίμπ
+4 LANG el
 3 MAP
 4 LATI N43.58
 4 LONG E7.123
@@ -6945,6 +8001,8 @@
 4 LANG es
 3 TRAN Bolgheri
 4 LANG ca
+3 TRAN Μπόλγκερι
+4 LANG el
 3 MAP
 4 LATI N43.234
 4 LONG E10.617
@@ -6958,6 +8016,8 @@
 3 LANG es
 2 TRAN Dmitri Romànovitx Romànov
 3 LANG ca
+2 TRAN Ντμίτρι Ρομάνοβιτς Ρομάνοφ
+3 LANG el
 2 SOUR @SQ2657659@
 1 EXID Q2657659
 2 TYPE https://www.wikidata.org/
@@ -6971,6 +8031,8 @@
 4 LANG es
 3 TRAN Antibes
 4 LANG ca
+3 TRAN Αντίμπ
+4 LANG el
 3 MAP
 4 LATI N43.58
 4 LONG E7.123
@@ -6984,6 +8046,8 @@
 4 LANG es
 3 TRAN Copenhaguen
 4 LANG ca
+3 TRAN Κοπεγχάγη
+4 LANG el
 3 MAP
 4 LATI N55.676
 4 LONG E12.569
@@ -6997,6 +8061,8 @@
 3 LANG es
 2 TRAN Gran duc Constantí Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Μέγας δούκας Κωνσταντίνος Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ313832@
 1 EXID Q313832
 2 TYPE https://www.wikidata.org/
@@ -7010,6 +8076,8 @@
 4 LANG es
 3 TRAN Strelna
 4 LANG ca
+3 TRAN Στρέλνα
+4 LANG el
 3 MAP
 4 LATI N59.854
 4 LONG E30.06
@@ -7023,6 +8091,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -7038,6 +8108,8 @@
 3 LANG es
 2 TRAN Elisabet de Saxònia-Altenburg
 3 LANG ca
+2 TRAN Ελισάβετ της Σαξονίας-Άλτενμπουργκ
+3 LANG el
 2 SOUR @SQ235609@
 1 EXID Q235609
 2 TYPE https://www.wikidata.org/
@@ -7051,6 +8123,8 @@
 4 LANG es
 3 TRAN Meiningen
 4 LANG ca
+3 TRAN Μάινινγκεν
+4 LANG el
 3 MAP
 4 LATI N50.55
 4 LONG E10.417
@@ -7068,6 +8142,8 @@
 3 LANG es
 2 TRAN Príncep Joan Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Ιωάννης Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ524437@
 1 EXID Q524437
 2 TYPE https://www.wikidata.org/
@@ -7081,6 +8157,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -7094,6 +8172,8 @@
 4 LANG es
 3 TRAN Alapàievsk
 4 LANG ca
+3 TRAN Αλαπάγεφσκ
+4 LANG el
 3 MAP
 4 LATI N57.85
 4 LONG E61.7
@@ -7109,6 +8189,8 @@
 3 LANG es
 2 TRAN Príncep Gabriel Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Γαβριήλ Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ819458@
 1 EXID Q819458
 2 TYPE https://www.wikidata.org/
@@ -7122,6 +8204,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -7135,6 +8219,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -7149,6 +8235,8 @@
 3 LANG es
 2 TRAN Princesa Tatiana Konstantínovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Τατιάνα Κωνσταντίνοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ242886@
 1 EXID Q242886
 2 TYPE https://www.wikidata.org/
@@ -7162,6 +8250,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -7175,6 +8265,8 @@
 4 LANG es
 3 TRAN Jerusalem
 4 LANG ca
+3 TRAN Ιερουσαλήμ
+4 LANG el
 3 MAP
 4 LATI N31.777
 4 LONG E35.234
@@ -7189,6 +8281,8 @@
 3 LANG es
 2 TRAN Príncep Constantí Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Κωνσταντίνος Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ704489@
 1 EXID Q704489
 2 TYPE https://www.wikidata.org/
@@ -7202,6 +8296,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -7215,6 +8311,8 @@
 4 LANG es
 3 TRAN Alapàievsk
 4 LANG ca
+3 TRAN Αλαπάγεφσκ
+4 LANG el
 3 MAP
 4 LATI N57.85
 4 LONG E61.7
@@ -7229,6 +8327,8 @@
 3 LANG es
 2 TRAN Príncep Oleg Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Όλεγκ Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ706069@
 1 EXID Q706069
 2 TYPE https://www.wikidata.org/
@@ -7245,6 +8345,8 @@
 4 LANG es
 3 TRAN Vílnius
 4 LANG ca
+3 TRAN Βίλνιους
+4 LANG el
 3 MAP
 4 LATI N54.687
 4 LONG E25.28
@@ -7259,6 +8361,8 @@
 3 LANG es
 2 TRAN Príncep Ígor Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Ίγκορ Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ539712@
 1 EXID Q539712
 2 TYPE https://www.wikidata.org/
@@ -7275,6 +8379,8 @@
 4 LANG es
 3 TRAN Alapàievsk
 4 LANG ca
+3 TRAN Αλαπάγεφσκ
+4 LANG el
 3 MAP
 4 LATI N57.85
 4 LONG E61.7
@@ -7289,6 +8395,8 @@
 3 LANG es
 2 TRAN Príncep Jordi Konstantínovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Γεώργιος Κωνσταντίνοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ705311@
 1 EXID Q705311
 2 TYPE https://www.wikidata.org/
@@ -7305,6 +8413,8 @@
 4 LANG es
 3 TRAN Nova York
 4 LANG ca
+3 TRAN Νέα Υόρκη
+4 LANG el
 3 MAP
 4 LATI N40.713
 4 LONG W74.006
@@ -7318,6 +8428,8 @@
 3 LANG es
 2 TRAN Princesa Natàlia Konstantínovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Ναταλία Κωνσταντίνοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ75244353@
 1 EXID Q75244353
 2 TYPE https://www.wikidata.org/
@@ -7331,6 +8443,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -7345,6 +8459,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -7359,6 +8475,8 @@
 3 LANG es
 2 TRAN Princesa Vera Konstantínovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Βέρα Κωνσταντίνοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ269263@
 1 EXID Q269263
 2 TYPE https://www.wikidata.org/
@@ -7372,6 +8490,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -7385,6 +8505,8 @@
 4 LANG es
 3 TRAN Valley Cottage
 4 LANG ca
+3 TRAN Βάλεϊ Κότατζ
+4 LANG el
 3 MAP
 4 LATI N41.118
 4 LONG W73.942
@@ -7396,6 +8518,8 @@
 3 LANG es
 2 TRAN Vera va sortir de Rússia amb la seva mare cap a Suècia el 1918. El 1951 es va traslladar als Estats Units i el 1979 va participar en la fundació de l’Associació de la Família Romànov.
 3 LANG ca
+2 TRAN Η Βέρα έφυγε από τη Ρωσία με τη μητέρα της για τη Σουηδία το 1918. Το 1951 μετακόμισε στις Ηνωμένες Πολιτείες και το 1979 συνέβαλε στην ίδρυση της Ένωσης της Οικογένειας Ρομάνοφ.
+3 LANG el
 2 SOUR @RHMVR@
 2 SOUR @RFAFOUND@
 1 OBJE @M19961043@
@@ -7408,6 +8532,8 @@
 3 LANG es
 2 TRAN Helena de Sèrbia
 3 LANG ca
+2 TRAN Πριγκίπισσα Ελένη της Σερβίας
+3 LANG el
 2 SOUR @SQ242284@
 1 EXID Q242284
 2 TYPE https://www.wikidata.org/
@@ -7421,6 +8547,8 @@
 4 LANG es
 3 TRAN Cetinje
 4 LANG ca
+3 TRAN Τσέτινιε
+4 LANG el
 3 MAP
 4 LATI N42.389
 4 LONG E18.925
@@ -7434,6 +8562,8 @@
 4 LANG es
 3 TRAN Niça
 4 LANG ca
+3 TRAN Νίκαια της Γαλλίας
+4 LANG el
 3 MAP
 4 LATI N43.702
 4 LONG E7.268
@@ -7448,6 +8578,8 @@
 3 LANG es
 2 TRAN Príncep Vsévolod Ioànnovitx de Rússia
 3 LANG ca
+2 TRAN Πρίγκιπας Βσέβολοντ Ιωάννοβιτς της Ρωσίας
+3 LANG el
 2 SOUR @SQ4397150@
 1 EXID Q4397150
 2 TYPE https://www.wikidata.org/
@@ -7461,6 +8593,8 @@
 4 LANG es
 3 TRAN Sant Petersburg
 4 LANG ca
+3 TRAN Αγία Πετρούπολη
+4 LANG el
 3 MAP
 4 LATI N59.95
 4 LONG E30.317
@@ -7474,6 +8608,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -7487,6 +8623,8 @@
 3 LANG es
 2 TRAN Princesa Caterina Ioànnovna de Rússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Αικατερίνη Ιωάννοβνα της Ρωσίας
+3 LANG el
 2 SOUR @SQ4397221@
 1 EXID Q4397221
 2 TYPE https://www.wikidata.org/
@@ -7500,6 +8638,8 @@
 4 LANG es
 3 TRAN Pàvlovsk
 4 LANG ca
+3 TRAN Παβλόφσκ
+4 LANG el
 3 MAP
 4 LATI N59.683
 4 LONG E30.433
@@ -7513,6 +8653,8 @@
 4 LANG es
 3 TRAN Montevideo
 4 LANG ca
+3 TRAN Μοντεβιδέο
+4 LANG el
 3 MAP
 4 LATI S34.906
 4 LONG W56.191
@@ -7526,6 +8668,8 @@
 3 LANG es
 2 TRAN Ernest August, elector de Hannover
 3 LANG ca
+2 TRAN Ερνέστος Αύγουστος, εκλέκτορας του Ανόβερου
+3 LANG el
 2 SOUR @SQ372190@
 1 EXID Q372190
 2 TYPE https://www.wikidata.org/
@@ -7539,6 +8683,8 @@
 4 LANG es
 3 TRAN Herzberg am Harz
 4 LANG ca
+3 TRAN Χέρτσμπεργκ αμ Χαρτς
+4 LANG el
 3 MAP
 4 LATI N51.656
 4 LONG E10.339
@@ -7551,6 +8697,8 @@
 4 LANG es
 3 TRAN Herrenhausen
 4 LANG ca
+3 TRAN Χέρενχαουζεν
+4 LANG el
 3 MAP
 4 LATI N52.394
 4 LONG E9.686
@@ -7565,6 +8713,8 @@
 3 LANG es
 2 TRAN Sofia del Palatinat
 3 LANG ca
+2 TRAN Σοφία του Ανόβερου
+3 LANG el
 2 SOUR @SQ57224@
 1 EXID Q57224
 2 TYPE https://www.wikidata.org/
@@ -7578,6 +8728,8 @@
 4 LANG es
 3 TRAN La Haia
 4 LANG ca
+3 TRAN Χάγη
+4 LANG el
 3 MAP
 4 LATI N52.08
 4 LONG E4.31
@@ -7590,6 +8742,8 @@
 4 LANG es
 3 TRAN Herrenhausen
 4 LANG ca
+3 TRAN Χέρενχαουζεν
+4 LANG el
 3 MAP
 4 LATI N52.394
 4 LONG E9.686
@@ -7600,6 +8754,8 @@
 3 LANG es
 2 TRAN Sofia va morir el 1714, poques setmanes abans que la reina Anna. El seu fill Jordi va succeir Anna.
 3 LANG ca
+2 TRAN Η Σοφία πέθανε το 1714, λίγες μόλις εβδομάδες πριν από τη βασίλισσα Άννα. Την Άννα διαδέχθηκε ο γιος της Σοφίας, ο Γεώργιος.
+3 LANG el
 2 SOUR @SQ57224@
 1 OBJE @M20939305@
 1 FAMS @F60@
@@ -7611,6 +8767,8 @@
 3 LANG es
 2 TRAN Jordi I de la Gran Bretanya
 3 LANG ca
+2 TRAN Γεώργιος Α΄
+3 LANG el
 2 SOUR @SQ130805@
 1 EXID Q130805
 2 TYPE https://www.wikidata.org/
@@ -7624,6 +8782,8 @@
 4 LANG es
 3 TRAN Hannover
 4 LANG ca
+3 TRAN Ανόβερο
+4 LANG el
 3 MAP
 4 LATI N52.374
 4 LONG E9.739
@@ -7636,6 +8796,8 @@
 4 LANG es
 3 TRAN Osnabrück
 4 LANG ca
+3 TRAN Όσναμπρυκ
+4 LANG el
 3 MAP
 4 LATI N52.279
 4 LONG E8.043
@@ -7646,6 +8808,8 @@
 3 LANG es
 2 TRAN El primer rei de la Gran Bretanya de la casa de Hannover era besnet de Jaume VI d’Escòcia i I d’Anglaterra per Elisabet Stuart i Sofia de Hannover.
 3 LANG ca
+2 TRAN Ο πρώτος βασιλιάς της Μεγάλης Βρετανίας από τον οίκο του Ανόβερου ήταν δισέγγονος του Ιακώβου ΣΤ΄ και Α΄ μέσω της Ελισάβετ Στιούαρτ και της Σοφίας του Ανόβερου.
+3 LANG el
 2 SOUR @SQ130805@
 1 OBJE @M3019409@
 1 FAMC @F60@
@@ -7658,6 +8822,8 @@
 3 LANG es
 2 TRAN Sofia Dorotea de Brunsvic-Lüneburg
 3 LANG ca
+2 TRAN Σοφία Δωροθέα του Τσέλε
+3 LANG el
 2 SOUR @SQ231876@
 1 EXID Q231876
 2 TYPE https://www.wikidata.org/
@@ -7671,6 +8837,8 @@
 4 LANG es
 3 TRAN Castell de Celle
 4 LANG ca
+3 TRAN Κάστρο του Τσέλε
+4 LANG el
 3 MAP
 4 LATI N52.624
 4 LONG E10.078
@@ -7683,6 +8851,8 @@
 4 LANG es
 3 TRAN Palau d’Ahlden
 4 LANG ca
+3 TRAN Έπαυλη Άλντεν
+4 LANG el
 3 MAP
 4 LATI N52.759
 4 LONG E9.558
@@ -7697,6 +8867,8 @@
 3 LANG es
 2 TRAN Jordi II de la Gran Bretanya
 3 LANG ca
+2 TRAN Γεώργιος Β΄
+3 LANG el
 2 SOUR @SQ131981@
 1 EXID Q131981
 2 TYPE https://www.wikidata.org/
@@ -7710,6 +8882,8 @@
 4 LANG es
 3 TRAN Herrenhausen
 4 LANG ca
+3 TRAN Χέρενχαουζεν
+4 LANG el
 3 MAP
 4 LATI N52.394
 4 LONG E9.686
@@ -7722,6 +8896,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -7736,6 +8912,8 @@
 3 LANG es
 2 TRAN Carolina de Brandenburg-Ansbach
 3 LANG ca
+2 TRAN Καρολίνα του Άνσμπαχ
+3 LANG el
 2 SOUR @SQ76961@
 1 EXID Q76961
 2 TYPE https://www.wikidata.org/
@@ -7749,6 +8927,8 @@
 4 LANG es
 3 TRAN Residència d’Ansbach
 4 LANG ca
+3 TRAN Ανάκτορο του Άνσμπαχ
+4 LANG el
 3 MAP
 4 LATI N49.302
 4 LONG E10.576
@@ -7761,6 +8941,8 @@
 4 LANG es
 3 TRAN Palau de Saint James
 4 LANG ca
+3 TRAN Ανάκτορο του Αγίου Ιακώβου
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.138
@@ -7774,6 +8956,8 @@
 3 LANG es
 2 TRAN Frederic, príncep de Gal·les
 3 LANG ca
+2 TRAN Φρειδερίκος, πρίγκιπας της Ουαλίας
+3 LANG el
 2 SOUR @SQ165349@
 1 EXID Q165349
 2 TYPE https://www.wikidata.org/
@@ -7787,6 +8971,8 @@
 4 LANG es
 3 TRAN Hannover
 4 LANG ca
+3 TRAN Ανόβερο
+4 LANG el
 3 MAP
 4 LATI N52.374
 4 LONG E9.739
@@ -7799,6 +8985,8 @@
 4 LANG es
 3 TRAN Leicester House
 4 LANG ca
+3 TRAN Μέγαρο Λέστερ
+4 LANG el
 3 MAP
 4 LATI N51.511
 4 LONG W0.131
@@ -7809,6 +8997,8 @@
 3 LANG es
 2 TRAN Frederic va morir abans que el seu pare, Jordi II. La corona va passar directament de l’avi al net, Jordi III.
 3 LANG ca
+2 TRAN Ο Φρειδερίκος πέθανε πριν από τον πατέρα του Γεώργιο Β΄. Το στέμμα πέρασε απευθείας από τον παππού στον εγγονό, τον Γεώργιο Γ΄.
+3 LANG el
 2 SOUR @SQ165349@
 1 OBJE @M90173249@
 1 FAMC @F62@
@@ -7821,6 +9011,8 @@
 3 LANG es
 2 TRAN Augusta de Saxònia-Gotha
 3 LANG ca
+2 TRAN Πριγκίπισσα Αυγούστα της Σαξονίας-Γκότα
+3 LANG el
 2 SOUR @SQ76967@
 1 EXID Q76967
 2 TYPE https://www.wikidata.org/
@@ -7834,6 +9026,8 @@
 4 LANG es
 3 TRAN Gotha
 4 LANG ca
+3 TRAN Γκότα
+4 LANG el
 3 MAP
 4 LATI N50.949
 4 LONG E10.701
@@ -7846,6 +9040,8 @@
 4 LANG es
 3 TRAN Londres
 4 LANG ca
+3 TRAN Λονδίνο
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.128
@@ -7859,6 +9055,8 @@
 3 LANG es
 2 TRAN Jordi III del Regne Unit
 3 LANG ca
+2 TRAN Γεώργιος Γ΄
+3 LANG el
 2 SOUR @SQ127318@
 1 EXID Q127318
 2 TYPE https://www.wikidata.org/
@@ -7872,6 +9070,8 @@
 4 LANG es
 3 TRAN Norfolk House
 4 LANG ca
+3 TRAN Μέγαρο Νόρφοκ
+4 LANG el
 3 MAP
 4 LATI N51.507
 4 LONG W0.134
@@ -7884,6 +9084,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -7894,6 +9096,8 @@
 3 LANG es
 2 TRAN Tres dels seus fills van ser reis. Jordi IV i Guillem IV van regnar successivament al Regne Unit i Ernest August es va convertir en rei de Hannover el 1837. Un altre fill, Eduard, va ser el pare de la reina Victòria.
 3 LANG ca
+2 TRAN Τρεις γιοι του έγιναν βασιλιάδες. Ο Γεώργιος Δ΄ και ο Γουλιέλμος Δ΄ βασίλεψαν διαδοχικά στη Βρετανία και ο Ερνέστος Αύγουστος έγινε βασιλιάς του Ανόβερου το 1837. Ένας άλλος γιος, ο Εδουάρδος, ήταν πατέρας της βασίλισσας Βικτωρίας.
+3 LANG el
 2 SOUR @SQ127318@
 2 SOUR @CUMBERLAND@
 1 OBJE @M6694128@
@@ -7907,6 +9111,8 @@
 3 LANG es
 2 TRAN Carlota de Mecklenburg-Strelitz
 3 LANG ca
+2 TRAN Καρλόττα του Μεκλεμβούργου-Στρέλιτς
+3 LANG el
 2 SOUR @SQ161159@
 1 EXID Q161159
 2 TYPE https://www.wikidata.org/
@@ -7920,6 +9126,8 @@
 4 LANG es
 3 TRAN Mirow
 4 LANG ca
+3 TRAN Μίροβ
+4 LANG el
 3 MAP
 4 LATI N53.267
 4 LONG E12.8
@@ -7932,6 +9140,8 @@
 4 LANG es
 3 TRAN Kew
 4 LANG ca
+3 TRAN Κιου
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.278
@@ -7946,6 +9156,8 @@
 3 LANG es
 2 TRAN Jordi IV del Regne Unit
 3 LANG ca
+2 TRAN Γεώργιος Δ΄
+3 LANG el
 2 SOUR @SQ130586@
 1 EXID Q130586
 2 TYPE https://www.wikidata.org/
@@ -7959,6 +9171,8 @@
 4 LANG es
 3 TRAN Palau de Saint James
 4 LANG ca
+3 TRAN Ανάκτορο του Αγίου Ιακώβου
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.138
@@ -7971,6 +9185,8 @@
 4 LANG es
 3 TRAN Castell de Windsor
 4 LANG ca
+3 TRAN Κάστρο του Ουίνδσορ
+4 LANG el
 3 MAP
 4 LATI N51.484
 4 LONG W0.604
@@ -7985,6 +9201,8 @@
 3 LANG es
 2 TRAN Eduard, duc de Kent
 3 LANG ca
+2 TRAN Πρίγκιπας Εδουάρδος, δούκας του Κεντ
+3 LANG el
 2 SOUR @SQ157009@
 1 EXID Q157009
 2 TYPE https://www.wikidata.org/
@@ -7998,6 +9216,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -8010,6 +9230,8 @@
 4 LANG es
 3 TRAN Sidmouth
 4 LANG ca
+3 TRAN Σίντμαουθ
+4 LANG el
 3 MAP
 4 LATI N50.68
 4 LONG W3.239
@@ -8020,6 +9242,8 @@
 3 LANG es
 2 TRAN Eduard va morir quan la seva filla Victòria encara era un nadó. Més endavant, ella va succeir Guillem IV, germà d’Eduard.
 3 LANG ca
+2 TRAN Ο Εδουάρδος πέθανε όταν η κόρη του Βικτωρία ήταν ακόμη βρέφος. Εκείνη διαδέχθηκε αργότερα τον αδελφό του Γουλιέλμο Δ΄.
+3 LANG el
 2 SOUR @SQ157009@
 1 OBJE @M29047944@
 1 FAMC @F64@
@@ -8032,6 +9256,8 @@
 3 LANG es
 2 TRAN Ernest August I de Hannover
 3 LANG ca
+2 TRAN Ερνέστος Αύγουστος Α΄ του Ανόβερου
+3 LANG el
 2 SOUR @SQ162302@
 1 EXID Q162302
 2 TYPE https://www.wikidata.org/
@@ -8048,6 +9274,8 @@
 4 LANG es
 3 TRAN Hannover
 4 LANG ca
+3 TRAN Ανόβερο
+4 LANG el
 3 MAP
 4 LATI N52.374
 4 LONG E9.739
@@ -8063,6 +9291,8 @@
 3 LANG es
 2 TRAN Carolina de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Καρολίνα του Μπράουνσβαϊγκ
+3 LANG el
 2 SOUR @SQ167433@
 1 EXID Q167433
 2 TYPE https://www.wikidata.org/
@@ -8076,6 +9306,8 @@
 4 LANG es
 3 TRAN Palau de Richmond, Brunsvic
 4 LANG ca
+3 TRAN Ανάκτορο Ρίτσμοντ, Μπράουνσβαϊγκ
+4 LANG el
 3 MAP
 4 LATI N52.24
 4 LONG E10.527
@@ -8088,6 +9320,8 @@
 4 LANG es
 3 TRAN Hammersmith
 4 LANG ca
+3 TRAN Χάμερσμιθ
+4 LANG el
 3 MAP
 4 LATI N51.493
 4 LONG W0.223
@@ -8102,6 +9336,8 @@
 3 LANG es
 2 TRAN Carlota Augusta de Gal·les
 3 LANG ca
+2 TRAN Πριγκίπισσα Καρλόττα της Ουαλίας
+3 LANG el
 2 SOUR @SQ132440@
 1 EXID Q132440
 2 TYPE https://www.wikidata.org/
@@ -8115,6 +9351,8 @@
 4 LANG es
 3 TRAN Carlton House
 4 LANG ca
+3 TRAN Μέγαρο Κάρλτον
+4 LANG el
 3 MAP
 4 LATI N51.506
 4 LONG W0.132
@@ -8127,6 +9365,8 @@
 4 LANG es
 3 TRAN Claremont
 4 LANG ca
+3 TRAN Κλέρμοντ
+4 LANG el
 3 MAP
 4 LATI N51.359
 4 LONG W0.368
@@ -8137,6 +9377,8 @@
 3 LANG es
 2 TRAN Carlota, filla única de Jordi IV i Carolina de Brunsvic, va morir abans que el seu pare. El seu vidu, Leopold, va esdevenir rei dels belgues.
 3 LANG ca
+2 TRAN Η Καρλόττα, μοναχοπαίδι του Γεωργίου Δ΄ και της Καρολίνας του Μπράουνσβαϊγκ, πέθανε πριν από τον πατέρα της. Ο χήρος της, ο Λεοπόλδος, έγινε αργότερα βασιλιάς των Βέλγων.
+3 LANG el
 2 SOUR @SQ132440@
 1 OBJE @M70056601@
 1 FAMC @F65@
@@ -8149,6 +9391,8 @@
 3 LANG es
 2 TRAN Leopold I de Bèlgica
 3 LANG ca
+2 TRAN Λεοπόλδος Α΄ του Βελγίου
+3 LANG el
 2 SOUR @SQ12971@
 1 EXID Q12971
 2 TYPE https://www.wikidata.org/
@@ -8162,6 +9406,8 @@
 4 LANG es
 3 TRAN Coburg
 4 LANG ca
+3 TRAN Κόμπουργκ
+4 LANG el
 3 MAP
 4 LATI N50.258
 4 LONG E10.958
@@ -8174,6 +9420,8 @@
 4 LANG es
 3 TRAN Laeken
 4 LANG ca
+3 TRAN Λάκεν
+4 LANG el
 3 MAP
 4 LATI N50.867
 4 LONG E4.35
@@ -8188,6 +9436,8 @@
 3 LANG es
 2 TRAN Victòria de Saxònia-Coburg Saalfeld
 3 LANG ca
+2 TRAN Βικτωρία της Σαξονίας-Κοβούργου-Ζάαλφελντ
+3 LANG el
 2 SOUR @SQ58067@
 1 EXID Q58067
 2 TYPE https://www.wikidata.org/
@@ -8201,6 +9451,8 @@
 4 LANG es
 3 TRAN Coburg
 4 LANG ca
+3 TRAN Κόμπουργκ
+4 LANG el
 3 MAP
 4 LATI N50.258
 4 LONG E10.958
@@ -8213,6 +9465,8 @@
 4 LANG es
 3 TRAN Frogmore House
 4 LANG ca
+3 TRAN Έπαυλη Φρόγκμορ
+4 LANG el
 3 MAP
 4 LATI N51.474
 4 LONG W0.594
@@ -8227,6 +9481,8 @@
 3 LANG es
 2 TRAN Victòria, princesa reial
 3 LANG ca
+2 TRAN Βικτωρία, βασιλική πριγκίπισσα
+3 LANG el
 2 SOUR @SQ116728@
 1 EXID Q116728
 2 TYPE https://www.wikidata.org/
@@ -8240,6 +9496,8 @@
 4 LANG es
 3 TRAN Palau de Buckingham
 4 LANG ca
+3 TRAN Ανάκτορα του Μπάκιγχαμ
+4 LANG el
 3 MAP
 4 LATI N51.501
 4 LONG W0.142
@@ -8252,6 +9510,8 @@
 4 LANG es
 3 TRAN Schlosshotel Kronberg
 4 LANG ca
+3 TRAN Ξενοδοχείο του κάστρου Κρόνμπεργκ
+4 LANG el
 3 MAP
 4 LATI N50.189
 4 LONG E8.51
@@ -8262,6 +9522,8 @@
 3 LANG es
 2 TRAN La primogènita de la reina Victòria va ser mare de Guillem II d’Alemanya i tia de Jordi V.
 3 LANG ca
+2 TRAN Η πρωτότοκη κόρη της βασίλισσας Βικτωρίας ήταν μητέρα του Γουλιέλμου Β΄ και θεία του Γεωργίου Ε΄.
+3 LANG el
 2 SOUR @SQ116728@
 1 OBJE @M827182@
 1 FAMC @F25@
@@ -8274,6 +9536,8 @@
 3 LANG es
 2 TRAN Frederic III d’Alemanya
 3 LANG ca
+2 TRAN Φρειδερίκος Γ΄, αυτοκράτορας της Γερμανίας
+3 LANG el
 2 SOUR @SQ58600@
 1 EXID Q58600
 2 TYPE https://www.wikidata.org/
@@ -8287,6 +9551,8 @@
 4 LANG es
 3 TRAN Palau Nou
 4 LANG ca
+3 TRAN Νέο Ανάκτορο
+4 LANG el
 3 MAP
 4 LATI N52.401
 4 LONG E13.016
@@ -8299,6 +9565,8 @@
 4 LANG es
 3 TRAN Palau Nou
 4 LANG ca
+3 TRAN Νέο Ανάκτορο
+4 LANG el
 3 MAP
 4 LATI N52.401
 4 LONG E13.016
@@ -8313,6 +9581,8 @@
 3 LANG es
 2 TRAN Guillem II d’Alemanya
 3 LANG ca
+2 TRAN Γουλιέλμος Β΄ της Γερμανίας
+3 LANG el
 2 SOUR @SQ2677@
 1 EXID Q2677
 2 TYPE https://www.wikidata.org/
@@ -8326,6 +9596,8 @@
 4 LANG es
 3 TRAN Potsdam
 4 LANG ca
+3 TRAN Πότσδαμ
+4 LANG el
 3 MAP
 4 LATI N52.401
 4 LONG E13.059
@@ -8338,6 +9610,8 @@
 4 LANG es
 3 TRAN Huis Doorn
 4 LANG ca
+3 TRAN Έπαυλη Ντορν
+4 LANG el
 3 MAP
 4 LATI N52.031
 4 LONG E5.339
@@ -8348,6 +9622,8 @@
 3 LANG es
 2 TRAN Guillem II i Jordi V eren cosins germans, nets de la reina Victòria i del príncep Albert.
 3 LANG ca
+2 TRAN Ο Γουλιέλμος και ο Γεώργιος Ε΄ ήταν πρώτα εξαδέλφια με κοινούς παππούδες τη βασίλισσα Βικτωρία και τον πρίγκιπα Αλβέρτο.
+3 LANG el
 2 SOUR @SQ2677@
 1 OBJE @M2691256@
 1 FAMC @F68@
@@ -8360,6 +9636,8 @@
 3 LANG es
 2 TRAN Maria de Teck
 3 LANG ca
+2 TRAN Μαρία του Τεκ
+3 LANG el
 2 SOUR @SQ76927@
 1 EXID Q76927
 2 TYPE https://www.wikidata.org/
@@ -8373,6 +9651,8 @@
 4 LANG es
 3 TRAN Palau de Kensington
 4 LANG ca
+3 TRAN Ανάκτορο του Κένσινγκτον
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.188
@@ -8385,6 +9665,8 @@
 4 LANG es
 3 TRAN Marlborough House
 4 LANG ca
+3 TRAN Μέγαρο Μάρλμπορο
+4 LANG el
 3 MAP
 4 LATI N51.505
 4 LONG W0.136
@@ -8399,6 +9681,8 @@
 3 LANG es
 2 TRAN Jordi VI del Regne Unit
 3 LANG ca
+2 TRAN Γεώργιος ΣΤ΄
+3 LANG el
 2 SOUR @SQ280856@
 1 EXID Q280856
 2 TYPE https://www.wikidata.org/
@@ -8412,6 +9696,8 @@
 4 LANG es
 3 TRAN York Cottage
 4 LANG ca
+3 TRAN Γιορκ Κότατζ
+4 LANG el
 3 MAP
 4 LATI N52.826
 4 LONG E0.516
@@ -8424,6 +9710,8 @@
 4 LANG es
 3 TRAN Palau de Sandringham
 4 LANG ca
+3 TRAN Έπαυλη Σάντρινγκαμ
+4 LANG el
 3 MAP
 4 LATI N52.83
 4 LONG E0.514
@@ -8434,6 +9722,8 @@
 3 LANG es
 2 TRAN Jordi VI va ser el segon fill de Jordi V i Maria de Teck. Va succeir el seu germà Eduard VIII.
 3 LANG ca
+2 TRAN Ο Γεώργιος ΣΤ΄ ήταν ο δεύτερος γιος του Γεωργίου Ε΄ και της Μαρίας του Τεκ. Διαδέχθηκε τον αδελφό του Εδουάρδο Η΄.
+3 LANG el
 2 SOUR @SQ280856@
 1 OBJE @M62675763@
 1 FAMC @F69@
@@ -8446,6 +9736,8 @@
 3 LANG es
 2 TRAN Elisabet Bowes-Lyon
 3 LANG ca
+2 TRAN Ελισάβετ Μπόους-Λάιον
+3 LANG el
 2 SOUR @SQ10633@
 1 EXID Q10633
 2 TYPE https://www.wikidata.org/
@@ -8461,6 +9753,8 @@
 4 LANG es
 3 TRAN Royal Lodge
 4 LANG ca
+3 TRAN Ρόγιαλ Λοτζ
+4 LANG el
 3 MAP
 4 LATI N51.439
 4 LONG W0.607
@@ -8471,6 +9765,8 @@
 3 LANG es
 2 TRAN Quan la seva filla va esdevenir Elisabet II, va passar a ser coneguda com la reina Elisabet, la Reina Mare.
 3 LANG ca
+2 TRAN Όταν η κόρη της ανέβηκε στον θρόνο ως Ελισάβετ Β΄, η ίδια έγινε γνωστή ως βασίλισσα Ελισάβετ, η Βασιλομήτωρ.
+3 LANG el
 2 SOUR @SQ10633@
 1 OBJE @M125219889@
 1 FAMS @F70@
@@ -8482,6 +9778,8 @@
 3 LANG es
 2 TRAN Jordi V de Hannover
 3 LANG ca
+2 TRAN Γεώργιος Ε΄ του Ανόβερου
+3 LANG el
 2 SOUR @SQ57428@
 1 EXID Q57428
 2 TYPE https://www.wikidata.org/
@@ -8498,6 +9796,8 @@
 4 LANG es
 3 TRAN París
 4 LANG ca
+3 TRAN Παρίσι
+4 LANG el
 3 MAP
 4 LATI N48.857
 4 LONG E2.352
@@ -8513,6 +9813,8 @@
 3 LANG es
 2 TRAN Ernest August, príncep hereu de Hannover
 3 LANG ca
+2 TRAN Ερνέστος Αύγουστος, διάδοχος του Ανόβερου
+3 LANG el
 2 SOUR @SQ437001@
 1 EXID Q437001
 2 TYPE https://www.wikidata.org/
@@ -8526,6 +9828,8 @@
 4 LANG es
 3 TRAN Hannover
 4 LANG ca
+3 TRAN Ανόβερο
+4 LANG el
 3 MAP
 4 LATI N52.374
 4 LONG E9.739
@@ -8544,6 +9848,8 @@
 3 LANG es
 2 TRAN Tira de Dinamarca, princesa de Hannover
 3 LANG ca
+2 TRAN Πριγκίπισσα Τύρα της Δανίας
+3 LANG el
 2 SOUR @SQ217504@
 1 EXID Q217504
 2 TYPE https://www.wikidata.org/
@@ -8561,6 +9867,8 @@
 3 LANG es
 2 TRAN Tira era germana petita d’Alexandra de Dinamarca i Jordi I de Grècia. La seva neta Frederica es va casar el 1938 amb Pau, net de Jordi.
 3 LANG ca
+2 TRAN Η Τύρα ήταν μικρότερη αδελφή της Αλεξάνδρας της Δανίας και του Γεωργίου Α΄ της Ελλάδας. Το 1938 η εγγονή της Φρειδερίκη παντρεύτηκε τον εγγονό του Γεωργίου, τον Παύλο.
+3 LANG el
 2 SOUR @DANISH@
 2 SOUR @BRUNSWICK@
 1 OBJE @M3594387@
@@ -8574,6 +9882,8 @@
 3 LANG es
 2 TRAN Alexandre de Hessen
 3 LANG ca
+2 TRAN Πρίγκιπας Αλέξανδρος της Έσσης
+3 LANG el
 2 SOUR @SQ316524@
 1 EXID Q316524
 2 TYPE https://www.wikidata.org/
@@ -8587,6 +9897,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -8600,6 +9912,8 @@
 4 LANG es
 3 TRAN Darmstadt
 4 LANG ca
+3 TRAN Ντάρμστατ
+4 LANG el
 3 MAP
 4 LATI N49.867
 4 LONG E8.65
@@ -8615,6 +9929,8 @@
 3 LANG es
 2 TRAN Júlia Hauke
 3 LANG ca
+2 TRAN Ιουλία Χάουκε
+3 LANG el
 2 SOUR @SQ237311@
 1 EXID Q237311
 2 TYPE https://www.wikidata.org/
@@ -8628,6 +9944,8 @@
 4 LANG es
 3 TRAN Varsòvia
 4 LANG ca
+3 TRAN Βαρσοβία
+4 LANG el
 3 MAP
 4 LATI N52.23
 4 LONG E21.011
@@ -8642,6 +9960,8 @@
 3 LANG es
 2 TRAN Lluís i Enric, fills de Júlia i Alexandre, es van casar amb dones de dues generacions de la família de la reina Victòria. Lluís es va casar amb la seva neta Victòria de Hessen i Enric amb la seva filla Beatriu.
 3 LANG ca
+2 TRAN Οι γιοι της Ιουλίας και του Αλεξάνδρου, ο Λουδοβίκος και ο Ερρίκος, παντρεύτηκαν γυναίκες από δύο γενιές της οικογένειας της βασίλισσας Βικτωρίας. Ο Λουδοβίκος παντρεύτηκε την εγγονή της Βικτωρία της Έσσης και ο Ερρίκος την κόρη της Βεατρίκη.
+3 LANG el
 2 SOUR @HESSE@
 1 OBJE @M45918572@
 1 FAMS @F73@
@@ -8653,6 +9973,8 @@
 3 LANG es
 2 TRAN Augusta Victòria de Schleswig-Holstein
 3 LANG ca
+2 TRAN Αυγούστα Βικτωρία του Σλέσβιχ-Χόλσταϊν
+3 LANG el
 2 SOUR @SQ161247@
 1 EXID Q161247
 2 TYPE https://www.wikidata.org/
@@ -8673,6 +9995,8 @@
 3 LANG es
 2 TRAN Victòria Lluïsa de Prússia
 3 LANG ca
+2 TRAN Βικτωρία Λουίζα της Πρωσίας
+3 LANG el
 2 SOUR @SQ57529@
 1 EXID Q57529
 2 TYPE https://www.wikidata.org/
@@ -8689,6 +10013,8 @@
 4 LANG es
 3 TRAN Hannover
 4 LANG ca
+3 TRAN Ανόβερο
+4 LANG el
 3 MAP
 4 LATI N52.374
 4 LONG E9.739
@@ -8704,6 +10030,8 @@
 3 LANG es
 2 TRAN Ernest August, duc de Brunsvic
 3 LANG ca
+2 TRAN Ερνέστος Αύγουστος, δούκας του Μπράουνσβαϊγκ
+3 LANG el
 2 SOUR @SQ57672@
 1 EXID Q57672
 2 TYPE https://www.wikidata.org/
@@ -8725,6 +10053,8 @@
 3 LANG es
 2 TRAN Maria de Hannover
 3 LANG ca
+2 TRAN Πριγκίπισσα Μαρία της Μεγάλης Βρετανίας
+3 LANG el
 2 SOUR @SQ60511@
 1 EXID Q60511
 2 TYPE https://www.wikidata.org/
@@ -8747,6 +10077,8 @@
 3 LANG es
 2 TRAN Lluïsa de Gran Bretanya
 3 LANG ca
+2 TRAN Λουίζα της Μεγάλης Βρετανίας
+3 LANG el
 2 SOUR @SQ168667@
 1 EXID Q168667
 2 TYPE https://www.wikidata.org/
@@ -8769,6 +10101,8 @@
 3 LANG es
 2 TRAN Frederic II de Hessen-Kassel
 3 LANG ca
+2 TRAN Φρειδερίκος Β΄, λάνδγραβος της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ454473@
 1 EXID Q454473
 2 TYPE https://www.wikidata.org/
@@ -8790,6 +10124,8 @@
 3 LANG es
 2 TRAN Carles de Hessen-Kassel
 3 LANG ca
+2 TRAN Πρίγκιπας Κάρολος της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ213628@
 1 EXID Q213628
 2 TYPE https://www.wikidata.org/
@@ -8812,6 +10148,8 @@
 3 LANG es
 2 TRAN Frederic de Hessen-Kassel
 3 LANG ca
+2 TRAN Πρίγκιπας Φρειδερίκος της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ61207@
 1 EXID Q61207
 2 TYPE https://www.wikidata.org/
@@ -8834,6 +10172,8 @@
 3 LANG es
 2 TRAN Frederic V de Dinamarca
 3 LANG ca
+2 TRAN Φρειδερίκος Ε΄ της Δανίας
+3 LANG el
 2 SOUR @SQ156187@
 1 EXID Q156187
 2 TYPE https://www.wikidata.org/
@@ -8857,6 +10197,8 @@
 3 LANG es
 2 TRAN Lluïsa de Dinamarca i Noruega
 3 LANG ca
+2 TRAN Πριγκίπισσα Λουίζα της Δανίας
+3 LANG el
 2 SOUR @SQ1805444@
 1 EXID Q1805444
 2 TYPE https://www.wikidata.org/
@@ -8879,6 +10221,8 @@
 3 LANG es
 2 TRAN Juliana Maria de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Ιουλιανή Μαρία του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ57637@
 1 EXID Q57637
 2 TYPE https://www.wikidata.org/
@@ -8901,6 +10245,8 @@
 3 LANG es
 2 TRAN Frederic, príncep de Dinamarca i Noruega
 3 LANG ca
+2 TRAN Φρειδερίκος, κληρονομικός πρίγκιπας της Δανίας
+3 LANG el
 2 SOUR @SQ374885@
 1 EXID Q374885
 2 TYPE https://www.wikidata.org/
@@ -8923,6 +10269,8 @@
 3 LANG es
 2 TRAN Lluïsa Carolina de Hessen-Kassel
 3 LANG ca
+2 TRAN Πριγκίπισσα Λουίζα Καρολίνα της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ1876689@
 1 EXID Q1876689
 2 TYPE https://www.wikidata.org/
@@ -8945,6 +10293,8 @@
 3 LANG es
 2 TRAN Carolina de Nassau-Usingen
 3 LANG ca
+2 TRAN Καρολίνα του Νάσσαου-Ούζινγκεν
+3 LANG el
 2 SOUR @SQ2756857@
 1 EXID Q2756857
 2 TYPE https://www.wikidata.org/
@@ -8966,6 +10316,8 @@
 3 LANG es
 2 TRAN Guillem de Hessen-Kassel
 3 LANG ca
+2 TRAN Πρίγκιπας Γουλιέλμος της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ60709@
 1 EXID Q60709
 2 TYPE https://www.wikidata.org/
@@ -8988,6 +10340,8 @@
 3 LANG es
 2 TRAN Augusta de Hessen-Kassel
 3 LANG ca
+2 TRAN Πριγκίπισσα Αυγούστα της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ62068@
 1 EXID Q62068
 2 TYPE https://www.wikidata.org/
@@ -9010,6 +10364,8 @@
 3 LANG es
 2 TRAN Sofia Frederica de Mecklenburg-Schwerin
 3 LANG ca
+2 TRAN Δούκισσα Σοφία Φρειδερίκη του Μεκλεμβούργου-Σβερίν
+3 LANG el
 2 SOUR @SQ237793@
 1 EXID Q237793
 2 TYPE https://www.wikidata.org/
@@ -9031,6 +10387,8 @@
 3 LANG es
 2 TRAN Lluïsa Carlota de Dinamarca
 3 LANG ca
+2 TRAN Πριγκίπισσα Λουίζα Καρλόττα της Δανίας
+3 LANG el
 2 SOUR @SQ232202@
 1 EXID Q232202
 2 TYPE https://www.wikidata.org/
@@ -9053,6 +10411,8 @@
 3 LANG es
 2 TRAN Frederic Guillem de Glücksburg
 3 LANG ca
+2 TRAN Φρειδερίκος Γουλιέλμος, δούκας του Γκλύξμπουργκ
+3 LANG el
 2 SOUR @SQ240302@
 1 EXID Q240302
 2 TYPE https://www.wikidata.org/
@@ -9074,6 +10434,8 @@
 3 LANG es
 2 TRAN Francesc I de Saxònia-Coburg-Saalfeld
 3 LANG ca
+2 TRAN Φραγκίσκος, δούκας της Σαξονίας-Κοβούργου-Ζάαλφελντ
+3 LANG el
 2 SOUR @SQ455554@
 1 EXID Q455554
 2 TYPE https://www.wikidata.org/
@@ -9093,6 +10455,8 @@
 3 LANG es
 2 TRAN Francesc i Augusta van ser avis tant de la reina Victòria com del príncep Albert. La mare de Victòria i el pare d’Albert eren germans.
 3 LANG ca
+2 TRAN Ο Φραγκίσκος και η Αυγούστα ήταν παππούς και γιαγιά τόσο της βασίλισσας Βικτωρίας όσο και του πρίγκιπα Αλβέρτου. Η μητέρα της Βικτωρίας και ο πατέρας του Αλβέρτου ήταν αδέλφια.
+3 LANG el
 2 SOUR @SQ58067@
 2 SOUR @SQ58770@
 2 SOUR @SQ9439@
@@ -9106,6 +10470,8 @@
 3 LANG es
 2 TRAN Augusta de Reuss-Ebersdorf
 3 LANG ca
+2 TRAN Κόμισσα Αυγούστα Ρόις του Έμπερσντορφ
+3 LANG el
 2 SOUR @SQ61489@
 1 EXID Q61489
 2 TYPE https://www.wikidata.org/
@@ -9127,6 +10493,8 @@
 3 LANG es
 2 TRAN Ernest I de Saxònia-Coburg Gotha
 3 LANG ca
+2 TRAN Ερνέστος Α΄, δούκας της Σαξονίας-Κοβούργου και Γκότα
+3 LANG el
 2 SOUR @SQ58770@
 1 EXID Q58770
 2 TYPE https://www.wikidata.org/
@@ -9149,6 +10517,8 @@
 3 LANG es
 2 TRAN Lluïsa de Saxònia-Gotha-Altenburg
 3 LANG ca
+2 TRAN Πριγκίπισσα Λουίζα της Σαξονίας-Γκότα-Άλτενμπουργκ
+3 LANG el
 2 SOUR @SQ235671@
 1 EXID Q235671
 2 TYPE https://www.wikidata.org/
@@ -9170,6 +10540,8 @@
 3 LANG es
 2 TRAN Lluís IX de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λουδοβίκος Θ΄ της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ213610@
 1 EXID Q213610
 2 TYPE https://www.wikidata.org/
@@ -9192,6 +10564,8 @@
 3 LANG es
 2 TRAN Carolina de Zweibrucken-Birkenfeld
 3 LANG ca
+2 TRAN Παλατινή κόμισσα Καρολίνα του Τσβάιμπρυκεν
+3 LANG el
 2 SOUR @SQ62063@
 1 EXID Q62063
 2 TYPE https://www.wikidata.org/
@@ -9213,6 +10587,8 @@
 3 LANG es
 2 TRAN Frederica Lluïsa de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Φρειδερίκη Λουίζα της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ235663@
 1 EXID Q235663
 2 TYPE https://www.wikidata.org/
@@ -9235,6 +10611,8 @@
 3 LANG es
 2 TRAN Amàlia de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λανδγραβίνα Αμαλία της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ237730@
 1 EXID Q237730
 2 TYPE https://www.wikidata.org/
@@ -9257,6 +10635,8 @@
 3 LANG es
 2 TRAN Lluís I de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λουδοβίκος Α΄, μέγας δούκας της Έσσης
+3 LANG el
 2 SOUR @SQ213527@
 1 EXID Q213527
 2 TYPE https://www.wikidata.org/
@@ -9279,6 +10659,8 @@
 3 LANG es
 2 TRAN Carles Lluís de Baden
 3 LANG ca
+2 TRAN Πρίγκιπας Κάρολος Λουδοβίκος, κληρονομικός πρίγκιπας της Βάδης
+3 LANG el
 2 SOUR @SQ60522@
 1 EXID Q60522
 2 TYPE https://www.wikidata.org/
@@ -9300,6 +10682,8 @@
 3 LANG es
 2 TRAN Guillermina de Baden
 3 LANG ca
+2 TRAN Πριγκίπισσα Βιλελμίνη της Βάδης
+3 LANG el
 2 SOUR @SQ57533@
 1 EXID Q57533
 2 TYPE https://www.wikidata.org/
@@ -9319,6 +10703,8 @@
 3 LANG es
 2 TRAN Lluís II consta com a pare legal d’Alexandre. La paternitat biològica d’Alexandre i de la seva germana Maria, futura emperadriu Maria Aleksàndrovna, és discutida. L’arbre només segueix la línia materna de tots dos a través de Guillermina.
 3 LANG ca
+2 TRAN Ο Λουδοβίκος Β΄ καταγράφεται ως νόμιμος πατέρας του Αλεξάνδρου. Η βιολογική πατρότητα του Αλεξάνδρου και της αδελφής του Μαρίας, μετέπειτα αυτοκράτειρας Μαρίας Αλεξάντροβνα, αμφισβητείται. Στο δέντρο η καταγωγή και των δύο παιδιών ακολουθεί μόνο τη γραμμή της Βιλελμίνης.
+3 LANG el
 2 SOUR @SQ57533@
 2 SOUR @SQ316524@
 2 SOUR @SQ155585@
@@ -9334,6 +10720,8 @@
 3 LANG es
 2 TRAN Jordi Guillem de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Πρίγκιπας Γεώργιος Γουλιέλμος της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ715230@
 1 EXID Q715230
 2 TYPE https://www.wikidata.org/
@@ -9356,6 +10744,8 @@
 3 LANG es
 2 TRAN Maria Lluïsa Albertina de Leiningen
 3 LANG ca
+2 TRAN Μαρία Λουίζα Αλβερτίνα του Λάινινγκεν
+3 LANG el
 2 SOUR @SQ64218@
 1 EXID Q64218
 2 TYPE https://www.wikidata.org/
@@ -9377,6 +10767,8 @@
 3 LANG es
 2 TRAN Frederica de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λανδγραβίνα Φρειδερίκη της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ257483@
 1 EXID Q257483
 2 TYPE https://www.wikidata.org/
@@ -9399,6 +10791,8 @@
 3 LANG es
 2 TRAN Lluïsa de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Πριγκίπισσα Λουίζα της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ270161@
 1 EXID Q270161
 2 TYPE https://www.wikidata.org/
@@ -9421,6 +10815,8 @@
 3 LANG es
 2 TRAN Lluís II de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λουδοβίκος Β΄, μέγας δούκας της Έσσης
+3 LANG el
 2 SOUR @SQ166701@
 1 EXID Q166701
 2 TYPE https://www.wikidata.org/
@@ -9443,6 +10839,8 @@
 3 LANG es
 2 TRAN Carles de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Πρίγκιπας Κάρολος της Έσσης και παρά τω Ρήνω
+3 LANG el
 2 SOUR @SQ703423@
 1 EXID Q703423
 2 TYPE https://www.wikidata.org/
@@ -9465,6 +10863,8 @@
 3 LANG es
 2 TRAN Frederic Guillem II de Prússia
 3 LANG ca
+2 TRAN Φρειδερίκος Γουλιέλμος Β΄ της Πρωσίας
+3 LANG el
 2 SOUR @SQ152229@
 1 EXID Q152229
 2 TYPE https://www.wikidata.org/
@@ -9487,6 +10887,8 @@
 3 LANG es
 2 TRAN Frederic Guillem III de Prússia
 3 LANG ca
+2 TRAN Φρειδερίκος Γουλιέλμος Γ΄ της Πρωσίας
+3 LANG el
 2 SOUR @SQ37134@
 1 EXID Q37134
 2 TYPE https://www.wikidata.org/
@@ -9506,6 +10908,8 @@
 3 LANG es
 2 TRAN La seva filla Carlota va adoptar el nom d’Alexandra Fiòdorovna a Rússia. El seu germà Guillem va ser emperador d’Alemanya i oncle d’Alexandre II de Rússia.
 3 LANG ca
+2 TRAN Η κόρη του Καρλόττα πήρε στη Ρωσία το όνομα Αλεξάνδρα Φιοντόροβνα. Ο αδελφός της Γουλιέλμος έγινε αυτοκράτορας της Γερμανίας και είχε ανιψιό τον Αλέξανδρο Β΄ της Ρωσίας.
+3 LANG el
 2 SOUR @SQ57207@
 2 SOUR @SQ150652@
 2 SOUR @SQ37134@
@@ -9519,6 +10923,8 @@
 3 LANG es
 2 TRAN Guillem de Prússia
 3 LANG ca
+2 TRAN Πρίγκιπας Γουλιέλμος της Πρωσίας
+3 LANG el
 2 SOUR @SQ62022@
 1 EXID Q62022
 2 TYPE https://www.wikidata.org/
@@ -9541,6 +10947,8 @@
 3 LANG es
 2 TRAN Carles Lluís de Mecklenburg-Strelitz
 3 LANG ca
+2 TRAN Δούκας Κάρολος Λουδοβίκος Φρειδερίκος του Μεκλεμβούργου
+3 LANG el
 2 SOUR @SQ699743@
 1 EXID Q699743
 2 TYPE https://www.wikidata.org/
@@ -9562,6 +10970,8 @@
 3 LANG es
 2 TRAN Elisabet Albertina de Saxònia-Hildburghausen
 3 LANG ca
+2 TRAN Πριγκίπισσα Ελισάβετ Αλβερτίνα της Σαξονίας-Χίλντμπουργκχαουζεν
+3 LANG el
 2 SOUR @SQ389473@
 1 EXID Q389473
 2 TYPE https://www.wikidata.org/
@@ -9583,6 +10993,8 @@
 3 LANG es
 2 TRAN Carles II de Mecklenburg-Strelitz
 3 LANG ca
+2 TRAN Κάρολος Β΄, μέγας δούκας του Μεκλεμβούργου-Στρέλιτς
+3 LANG el
 2 SOUR @SQ213601@
 1 EXID Q213601
 2 TYPE https://www.wikidata.org/
@@ -9605,6 +11017,8 @@
 3 LANG es
 2 TRAN Lluïsa de Mecklenburg-Strelitz
 3 LANG ca
+2 TRAN Λουίζα του Μεκλεμβούργου-Στρέλιτς
+3 LANG el
 2 SOUR @SQ156723@
 1 EXID Q156723
 2 TYPE https://www.wikidata.org/
@@ -9627,6 +11041,8 @@
 3 LANG es
 2 TRAN Guillem I d’Alemanya
 3 LANG ca
+2 TRAN Γουλιέλμος Α΄, αυτοκράτορας της Γερμανίας
+3 LANG el
 2 SOUR @SQ150652@
 1 EXID Q150652
 2 TYPE https://www.wikidata.org/
@@ -9649,6 +11065,8 @@
 3 LANG es
 2 TRAN Maria Anna de Hessen-Homburg
 3 LANG ca
+2 TRAN Πριγκίπισσα Μαρία Άννα της Έσσης-Χόμπουργκ
+3 LANG el
 2 SOUR @SQ261889@
 1 EXID Q261889
 2 TYPE https://www.wikidata.org/
@@ -9670,6 +11088,8 @@
 3 LANG es
 2 TRAN Elisabet de Prússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Ελισάβετ της Πρωσίας
+3 LANG el
 2 SOUR @SQ269351@
 1 EXID Q269351
 2 TYPE https://www.wikidata.org/
@@ -9692,6 +11112,8 @@
 3 LANG es
 2 TRAN Carles Frederic I de Saxònia-Weimar-Eisenach
 3 LANG ca
+2 TRAN Κάρολος Φρειδερίκος Α΄, μέγας δούκας της Σαξονίας-Βαϊμάρης-Άιζεναχ
+3 LANG el
 2 SOUR @SQ60631@
 1 EXID Q60631
 2 TYPE https://www.wikidata.org/
@@ -9713,6 +11135,8 @@
 3 LANG es
 2 TRAN Augusta de Saxònia-Weimar-Eisenach
 3 LANG ca
+2 TRAN Αυγούστα της Σαξονίας-Βαϊμάρης-Άιζεναχ
+3 LANG el
 2 SOUR @SQ57541@
 1 EXID Q57541
 2 TYPE https://www.wikidata.org/
@@ -9735,6 +11159,8 @@
 3 LANG es
 2 TRAN Frederic III de Dinamarca
 3 LANG ca
+2 TRAN Φρειδερίκος Γ΄ της Δανίας
+3 LANG el
 2 SOUR @SQ157812@
 1 EXID Q157812
 2 TYPE https://www.wikidata.org/
@@ -9756,6 +11182,8 @@
 3 LANG es
 2 TRAN Sofia Amàlia de Brunsvic-Lüneburg
 3 LANG ca
+2 TRAN Σοφία Αμαλία του Μπράουνσβαϊγκ-Λύνεμπουργκ
+3 LANG el
 2 SOUR @SQ231764@
 1 EXID Q231764
 2 TYPE https://www.wikidata.org/
@@ -9778,6 +11206,8 @@
 3 LANG es
 2 TRAN Cristià V de Dinamarca
 3 LANG ca
+2 TRAN Χριστιανός Ε΄ της Δανίας
+3 LANG el
 2 SOUR @SQ157793@
 1 EXID Q157793
 2 TYPE https://www.wikidata.org/
@@ -9800,6 +11230,8 @@
 3 LANG es
 2 TRAN Carlota Amàlia de Hessen-Kassel
 3 LANG ca
+2 TRAN Καρλόττα Αμαλία της Έσσης-Κάσσελ
+3 LANG el
 2 SOUR @SQ231820@
 1 EXID Q231820
 2 TYPE https://www.wikidata.org/
@@ -9821,6 +11253,8 @@
 3 LANG es
 2 TRAN Frederic IV de Dinamarca
 3 LANG ca
+2 TRAN Φρειδερίκος Δ΄ της Δανίας
+3 LANG el
 2 SOUR @SQ161059@
 1 EXID Q161059
 2 TYPE https://www.wikidata.org/
@@ -9843,6 +11277,8 @@
 3 LANG es
 2 TRAN Lluïsa de Mecklenburg
 3 LANG ca
+2 TRAN Λουίζα του Μεκλεμβούργου-Γκύστροβ
+3 LANG el
 2 SOUR @SQ57669@
 1 EXID Q57669
 2 TYPE https://www.wikidata.org/
@@ -9864,6 +11300,8 @@
 3 LANG es
 2 TRAN Cristià VI de Dinamarca
 3 LANG ca
+2 TRAN Χριστιανός ΣΤ΄ της Δανίας
+3 LANG el
 2 SOUR @SQ154993@
 1 EXID Q154993
 2 TYPE https://www.wikidata.org/
@@ -9886,6 +11324,8 @@
 3 LANG es
 2 TRAN Sofia Magdalena de Brandenburg-Kulmbach
 3 LANG ca
+2 TRAN Σοφία Μαγδαληνή του Βρανδεμβούργου-Κούλμπαχ
+3 LANG el
 2 SOUR @SQ234308@
 1 EXID Q234308
 2 TYPE https://www.wikidata.org/
@@ -9907,6 +11347,8 @@
 3 LANG es
 2 TRAN Sofia Dorotea de Hannover
 3 LANG ca
+2 TRAN Σοφία Δωροθέα του Ανόβερου
+3 LANG el
 2 SOUR @SQ161131@
 1 EXID Q161131
 2 TYPE https://www.wikidata.org/
@@ -9929,6 +11371,8 @@
 3 LANG es
 2 TRAN Frederic Guillem I de Prússia
 3 LANG ca
+2 TRAN Φρειδερίκος Γουλιέλμος Α΄ της Πρωσίας
+3 LANG el
 2 SOUR @SQ105013@
 1 EXID Q105013
 2 TYPE https://www.wikidata.org/
@@ -9950,6 +11394,8 @@
 3 LANG es
 2 TRAN August Guillem de Prússia
 3 LANG ca
+2 TRAN Πρίγκιπας Αύγουστος Γουλιέλμος της Πρωσίας
+3 LANG el
 2 SOUR @SQ213658@
 1 EXID Q213658
 2 TYPE https://www.wikidata.org/
@@ -9972,6 +11418,8 @@
 3 LANG es
 2 TRAN Felipa Carlota de Prússia
 3 LANG ca
+2 TRAN Πριγκίπισσα Φιλιππίνα Καρλόττα της Πρωσίας
+3 LANG el
 2 SOUR @SQ62043@
 1 EXID Q62043
 2 TYPE https://www.wikidata.org/
@@ -9994,6 +11442,8 @@
 3 LANG es
 2 TRAN Lluïsa Amàlia de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Λουίζα Αμαλία του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ267458@
 1 EXID Q267458
 2 TYPE https://www.wikidata.org/
@@ -10016,6 +11466,8 @@
 3 LANG es
 2 TRAN Ferran Albert II de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Φερδινάνδος Αλβέρτος Β΄, δούκας του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ551123@
 1 EXID Q551123
 2 TYPE https://www.wikidata.org/
@@ -10037,6 +11489,8 @@
 3 LANG es
 2 TRAN Antonieta Amàlia de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Πριγκίπισσα Αντουανέτα του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ259725@
 1 EXID Q259725
 2 TYPE https://www.wikidata.org/
@@ -10058,6 +11512,8 @@
 3 LANG es
 2 TRAN Carles I de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Κάρολος Α΄, δούκας του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ543311@
 1 EXID Q543311
 2 TYPE https://www.wikidata.org/
@@ -10080,6 +11536,8 @@
 3 LANG es
 2 TRAN Carles Guillem Ferran de Brunsvic-Wolfenbüttel
 3 LANG ca
+2 TRAN Κάρολος Γουλιέλμος Φερδινάνδος, δούκας του Μπράουνσβαϊγκ-Βόλφενμπυτελ
+3 LANG el
 2 SOUR @SQ58773@
 1 EXID Q58773
 2 TYPE https://www.wikidata.org/
@@ -10102,6 +11560,8 @@
 3 LANG es
 2 TRAN Lluís VIII de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Λουδοβίκος Η΄, λάνδγραβος της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ213677@
 1 EXID Q213677
 2 TYPE https://www.wikidata.org/
@@ -10123,6 +11583,8 @@
 3 LANG es
 2 TRAN Carlota de Hanau-Lichtenberg
 3 LANG ca
+2 TRAN Καρλόττα του Χάναου-Λίχτενμπεργκ
+3 LANG el
 2 SOUR @SQ64194@
 1 EXID Q64194
 2 TYPE https://www.wikidata.org/
@@ -10144,6 +11606,8 @@
 3 LANG es
 2 TRAN Frederic II Eugeni de Württemberg
 3 LANG ca
+2 TRAN Φρειδερίκος Β΄ Ευγένιος, δούκας της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ58052@
 1 EXID Q58052
 2 TYPE https://www.wikidata.org/
@@ -10165,6 +11629,8 @@
 3 LANG es
 2 TRAN Frederica de Brandenburg-Schwedt
 3 LANG ca
+2 TRAN Μαρκησία Φρειδερίκη του Βρανδεμβούργου-Σβετ
+3 LANG el
 2 SOUR @SQ255759@
 1 EXID Q255759
 2 TYPE https://www.wikidata.org/
@@ -10186,6 +11652,8 @@
 3 LANG es
 2 TRAN Lluís de Württemberg
 3 LANG ca
+2 TRAN Δούκας Λουδοβίκος της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ213618@
 1 EXID Q213618
 2 TYPE https://www.wikidata.org/
@@ -10208,6 +11676,8 @@
 3 LANG es
 2 TRAN Enriqueta de Nassau-Weilburg, duquessa de Württemberg
 3 LANG ca
+2 TRAN Ερριέττα του Νάσσαου-Βάιλμπουργκ, δούκισσα της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ261381@
 1 EXID Q261381
 2 TYPE https://www.wikidata.org/
@@ -10229,6 +11699,8 @@
 3 LANG es
 2 TRAN Alexandre de Wurtemberg
 3 LANG ca
+2 TRAN Δούκας Αλέξανδρος της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ61155@
 1 EXID Q61155
 2 TYPE https://www.wikidata.org/
@@ -10251,6 +11723,8 @@
 3 LANG es
 2 TRAN Amàlia de Württemberg
 3 LANG ca
+2 TRAN Δούκισσα Αμαλία της Βυρτεμβέργης
+3 LANG el
 2 SOUR @SQ271080@
 1 EXID Q271080
 2 TYPE https://www.wikidata.org/
@@ -10273,6 +11747,8 @@
 3 LANG es
 2 TRAN Josep I de Saxònia-Altenburg
 3 LANG ca
+2 TRAN Ιωσήφ, δούκας της Σαξονίας-Άλτενμπουργκ
+3 LANG el
 2 SOUR @SQ213716@
 1 EXID Q213716
 2 TYPE https://www.wikidata.org/
@@ -10294,6 +11770,8 @@
 3 LANG es
 2 TRAN Jordi de Brunsvic-Lüneburg
 3 LANG ca
+2 TRAN Γεώργιος, δούκας του Μπράουνσβαϊγκ-Λύνεμπουργκ
+3 LANG el
 2 SOUR @SQ61829@
 1 EXID Q61829
 2 TYPE https://www.wikidata.org/
@@ -10315,6 +11793,8 @@
 3 LANG es
 2 TRAN Anna Elionor de Hessen-Darmstadt
 3 LANG ca
+2 TRAN Άννα Ελεονώρα της Έσσης-Ντάρμστατ
+3 LANG el
 2 SOUR @SQ270110@
 1 EXID Q270110
 2 TYPE https://www.wikidata.org/
@@ -10336,6 +11816,8 @@
 3 LANG es
 2 TRAN Jordi Guillem de Brunsvic-Lüneburg
 3 LANG ca
+2 TRAN Γεώργιος Γουλιέλμος του Μπράουνσβαϊγκ-Λύνεμπουργκ-Τσέλε
+3 LANG el
 2 SOUR @SQ61574@
 1 EXID Q61574
 2 TYPE https://www.wikidata.org/
@@ -10358,6 +11840,8 @@
 3 LANG es
 2 TRAN Elionor Desmier d’Olbreuse
 3 LANG ca
+2 TRAN Ελεονόρ Ντεμιέ ντ’ Ολμπρέζ
+3 LANG el
 2 SOUR @SQ65304@
 1 EXID Q65304
 2 TYPE https://www.wikidata.org/
@@ -10379,6 +11863,8 @@
 3 LANG es
 2 TRAN Augusta de Gran Bretanya
 3 LANG ca
+2 TRAN Πριγκίπισσα Αυγούστα της Μεγάλης Βρετανίας
+3 LANG el
 2 SOUR @SQ238458@
 1 EXID Q238458
 2 TYPE https://www.wikidata.org/
@@ -10401,6 +11887,8 @@
 3 LANG es
 2 TRAN Adolf de Cambridge
 3 LANG ca
+2 TRAN Πρίγκιπας Αδόλφος, δούκας του Κέιμπριτζ
+3 LANG el
 2 SOUR @SQ313771@
 1 EXID Q313771
 2 TYPE https://www.wikidata.org/
@@ -10423,6 +11911,8 @@
 3 LANG es
 2 TRAN Maria Adelaida de Cambridge
 3 LANG ca
+2 TRAN Πριγκίπισσα Μαρία Αδελαΐδα του Κέιμπριτζ
+3 LANG el
 2 SOUR @SQ233997@
 1 EXID Q233997
 2 TYPE https://www.wikidata.org/
@@ -10445,6 +11935,8 @@
 3 LANG es
 2 TRAN Francesc de Teck
 3 LANG ca
+2 TRAN Φραγκίσκος, δούκας του Τεκ
+3 LANG el
 2 SOUR @SQ535987@
 1 EXID Q535987
 2 TYPE https://www.wikidata.org/
@@ -10467,6 +11959,8 @@
 3 LANG es
 2 TRAN Clàudia Rhédey
 3 LANG ca
+2 TRAN Κόμισσα Κλαυδία Ρέντεϊ
+3 LANG el
 2 SOUR @SQ265865@
 1 EXID Q265865
 2 TYPE https://www.wikidata.org/
@@ -14023,6 +15517,8 @@
 3 LANG es
 2 TRAN Retrat imprès.
 3 LANG ca
+2 TRAN Έντυπο πορτρέτο.
+3 LANG el
 1 SOUR @C85841715@
 1 EXID 85841715
 2 TYPE https://commons.wikimedia.org/
@@ -14107,6 +15603,8 @@
 3 LANG es
 2 TRAN Retrat a l’oli.
 3 LANG ca
+2 TRAN Ζωγραφικό πορτρέτο.
+3 LANG el
 1 SOUR @C110906477@
 1 EXID 110906477
 2 TYPE https://commons.wikimedia.org/
@@ -14121,6 +15619,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C78187119@
 1 EXID 78187119
 2 TYPE https://commons.wikimedia.org/
@@ -14135,6 +15635,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C3594387@
 1 EXID 3594387
 2 TYPE https://commons.wikimedia.org/
@@ -14149,6 +15651,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C81856750@
 1 EXID 81856750
 2 TYPE https://commons.wikimedia.org/
@@ -14163,6 +15667,8 @@
 3 LANG es
 2 TRAN Retrat a l’oli.
 3 LANG ca
+2 TRAN Ζωγραφικό πορτρέτο.
+3 LANG el
 1 SOUR @C45918572@
 1 EXID 45918572
 2 TYPE https://commons.wikimedia.org/
@@ -14177,6 +15683,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C2732262@
 1 EXID 2732262
 2 TYPE https://commons.wikimedia.org/
@@ -14191,6 +15699,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C68143305@
 1 EXID 68143305
 2 TYPE https://commons.wikimedia.org/
@@ -14205,6 +15715,8 @@
 3 LANG es
 2 TRAN Fotografia.
 3 LANG ca
+2 TRAN Φωτογραφία.
+3 LANG el
 1 SOUR @C6725972@
 1 EXID 6725972
 2 TYPE https://commons.wikimedia.org/

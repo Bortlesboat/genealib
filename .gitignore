@@ -231,6 +231,7 @@ __marimo__/
 !/examples/royals/spain.ged
 !/examples/royals/romanov.ged
 !/examples/kennedy/kennedy.ged
+!/examples/mythology/mythology.ged
 /local/
 /media/
 # Private directories at any depth, including hidden and suffixed variants.
@@ -253,6 +254,7 @@ _[pP][rR][iI][vV][aA][tT]*/
 !/examples/royals/portraits/[0-9]*.webp
 !/examples/royals/documents/[0-9]*.webp
 !/examples/kennedy/portraits/[0-9]*.webp
+!/examples/mythology/portraits/[0-9]*.webp
 !/docs/screenshots/kennedy-family.webp
 !/docs/screenshots/shriver-lineages.webp
 !/docs/screenshots/alexei-lineages.webp

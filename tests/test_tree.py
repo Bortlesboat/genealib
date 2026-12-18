@@ -185,6 +185,11 @@ class TreeTests(unittest.TestCase):
         genealib.export_tree(ROYALS[0], target, compare=("Anne of Denmark", "Henry Frederick, Prince of Wales"),
                              scope="nearest", partners=True, content="profiles")
         root = ET.parse(target).getroot()
+        biographies = root.findall(".//{*}g[@class='export-description']")
+        text = " ".join(line.text or "" for bio in biographies for line in bio.findall("{*}text"))
+        self.assertIn("Anne was a daughter of Frederick II of Denmark", text)
+        self.assertNotRegex(text, r"Photos and documents|Biography|Details|Download original")
+        self.assertFalse(any(bio.find("{*}path") is not None for bio in biographies))
         images = root.findall(".//{*}image")
         self.assertEqual(len(images), 5)
         sizes = set()

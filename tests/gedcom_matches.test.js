@@ -6,8 +6,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const read = file => fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 const api = vm.createContext({TextDecoder});
-for (const name of ['language_es','language_ca','language_ru','language','tree_search','gedcom_merge',
-  'gedcom','gedcom_matches','kinship_es_ca','kinship_ru','tree_kinship','compact','wildwood','pedigree','lineage','open']) {
+for (const name of ['language_es','language_ca','language_ru','language_el','language','tree_search','gedcom_merge',
+  'gedcom','gedcom_matches','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','compact','wildwood','pedigree','lineage','open']) {
   vm.runInContext(read('scripts/'+name+'.js').replace(/startImporter\(\);\s*$/,''),api);
 }
 const ged = body => '0 HEAD\n1 GEDC\n2 VERS 7.0\n'+body+'\n0 TRLR\n';

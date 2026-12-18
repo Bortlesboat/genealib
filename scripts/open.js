@@ -176,17 +176,20 @@ function startImporter() {
       const filtered = !tour && (get('filtered').checked || anonymize);
       if (examples) {
         source.demo = true;
-        source.files = examples.map(({source}) => source === 'sample' ? 'examples/demo.ged'
-          : source === 'kennedy' ? 'examples/kennedy/kennedy.ged' : 'examples/royals/'+source+'.ged');
+        source.files = examples.map(({source,royal}) => source === 'sample' ? 'examples/demo.ged'
+          : 'examples/'+(royal ? 'royals' : source)+'/'+source+'.ged');
         tree = readGedcom(examples.map(example => JSON.parse(get(example.source).textContent)), {filtered,anonymize});
-        // Victoria connects the royal samples. The Kennedy branch stands alone.
-        const kennedy = examples.find(example => example.source === 'kennedy');
-        const focus = examples.length === 1 ? examples[0].focus
-          : kennedy && examples.length === 2 ? kennedy.focus : 'Queen Victoria';
+        // Victoria connects the royal samples. Other trees have their own focus.
+        const royal = examples.filter(d => d.royal);
+        const focus = royal.length > 1 ? 'Queen Victoria' : examples.at(-1).focus;
         if (focus && !filtered) {
           await attachDemoMedia(tree, portraits);
           const findPerson = name => tree.people.find(p => p.name === name || p.nameForms?.some(form => form.name === name))?.id;
           tree.initialPerson = findPerson(focus);
+          if (examples.length === 1 && examples[0].source === 'mythology') {
+            tree.initialView = {view:'basic', font:'Verdana, sans-serif', width:85,
+              junctionDots:true, whiteBackground:true, kinshipColors:false, overview:true};
+          }
           if (examples.some(d => d.source === 'britain') && examples.some(d => d.source === 'spain')) {
             const pair = ['Felipe VI of Spain','Charles III'].map(findPerson);
             if (pair.every(Boolean)) tree.demoComparison = pair;
@@ -259,10 +262,11 @@ function startImporter() {
   if (!('webkitdirectory' in get('folder'))) get('choose-folder').hidden = true;
   get('demo').onclick = () => open([], [{source:'sample', label:'Fictional example'}]);
   const demos = [
-    {source:'britain', label:'British monarchy', focus:'Elizabeth II'},
-    {source:'spain', label:'Spanish monarchy', focus:'Juan Carlos I'},
-    {source:'romanov', label:'Romanov dynasty', focus:'Николай II'},
-    {source:'kennedy', label:'Kennedy family', focus:'John F. Kennedy'}
+    {source:'britain', label:'British monarchy', focus:'Elizabeth II', royal:true},
+    {source:'spain', label:'Spanish monarchy', focus:'Juan Carlos I', royal:true},
+    {source:'romanov', label:'Romanov dynasty', focus:'Николай II', royal:true},
+    {source:'kennedy', label:'Kennedy family', focus:'John F. Kennedy'},
+    {source:'mythology', label:'Greek Mythology', focus:'Zeus'}
   ];
   for (const demo of demos) get('demo-'+demo.source).onclick = () => open([], [demo]);
   if (!preload?.selectionOnly) {

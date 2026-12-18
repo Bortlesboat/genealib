@@ -197,11 +197,11 @@ function vectorizeDisclosures(drawing, layoutDisclosures, images, fontFamily) {
   try {
     const replacements = [];
     for (const details of layout.disclosures) {
+      // Measure the export copy without viewer controls. Keep the hidden summary
+      // in place so the browser doesn't create a default disclosure heading.
+      for (const action of details.querySelectorAll('.card-action')) action.hidden = true;
       details.open = true;
-      if (fontFamily) {
-        details.style.fontFamily = fontFamily;
-        details.querySelector('summary').style.fontWeight = 'normal';
-      }
+      if (fontFamily) details.style.fontFamily = fontFamily;
       for (const img of details.querySelectorAll('img[src]')) {
         const picture = images.get(img.getAttribute('src'));
         if (!picture) continue;
@@ -217,10 +217,6 @@ function vectorizeDisclosures(drawing, layoutDisclosures, images, fontFamily) {
       const {left, top} = body.getBoundingClientRect();
       const group = treeSvgElement('g', {class: 'export-description',
         transform: 'translate(' + body.x.baseVal.value + ' ' + body.y.baseVal.value + ')'});
-      const summary = details.querySelector('summary');
-      const marker = summary.getBoundingClientRect();
-      const x = marker.left - left, y = marker.top - top + marker.height / 2;
-      group.append(treeSvgElement('path', {d: `M${x} ${y - 2}h8l-4 5z`, fill: getComputedStyle(summary).color}));
       const walker = document.createTreeWalker(details, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;

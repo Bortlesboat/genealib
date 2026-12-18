@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const api = vm.createContext({});
-for (const name of ['tree_search','kinship_es_ca','kinship_ru','tree_kinship','reproduce']) {
+for (const name of ['tree_search','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','reproduce']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../scripts',name+'.js'),'utf8'),api);
 }
 

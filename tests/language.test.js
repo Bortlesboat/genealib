@@ -8,23 +8,25 @@ const {readGedcom, formatGedcomFacts} = require('../scripts/gedcom.js');
 const read = name => fs.readFileSync(path.join(__dirname,'../scripts', name), 'utf8');
 function locale(language) {
   const context = vm.createContext({URL, URLSearchParams});
-  for (const file of ['language_es', 'language_ca', 'language_ru', 'language']) {
+  for (const file of ['language_es', 'language_ca', 'language_ru', 'language_el', 'language']) {
     vm.runInContext(read(file + '.js'), context);
   }
   vm.runInContext('viewerLanguage = ' + JSON.stringify(language), context);
   return context;
 }
-const ru = locale('ru'), es = locale('es'), ca = locale('ca');
+const el = locale('el'), ru = locale('ru'), es = locale('es'), ca = locale('ca');
 
 test('startup follows browser preference order, including regional variants and the single-language fallback', () => {
   const page = locale('en');
-  const supported = ['en','es','ca','ru'];
+  const supported = ['en','es','ca','el','ru'];
   for (const [browser, expected] of [
     [{languages:['fr-FR','ca-ES-valencia','es-ES']}, 'ca'],
     [{languages:['es-MX','en-US']}, 'es'],
     [{languages:['en-GB','ru-RU']}, 'en'],
     [{languages:[], language:'ru-RU'}, 'ru'],
     [{language:'es-AR'}, 'es'],
+    [{languages:['el-GR','es-ES']}, 'el'],
+    [{language:'el-CY'}, 'el'],
     [{languages:['de','it-IT']}, 'en'],
     [undefined, 'en']
   ]) {
@@ -35,7 +37,7 @@ test('startup follows browser preference order, including regional variants and 
 
 test('a shared view takes precedence over a saved choice, then the browser', () => {
   const page = locale('en');
-  const supported = ['en','es','ca','ru'];
+  const supported = ['en','es','ca','el','ru'];
   page.navigator = {languages:['es-ES']};
   page.localStorage = {getItem:() => 'ru'};
   assert.equal(page.startingLanguage('ca', supported), 'ca');
@@ -48,7 +50,7 @@ test('a shared view takes precedence over a saved choice, then the browser', () 
 
 test('language links override saved and browser preferences for this visit only', () => {
   const page = locale('en');
-  const supported = ['en','es','ca','ru'];
+  const supported = ['en','es','ca','el','ru'];
   page.navigator = {languages:['en-US']};
   assert.equal(page.startingLanguage(undefined, supported, '?lang=ca'), 'ca');
   assert.equal(page.startingLanguage(undefined, supported), 'en');
@@ -97,7 +99,7 @@ test('language menu follows Forward in the requested order and every locale cove
   assert.match(page,/<svg[^>]+aria-hidden="true">\s*<circle[^>]*\/><ellipse/);
   const choices = Array.from(page.matchAll(/role="menuitemradio" lang="(\w+)"[^>]*>([^<]+)<\/button>/g),
     ([,code,label]) => [code,label]);
-  assert.deepEqual(choices, [['en','English'],['es','Español'],['ca','Català'],['ru','Русский']]);
+  assert.deepEqual(choices, [['en','English'],['es','Español'],['ca','Català'],['ru','Русский'],['el','Ελληνικά']]);
   assert.doesNotMatch(page,/\p{Regional_Indicator}/u);
   const labels = Array.from(page.matchAll(/>([^<>]+)<|(?:placeholder|title|aria-label|label)="([^"]+)"/g),
     match => (match[1] || match[2]).trim());
@@ -115,7 +117,7 @@ test('language menu follows Forward in the requested order and every locale cove
   }
 });
 
-test('the home page and all four READMEs link to the manual and each README opens its own language', () => {
+test('the home page and all READMEs link to the manual and each README opens its own language', () => {
   const tools = read('viewer.html.in').match(/<div class="welcome-tools">([^]*?)<\/div>/)[1];
   const links = Array.from(tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>\s*([^<]+)/g),
     ([,url,label]) => [url,label.trim()]);
@@ -271,4 +273,19 @@ test('localized display facts survive preload serialization without translating 
   formatGedcomFacts(filtered,ru.ui);
   assert.equal(JSON.stringify(filtered), serialized);
   assert.doesNotMatch(serialized,/Occupation|1970|Child/);
+});
+
+test('Greek dates distinguish a month, a day, a range and a preposition', () => {
+  const raw = ['MAR 1911','12 MAR 1911','1 MAY 1920','BEF APR 1900','AFT 22 OCT 1900',
+    'FROM MAY 1920 TO JUN 1921','BET FEB 1924 AND 3 FEB 1926'];
+  const tree = readGedcom(['0 HEAD','0 @a@ INDI',...raw.flatMap(d => ['1 EVEN','2 DATE '+d]),'0 TRLR'].join('\n'));
+  formatGedcomFacts(tree, el.ui, 'el');
+  assert.deepEqual(tree.archive.events.map(e => e.date), ['Μάρτιος 1911','12 Μαρτίου 1911','1 Μαΐου 1920',
+    'πριν από τον Απρίλιο 1900','μετά από 22 Οκτωβρίου 1900','Μάιος 1920–Ιούνιος 1921','μεταξύ Φεβρουαρίου 1924 και 3 Φεβρουαρίου 1926']);
+  assert.deepEqual(tree.archive.events.map(e => e.rawDate),raw);
+  assert.equal(el.uiNames(['Δίας','Ήρα']), 'Δίας και Ήρα');
+  assert.equal(el.centuryLabel(19),'19ος αιώνας');
+  assert.equal(el.countLabel(1,'family'),'1 οικογένεια');
+  assert.equal(el.countLabel(21,'family'),'21 οικογένειες');
+  assert.equal(el.importErrorText('Line 4 – Missing parent level.'),'Γραμμή 4 – Λείπει το αμέσως ανώτερο επίπεδο.');
 });

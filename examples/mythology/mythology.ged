@@ -1,0 +1,6008 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Genealib
+1 LANG en
+1 SCHMA
+2 TAG _TRAN urn:uuid:5297a156-ab68-5ca0-8d2c-e5a08bac0d99
+2 TAG _GENEALIB_SEARCH_ONLY https://genealib.com/docs/user_guide/search.html
+1 NOTE Greek Mythology. These are stories, with different versions of the same events. A family records descent or an encounter and does not by itself imply a marriage or consent. STAT CHALLENGED marks alternative parentage. Places are approximate settings, dates are omitted.
+2 TRAN Ελληνική μυθολογία. Οι ίδιες ιστορίες σώζονται σε διαφορετικές εκδοχές. Μια οικογένεια δηλώνει καταγωγή ή συνάντηση και από μόνη της δεν συνεπάγεται γάμο ή συναίνεση. Η ένδειξη STAT CHALLENGED δηλώνει άλλη εκδοχή για τους γονείς. Οι τόποι είναι ενδεικτικοί και δεν δίνονται χρονολογίες.
+3 LANG el
+0 @ICHAOS@ INDI
+1 NAME Chaos
+2 TRAN Χάος
+3 LANG el
+2 TRAN Caos
+3 LANG es
+2 TRAN Caos
+3 LANG ca
+2 TRAN Хаос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 116–125
+1 NAME Chaos (Primordial gods)
+2 TRAN Χάος (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Caos (Dioses primordiales)
+3 LANG es
+2 TRAN Caos (Déus primordials)
+3 LANG ca
+2 TRAN Хаос (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMS @F1@
+1 NOTE In Hesiod the story begins with a gap. Earth, Tartarus and Eros appear next, but only Darkness and Night explicitly come out of Chaos.
+2 TRAN Στην αρχή ένα χάσμα. Στον Ησίοδο ακολουθούν η Γη, τα Τάρταρα και ο Έρωτας, αλλά μόνο το Έρεβος και η Νύχτα βγαίνουν ρητά από το Χάος.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 116–125
+0 @IGAIA@ INDI
+1 NAME Gaia
+2 TRAN Γαία
+3 LANG el
+2 TRAN Gea
+3 LANG es
+2 TRAN Gea
+3 LANG ca
+2 TRAN Гея
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 116–187, 820–822
+1 NAME Gaea
+2 TRAN Γη
+3 LANG el
+2 TRAN Gea
+3 LANG es
+2 TRAN Gea
+3 LANG ca
+2 TRAN Гея
+3 LANG ru
+1 NAME Gaia (Primordial gods)
+2 TRAN Γαία (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Gea (Dioses primordiales)
+3 LANG es
+2 TRAN Gea (Déus primordials)
+3 LANG ca
+2 TRAN Гея (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMS @F2@
+1 FAMS @F3@
+1 FAMS @F6@
+1 NOTE Earth gave birth to Sky, then had children with him. When he kept pushing them back inside her, she made the sickle and recruited their youngest Titan to use it.
+2 TRAN Η Γη γέννησε τον Ουρανό και ύστερα έκανε παιδιά μαζί του. Εκείνος τα έκλεινε πάλι μέσα της. Η ίδια έφτιαξε το δρεπάνι και έπεισε τον μικρότερο Τιτάνα να το χρησιμοποιήσει.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 116–187, 820–822
+0 @ITARTARUS@ INDI
+1 NAME Tartarus
+2 TRAN Τάρταρος
+3 LANG el
+2 TRAN Tártaro
+3 LANG es
+2 TRAN Tàrtar
+3 LANG ca
+2 TRAN Тартар
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 116–122, 720–725, 820–822
+1 NAME Tartaros
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Tartarus (Primordial gods)
+2 TRAN Τάρταρος (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Tártaro (Dioses primordiales)
+3 LANG es
+2 TRAN Tàrtar (Déus primordials)
+3 LANG ca
+2 TRAN Тартар (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMS @F3@
+1 NOTE Both an abyss and a father. Drop a bronze anvil from Earth and it takes nine nights and days to reach his realm on the tenth.
+2 TRAN Είναι και άβυσσος και πατέρας. Ένα χάλκινο αμόνι που πέφτει από τη Γη ταξιδεύει εννιά μερόνυχτα και φτάνει στα Τάρταρα τη δέκατη μέρα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 116–122, 720–725, 820–822
+0 @IFIRSTEROS@ INDI
+1 NAME Primordial Eros
+2 TRAN Πρωταρχικός Έρωτας
+3 LANG el
+2 TRAN Eros primordial
+3 LANG es
+2 TRAN Eros primordial
+3 LANG ca
+2 TRAN Изначальный Эрот
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 116–122, 188–206
+2 SOUR @SPL@
+3 PAGE 178b–c
+2 SOUR @SBI@
+3 PAGE 685–703
+1 NAME Primordial Eros (Primordial gods)
+2 TRAN Πρωταρχικός Έρωτας (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Eros primordial (Dioses primordiales)
+3 LANG es
+2 TRAN Eros primordial (Déus primordials)
+3 LANG ca
+2 TRAN Изначальный Эрот (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Desire was already at work before the first divine couple. This Eros could escort Aphrodite at her birth. In Aristophanes he hatches from an egg laid by Night. See also Eros, Aphrodite’s mischievous son.
+2 TRAN Η επιθυμία υπήρχε πριν ακόμη σχηματιστεί το πρώτο θεϊκό ζευγάρι. Αυτός ο Έρωτας μπορούσε να συνοδεύσει την Αφροδίτη μόλις γεννήθηκε. Στον Αριστοφάνη βγαίνει από αυγό που γέννησε η Νύχτα. Σε άλλη γενεαλογία ο σκανταλιάρης Έρωτας είναι γιος της.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 116–122, 188–206
+2 SOUR @SPL@
+3 PAGE 178b–c
+2 SOUR @SBI@
+3 PAGE 685–703
+0 @IEREBUS@ INDI
+1 NAME Erebus
+2 TRAN Έρεβος
+3 LANG el
+2 TRAN Érebo
+3 LANG es
+2 TRAN Èreb
+3 LANG ca
+2 TRAN Эреб
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 123–125
+1 NAME Darkness
+2 TRAN Σκοτάδι
+3 LANG el
+2 TRAN Oscuridad
+3 LANG es
+2 TRAN Foscor
+3 LANG ca
+2 TRAN Мрак
+3 LANG ru
+1 NAME Erebus (Primordial gods)
+2 TRAN Έρεβος (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Érebo (Dioses primordiales)
+3 LANG es
+2 TRAN Èreb (Déus primordials)
+3 LANG ca
+2 TRAN Эреб (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F1@
+2 PEDI BIRTH
+1 FAMS @F4@
+1 NOTE Darkness and his sister Night became the parents of Day and the bright air above the clouds.
+2 TRAN Το σκοτάδι και η αδελφή του η Νύχτα έγιναν γονείς της Ημέρας και του φωτεινού αέρα πάνω από τα σύννεφα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 123–125
+0 @INYX@ INDI
+1 NAME Nyx
+2 TRAN Νύξ
+3 LANG el
+2 TRAN Nix
+3 LANG es
+2 TRAN Nix
+3 LANG ca
+2 TRAN Никта
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 123–125, 211–225, 744–757
+2 SOUR @SIL@
+3 PAGE 14.249–261
+1 NAME Night
+2 TRAN Νύχτα
+3 LANG el
+2 TRAN Noche
+3 LANG es
+2 TRAN Nit
+3 LANG ca
+2 TRAN Ночь
+3 LANG ru
+1 NAME Nyx (Primordial gods)
+2 TRAN Νύξ (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Nix (Dioses primordiales)
+3 LANG es
+2 TRAN Nix (Déus primordials)
+3 LANG ca
+2 TRAN Никта (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F1@
+2 PEDI BIRTH
+1 FAMS @F4@
+1 FAMS @F5@
+1 NOTE Night and Day share a house but never occupy it together. Even Zeus once stopped pursuing Sleep rather than anger his mother Night.
+2 TRAN Η Νύχτα και η Ημέρα μοιράζονται ένα σπίτι αλλά ποτέ δεν είναι μέσα μαζί. Ακόμη κι ο Δίας σταμάτησε κάποτε να κυνηγά τον Ύπνο για να μη θυμώσει τη μητέρα του, τη Νύχτα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 123–125, 211–225, 744–757
+2 SOUR @SIL@
+3 PAGE 14.249–261
+0 @IAETHER@ INDI
+1 NAME Aether
+2 TRAN Αιθέρας
+3 LANG el
+2 TRAN Éter
+3 LANG es
+2 TRAN Èter
+3 LANG ca
+2 TRAN Эфир
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 123–125
+1 NAME Aether (Primordial gods)
+2 TRAN Αιθέρας (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Éter (Dioses primordiales)
+3 LANG es
+2 TRAN Èter (Déus primordials)
+3 LANG ca
+2 TRAN Эфир (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F4@
+2 PEDI BIRTH
+1 NOTE The clear upper air has a surprisingly dark family tree. His parents are Erebus and Nyx.
+2 TRAN Ο φωτεινός αέρας ψηλά στον ουρανό έχει απροσδόκητα σκοτεινή καταγωγή. Γονείς του είναι το Έρεβος και η Νύχτα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 123–125
+0 @IHEMERA@ INDI
+1 NAME Hemera
+2 TRAN Ημέρα
+3 LANG el
+2 TRAN Hémera
+3 LANG es
+2 TRAN Hèmera
+3 LANG ca
+2 TRAN Гемера
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 123–125, 744–757
+1 NAME Day
+2 TRAN Ημέρα
+3 LANG el
+2 TRAN Día
+3 LANG es
+2 TRAN Dia
+3 LANG ca
+2 TRAN День
+3 LANG ru
+1 NAME Hemera (Primordial gods)
+2 TRAN Ημέρα (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Hémera (Dioses primordiales)
+3 LANG es
+2 TRAN Hèmera (Déus primordials)
+3 LANG ca
+2 TRAN Гемера (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F4@
+2 PEDI BIRTH
+1 NOTE Day greets her mother at the threshold. As one comes home the other leaves to cross the world.
+2 TRAN Η Ημέρα χαιρετά τη μητέρα της στο κατώφλι. Μόλις η μία γυρίσει στο σπίτι, η άλλη ξεκινά να διασχίσει τον κόσμο.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 123–125, 744–757
+0 @IMOROS@ INDI
+1 NAME Moros
+2 TRAN Μόρος
+3 LANG el
+2 TRAN Moro
+3 LANG es
+2 TRAN Moros
+3 LANG ca
+2 TRAN Морос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–225
+1 NAME Doom
+2 TRAN Μοίρα
+3 LANG el
+1 SEX M
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Doom stands first in the roll call of the children Night bore alone. Death has a separate entry in the very same household.
+2 TRAN Το αναπόφευκτο τέλος ανοίγει τον κατάλογο των παιδιών που η Νύχτα γέννησε μόνη. Ο Θάνατος έχει ξεχωριστή θέση στην ίδια οικογένεια.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–225
+0 @IKERES@ INDI
+1 NAME Keres
+2 TRAN Κήρες
+3 LANG el
+2 TRAN Keres
+3 LANG es
+2 TRAN Keres
+3 LANG ca
+2 TRAN Керы
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–225
+2 SOUR @SSH@
+3 PAGE 248–257
+1 NAME Death spirits
+2 TRAN Πνεύματα του θανάτου
+3 LANG el
+1 SEX U
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE A collective of death spirits. On the shield of Heracles they fight over fallen warriors, even dragging away men who still breathe.
+2 TRAN Σκοτεινές μορφές του βίαιου θανάτου. Στην ασπίδα του Ηρακλή μαλώνουν για τους πεσμένους πολεμιστές και σέρνουν μακριά ακόμη κι όσους ανασαίνουν.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–225
+2 SOUR @SSH@
+3 PAGE 248–257
+0 @ITHANATOS@ INDI
+1 NAME Thanatos
+2 TRAN Θάνατος
+3 LANG el
+2 TRAN Tánatos
+3 LANG es
+2 TRAN Tànatos
+3 LANG ca
+2 TRAN Танатос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–225, 756–766
+2 SOUR @SIL@
+3 PAGE 16.667–683
+2 SOUR @SAL@
+3 PAGE 837–860, 1136–1142
+1 SEX M
+1 FAMC @F5@
+2 PEDI BIRTH
+1 ASSO @IHYPNOS@
+2 ROLE MULTIPLE
+3 PHRASE Twin brother
+4 _TRAN Δίδυμος αδελφός
+5 LANG el
+4 _TRAN Hermano gemelo
+5 LANG es
+4 _TRAN Germà bessó
+5 LANG ca
+4 _TRAN Брат-близнец
+5 LANG ru
+2 SOUR @SIL@
+3 PAGE 16.667–683
+1 NOTE Death and his twin Sleep carried Sarpedon home from Troy. In a different rescue, Heracles wrestled Death himself to win Alcestis back.
+2 TRAN Ο Θάνατος και ο δίδυμός του ο Ύπνος έφεραν τον Σαρπηδόνα από την Τροία στην πατρίδα του. Σε άλλη ιστορία ο Ηρακλής πάλεψε με τον ίδιο τον Θάνατο για να πάρει πίσω την Άλκηστη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–225, 756–766
+2 SOUR @SIL@
+3 PAGE 16.667–683
+2 SOUR @SAL@
+3 PAGE 837–860, 1136–1142
+1 NOTE A man managed to tie up Death. For a time nobody died at all. Ares had to untie him before Sisyphus could be taken to the dead.
+2 TRAN Ένας θνητός κατάφερε να δέσει τον Θάνατο. Για λίγο δεν πέθαινε κανείς. Ο Άρης χρειάστηκε να τον λύσει για να μπορέσει να πάρει τον Σίσυφο στον Κάτω Κόσμο.
+3 LANG el
+2 SOUR @SPH@
+3 PAGE fragment 78 (Müller)
+0 @IHYPNOS@ INDI
+1 NAME Hypnos
+2 TRAN Ύπνος
+3 LANG el
+2 TRAN Hipnos
+3 LANG es
+2 TRAN Hipnos
+3 LANG ca
+2 TRAN Гипнос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–225
+2 SOUR @SIL@
+3 PAGE 14.231–291, 16.667–683
+1 SEX M
+1 FAMC @F5@
+2 PEDI BIRTH
+1 ASSO @ITHANATOS@
+2 ROLE MULTIPLE
+3 PHRASE Twin brother
+4 _TRAN Δίδυμος αδελφός
+5 LANG el
+4 _TRAN Hermano gemelo
+5 LANG es
+4 _TRAN Germà bessó
+5 LANG ca
+4 _TRAN Брат-близнец
+5 LANG ru
+2 SOUR @SIL@
+3 PAGE 16.667–683
+1 NOTE Sleep once put Zeus to bed for Hera and barely escaped. Asked to do it again, he held out for a marriage promise and made Hera swear by the Styx.
+2 TRAN Ο Ύπνος κοίμισε κάποτε τον Δία για χάρη της Ήρας και γλίτωσε παρά τρίχα. Τη δεύτερη φορά ζήτησε ως αντάλλαγμα υπόσχεση γάμου κι έβαλε την Ήρα να ορκιστεί στη Στύγα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–225
+2 SOUR @SIL@
+3 PAGE 14.231–291, 16.667–683
+0 @IONEIROI@ INDI
+1 NAME Oneiroi
+2 TRAN Όνειροι
+3 LANG el
+2 TRAN Oniros
+3 LANG es
+2 TRAN Onirs
+3 LANG ca
+2 TRAN Онейры
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–213
+2 SOUR @SOD@
+3 PAGE 19.560–569
+2 SOUR @SOV@
+3 PAGE 11.633–649
+1 NAME Dreams
+2 TRAN Όνειρα
+3 LANG el
+1 SEX U
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Dreams come through gates of horn or ivory. Penelope trusts the horn gate. Ovid gives three specialist dream makers a different father, Sleep.
+2 TRAN Τα όνειρα περνούν από πύλες από κέρατο ή ελεφαντόδοντο. Η Πηνελόπη εμπιστεύεται την κεράτινη πύλη. Στον Οβίδιο τρεις ειδικοί των ονείρων έχουν άλλον πατέρα, τον Ύπνο.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–213
+2 SOUR @SOD@
+3 PAGE 19.560–569
+2 SOUR @SOV@
+3 PAGE 11.633–649
+0 @IMOMUS@ INDI
+1 NAME Momus
+2 TRAN Μώμος
+3 LANG el
+2 TRAN Momo
+3 LANG es
+2 TRAN Mom
+3 LANG ca
+2 TRAN Мом
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 214
+2 SOUR @SAE@
+3 PAGE Perry 100 (Babrius 59)
+1 NAME Blame
+2 TRAN Μομφή
+3 LANG el
+1 SEX M
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Blame found fault even with the design of a house. Without wheels, how was the owner supposed to escape a bad neighbour?
+2 TRAN Ο θεός της μομφής βρήκε ψεγάδι ακόμη και στον σχεδιασμό του σπιτιού. Χωρίς ρόδες, πώς θα ξέφευγε ο ιδιοκτήτης από έναν κακό γείτονα;
+3 LANG el
+2 SOUR @STH@
+3 PAGE 214
+2 SOUR @SAE@
+3 PAGE Perry 100 (Babrius 59)
+0 @IOIZYS@ INDI
+1 NAME Oizys
+2 TRAN Οϊζύς
+3 LANG el
+2 TRAN Ezis
+3 LANG es
+2 TRAN Oïzis
+3 LANG ca
+2 TRAN Оизис
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 214
+1 NAME Misery
+2 TRAN Μιζέρια
+3 LANG el
+1 SEX F
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Misery comes immediately after Blame in Night’s list of children. Her name is also a word for wretchedness.
+2 TRAN Η δυστυχία έρχεται αμέσως μετά τον Μώμο στον κατάλογο των παιδιών της Νύχτας. Το όνομά της σημαίνει και κακομοιριά.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 214
+0 @INEMESIS@ INDI
+1 NAME Nemesis
+2 TRAN Νέμεση
+3 LANG el
+2 TRAN Némesis
+3 LANG es
+2 TRAN Nèmesi
+3 LANG ca
+2 TRAN Немезида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 223
+2 SOUR @SAP@
+3 PAGE 3.10.7
+1 NAME Retribution
+2 TRAN Ανταπόδοση
+3 LANG el
+1 SEX F
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Retribution tried to escape Zeus by turning into a goose. In one account she laid the egg from which Helen hatched, and Leda raised the child.
+2 TRAN Η θεά της ανταπόδοσης έγινε χήνα για να ξεφύγει από τον Δία. Σε μια εκδοχή γέννησε το αυγό απ’ όπου βγήκε η Ελένη και η Λήδα μεγάλωσε το παιδί.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 223
+2 SOUR @SAP@
+3 PAGE 3.10.7
+0 @IAPATE@ INDI
+1 NAME Apate
+2 TRAN Απάτη
+3 LANG el
+2 TRAN Ápate
+3 LANG es
+2 TRAN Àpate
+3 LANG ca
+2 TRAN Апата
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 224
+2 SOUR @SNO@
+3 PAGE 8.110–177
+1 NAME Deceit
+2 TRAN Απάτη
+3 LANG el
+1 SEX F
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Deceit had a belt full of tricks. Hera borrowed it to get close to Semele in disguise.
+2 TRAN Η Απάτη είχε μια ζώνη γεμάτη τεχνάσματα. Τη δανείστηκε η Ήρα για να πλησιάσει μεταμφιεσμένη τη Σεμέλη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 224
+2 SOUR @SNO@
+3 PAGE 8.110–177
+0 @IPHILOTES@ INDI
+1 NAME Philotes
+2 TRAN Φιλότητα
+3 LANG el
+2 TRAN Filotes
+3 LANG es
+2 TRAN Filotes
+3 LANG ca
+2 TRAN Филотес
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 224
+1 NAME Affection
+2 TRAN Φιλότητα
+3 LANG el
+1 SEX F
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Affection sits between Deceit and Old Age in Hesiod’s list. Her name can also describe physical intimacy.
+2 TRAN Η τρυφερότητα βρίσκεται ανάμεσα στην Απάτη και το Γήρας στον κατάλογο του Ησιόδου. Το όνομά της δηλώνει και την ερωτική οικειότητα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 224
+0 @IGERAS@ INDI
+1 NAME Geras
+2 TRAN Γήρας
+3 LANG el
+2 TRAN Geras
+3 LANG es
+2 TRAN Geras
+3 LANG ca
+2 TRAN Герас
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 225
+2 SOUR @SHY@
+3 PAGE 5.218–238
+1 NAME Old Age
+2 TRAN Γηρατειά
+3 LANG el
+1 SEX M
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Old Age is precisely what Eos forgot to exclude when she negotiated immortality for Tithonus.
+2 TRAN Τα γηρατειά είναι ακριβώς αυτό που ξέχασε να αποκλείσει η Ηώς όταν ζήτησε αθανασία για τον Τιθωνό.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 225
+2 SOUR @SHY@
+3 PAGE 5.218–238
+0 @IERIS@ INDI
+1 NAME Eris
+2 TRAN Έριδα
+3 LANG el
+2 TRAN Eris
+3 LANG es
+2 TRAN Eris
+3 LANG ca
+2 TRAN Эрида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 225–232
+2 SOUR @SWD@
+3 PAGE 11–26
+2 SOUR @SAP@
+3 PAGE Epitome 3.2
+1 NAME Strife
+2 TRAN Διχόνοια
+3 LANG el
+1 SEX F
+1 FAMC @F5@
+2 PEDI BIRTH
+1 NOTE Strife tossed the apple that set three goddesses arguing over beauty. In another poem Hesiod finds a second, useful Strife who makes neighbours compete at work.
+2 TRAN Η Έριδα πέταξε το μήλο που έκανε τρεις θεές να μαλώνουν για την ομορφιά τους. Σε άλλο ποίημα ο Ησίοδος βρίσκει και δεύτερη, ωφέλιμη Έριδα που κάνει τους γείτονες να συναγωνίζονται στη δουλειά.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 225–232
+2 SOUR @SWD@
+3 PAGE 11–26
+2 SOUR @SAP@
+3 PAGE Epitome 3.2
+1 NOTE The wedding on Pelion set off a chain of events that led to Troy. Strife threw an apple among the guests. Hera, Athena and Aphrodite claimed it. Paris judged the contest in favour of the goddess who promised him Helen.
+2 TRAN Ο γάμος στο Πήλιο έβαλε σε κίνηση την ιστορία που κατέληξε στην Τροία. Η Έριδα έριξε ένα μήλο ανάμεσα στους καλεσμένους. Το διεκδίκησαν η Ήρα, η Αθηνά και η Αφροδίτη. Ο Πάρης έκρινε νικήτρια τη θεά που του υποσχέθηκε την Ελένη.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.13.5, Epitome 3.2
+2 SOUR @SHG@
+3 PAGE 92
+0 @ICHARON@ INDI
+1 NAME Charon
+2 TRAN Χάρων
+3 LANG el
+2 TRAN Caronte
+3 LANG es
+2 TRAN Caront
+3 LANG ca
+2 TRAN Харон
+3 LANG ru
+2 SOUR @SFR@
+3 PAGE 180–270
+2 SOUR @SEB@
+3 PAGE Charon
+1 NAME Charon of Hades
+2 TRAN Χάροντας
+3 LANG el
+1 SEX M
+1 FAMC @F4@
+2 PEDI BIRTH
+1 NOTE The ferryman makes Dionysus row while a chorus of frogs supplies the beat. The familiar parents Night and Darkness are uncertain. The comedy supplies the boat, not a birth certificate.
+2 TRAN Ο βαρκάρης βάζει τον Διόνυσο να τραβήξει κουπί ενώ οι βάτραχοι δίνουν τον ρυθμό. Η γνωστή καταγωγή από τη Νύχτα και το Έρεβος είναι αβέβαιη. Η κωμωδία μάς δίνει τη βάρκα, όχι ληξιαρχική πράξη.
+3 LANG el
+2 SOUR @SFR@
+3 PAGE 180–270
+2 SOUR @SEB@
+3 PAGE Charon
+0 @IURANUS@ INDI
+1 NAME Uranus
+2 TRAN Ουρανός
+3 LANG el
+2 TRAN Urano
+3 LANG es
+2 TRAN Urà
+3 LANG ca
+2 TRAN Уран
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 126–210
+1 NAME Ouranos
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Uranus (Primordial gods)
+2 TRAN Ουρανός (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Urano (Dioses primordiales)
+3 LANG es
+2 TRAN Urà (Déus primordials)
+3 LANG ca
+2 TRAN Уран (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F2@
+2 PEDI BIRTH
+1 FAMS @F6@
+1 FAMS @F7@
+1 NOTE Sky was born large enough to cover his mother, Earth. Their son Cronus castrated him. Blood fell onto Earth and the severed parts landed in the sea, starting two very different branches.
+2 TRAN Ο Ουρανός γεννήθηκε τόσο μεγάλος ώστε να σκεπάζει τη μητέρα του, τη Γη. Ο γιος τους ο Κρόνος τον ευνούχισε. Το αίμα έπεσε στη Γη και τα κομμένα γεννητικά όργανα στη θάλασσα. Έτσι ξεκινούν δύο πολύ διαφορετικοί κλάδοι.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 126–210
+0 @IOUREA@ INDI
+1 NAME Ourea
+2 TRAN Όρη
+3 LANG el
+2 TRAN Ourea
+3 LANG es
+2 TRAN Ourea
+3 LANG ca
+2 TRAN Горы
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 126–132
+1 NAME Mountains
+2 TRAN Βουνά
+3 LANG el
+1 NAME Ourea (Primordial gods)
+2 TRAN Όρη (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Ourea (Dioses primordiales)
+3 LANG es
+2 TRAN Ourea (Déus primordials)
+3 LANG ca
+2 TRAN Горы (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F2@
+2 PEDI BIRTH
+1 NOTE The Mountains, children of Earth alone, are also homes for nymphs. Here the landscape itself belongs to the family.
+2 TRAN Τα βουνά, παιδιά μόνο της Γης, είναι και κατοικίες των Νυμφών. Εδώ το ίδιο το τοπίο ανήκει στην οικογένεια.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 126–132
+0 @IPONTUS@ INDI
+1 NAME Pontus
+2 TRAN Πόντος
+3 LANG el
+2 TRAN Ponto
+3 LANG es
+2 TRAN Pontos
+3 LANG ca
+2 TRAN Понт
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 126–132, 233–239
+1 NAME Pontus (Primordial gods)
+2 TRAN Πόντος (Πρωταρχικές θεότητες)
+3 LANG el
+2 TRAN Ponto (Dioses primordiales)
+3 LANG es
+2 TRAN Pontos (Déus primordials)
+3 LANG ca
+2 TRAN Понт (Первозданные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Primordial gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πρωταρχικές θεότητες
+3 LANG el
+2 _TRAN Dioses primordiales
+3 LANG es
+2 _TRAN Déus primordials
+3 LANG ca
+2 _TRAN Первозданные боги
+3 LANG ru
+1 FAMC @F2@
+2 PEDI BIRTH
+1 FAMS @F42@
+1 NOTE The open sea was born without a father. Like his brother Sky, he later had children with his mother Earth.
+2 TRAN Το ανοιχτό πέλαγος γεννήθηκε χωρίς πατέρα. Όπως ο αδελφός του ο Ουρανός, έκανε αργότερα παιδιά με τη μητέρα του, τη Γη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 126–132, 233–239
+0 @ITYPHON@ INDI
+1 NAME Typhon
+2 TRAN Τυφώνας
+3 LANG el
+2 TRAN Tifón
+3 LANG es
+2 TRAN Tifó
+3 LANG ca
+2 TRAN Тифон
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 820–880
+2 SOUR @SAP@
+3 PAGE 1.6.3
+2 SOUR @SHY@
+3 PAGE 3.305–355
+1 SEX M
+1 FAMC @F3@
+2 PEDI BIRTH
+1 FAMC @F20@
+2 STAT CHALLENGED
+1 FAMS @F41@
+1 ASSO @IHERA@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 927–929
+2 SOUR @SHY@
+3 PAGE 3.305–355
+1 NOTE A hundred snake heads made sounds from a bull’s bellow to a puppy’s yelp. He cut out Zeus’s sinews and hid them in a cave. One hymn makes Hera his mother instead of Earth.
+2 TRAN Εκατό κεφάλια φιδιών έβγαζαν ήχους από μουγκανητό ταύρου μέχρι κλαψούρισμα κουταβιού. Έκοψε τους τένοντες του Δία και τους έκρυψε σε σπηλιά. Σε έναν ύμνο μητέρα του είναι η Ήρα αντί για τη Γη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 820–880
+2 SOUR @SAP@
+3 PAGE 1.6.3
+2 SOUR @SHY@
+3 PAGE 3.305–355
+0 @IECHIDNA@ INDI
+1 NAME Echidna
+2 TRAN Έχιδνα
+3 LANG el
+2 TRAN Equidna
+3 LANG es
+2 TRAN Equidna
+3 LANG ca
+2 TRAN Ехидна
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 295–332
+2 SOUR @SAP@
+3 PAGE 2.1.2
+1 SEX F
+1 FAMC @F3@
+2 PEDI BIRTH
+1 FAMS @F41@
+1 NOTE Half nymph, half snake, she raised a family of monsters with Typhon. The Library makes them both children of Earth and Tartarus. The mother in Hesiod’s passage is ambiguous, often read as Ceto or Callirhoe.
+2 TRAN Μισή νύμφη, μισή φίδι, απέκτησε με τον Τυφώνα μια οικογένεια τεράτων. Στη Βιβλιοθήκη είναι και οι δύο παιδιά της Γης και του Ταρτάρου. Στον Ησίοδο δεν είναι σαφές αν μητέρα της είναι η Κητώ ή η Καλλιρρόη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 295–332
+2 SOUR @SAP@
+3 PAGE 2.1.2
+0 @IMELIAE@ INDI
+1 NAME Meliae
+2 TRAN Μελίες
+3 LANG el
+2 TRAN Melias
+3 LANG es
+2 TRAN Mèlies
+3 LANG ca
+2 TRAN Мелии
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 183–187
+1 NAME Ash-tree nymphs
+2 TRAN Νύμφες της μελιάς
+3 LANG el
+1 SEX U
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE Ash-tree nymphs sprang from the same drops of blood as the Giants and Furies. The Oceanid named Melia has her own record.
+2 TRAN Οι νύμφες της μελιάς φύτρωσαν από τις ίδιες σταγόνες αίματος με τους Γίγαντες και τις Ερινύες. Η Ωκεανίδα Μελία έχει δική της εγγραφή.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 183–187
+0 @IOCEANUS@ INDI
+1 NAME Oceanus
+2 TRAN Ωκεανός
+3 LANG el
+2 TRAN Océano
+3 LANG es
+2 TRAN Oceà
+3 LANG ca
+2 TRAN Океан
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 133–138, 337–370
+1 NAME Oceanus (Titans)
+2 TRAN Ωκεανός (Τιτάνες)
+3 LANG el
+2 TRAN Océano (Titanes)
+3 LANG es
+2 TRAN Oceà (Titans)
+3 LANG ca
+2 TRAN Океан (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F8@
+1 NOTE The Titan river encircles the world. Hesiod gives him and Tethys three thousand river sons and as many daughters. He leaves local residents to name their own rivers.
+2 TRAN Ο Τιτάνας ποταμός περιβάλλει τον κόσμο. Ο Ησίοδος δίνει σε αυτόν και την Τηθύ τρεις χιλιάδες γιους ποταμούς κι άλλες τόσες κόρες. Αφήνει τους ντόπιους να ονομάσουν τα ποτάμια τους.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 133–138, 337–370
+0 @ITETHYS@ INDI
+1 NAME Tethys
+2 TRAN Τηθύς
+3 LANG el
+2 TRAN Tetis (titánide)
+3 LANG es
+2 TRAN Tetis (titànide)
+3 LANG ca
+2 TRAN Тефида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 133–138, 337–370
+2 SOUR @SIL@
+3 PAGE 14.200–207
+1 NAME Tethys (Titans)
+2 TRAN Τηθύς (Τιτάνες)
+3 LANG el
+2 TRAN Tetis (titánide) (Titanes)
+3 LANG es
+2 TRAN Tetis (titànide) (Titans)
+3 LANG ca
+2 TRAN Тефида (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F8@
+1 NOTE Mother of the Oceanids and rivers. Hera says Tethys brought her up.
+2 TRAN Μητέρα των Ωκεανίδων και των ποταμών. Η Ήρα λέει ότι την ανέθρεψε η Τηθύς.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 133–138, 337–370
+2 SOUR @SIL@
+3 PAGE 14.200–207
+0 @IHYPERION@ INDI
+1 NAME Hyperion
+2 TRAN Υπερίων
+3 LANG el
+2 TRAN Hiperión
+3 LANG es
+2 TRAN Hiperió
+3 LANG ca
+2 TRAN Гиперион
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 133–138, 371–374
+1 NAME Hyperion (Titans)
+2 TRAN Υπερίων (Τιτάνες)
+3 LANG el
+2 TRAN Hiperión (Titanes)
+3 LANG es
+2 TRAN Hiperió (Titans)
+3 LANG ca
+2 TRAN Гиперион (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F10@
+1 NOTE This Titan and his sister Theia have a remarkably bright household. Their children are Sun, Moon and Dawn.
+2 TRAN Ο Τιτάνας και η αδελφή του η Θεία έχουν ένα ασυνήθιστα φωτεινό σπιτικό. Παιδιά τους είναι ο Ήλιος, η Σελήνη και η Αυγή.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 133–138, 371–374
+0 @ITHEIA@ INDI
+1 NAME Theia
+2 TRAN Θεία
+3 LANG el
+2 TRAN Tea
+3 LANG es
+2 TRAN Tea
+3 LANG ca
+2 TRAN Тейя
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SHY@
+3 PAGE 31.1–7
+1 NAME Theia (Titans)
+2 TRAN Θεία (Τιτάνες)
+3 LANG el
+2 TRAN Tea (Titanes)
+3 LANG es
+2 TRAN Tea (Titans)
+3 LANG ca
+2 TRAN Тейя (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F10@
+1 NOTE The mother of Sun, Moon and Dawn. The hymn to the Sun calls her Euryphaessa, the one who shines far and wide.
+2 TRAN Μητέρα του Ήλιου, της Σελήνης και της Ηούς. Ο ύμνος στον Ήλιο την ονομάζει Ευρυφάεσσα, αυτή που λάμπει μακριά.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SHY@
+3 PAGE 31.1–7
+0 @ICOEUS@ INDI
+1 NAME Coeus
+2 TRAN Κοίος
+3 LANG el
+2 TRAN Ceo
+3 LANG es
+2 TRAN Ceos
+3 LANG ca
+2 TRAN Кей
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 133–138, 404–411
+1 NAME Coeus (Titans)
+2 TRAN Κοίος (Τιτάνες)
+3 LANG el
+2 TRAN Ceo (Titanes)
+3 LANG es
+2 TRAN Ceos (Titans)
+3 LANG ca
+2 TRAN Кей (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F9@
+1 NOTE Through his two daughters this Titan is grandfather to Apollo, Artemis and Hecate.
+2 TRAN Από τις δύο κόρες του ο Τιτάνας αυτός είναι παππούς του Απόλλωνα, της Άρτεμης και της Εκάτης.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 133–138, 404–411
+0 @IPHOEBE@ INDI
+1 NAME Phoebe
+2 TRAN Φοίβη
+3 LANG el
+2 TRAN Febe
+3 LANG es
+2 TRAN Febe
+3 LANG ca
+2 TRAN Феба
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 404–411
+2 SOUR @SEU@
+3 PAGE 1–8
+1 NAME Phoebe (Titans)
+2 TRAN Φοίβη (Τιτάνες)
+3 LANG el
+2 TRAN Febe (Titanes)
+3 LANG es
+2 TRAN Febe (Titans)
+3 LANG ca
+2 TRAN Феба (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F9@
+1 NOTE In the opening of the Eumenides, Phoebe gives her grandson Apollo the oracle at Delphi as a birthday present.
+2 TRAN Στην αρχή των Ευμενίδων η Φοίβη χαρίζει στον εγγονό της τον Απόλλωνα το μαντείο των Δελφών για τα γενέθλιά του.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 404–411
+2 SOUR @SEU@
+3 PAGE 1–8
+0 @ICRIUS@ INDI
+1 NAME Crius
+2 TRAN Κριός
+3 LANG el
+2 TRAN Crío
+3 LANG es
+2 TRAN Crios
+3 LANG ca
+2 TRAN Крий
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 375–403
+1 NAME Crius (Titans)
+2 TRAN Κριός (Τιτάνες)
+3 LANG el
+2 TRAN Crío (Titanes)
+3 LANG es
+2 TRAN Crios (Titans)
+3 LANG ca
+2 TRAN Крий (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE He and Eurybia connect the descendants of Sky and Sea. Their grandchildren include the winds and Victory.
+2 TRAN Με την Ευρυβία συνδέει τους απογόνους του Ουρανού και του Πόντου. Ανάμεσα στα εγγόνια τους θα βρείτε τους ανέμους και τη Νίκη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 375–403
+0 @IIAPETUS@ INDI
+1 NAME Iapetus
+2 TRAN Ιαπετός
+3 LANG el
+2 TRAN Jápeto
+3 LANG es
+2 TRAN Jàpet
+3 LANG ca
+2 TRAN Япет
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 507–534
+2 SOUR @SAP@
+3 PAGE 1.2.3
+1 NAME Iapetus (Titans)
+2 TRAN Ιαπετός (Τιτάνες)
+3 LANG el
+2 TRAN Jápeto (Titanes)
+3 LANG es
+2 TRAN Jàpet (Titans)
+3 LANG ca
+2 TRAN Япет (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F11@
+1 NOTE Two of his sons thought very differently, one before acting and one afterwards. Hesiod names Clymene as their mother, the Library gives Asia.
+2 TRAN Δύο γιοι του σκέφτονταν πολύ διαφορετικά, ο ένας πριν ενεργήσει κι ο άλλος μετά. Ο Ησίοδος ονομάζει μητέρα τους την Κλυμένη, η Βιβλιοθήκη την Ασία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 507–534
+2 SOUR @SAP@
+3 PAGE 1.2.3
+0 @ITHEMIS@ INDI
+1 NAME Themis
+2 TRAN Θέμιδα
+3 LANG el
+2 TRAN Temis
+3 LANG es
+2 TRAN Temis
+3 LANG ca
+2 TRAN Фемида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SEU@
+3 PAGE 1–8
+1 NAME Themis (Titans)
+2 TRAN Θέμιδα (Τιτάνες)
+3 LANG el
+2 TRAN Temis (Titanes)
+3 LANG es
+2 TRAN Temis (Titans)
+3 LANG ca
+2 TRAN Фемида (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F16@
+1 NOTE Divine order inherited the Delphic oracle from her mother Earth in Aeschylus. Her daughters include Justice and, in one passage, the Fates themselves.
+2 TRAN Η θεϊκή τάξη κληρονόμησε κατά τον Αισχύλο το μαντείο των Δελφών από τη μητέρα της τη Γη. Στις κόρες της ανήκουν η Δίκη και, σε μία εκδοχή, οι ίδιες οι Μοίρες.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SEU@
+3 PAGE 1–8
+0 @IMNEMOSYNE@ INDI
+1 NAME Mnemosyne
+2 TRAN Μνημοσύνη
+3 LANG el
+2 TRAN Mnemósine
+3 LANG es
+2 TRAN Mnemòsine
+3 LANG ca
+2 TRAN Мнемосина
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 53–67, 915–917
+1 NAME Mnemosyne (Titans)
+2 TRAN Μνημοσύνη (Τιτάνες)
+3 LANG el
+2 TRAN Mnemósine (Titanes)
+3 LANG es
+2 TRAN Mnemòsine (Titans)
+3 LANG ca
+2 TRAN Мнемосина (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F18@
+1 NOTE Memory spent nine nights with Zeus and bore nine Muses. Their singing can give a grieving listener the gift of forgetting.
+2 TRAN Η Μνήμη πέρασε εννιά νύχτες με τον Δία και γέννησε εννιά Μούσες. Το τραγούδι τους μπορεί να χαρίσει σε όποιον πενθεί τη λησμονιά.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 53–67, 915–917
+0 @ICRONUS@ INDI
+1 NAME Cronus
+2 TRAN Κρόνος
+3 LANG el
+2 TRAN Crono
+3 LANG es
+2 TRAN Cronos
+3 LANG ca
+2 TRAN Крон
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 154–182, 453–506
+2 SOUR @SAP@
+3 PAGE 1.2.1
+1 NAME Saturn
+2 TRAN Κρόνος
+3 LANG el
+2 TRAN Saturno
+3 LANG es
+2 TRAN Saturn
+3 LANG ca
+2 TRAN Сатурн
+3 LANG ru
+1 NAME Kronos
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Cronus (Titans)
+2 TRAN Κρόνος (Τιτάνες)
+3 LANG el
+2 TRAN Crono (Titanes)
+3 LANG es
+2 TRAN Cronos (Titans)
+3 LANG ca
+2 TRAN Крон (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F14@
+1 NOTE He swallowed each newborn to stop a child taking his throne. His last meal was a stone wrapped like a baby. When he vomited, the stone came out first and his eldest child last.
+2 TRAN Κατάπινε κάθε νεογέννητο για να μη χάσει τον θρόνο από παιδί του. Το τελευταίο του γεύμα ήταν μια φασκιωμένη πέτρα. Όταν έκανε εμετό, βγήκε πρώτη η πέτρα και τελευταίο το πρωτότοκο παιδί του.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 154–182, 453–506
+2 SOUR @SAP@
+3 PAGE 1.2.1
+0 @IRHEA@ INDI
+1 NAME Rhea
+2 TRAN Ρέα
+3 LANG el
+2 TRAN Rea
+3 LANG es
+2 TRAN Rea
+3 LANG ca
+2 TRAN Рея
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 453–500
+2 SOUR @SAP@
+3 PAGE 1.1.5–7
+1 NAME Rhea (Titans)
+2 TRAN Ρέα (Τιτάνες)
+3 LANG el
+2 TRAN Rea (Titanes)
+3 LANG es
+2 TRAN Rea (Titans)
+3 LANG ca
+2 TRAN Рея (Титаны)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Titans
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Τιτάνες
+3 LANG el
+2 _TRAN Titanes
+3 LANG es
+2 _TRAN Titans
+3 LANG ca
+2 _TRAN Титаны
+3 LANG ru
+1 FAMC @F6@
+2 PEDI BIRTH
+1 FAMS @F14@
+1 NOTE Rhea hid her youngest son Zeus in Crete. The Curetes clashed their weapons so that his father would not hear the baby crying.
+2 TRAN Η Ρέα έκρυψε στην Κρήτη τον μικρότερο γιο της, τον Δία. Οι Κουρήτες χτυπούσαν τα όπλα τους για να μην ακούσει ο πατέρας του το κλάμα του μωρού.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 453–500
+2 SOUR @SAP@
+3 PAGE 1.1.5–7
+0 @INEREUS@ INDI
+1 NAME Nereus
+2 TRAN Νηρέας
+3 LANG el
+2 TRAN Nereo
+3 LANG es
+2 TRAN Nereu
+3 LANG ca
+2 TRAN Нерей
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 233–264
+2 SOUR @SAP@
+3 PAGE 2.5.11
+1 SEX M
+1 FAMC @F42@
+2 PEDI BIRTH
+1 FAMS @F43@
+1 NOTE The truthful old man of the sea kept changing shape to evade Heracles. His fifty daughters are called the Nereids.
+2 TRAN Ο αψευδής γέροντας της θάλασσας άλλαζε συνέχεια μορφή για να ξεφύγει από τον Ηρακλή. Οι πενήντα κόρες του λέγονται Νηρηίδες.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 233–264
+2 SOUR @SAP@
+3 PAGE 2.5.11
+0 @IDORIS@ INDI
+1 NAME Doris
+2 TRAN Δωρίδα
+3 LANG el
+2 TRAN Doris
+3 LANG es
+2 TRAN Doris
+3 LANG ca
+2 TRAN Дорида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 240–264, 337–370
+1 NAME Doris (Oceanids)
+2 TRAN Δωρίδα (Ωκεανίδες)
+3 LANG el
+2 TRAN Doris (Oceánides)
+3 LANG es
+2 TRAN Doris (Oceànides)
+3 LANG ca
+2 TRAN Дорида (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F43@
+1 NOTE This Oceanid links the world river to the sea. Her daughters include Amphitrite, Thetis and Galatea.
+2 TRAN Η Ωκεανίδα αυτή ενώνει τον ποταμό που περιβάλλει τον κόσμο με τη θάλασσα. Κόρες της είναι μεταξύ άλλων η Αμφιτρίτη, η Θέτιδα και η Γαλάτεια.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 240–264, 337–370
+0 @IAMPHITRITE@ INDI
+1 NAME Amphitrite
+2 TRAN Αμφιτρίτη
+3 LANG el
+2 TRAN Anfítrite
+3 LANG es
+2 TRAN Amfitrita
+3 LANG ca
+2 TRAN Амфитрита
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 240–264, 930–933
+2 SOUR @SAS@
+3 PAGE 2.17
+1 NAME Amphitrite (Nereids)
+2 TRAN Αμφιτρίτη (Νηρηίδες)
+3 LANG el
+2 TRAN Anfítrite (Nereidas)
+3 LANG es
+2 TRAN Amfitrita (Nereides)
+3 LANG ca
+2 TRAN Амфитрита (Нереиды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Nereids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Νηρηίδες
+3 LANG el
+2 _TRAN Nereidas
+3 LANG es
+2 _TRAN Nereides
+3 LANG ca
+2 _TRAN Нереиды
+3 LANG ru
+1 FAMC @F43@
+2 PEDI BIRTH
+1 FAMC @F8@
+2 STAT CHALLENGED
+1 FAMS @F24@
+1 ASSO @IOCEANUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.2.2
+1 ASSO @ITETHYS@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.2.2
+1 NOTE In Hesiod, Amphitrite is a Nereid, daughter of Nereus and Doris. The Library lists her among both the Nereids and the Oceanids. That makes Oceanus and Tethys her grandparents in one account and her parents in the other.
+2 TRAN Στον Ησίοδο η Αμφιτρίτη είναι Νηρηίδα, κόρη του Νηρέα και της Δωρίδας. Η Βιβλιοθήκη την αναφέρει τόσο στις Νηρηίδες όσο και στις Ωκεανίδες. Έτσι, ο Ωκεανός και η Τηθύς είναι στη μία εκδοχή παππούς και γιαγιά της και στην άλλη γονείς της.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 240–264, 337–370
+2 SOUR @SAP@
+3 PAGE 1.2.2, 1.2.7, 1.4.4
+1 NOTE Amphitrite fled Poseidon. A dolphin found her and persuaded her to return. Its reward was a place among the stars.
+2 TRAN Η Αμφιτρίτη έφυγε για να γλιτώσει από τον Ποσειδώνα. Ένα δελφίνι τη βρήκε και την έπεισε να επιστρέψει. Για ανταμοιβή πήρε θέση ανάμεσα στα άστρα.
+3 LANG el
+2 SOUR @SAS@
+3 PAGE 2.17
+0 @IDIONE@ INDI
+1 NAME Dione
+2 TRAN Διώνη
+3 LANG el
+2 TRAN Dione
+3 LANG es
+2 TRAN Dione
+3 LANG ca
+2 TRAN Диона
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 349–353
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SAP@
+3 PAGE 1.1.3
+1 NAME Dione (Oceanids)
+2 TRAN Διώνη (Ωκεανίδες)
+3 LANG el
+2 TRAN Dione (Oceánides)
+3 LANG es
+2 TRAN Dione (Oceànides)
+3 LANG ca
+2 TRAN Диона (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMC @F6@
+2 STAT CHALLENGED
+1 FAMS @F21@
+1 ASSO @IURANUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 132–187
+2 SOUR @SAP@
+3 PAGE 1.1.1–4, 1.6.1–2
+1 ASSO @IGAIA@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 132–187
+2 SOUR @SAP@
+3 PAGE 1.1.1–4, 1.6.1–2
+1 NOTE An Oceanid in Hesiod, a Titan in the Library. In the Iliad it is into her mother Dione’s lap that a wounded Aphrodite runs for comfort.
+2 TRAN Ωκεανίδα στον Ησίοδο, Τιτανίδα στη Βιβλιοθήκη. Στην Ιλιάδα η πληγωμένη Αφροδίτη τρέχει να βρει παρηγοριά στην αγκαλιά της μητέρας της, της Διώνης.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 349–353
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SAP@
+3 PAGE 1.1.3
+0 @ICLYMENE@ INDI
+1 NAME Clymene
+2 TRAN Κλυμένη
+3 LANG el
+2 TRAN Clímene
+3 LANG es
+2 TRAN Clímene
+3 LANG ca
+2 TRAN Климена
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 507–520
+2 SOUR @SOV@
+3 PAGE 1.750–779
+2 SOUR @SNO@
+3 PAGE 38.108–155
+1 NAME Clymene (Oceanids)
+2 TRAN Κλυμένη (Ωκεανίδες)
+3 LANG el
+2 TRAN Clímene (Oceánides)
+3 LANG es
+2 TRAN Clímene (Oceànides)
+3 LANG ca
+2 TRAN Климена (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F11@
+1 FAMS @F33@
+1 NOTE Hesiod’s Oceanid is mother of Atlas and Prometheus. Later a Clymene, also a daughter of Ocean, mothers Phaethon. This tree follows the shared name and parentage. The two may be namesakes.
+2 TRAN Η Ωκεανίδα του Ησιόδου είναι μητέρα του Άτλαντα και του Προμηθέα. Αργότερα μια Κλυμένη, επίσης κόρη του Ωκεανού, γίνεται μητέρα του Φαέθοντα. Εδώ ακολουθούμε το κοινό όνομα και την καταγωγή. Ίσως πρόκειται για συνωνυμία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 507–520
+2 SOUR @SOV@
+3 PAGE 1.750–779
+2 SOUR @SNO@
+3 PAGE 38.108–155
+0 @IPLEIONE@ INDI
+1 NAME Pleione
+2 TRAN Πληιόνη
+3 LANG el
+2 TRAN Pléyone
+3 LANG es
+2 TRAN Plèione
+3 LANG ca
+2 TRAN Плейона
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.10.1
+2 SOUR @SHG@
+3 PAGE 192
+2 SOUR @SAS@
+3 PAGE 2.21
+1 NAME Pleione (Oceanids)
+2 TRAN Πληιόνη (Ωκεανίδες)
+3 LANG el
+2 TRAN Pléyone (Oceánides)
+3 LANG es
+2 TRAN Plèione (Oceànides)
+3 LANG ca
+2 TRAN Плейона (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F12@
+1 NOTE Mother of the seven Pleiades. Hyginus adds a son and five more star daughters. Another account gives those five a different mother, Aethra.
+2 TRAN Μητέρα των επτά Πλειάδων. Ο Υγίνος προσθέτει έναν γιο και άλλες πέντε κόρες που έγιναν αστέρια. Άλλη εκδοχή δίνει στις πέντε διαφορετική μητέρα, την Αίθρα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.10.1
+2 SOUR @SHG@
+3 PAGE 192
+2 SOUR @SAS@
+3 PAGE 2.21
+0 @IINACHUS@ INDI
+1 NAME Inachus
+2 TRAN Ίναχος
+3 LANG el
+2 TRAN Ínaco
+3 LANG es
+2 TRAN Ínac
+3 LANG ca
+2 TRAN Инах
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.1.1–3
+2 SOUR @SHG@
+3 PAGE 145
+1 NAME Inachus (River gods)
+2 TRAN Ίναχος (Ποτάμιοι θεοί)
+3 LANG el
+2 TRAN Ínaco (Dioses fluviales)
+3 LANG es
+2 TRAN Ínac (Déus fluvials)
+3 LANG ca
+2 TRAN Инах (Речные боги)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT River gods
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ποτάμιοι θεοί
+3 LANG el
+2 _TRAN Dioses fluviales
+3 LANG es
+2 _TRAN Déus fluvials
+3 LANG ca
+2 _TRAN Речные боги
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F34@
+1 NOTE Both an Argive river and a king. In one tradition Io is his daughter. The Library also records other fathers for her.
+2 TRAN Ποταμός της Αργολίδας αλλά και βασιλιάς. Μια παράδοση θέλει την Ιώ κόρη του. Η Βιβλιοθήκη αναφέρει και άλλους πατέρες για την Ιώ.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.1.1–3
+2 SOUR @SHG@
+3 PAGE 145
+0 @IMELIA@ INDI
+1 NAME Melia
+2 TRAN Μελία
+3 LANG el
+2 TRAN Melia
+3 LANG es
+2 TRAN Mèlia
+3 LANG ca
+2 TRAN Мелия
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.1.1–3
+2 SOUR @SHG@
+3 PAGE 145
+1 NAME Argia
+2 TRAN Αργεία
+3 LANG el
+1 NAME Melia (Oceanids)
+2 TRAN Μελία (Ωκεανίδες)
+3 LANG el
+2 TRAN Melia (Oceánides)
+3 LANG es
+2 TRAN Mèlia (Oceànides)
+3 LANG ca
+2 TRAN Мелия (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F34@
+1 NOTE An Oceanid who married her brother Inachus. The name Argia also appears for his wife and Io’s mother. Whether the names belong to one nymph is uncertain.
+2 TRAN Ωκεανίδα που παντρεύτηκε τον αδελφό της τον Ίναχο. Για τη γυναίκα του και μητέρα της Ιούς απαντά και το όνομα Αργεία. Δεν είναι βέβαιο ότι τα δύο ονόματα ανήκουν στην ίδια νύμφη.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.1.1–3
+2 SOUR @SHG@
+3 PAGE 145
+0 @ILETO@ INDI
+1 NAME Leto
+2 TRAN Λητώ
+3 LANG el
+2 TRAN Leto
+3 LANG es
+2 TRAN Leto
+3 LANG ca
+2 TRAN Лето
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 404–409, 918–920
+2 SOUR @SHY@
+3 PAGE 3.30–119
+2 SOUR @SAP@
+3 PAGE 1.4.1
+1 SEX F
+1 FAMC @F9@
+2 PEDI BIRTH
+1 FAMS @F19@
+1 NOTE An island willing to host her delivery was hard to find. Delos agreed after Leto swore that Apollo would build his first temple there.
+2 TRAN Δύσκολα βρήκε νησί πρόθυμο να τη δεχτεί για να γεννήσει. Η Δήλος δέχτηκε αφού η Λητώ ορκίστηκε ότι ο Απόλλωνας θα έχτιζε εκεί τον πρώτο του ναό.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 404–409, 918–920
+2 SOUR @SHY@
+3 PAGE 3.30–119
+2 SOUR @SAP@
+3 PAGE 1.4.1
+0 @IASTERIA@ INDI
+1 NAME Asteria
+2 TRAN Αστερία
+3 LANG el
+2 TRAN Asteria
+3 LANG es
+2 TRAN Astèria
+3 LANG ca
+2 TRAN Астерия
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 409–411
+2 SOUR @SAP@
+3 PAGE 1.4.1
+2 SOUR @SCA@
+3 PAGE 4.36–54
+1 SEX F
+1 FAMC @F9@
+2 PEDI BIRTH
+1 NOTE Fleeing Zeus, she became a quail and plunged into the sea. The wandering island she became, Delos, offered shelter to her sister Leto.
+2 TRAN Για να ξεφύγει από τον Δία έγινε ορτύκι και βούτηξε στη θάλασσα. Έγινε το πλανώμενο νησί της Δήλου κι έδωσε καταφύγιο στην αδελφή της τη Λητώ.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 409–411
+2 SOUR @SAP@
+3 PAGE 1.4.1
+2 SOUR @SCA@
+3 PAGE 4.36–54
+0 @IHELIOS@ INDI
+1 NAME Helios
+2 TRAN Ήλιος
+3 LANG el
+2 TRAN Helios
+3 LANG es
+2 TRAN Hèlios
+3 LANG ca
+2 TRAN Гелиос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SOD@
+3 PAGE 8.266–366
+2 SOUR @SOV@
+3 PAGE 2.1–328
+1 SEX M
+1 FAMC @F10@
+2 PEDI BIRTH
+1 FAMS @F32@
+1 FAMS @F33@
+1 NOTE The Sun saw Ares with Aphrodite and told her husband. His own family crisis began when he promised Phaethon any gift and the boy asked to drive the sun chariot.
+2 TRAN Ο Ήλιος είδε τον Άρη με την Αφροδίτη και το είπε στον άντρα της. Στο δικό του σπίτι η κρίση άρχισε όταν υποσχέθηκε στον Φαέθοντα όποιο δώρο ήθελε κι εκείνος ζήτησε να οδηγήσει το ηλιακό άρμα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SOD@
+3 PAGE 8.266–366
+2 SOUR @SOV@
+3 PAGE 2.1–328
+0 @ISELENE@ INDI
+1 NAME Selene
+2 TRAN Σελήνη
+3 LANG el
+2 TRAN Selene
+3 LANG es
+2 TRAN Selene
+3 LANG ca
+2 TRAN Селена
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SPA@
+3 PAGE 5.1.4
+2 SOUR @SHY@
+3 PAGE 32.13–17
+1 SEX F
+1 FAMC @F10@
+2 PEDI BIRTH
+1 NOTE The Moon loved the sleeping Endymion. A local account gives them fifty daughters. The hymn to Selene names a daughter by Zeus, Pandia.
+2 TRAN Η Σελήνη αγάπησε τον κοιμισμένο Ενδυμίωνα. Μια τοπική παράδοση τους δίνει πενήντα κόρες. Ο ύμνος στη Σελήνη ονομάζει μία κόρη της με τον Δία, την Πανδία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 371–374
+2 SOUR @SPA@
+3 PAGE 5.1.4
+2 SOUR @SHY@
+3 PAGE 32.13–17
+0 @IEOS@ INDI
+1 NAME Eos
+2 TRAN Ηώς
+3 LANG el
+2 TRAN Eos
+3 LANG es
+2 TRAN Eos
+3 LANG ca
+2 TRAN Эос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 371–382, 984–985
+2 SOUR @SHY@
+3 PAGE 5.218–238
+1 NAME Aurora
+2 TRAN Αυγή
+3 LANG el
+2 TRAN Aurora
+3 LANG es
+2 TRAN Aurora
+3 LANG ca
+2 TRAN Аврора
+3 LANG ru
+1 SEX F
+1 FAMC @F10@
+2 PEDI BIRTH
+1 NOTE Dawn asked Zeus to make Tithonus immortal and left out eternal youth. At last only his voice remained strong behind the doors of his room.
+2 TRAN Η Αυγή ζήτησε από τον Δία αθανασία για τον Τιθωνό αλλά ξέχασε την αιώνια νιότη. Στο τέλος μόνο η φωνή του έμενε δυνατή πίσω από τις πόρτες του δωματίου.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 371–382, 984–985
+2 SOUR @SHY@
+3 PAGE 5.218–238
+1 NOTE Why so many lovers? The Library blames Aphrodite, who made Dawn fall in love again and again after she slept with Ares.
+2 TRAN Γιατί τόσοι έρωτες; Η Βιβλιοθήκη ρίχνει την ευθύνη στην Αφροδίτη. Όταν η Ηώς κοιμήθηκε με τον Άρη, η Αφροδίτη την έκανε να ερωτεύεται ξανά και ξανά.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 1.4.4
+0 @IATLAS@ INDI
+1 NAME Atlas
+2 TRAN Άτλας
+3 LANG el
+2 TRAN Atlas
+3 LANG es
+2 TRAN Atles
+3 LANG ca
+2 TRAN Атлант
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 517–520
+2 SOUR @SAP@
+3 PAGE 2.5.11
+1 SEX M
+1 FAMC @F11@
+2 PEDI BIRTH
+1 FAMS @F12@
+1 FAMS @F13@
+1 NOTE It is the sky he holds up. Heracles offered to take over while Atlas fetched the apples, then asked for one moment to pad his head. Atlas took the sky back. Heracles took the apples.
+2 TRAN Στηρίζει τον ουρανό. Ο Ηρακλής προσφέρθηκε να τον αντικαταστήσει ώσπου να φέρει ο Άτλας τα μήλα. Ζήτησε μετά μια στιγμή για να βάλει μαξιλάρι στο κεφάλι του. Ο Άτλας πήρε πάλι τον ουρανό. Ο Ηρακλής πήρε τα μήλα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 517–520
+2 SOUR @SAP@
+3 PAGE 2.5.11
+0 @IPROMETHEUS@ INDI
+1 NAME Prometheus
+2 TRAN Προμηθέας
+3 LANG el
+2 TRAN Prometeo
+3 LANG es
+2 TRAN Prometeu
+3 LANG ca
+2 TRAN Прометей
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 521–569
+2 SOUR @SAP@
+3 PAGE 1.7.1
+1 SEX M
+1 FAMC @F11@
+2 PEDI BIRTH
+1 NOTE He hid the good meat in an ox’s stomach and the bones under gleaming fat, then invited Zeus to choose. He smuggled fire in a fennel stalk. An eagle ate his liver daily and it grew back at night.
+2 TRAN Έκρυψε το καλό κρέας στο στομάχι του βοδιού και τα κόκαλα κάτω από γυαλιστερό λίπος. Μετά κάλεσε τον Δία να διαλέξει. Έκλεψε τη φωτιά σε κούφιο βλαστό νάρθηκα. Κάθε μέρα αετός έτρωγε το συκώτι του και τη νύχτα αυτό ξαναφύτρωνε.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 521–569
+2 SOUR @SAP@
+3 PAGE 1.7.1
+0 @IEPIMETHEUS@ INDI
+1 NAME Epimetheus
+2 TRAN Επιμηθέας
+3 LANG el
+2 TRAN Epimeteo
+3 LANG es
+2 TRAN Epimeteu
+3 LANG ca
+2 TRAN Эпиметей
+3 LANG ru
+2 SOUR @SWD@
+3 PAGE 83–105
+2 SOUR @SPLP@
+3 PAGE 320d–322a
+1 SEX M
+1 FAMC @F11@
+2 PEDI BIRTH
+1 NOTE In Plato’s tale he handed out fur, speed, claws and other gifts to the animals. By the time he reached humans his supplies had run out.
+2 TRAN Στην αφήγηση του Πλάτωνα μοίραζε στα ζώα γούνα, ταχύτητα, νύχια και άλλα χαρίσματα. Όταν έφτασε στους ανθρώπους, δεν του είχε μείνει τίποτα.
+3 LANG el
+2 SOUR @SWD@
+3 PAGE 83–105
+2 SOUR @SPLP@
+3 PAGE 320d–322a
+0 @IMAIA@ INDI
+1 NAME Maia
+2 TRAN Μαία
+3 LANG el
+2 TRAN Maya
+3 LANG es
+2 TRAN Maia
+3 LANG ca
+2 TRAN Майя
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.10.1–2
+2 SOUR @SHY@
+3 PAGE 4.1–25
+1 NAME Maia (Pleiades)
+2 TRAN Μαία (Πλειάδες)
+3 LANG el
+2 TRAN Maya (Pléyades)
+3 LANG es
+2 TRAN Maia (Plèiades)
+3 LANG ca
+2 TRAN Майя (Плеяды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Pleiades
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Πλειάδες
+3 LANG el
+2 _TRAN Pléyades
+3 LANG es
+2 _TRAN Plèiades
+3 LANG ca
+2 _TRAN Плеяды
+3 LANG ru
+1 BIRT
+2 PLAC Mount Cyllene
+3 TRAN Όρος Κυλλήνη
+4 LANG el
+3 TRAN Monte Cilene
+4 LANG es
+3 TRAN Mont Cil·lene
+4 LANG ca
+3 TRAN Гора Киллена
+4 LANG ru
+3 MAP
+4 LATI N37.9392
+4 LONG E22.3967
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q1232572
+2 SOUR @SAP@
+3 PAGE 3.10.1
+1 FAMC @F12@
+2 PEDI BIRTH
+1 FAMS @F28@
+1 NOTE The eldest Pleiad lived in a cave on Cyllene. She put her newborn Hermes to bed and discovered that a cradle could not hold him for even a day.
+2 TRAN Η μεγαλύτερη Πλειάδα ζούσε σε σπηλιά στην Κυλλήνη. Έβαλε τον νεογέννητο Ερμή για ύπνο και ανακάλυψε ότι η κούνια δεν τον κρατούσε ούτε μία μέρα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.10.1–2
+2 SOUR @SHY@
+3 PAGE 4.1–25
+0 @IHESTIA@ INDI
+1 NAME Hestia
+2 TRAN Εστία
+3 LANG el
+2 TRAN Hestia
+3 LANG es
+2 TRAN Hèstia
+3 LANG ca
+2 TRAN Гестия
+3 LANG ru
+2 SOUR @SHY@
+3 PAGE 5.21–32, 29.1–6
+2 SOUR @STH@
+3 PAGE 453–500
+1 NAME Vesta
+2 TRAN Εστία
+3 LANG el
+2 TRAN Vesta
+3 LANG es
+2 TRAN Vesta
+3 LANG ca
+2 TRAN Веста
+3 LANG ru
+1 NAME Hestia (Olympians)
+2 TRAN Εστία (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Hestia (Dioses olímpicos)
+3 LANG es
+2 TRAN Hèstia (Déus olímpics)
+3 LANG ca
+2 TRAN Гестия (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F14@
+2 PEDI BIRTH
+1 OBJE @M115648156@
+1 NOTE First born and last to come back out of Cronus, the hearth goddess could count as both eldest and youngest. She turned down Apollo and Poseidon. Lists of twelve Olympians vary over her place and Dionysus’s.
+2 TRAN Πρώτη γεννήθηκε και τελευταία βγήκε από τον Κρόνο. Έτσι η θεά της εστίας μπορούσε να λογαριάζεται και μεγαλύτερη και μικρότερη. Αρνήθηκε τον Απόλλωνα και τον Ποσειδώνα. Άλλοι κατάλογοι των δώδεκα θεών περιλαμβάνουν την ίδια κι άλλοι τον Διόνυσο.
+3 LANG el
+2 SOUR @SHY@
+3 PAGE 5.21–32, 29.1–6
+2 SOUR @STH@
+3 PAGE 453–500
+0 @IDEMETER@ INDI
+1 NAME Demeter
+2 TRAN Δήμητρα
+3 LANG el
+2 TRAN Deméter
+3 LANG es
+2 TRAN Demèter
+3 LANG ca
+2 TRAN Деметра
+3 LANG ru
+2 SOUR @SHY@
+3 PAGE 2.1–90, 231–313
+2 SOUR @SPA@
+3 PAGE 8.25.4–10
+1 NAME Ceres
+2 TRAN Δημήτηρ
+3 LANG el
+2 TRAN Ceres
+3 LANG es
+2 TRAN Ceres
+3 LANG ca
+2 TRAN Церера
+3 LANG ru
+1 NAME Demeter (Olympians)
+2 TRAN Δήμητρα (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Deméter (Dioses olímpicos)
+3 LANG es
+2 TRAN Demèter (Déus olímpics)
+3 LANG ca
+2 TRAN Деметра (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F14@
+2 PEDI BIRTH
+1 FAMS @F17@
+1 OBJE @M115647973@
+1 NOTE While looking for her abducted daughter she stopped the grain growing. In disguise at Eleusis she nearly made a baby immortal by putting him in the fire at night. His mother walked in.
+2 TRAN Αναζητώντας την κόρη της που είχαν αρπάξει, σταμάτησε τη βλάστηση των σιτηρών. Μεταμφιεσμένη στην Ελευσίνα κόντεψε να κάνει αθάνατο ένα μωρό βάζοντάς το τη νύχτα στη φωτιά. Τότε μπήκε η μητέρα του.
+3 LANG el
+2 SOUR @SHY@
+3 PAGE 2.1–90, 231–313
+2 SOUR @SPA@
+3 PAGE 8.25.4–10
+0 @IHERA@ INDI
+1 NAME Hera
+2 TRAN Ήρα
+3 LANG el
+2 TRAN Hera
+3 LANG es
+2 TRAN Hera
+3 LANG ca
+2 TRAN Гера
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 453–458, 921–929
+2 SOUR @SIL@
+3 PAGE 14.153–353
+1 NAME Juno
+2 TRAN Ήρα
+3 LANG el
+2 TRAN Juno
+3 LANG es
+2 TRAN Juno
+3 LANG ca
+2 TRAN Юнона
+3 LANG ru
+1 NAME Hera (Olympians)
+2 TRAN Ήρα (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Hera (Dioses olímpicos)
+3 LANG es
+2 TRAN Hera (Déus olímpics)
+3 LANG ca
+2 TRAN Гера (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F14@
+2 PEDI BIRTH
+1 FAMS @F15@
+1 FAMS @F20@
+1 OBJE @M60873074@
+1 NOTE Sister and wife of Zeus. To distract him from the Trojan battlefield she borrowed Aphrodite’s charm and negotiated a deal with Sleep. In Hesiod she bore Hephaestus on her own.
+2 TRAN Αδελφή και σύζυγος του Δία. Για να του αποσπάσει την προσοχή από τη μάχη στην Τροία δανείστηκε το θέλγητρο της Αφροδίτης κι έκανε συμφωνία με τον Ύπνο. Στον Ησίοδο γέννησε μόνη της τον Ήφαιστο.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 453–458, 921–929
+2 SOUR @SIL@
+3 PAGE 14.153–353
+0 @IHADES@ INDI
+1 NAME Hades
+2 TRAN Άδης
+3 LANG el
+2 TRAN Hades
+3 LANG es
+2 TRAN Hades
+3 LANG ca
+2 TRAN Аид
+3 LANG ru
+2 SOUR @SIL@
+3 PAGE 15.187–193
+2 SOUR @SHY@
+3 PAGE 2.1–32, 360–374
+1 NAME Pluto
+2 TRAN Πλούτων
+3 LANG el
+2 TRAN Plutón
+3 LANG es
+2 TRAN Plutó
+3 LANG ca
+2 TRAN Плутон
+3 LANG ru
+1 SEX M
+1 FAMC @F14@
+2 PEDI BIRTH
+1 FAMS @F22@
+1 NOTE Drawing lots with his brothers gave him the underworld. He abducted his niece Persephone with her father’s consent. She and her mother had no say in that arrangement.
+2 TRAN Με κλήρο ανάμεσα στα αδέλφια τού έτυχε ο κάτω κόσμος. Άρπαξε την ανιψιά του την Περσεφόνη με τη συγκατάθεση του πατέρα της. Την ίδια και τη μητέρα της δεν τις ρώτησε κανείς.
+3 LANG el
+2 SOUR @SIL@
+3 PAGE 15.187–193
+2 SOUR @SHY@
+3 PAGE 2.1–32, 360–374
+0 @IPOSEIDON@ INDI
+1 NAME Poseidon
+2 TRAN Ποσειδώνας
+3 LANG el
+2 TRAN Poseidón
+3 LANG es
+2 TRAN Posidó
+3 LANG ca
+2 TRAN Посейдон
+3 LANG ru
+2 SOUR @SIL@
+3 PAGE 15.187–193
+2 SOUR @SAP@
+3 PAGE 1.4.4
+2 SOUR @SPA@
+3 PAGE 8.25.4–10
+1 NAME Neptune
+2 TRAN Ποσειδών
+3 LANG el
+2 TRAN Neptuno
+3 LANG es
+2 TRAN Neptú
+3 LANG ca
+2 TRAN Нептун
+3 LANG ru
+1 NAME Poseidon (Olympians)
+2 TRAN Ποσειδώνας (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Poseidón (Dioses olímpicos)
+3 LANG es
+2 TRAN Posidó (Déus olímpics)
+3 LANG ca
+2 TRAN Посейдон (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F14@
+2 PEDI BIRTH
+1 FAMS @F24@
+1 FAMS @F25@
+1 OBJE @M60409720@
+1 NOTE The sea fell to him by lot. Among his children are a herald with a conch, a one-eyed shepherd and two remarkable horses, Pegasus and Arion. The horses have different mothers.
+2 TRAN Η θάλασσα του έλαχε με κλήρο. Παιδιά του είναι ένας κήρυκας με κοχύλι, ένας μονόφθαλμος βοσκός και δύο ξεχωριστά άλογα, ο Πήγασος και ο Αρίων. Τα άλογα έχουν διαφορετικές μητέρες.
+3 LANG el
+2 SOUR @SIL@
+3 PAGE 15.187–193
+2 SOUR @SAP@
+3 PAGE 1.4.4
+2 SOUR @SPA@
+3 PAGE 8.25.4–10
+0 @IZEUS@ INDI
+1 NAME Zeus
+2 TRAN Δίας
+3 LANG el
+2 TRAN Zeus
+3 LANG es
+2 TRAN Zeus
+3 LANG ca
+2 TRAN Зевс
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 453–506, 886–944
+2 SOUR @SAP@
+3 PAGE 1.1.6–1.3.6, 3.4.3
+1 NAME Jupiter
+2 TRAN Δίας
+3 LANG el
+2 TRAN Júpiter
+3 LANG es
+2 TRAN Júpiter
+3 LANG ca
+2 TRAN Юпитер
+3 LANG ru
+1 NAME Jove
+2 TRAN Ζευς
+3 LANG el
+1 NAME Zeus (Olympians)
+2 TRAN Δίας (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Zeus (Dioses olímpicos)
+3 LANG es
+2 TRAN Zeus (Déus olímpics)
+3 LANG ca
+2 TRAN Зевс (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 BIRT
+2 PLAC Crete
+3 TRAN Κρήτη
+4 LANG el
+3 TRAN Creta
+4 LANG es
+3 TRAN Creta
+4 LANG ca
+3 TRAN Крит
+4 LANG ru
+3 MAP
+4 LATI N35.3097
+4 LONG E24.8933
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q34374
+2 SOUR @STH@
+3 PAGE 453–500
+2 SOUR @SAP@
+3 PAGE 1.1.6
+1 FAMC @F14@
+2 PEDI BIRTH
+1 FAMS @F15@
+1 FAMS @F16@
+1 FAMS @F17@
+1 FAMS @F18@
+1 FAMS @F19@
+1 FAMS @F21@
+1 FAMS @F28@
+1 FAMS @F35@
+1 FAMS @F36@
+1 FAMS @F37@
+1 FAMS @F39@
+1 OBJE @M61206252@
+1 NOTE Cronus gulped down a stone in swaddling clothes, thinking it was his son Zeus. Zeus later swallowed his own pregnant wife Metis. Athena came out of his head and Dionysus out of his thigh. Compare him with Hera for two kinds of kinship at once.
+2 TRAN Ο πατέρας του νόμισε ότι τον κατάπιε, αλλά κατάπιε μια πέτρα. Αργότερα ο Δίας κατάπιε την έγκυο γυναίκα του, τη Μήτιδα. Από το κεφάλι του βγήκε η Αθηνά και από τον μηρό του ο Διόνυσος. Συγκρίνετέ τον με την Ήρα για να δείτε δύο συγγένειες μαζί.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 453–506, 886–944
+2 SOUR @SAP@
+3 PAGE 1.1.6–1.3.6, 3.4.3
+0 @IAPHRODITE@ INDI
+1 NAME Aphrodite
+2 TRAN Αφροδίτη
+3 LANG el
+2 TRAN Afrodita
+3 LANG es
+2 TRAN Afrodita
+3 LANG ca
+2 TRAN Афродита
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 188–206
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SPL@
+3 PAGE 180d–181a
+2 SOUR @SOD@
+3 PAGE 8.266–366
+1 NAME Venus
+2 TRAN Αφροδίτη
+3 LANG el
+2 TRAN Venus
+3 LANG es
+2 TRAN Venus
+3 LANG ca
+2 TRAN Венера
+3 LANG ru
+1 NAME Aphrodite (Olympians)
+2 TRAN Αφροδίτη (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Afrodita (Dioses olímpicos)
+3 LANG es
+2 TRAN Afrodita (Déus olímpics)
+3 LANG ca
+2 TRAN Афродита (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F7@
+2 PEDI BIRTH
+1 FAMC @F21@
+2 STAT CHALLENGED
+1 FAMS @F23@
+1 FAMS @F25@
+1 FAMS @F26@
+1 FAMS @F27@
+1 FAMS @F30@
+1 ASSO @IZEUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SAP@
+3 PAGE 1.3.1
+1 ASSO @IDIONE@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SAP@
+3 PAGE 1.3.1
+1 OBJE @M115648023@
+1 NOTE Hesiod’s goddess rises from sea foam around the severed genitals of Uranus. Homer’s is a daughter of Zeus and Dione. In Plato’s dialogue Pausanias argues for two Aphrodites, Urania and Pandemos. Here one profile keeps the competing stories together.
+2 TRAN Στον Ησίοδο αναδύεται από τον αφρό γύρω από τα κομμένα γεννητικά όργανα του Ουρανού. Στον Όμηρο είναι κόρη του Δία και της Διώνης. Στο Συμπόσιο του Πλάτωνα ο Παυσανίας μιλά για δύο Αφροδίτες, την Ουρανία και την Πάνδημο. Εδώ οι δύο ιστορίες μοιράζονται μία καρτέλα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 188–206
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SPL@
+3 PAGE 180d–181a
+2 SOUR @SOD@
+3 PAGE 8.266–366
+0 @IATHENA@ INDI
+1 NAME Athena
+2 TRAN Αθηνά
+3 LANG el
+2 TRAN Atenea
+3 LANG es
+2 TRAN Atena
+3 LANG ca
+2 TRAN Афина
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 886–900, 924–926
+2 SOUR @SAP@
+3 PAGE 1.3.6, 3.14.6
+2 SOUR @SHY@
+3 PAGE 28
+1 NAME Pallas Athena
+2 TRAN Παλλάδα Αθηνά
+3 LANG el
+2 TRAN Palas Atenea
+3 LANG es
+2 TRAN Pal·las Atena
+3 LANG ca
+2 TRAN Афина Паллада
+3 LANG ru
+1 NAME Minerva
+2 TRAN Αθηνά
+3 LANG el
+2 TRAN Minerva
+3 LANG es
+2 TRAN Minerva
+3 LANG ca
+2 TRAN Минерва
+3 LANG ru
+1 NAME Athena (Olympians)
+2 TRAN Αθηνά (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Atenea (Dioses olímpicos)
+3 LANG es
+2 TRAN Atena (Déus olímpics)
+3 LANG ca
+2 TRAN Афина (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F39@
+2 PEDI BIRTH
+1 OBJE @M60425806@
+1 NOTE Already armed, she leapt from her father’s head after an axe blow. Some give the axe to Prometheus, others to Hephaestus. Her mother Metis was still inside Zeus. Later Athena raised a child born from Earth.
+2 TRAN Πάνοπλη ξεπήδησε από το κεφάλι του πατέρα της μετά από χτύπημα με τσεκούρι. Άλλοι δίνουν το τσεκούρι στον Προμηθέα κι άλλοι στον Ήφαιστο. Η μητέρα της η Μήτιδα ήταν ακόμη μέσα στον Δία. Αργότερα η Αθηνά μεγάλωσε ένα παιδί που γεννήθηκε από τη Γη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 886–900, 924–926
+2 SOUR @SAP@
+3 PAGE 1.3.6, 3.14.6
+2 SOUR @SHY@
+3 PAGE 28
+0 @IHEPHAESTUS@ INDI
+1 NAME Hephaestus
+2 TRAN Ήφαιστος
+3 LANG el
+2 TRAN Hefesto
+3 LANG es
+2 TRAN Hefest
+3 LANG ca
+2 TRAN Гефест
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 927–929, 945–946
+2 SOUR @SAP@
+3 PAGE 1.3.5
+2 SOUR @SOD@
+3 PAGE 8.266–366
+2 SOUR @SPA@
+3 PAGE 1.20.3
+1 NAME Vulcan
+2 TRAN Ήφαιστος
+3 LANG el
+2 TRAN Vulcano
+3 LANG es
+2 TRAN Vulcà
+3 LANG ca
+2 TRAN Вулкан
+3 LANG ru
+1 NAME Hephaestus (Olympians)
+2 TRAN Ήφαιστος (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Hefesto (Dioses olímpicos)
+3 LANG es
+2 TRAN Hefest (Déus olímpics)
+3 LANG ca
+2 TRAN Гефест (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F20@
+2 PEDI BIRTH
+1 FAMC @F15@
+2 STAT CHALLENGED
+1 FAMS @F23@
+1 ASSO @IZEUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 921–929
+2 SOUR @SAP@
+3 PAGE 1.3.1, 1.3.5
+2 SOUR @SQS@
+3 PAGE 8.424–425
+1 NOTE Hera’s son without a father in Hesiod, a son of Zeus too in another account. He trapped his mother in a golden chair and his wife and her lover in a nearly invisible net. Dionysus got him drunk to solve the chair problem.
+2 TRAN Γιος της Ήρας χωρίς πατέρα στον Ησίοδο, γιος και του Δία σε άλλη εκδοχή. Παγίδεψε τη μητέρα του σε χρυσό κάθισμα και τη γυναίκα του με τον εραστή της σε σχεδόν αόρατο δίχτυ. Για να λυθεί το θέμα του καθίσματος ο Διόνυσος τον μέθυσε.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 927–929, 945–946
+2 SOUR @SAP@
+3 PAGE 1.3.5
+2 SOUR @SOD@
+3 PAGE 8.266–366
+2 SOUR @SPA@
+3 PAGE 1.20.3
+1 NOTE There is a delicious reversal in a genealogy quoted by Pausanias. A Cretan called Talos is the son of Cres and the father of Hephaestus. Whether he is the bronze guardian is another question.
+2 TRAN Σε μια γενεαλογία που παραθέτει ο Παυσανίας οι ρόλοι αντιστρέφονται. Ένας Κρητικός που λέγεται Τάλως είναι γιος του Κρήτα και πατέρας του Ηφαίστου. Άλλο ζήτημα αν είναι ο χάλκινος φύλακας.
+3 LANG el
+2 SOUR @SPA@
+3 PAGE 8.53.5
+0 @IARES@ INDI
+1 NAME Ares
+2 TRAN Άρης
+3 LANG el
+2 TRAN Ares
+3 LANG es
+2 TRAN Ares
+3 LANG ca
+2 TRAN Арес
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 921–937
+2 SOUR @SIL@
+3 PAGE 5.385–391
+2 SOUR @SOD@
+3 PAGE 8.266–366
+1 NAME Mars
+2 TRAN Άρης
+3 LANG el
+2 TRAN Marte
+3 LANG es
+2 TRAN Mart
+3 LANG ca
+2 TRAN Марс
+3 LANG ru
+1 NAME Ares (Olympians)
+2 TRAN Άρης (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Ares (Dioses olímpicos)
+3 LANG es
+2 TRAN Ares (Déus olímpics)
+3 LANG ca
+2 TRAN Арес (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F15@
+2 PEDI BIRTH
+1 FAMS @F27@
+1 OBJE @M60411582@
+1 NOTE Two giants kept the war god in a bronze jar for thirteen months until Hermes got him out. His children by Aphrodite include Fear and Terror, but also Harmony.
+2 TRAN Δύο γίγαντες κράτησαν τον θεό του πολέμου σε χάλκινο πιθάρι δεκατρείς μήνες ώσπου τον έβγαλε ο Ερμής. Με την Αφροδίτη απέκτησε τον Φόβο και τον Δείμο, αλλά και την Αρμονία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 921–937
+2 SOUR @SIL@
+3 PAGE 5.385–391
+2 SOUR @SOD@
+3 PAGE 8.266–366
+1 NOTE Otus and Ephialtes were the two who put him in the jar. Their stepmother Eriboea passed the news to Hermes. The war god was nearly dead by the time the messenger got him out.
+2 TRAN Ο Ώτος και ο Εφιάλτης τον έκλεισαν στο πιθάρι. Η μητριά τους η Ερίβοια ειδοποίησε τον Ερμή. Όταν έφτασε ο αγγελιοφόρος, ο θεός του πολέμου ήταν πια ετοιμοθάνατος.
+3 LANG el
+2 SOUR @SIL@
+3 PAGE 5.385–391
+0 @IHEBE@ INDI
+1 NAME Hebe
+2 TRAN Ήβη
+3 LANG el
+2 TRAN Hebe
+3 LANG es
+2 TRAN Hebe
+3 LANG ca
+2 TRAN Геба
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 921–923, 950–955
+2 SOUR @SIL@
+3 PAGE 4.1–4
+2 SOUR @SAP@
+3 PAGE 2.7.7
+1 SEX F
+1 FAMC @F15@
+2 PEDI BIRTH
+1 FAMS @F38@
+1 NOTE Youth poured nectar for the gods. Her husband Heracles had spent much of his life being tormented by her mother. The wedding made Hera his mother-in-law as well as his half-sister’s mother.
+2 TRAN Η Νεότητα κερνούσε νέκταρ τους θεούς. Ο άντρας της ο Ηρακλής είχε περάσει μεγάλο μέρος της ζωής του υποφέροντας από τη μητέρα της. Με τον γάμο η Ήρα έγινε και πεθερά του.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 921–923, 950–955
+2 SOUR @SIL@
+3 PAGE 4.1–4
+2 SOUR @SAP@
+3 PAGE 2.7.7
+0 @IEILEITHYIA@ INDI
+1 NAME Eileithyia
+2 TRAN Ειλείθυια
+3 LANG el
+2 TRAN Ilitía
+3 LANG es
+2 TRAN Ilitia
+3 LANG ca
+2 TRAN Илифия
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 921–923
+2 SOUR @SHY@
+3 PAGE 3.91–119
+2 SOUR @SOV@
+3 PAGE 9.281–323
+1 SEX F
+1 FAMC @F15@
+2 PEDI BIRTH
+1 NOTE While Leto laboured, Hera kept the goddess of childbirth away. The other goddesses sent Iris to fetch her, promising an enormous necklace.
+2 TRAN Όσο η Λητώ κοιλοπονούσε, η Ήρα κρατούσε μακριά τη θεά του τοκετού. Οι άλλες θεές έστειλαν την Ίριδα να τη φέρει με την υπόσχεση ενός τεράστιου περιδέραιου.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 921–923
+2 SOUR @SHY@
+3 PAGE 3.91–119
+2 SOUR @SOV@
+3 PAGE 9.281–323
+0 @IENYO@ INDI
+1 NAME Enyo
+2 TRAN Ενυώ
+3 LANG el
+2 TRAN Enío
+3 LANG es
+2 TRAN Enió
+3 LANG ca
+2 TRAN Энио
+3 LANG ru
+2 SOUR @SQS@
+3 PAGE 8.424–425
+2 SOUR @SIL@
+3 PAGE 5.333
+1 SEX F
+1 FAMC @F15@
+2 PEDI BIRTH
+1 NOTE A war goddess and companion of Ares. Quintus calls her his sister. Giving them the same two parents is an inference.
+2 TRAN Θεά του πολέμου και συνοδός του Άρη. Ο Κόιντος τη λέει αδελφή του. Το ότι έχουν και τους δύο γονείς κοινούς είναι συμπέρασμα.
+3 LANG el
+2 SOUR @SQS@
+3 PAGE 8.424–425
+2 SOUR @SIL@
+3 PAGE 5.333
+0 @IARTEMIS@ INDI
+1 NAME Artemis
+2 TRAN Άρτεμη
+3 LANG el
+2 TRAN Artemisa
+3 LANG es
+2 TRAN Àrtemis
+3 LANG ca
+2 TRAN Артемида
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.4.1
+2 SOUR @SCA@
+3 PAGE 3.1–40
+1 NAME Diana
+2 TRAN Άρτεμις
+3 LANG el
+2 TRAN Diana
+3 LANG es
+2 TRAN Diana
+3 LANG ca
+2 TRAN Диана
+3 LANG ru
+1 NAME Artemis (Olympians)
+2 TRAN Άρτεμη (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Artemisa (Dioses olímpicos)
+3 LANG es
+2 TRAN Àrtemis (Déus olímpics)
+3 LANG ca
+2 TRAN Артемида (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 BIRT
+2 PLAC Delos
+3 TRAN Δήλος
+4 LANG el
+3 TRAN Delos
+4 LANG es
+3 TRAN Delos
+4 LANG ca
+3 TRAN Делос
+4 LANG ru
+3 MAP
+4 LATI N37.3911
+4 LONG E25.2711
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q173148
+2 SOUR @SAP@
+3 PAGE 1.4.1
+1 FAMC @F19@
+2 PEDI BIRTH
+1 ASSO @IAPOLLO@
+2 ROLE MULTIPLE
+3 PHRASE Twin brother
+4 _TRAN Δίδυμος αδελφός
+5 LANG el
+4 _TRAN Hermano gemelo
+5 LANG es
+4 _TRAN Germà bessó
+5 LANG ca
+4 _TRAN Брат-близнец
+5 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.4.1
+1 OBJE @M60425410@
+1 NOTE In the Library she was born first and immediately helped her mother deliver her twin Apollo. Callimachus shows her sitting on Zeus’s knee negotiating a bow, a mountain kingdom and lifelong independence.
+2 TRAN Στη Βιβλιοθήκη γεννήθηκε πρώτη κι αμέσως βοήθησε τη μητέρα της να γεννήσει τον δίδυμό της τον Απόλλωνα. Ο Καλλίμαχος τη βάζει στα γόνατα του Δία να ζητά τόξο, βουνά και παντοτινή ανεξαρτησία.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 1.4.1
+2 SOUR @SCA@
+3 PAGE 3.1–40
+0 @IAPOLLO@ INDI
+1 NAME Apollo
+2 TRAN Απόλλων
+3 LANG el
+2 TRAN Apolo
+3 LANG es
+2 TRAN Apol·lo
+3 LANG ca
+2 TRAN Аполлон
+3 LANG ru
+2 SOUR @SHY@
+3 PAGE 3.115–139, 4.418–502
+2 SOUR @SAP@
+3 PAGE 3.10.3–4
+1 NAME Phoebus
+2 TRAN Φοίβος Απόλλων
+3 LANG el
+2 TRAN Febo
+3 LANG es
+2 TRAN Febus
+3 LANG ca
+2 TRAN Феб
+3 LANG ru
+1 NAME Apollo of Delos
+2 TRAN Απόλλωνας
+3 LANG el
+1 NAME Apollo (Olympians)
+2 TRAN Απόλλων (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Apolo (Dioses olímpicos)
+3 LANG es
+2 TRAN Apol·lo (Déus olímpics)
+3 LANG ca
+2 TRAN Аполлон (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 BIRT
+2 PLAC Delos
+3 TRAN Δήλος
+4 LANG el
+3 TRAN Delos
+4 LANG es
+3 TRAN Delos
+4 LANG ca
+3 TRAN Делос
+4 LANG ru
+3 MAP
+4 LATI N37.3911
+4 LONG E25.2711
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q173148
+2 SOUR @SAP@
+3 PAGE 1.4.1
+2 SOUR @SHY@
+3 PAGE 3.89–119
+1 FAMC @F19@
+2 PEDI BIRTH
+1 ASSO @IARTEMIS@
+2 ROLE MULTIPLE
+3 PHRASE Twin sister
+4 _TRAN Δίδυμη αδελφή
+5 LANG el
+4 _TRAN Hermana gemela
+5 LANG es
+4 _TRAN Germana bessona
+5 LANG ca
+4 _TRAN Сестра-близнец
+5 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.4.1
+1 OBJE @M60419919@
+1 NOTE The newborn god asked for a bow and a lyre. One account of his first lyre involves a stolen herd, a tortoise and a deal with his infant half-brother Hermes.
+2 TRAN Ο νεογέννητος θεός ζήτησε τόξο και λύρα. Σε μια ιστορία για την πρώτη του λύρα πρωταγωνιστούν ένα κλεμμένο κοπάδι, μια χελώνα και μια συμφωνία με το βρέφος που ήταν ετεροθαλής αδελφός του, τον Ερμή.
+3 LANG el
+2 SOUR @SHY@
+3 PAGE 3.115–139, 4.418–502
+2 SOUR @SAP@
+3 PAGE 3.10.3–4
+1 NOTE The year when Apollo herded Admetus’ cattle ended up being very good for the herd. Every cow had twins.
+2 TRAN Η χρονιά που ο Απόλλωνας έβοσκε τα βόδια του Άδμητου αποδείχτηκε εξαιρετική για το κοπάδι. Κάθε αγελάδα γέννησε δίδυμα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.10.4
+0 @IPERSEPHONE@ INDI
+1 NAME Persephone
+2 TRAN Περσεφόνη
+3 LANG el
+2 TRAN Perséfone
+3 LANG es
+2 TRAN Persèfone
+3 LANG ca
+2 TRAN Персефона
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 912–914
+2 SOUR @SHY@
+3 PAGE 2.1–32, 360–413
+2 SOUR @SAP@
+3 PAGE 1.3.1
+1 NAME Kore
+2 TRAN Κόρη
+3 LANG el
+2 TRAN Core
+3 LANG es
+2 TRAN Kore
+3 LANG ca
+2 TRAN Кора
+3 LANG ru
+1 NAME Proserpina
+2 TRAN Περσεφόνη
+3 LANG el
+2 TRAN Proserpina
+3 LANG es
+2 TRAN Prosèrpina
+3 LANG ca
+2 TRAN Прозерпина
+3 LANG ru
+1 SEX F
+1 FAMC @F17@
+2 PEDI BIRTH
+1 FAMS @F22@
+1 NOTE A pomegranate seed bound her to return below for a third of the year in the hymn. Her husband Hades is brother to both her parents. The Library also records Styx as her mother.
+2 TRAN Ένα σπυρί ροδιού την υποχρέωσε στον ύμνο να γυρίζει κάτω για το ένα τρίτο του χρόνου. Ο άντρας της ο Άδης είναι αδελφός και των δύο γονιών της. Η Βιβλιοθήκη αναφέρει και τη Στύγα ως μητέρα της.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 912–914
+2 SOUR @SHY@
+3 PAGE 2.1–32, 360–413
+2 SOUR @SAP@
+3 PAGE 1.3.1
+0 @IHERMES@ INDI
+1 NAME Hermes
+2 TRAN Ερμής
+3 LANG el
+2 TRAN Hermes
+3 LANG es
+2 TRAN Hermes
+3 LANG ca
+2 TRAN Гермес
+3 LANG ru
+2 SOUR @SHY@
+3 PAGE 4.1–86, 130–181, 260–312, 418–502
+1 NAME Mercury
+2 TRAN Ερμής
+3 LANG el
+2 TRAN Mercurio
+3 LANG es
+2 TRAN Mercuri
+3 LANG ca
+2 TRAN Меркурий
+3 LANG ru
+1 NAME Hermes (Olympians)
+2 TRAN Ερμής (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Hermes (Dioses olímpicos)
+3 LANG es
+2 TRAN Hermes (Déus olímpics)
+3 LANG ca
+2 TRAN Гермес (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 BIRT
+2 PLAC Mount Cyllene
+3 TRAN Όρος Κυλλήνη
+4 LANG el
+3 TRAN Monte Cilene
+4 LANG es
+3 TRAN Mont Cil·lene
+4 LANG ca
+3 TRAN Гора Киллена
+4 LANG ru
+3 MAP
+4 LATI N37.9392
+4 LONG E22.3967
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q1232572
+2 SOUR @SAP@
+3 PAGE 3.10.2
+2 SOUR @SHY@
+3 PAGE 4.1–20
+1 FAMC @F28@
+2 PEDI BIRTH
+1 FAMS @F29@
+1 FAMS @F30@
+1 FAMS @F31@
+1 OBJE @M60412593@
+1 NOTE Born in the morning, playing a tortoise-shell lyre by noon and stealing Apollo’s cattle by evening. He made the cows walk backwards and then argued that a baby in swaddling clothes could hardly be a cattle thief.
+2 TRAN Γεννήθηκε το πρωί, το μεσημέρι έπαιζε λύρα από καβούκι χελώνας και το βράδυ έκλεβε τα βόδια του Απόλλωνα. Έβαλε τα ζώα να περπατήσουν ανάποδα κι ύστερα διαμαρτυρήθηκε πως ένα φασκιωμένο μωρό αποκλείεται να είναι ζωοκλέφτης.
+3 LANG el
+2 SOUR @SHY@
+3 PAGE 4.1–86, 130–181, 260–312, 418–502
+0 @IDIONYSUS@ INDI
+1 NAME Dionysus
+2 TRAN Διόνυσος
+3 LANG el
+2 TRAN Dioniso
+3 LANG es
+2 TRAN Dionís
+3 LANG ca
+2 TRAN Дионис
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 940–949
+2 SOUR @SAP@
+3 PAGE 3.4.3
+2 SOUR @SBA@
+3 PAGE 1–12
+1 NAME Bacchus
+2 TRAN Βάκχος
+3 LANG el
+2 TRAN Baco
+3 LANG es
+2 TRAN Bacus
+3 LANG ca
+2 TRAN Вакх
+3 LANG ru
+1 NAME Dionysus (Olympians)
+2 TRAN Διόνυσος (Ολύμπιοι θεοί)
+3 LANG el
+2 TRAN Dioniso (Dioses olímpicos)
+3 LANG es
+2 TRAN Dionís (Déus olímpics)
+3 LANG ca
+2 TRAN Дионис (Олимпийцы)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Olympians
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ολύμπιοι θεοί
+3 LANG el
+2 _TRAN Dioses olímpicos
+3 LANG es
+2 _TRAN Déus olímpics
+3 LANG ca
+2 _TRAN Олимпийцы
+3 LANG ru
+1 FAMC @F36@
+2 PEDI BIRTH
+1 OBJE @M60420770@
+1 NOTE After Semele died, Zeus sewed the unborn child into his thigh until the second delivery. Later his son brought Semele up from the dead under the name Thyone. He and Hestia alternate in familiar lists of twelve Olympians.
+2 TRAN Μετά τον θάνατο της Σεμέλης ο Δίας έραψε το αγέννητο παιδί στον μηρό του ώσπου να γεννηθεί για δεύτερη φορά. Ο Διόνυσος έφερε αργότερα τη μητέρα του από τον Άδη με το όνομα Θυώνη. Σε καταλόγους των δώδεκα θεών συναντάμε άλλοτε αυτόν κι άλλοτε την Εστία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 940–949
+2 SOUR @SAP@
+3 PAGE 3.4.3
+2 SOUR @SBA@
+3 PAGE 1–12
+0 @IPENELOPE@ INDI
+1 NAME Penelope
+2 TRAN Πηνελόπη
+3 LANG el
+2 TRAN Penélope
+3 LANG es
+2 TRAN Penèlope
+3 LANG ca
+2 TRAN Пенелопа
+3 LANG ru
+2 SOUR @SHD@
+3 PAGE 2.145
+2 SOUR @SHY@
+3 PAGE 19.27–47
+2 SOUR @SAP@
+3 PAGE Epitome 7.38
+1 SEX F
+1 FAMS @F29@
+1 NOTE Herodotus calls Pan’s parents Hermes and Penelope. A hymn says his mother was a daughter of Dryops. Some identify Penelope with Odysseus’s wife, others with a nymph. Her identity stays open here.
+2 TRAN Ο Ηρόδοτος δίνει στον Πάνα γονείς τον Ερμή και την Πηνελόπη. Ένας ύμνος λέει ότι η μητέρα του ήταν κόρη του Δρύοπα. Άλλοι ταυτίζουν την Πηνελόπη με τη γυναίκα του Οδυσσέα κι άλλοι με νύμφη. Εδώ η ταυτότητά της μένει ανοιχτή.
+3 LANG el
+2 SOUR @SHD@
+3 PAGE 2.145
+2 SOUR @SHY@
+3 PAGE 19.27–47
+2 SOUR @SAP@
+3 PAGE Epitome 7.38
+0 @IPAN@ INDI
+1 NAME Pan
+2 TRAN Πάνας
+3 LANG el
+2 TRAN Pan
+3 LANG es
+2 TRAN Pa
+3 LANG ca
+2 TRAN Пан
+3 LANG ru
+2 SOUR @SHD@
+3 PAGE 2.145
+2 SOUR @SHY@
+3 PAGE 19.27–47
+1 SEX M
+1 FAMC @F29@
+2 PEDI BIRTH
+1 OBJE @M60418768@
+1 NOTE The newborn already had a beard, horns and goat’s feet. His nurse ran away, but when Hermes carried him to Olympus in a hare skin, all the gods laughed with delight, especially Dionysus.
+2 TRAN Το νεογέννητο είχε ήδη γένια, κέρατα και τραγοπόδαρα. Η τροφός του το έβαλε στα πόδια. Όταν όμως ο Ερμής τον έφερε στον Όλυμπο τυλιγμένο σε λαγοτόμαρο, όλοι οι θεοί γέλασαν με χαρά, ιδίως ο Διόνυσος.
+3 LANG el
+2 SOUR @SHD@
+3 PAGE 2.145
+2 SOUR @SHY@
+3 PAGE 19.27–47
+0 @IHERMAPHRODITUS@ INDI
+1 NAME Hermaphroditus
+2 TRAN Ερμαφρόδιτος
+3 LANG el
+2 TRAN Hermafrodito
+3 LANG es
+2 TRAN Hermafrodit
+3 LANG ca
+2 TRAN Гермафродит
+3 LANG ru
+2 SOUR @SOV@
+3 PAGE 4.285–388
+2 SOUR @SDS@
+3 PAGE 4.6.5
+1 SEX U
+1 FAMC @F30@
+2 PEDI BIRTH
+1 NOTE Even the name joins Hermes and Aphrodite. In Ovid the nymph Salmacis ignored the youth’s refusal, seized him and prayed they could never be parted. Their bodies became one.
+2 TRAN Ακόμη και το όνομα ενώνει τον Ερμή και την Αφροδίτη. Στον Οβίδιο η νύμφη Σαλμακίδα αγνόησε την άρνηση του νέου, τον άρπαξε και ευχήθηκε να μη χωρίσουν ποτέ. Τα σώματά τους έγιναν ένα.
+3 LANG el
+2 SOUR @SOV@
+3 PAGE 4.285–388
+2 SOUR @SDS@
+3 PAGE 4.6.5
+0 @IEROS@ INDI
+1 NAME Eros
+2 TRAN Έρωτας
+3 LANG el
+2 TRAN Eros
+3 LANG es
+2 TRAN Eros
+3 LANG ca
+2 TRAN Эрот
+3 LANG ru
+2 SOUR @SSI@
+3 PAGE fragment 575
+2 SOUR @SAR@
+3 PAGE 3.111–166
+2 SOUR @SOV@
+3 PAGE 1.452–473
+1 NAME Cupid
+2 TRAN Έρως
+3 LANG el
+2 TRAN Cupido
+3 LANG es
+2 TRAN Cupido
+3 LANG ca
+2 TRAN Купидон
+3 LANG ru
+1 NAME Eros (Erotes)
+2 TRAN Έρωτας (Έρωτες)
+3 LANG el
+2 TRAN Eros (Erotes)
+3 LANG es
+2 TRAN Eros (Erots)
+3 LANG ca
+2 TRAN Эрот (Эроты)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Erotes
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Έρωτες
+3 LANG el
+2 _TRAN Erotes
+3 LANG es
+2 _TRAN Erots
+3 LANG ca
+2 _TRAN Эроты
+3 LANG ru
+1 FAMC @F27@
+2 PEDI BIRTH
+1 NOTE In the genealogy attributed to Simonides he is a son of Ares and Aphrodite. His mother had to bribe him with a ball to make Medea fall for Jason. Compare Primordial Eros, who is older than Aphrodite herself.
+2 TRAN Στη γενεαλογία που αποδίδεται στον Σιμωνίδη είναι γιος του Άρη και της Αφροδίτης. Η μητέρα του χρειάστηκε να του τάξει μια μπάλα για να κάνει τη Μήδεια να ερωτευτεί τον Ιάσονα. Ο Πρωταρχικός Έρωτας είναι παλαιότερος και από την ίδια την Αφροδίτη.
+3 LANG el
+2 SOUR @SSI@
+3 PAGE fragment 575
+2 SOUR @SAR@
+3 PAGE 3.111–166
+2 SOUR @SOV@
+3 PAGE 1.452–473
+0 @IANTEROS@ INDI
+1 NAME Anteros
+2 TRAN Αντέρως
+3 LANG el
+2 TRAN Anteros
+3 LANG es
+2 TRAN Anteros
+3 LANG ca
+2 TRAN Антерос
+3 LANG ru
+2 SOUR @SCI@
+3 PAGE 3.60
+2 SOUR @SPA@
+3 PAGE 1.30.1, 6.23.5
+1 NAME Anteros (Erotes)
+2 TRAN Αντέρως (Έρωτες)
+3 LANG el
+2 TRAN Anteros (Erotes)
+3 LANG es
+2 TRAN Anteros (Erots)
+3 LANG ca
+2 TRAN Антерос (Эроты)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Erotes
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Έρωτες
+3 LANG el
+2 _TRAN Erotes
+3 LANG es
+2 _TRAN Erots
+3 LANG ca
+2 _TRAN Эроты
+3 LANG ru
+1 FAMC @F27@
+2 PEDI BIRTH
+1 NOTE Love returned, or the avenger of love rejected. At Elis he and Eros tugged at a palm branch in opposite directions.
+2 TRAN Η αγάπη που βρίσκει ανταπόκριση ή ο εκδικητής του έρωτα που απορρίφθηκε. Στην Ήλιδα απεικονιζόταν να τραβά ένα κλαδί φοίνικα αντίθετα από τον Έρωτα.
+3 LANG el
+2 SOUR @SCI@
+3 PAGE 3.60
+2 SOUR @SPA@
+3 PAGE 1.30.1, 6.23.5
+0 @IHIMEROS@ INDI
+1 NAME Himeros
+2 TRAN Ίμερος
+3 LANG el
+2 TRAN Hímero
+3 LANG es
+2 TRAN Hímer
+3 LANG ca
+2 TRAN Гимерос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 64, 188–206
+2 SOUR @SPA@
+3 PAGE 1.43.6
+1 NAME Himeros (Erotes)
+2 TRAN Ίμερος (Έρωτες)
+3 LANG el
+2 TRAN Hímero (Erotes)
+3 LANG es
+2 TRAN Hímer (Erots)
+3 LANG ca
+2 TRAN Гимерос (Эроты)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX M
+1 FACT Erotes
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Έρωτες
+3 LANG el
+2 _TRAN Erotes
+3 LANG es
+2 _TRAN Erots
+3 LANG ca
+2 _TRAN Эроты
+3 LANG ru
+1 FAMC @F26@
+2 PEDI BIRTH
+1 NOTE Longing kept company with Eros as Aphrodite emerged. Later art groups him with the winged loves. His place as a child of Aphrodite is a reading of the scene, not an explicit genealogy in Hesiod.
+2 TRAN Ο πόθος συνόδευε μαζί με τον Έρωτα την Αφροδίτη όταν αναδύθηκε. Η τέχνη τον βάζει με τους φτερωτούς Έρωτες. Η θέση του ως παιδιού της Αφροδίτης είναι ερμηνεία της σκηνής. Ο Ησίοδος δεν δηλώνει ρητά την καταγωγή του.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 64, 188–206
+2 SOUR @SPA@
+3 PAGE 1.43.6
+0 @IPEITHO@ INDI
+1 NAME Peitho
+2 TRAN Πειθώ
+3 LANG el
+2 TRAN Peito
+3 LANG es
+2 TRAN Peitó
+3 LANG ca
+2 TRAN Пейто
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 346–350
+2 SOUR @SSA@
+3 PAGE fragment 200
+2 SOUR @SNO@
+3 PAGE 5.88–89
+1 NAME Peitho (Oceanids)
+2 TRAN Πειθώ (Ωκεανίδες)
+3 LANG el
+2 TRAN Peito (Oceánides)
+3 LANG es
+2 TRAN Peitó (Oceànides)
+3 LANG ca
+2 TRAN Пейто (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F26@
+2 PEDI BIRTH
+1 FAMC @F8@
+2 STAT CHALLENGED
+1 FAMS @F31@
+1 ASSO @IOCEANUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 337–370
+2 SOUR @SAP@
+3 PAGE 1.2.4, 2.1.1, 3.10.1, 3.12.6
+1 ASSO @ITETHYS@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 337–370
+2 SOUR @SAP@
+3 PAGE 1.2.4, 2.1.1, 3.10.1, 3.12.6
+1 NOTE Persuasion is an Oceanid in Hesiod and a daughter of Aphrodite in a tradition credited to Sappho. Nonnus pairs her with Hermes, an excellent talker.
+2 TRAN Η Πειθώ είναι Ωκεανίδα στον Ησίοδο και κόρη της Αφροδίτης σε παράδοση που αποδίδεται στη Σαπφώ. Ο Νόννος τη ζευγαρώνει με τον δεινό ομιλητή Ερμή.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 346–350
+2 SOUR @SSA@
+3 PAGE fragment 200
+2 SOUR @SNO@
+3 PAGE 5.88–89
+0 @IDEIMOS@ INDI
+1 NAME Deimos
+2 TRAN Δείμος
+3 LANG el
+2 TRAN Deimos
+3 LANG es
+2 TRAN Deimos
+3 LANG ca
+2 TRAN Деймос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 933–937
+2 SOUR @SIL@
+3 PAGE 15.119–121
+1 SEX M
+1 FAMC @F27@
+2 PEDI BIRTH
+1 NOTE Terror and Fear harness their father’s horses. Their sister Harmony has a very different line of work.
+2 TRAN Ο τρόμος και ο φόβος ζεύουν τα άλογα του πατέρα τους. Η αδελφή τους η Αρμονία έχει εντελώς διαφορετική δουλειά.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 933–937
+2 SOUR @SIL@
+3 PAGE 15.119–121
+0 @IPHOBOS@ INDI
+1 NAME Phobos
+2 TRAN Φόβος
+3 LANG el
+2 TRAN Fobos
+3 LANG es
+2 TRAN Fobos
+3 LANG ca
+2 TRAN Фобос
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 933–937
+2 SOUR @SIL@
+3 PAGE 15.119–121
+1 SEX M
+1 FAMC @F27@
+2 PEDI BIRTH
+1 NOTE Fear accompanies his father Ares into combat alongside Deimos. Their mother is the goddess of love.
+2 TRAN Ο Φόβος συνοδεύει τον πατέρα του τον Άρη στη μάχη μαζί με τον Δείμο. Μητέρα τους είναι η θεά του έρωτα.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 933–937
+2 SOUR @SIL@
+3 PAGE 15.119–121
+0 @IHARMONIA@ INDI
+1 NAME Harmonia
+2 TRAN Αρμονία
+3 LANG el
+2 TRAN Harmonía
+3 LANG es
+2 TRAN Harmonia
+3 LANG ca
+2 TRAN Гармония
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 933–937, 975–978
+2 SOUR @SAP@
+3 PAGE 3.4.2, 3.5.4
+1 SEX F
+1 FAMC @F27@
+2 PEDI BIRTH
+1 FAMS @F40@
+1 NOTE War and Love produced Harmony. At her wedding to Cadmus she received a necklace that would cost later owners dearly. The couple ended their travels as snakes.
+2 TRAN Ο Πόλεμος και η Αγάπη γέννησαν την Αρμονία. Στον γάμο της με τον Κάδμο πήρε ένα περιδέραιο που θα κόστιζε ακριβά στους επόμενους ιδιοκτήτες. Το ζευγάρι τελείωσε τα ταξίδια του με τη μορφή φιδιών.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 933–937, 975–978
+2 SOUR @SAP@
+3 PAGE 3.4.2, 3.5.4
+0 @IRHODE@ INDI
+1 NAME Rhode
+2 TRAN Ρόδη
+3 LANG el
+2 TRAN Rodo
+3 LANG es
+2 TRAN Rode
+3 LANG ca
+2 TRAN Рода
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.4.4
+2 SOUR @SDS@
+3 PAGE 5.55–57
+2 SOUR @SPI@
+3 PAGE Olympian 7.13–14, 69–76
+2 SOUR @STZ@
+3 PAGE 923
+1 NAME Rhodos
+2 TRAN Ρόδος
+3 LANG el
+1 SEX F
+1 FAMC @F25@
+2 PEDI BIRTH
+1 FAMC @F24@
+2 STAT CHALLENGED
+1 FAMS @F32@
+1 ASSO @IAMPHITRITE@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 930–933
+2 SOUR @SAP@
+3 PAGE 1.4.4
+1 NOTE The island of Rhodes bears her name. Who was the Sun’s mother-in-law? The Library gives Amphitrite, Diodorus names Halia and Pindar sings of Aphrodite. Her seven sons are easily confused with the seven sisters of Phaethon.
+2 TRAN Η Ρόδος έχει το όνομά της. Ποια ήταν η πεθερά του Ήλιου; Η Βιβλιοθήκη δίνει την Αμφιτρίτη, ο Διόδωρος την Αλία και ο Πίνδαρος υμνεί την Αφροδίτη. Οι επτά γιοι της συχνά συγχέονται με τις επτά αδελφές του Φαέθοντα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 1.4.4
+2 SOUR @SDS@
+3 PAGE 5.55–57
+2 SOUR @SPI@
+3 PAGE Olympian 7.13–14, 69–76
+2 SOUR @STZ@
+3 PAGE 923
+0 @IIO@ INDI
+1 NAME Io
+2 TRAN Ιώ
+3 LANG el
+2 TRAN Ío
+3 LANG es
+2 TRAN Io
+3 LANG ca
+2 TRAN Ио
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.1.3
+2 SOUR @SHG@
+3 PAGE 145
+2 SOUR @SOV@
+3 PAGE 1.568–750
+1 SEX F
+1 FAMC @F34@
+2 PEDI BIRTH
+1 FAMS @F35@
+1 NOTE A priestess of Hera turned into a white cow. Unable to tell her father who she was, she wrote in the dust with a hoof. A hundred-eyed guard and then a gadfly stood between her and peace. Other fathers include Iasus and Piren.
+2 TRAN Ιέρεια της Ήρας που μεταμορφώθηκε σε λευκή αγελάδα. Καθώς δεν μπορούσε να πει στον πατέρα της ποια ήταν, έγραψε στο χώμα με την οπλή της. Πρώτα ένας φύλακας με εκατό μάτια κι έπειτα μια αλογόμυγα δεν την άφηναν να ησυχάσει. Άλλες πηγές δίνουν πατέρα τον Ίασο ή τον Πειρήνα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.1.3
+2 SOUR @SHG@
+3 PAGE 145
+2 SOUR @SOV@
+3 PAGE 1.568–750
+0 @IEPAPHUS@ INDI
+1 NAME Epaphus
+2 TRAN Έπαφος
+3 LANG el
+2 TRAN Épafo
+3 LANG es
+2 TRAN Èpaf
+3 LANG ca
+2 TRAN Эпаф
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.1.3–4
+2 SOUR @SOV@
+3 PAGE 1.747–779
+1 SEX M
+1 BIRT
+2 PLAC Egypt
+3 TRAN Αίγυπτος
+4 LANG el
+3 TRAN Egipto
+4 LANG es
+3 TRAN Egipte
+4 LANG ca
+3 TRAN Египет
+4 LANG ru
+3 MAP
+4 LATI N27
+4 LONG E29
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q79
+2 SOUR @SAP@
+3 PAGE 2.1.3
+1 FAMC @F35@
+2 PEDI BIRTH
+1 NOTE Born in Egypt to Io after her long journey. His taunt about another boy’s father prompted Phaethon to ask for the keys to the sun chariot.
+2 TRAN Γεννήθηκε στην Αίγυπτο μετά τη μεγάλη περιπλάνηση της Ιούς. Ένα πείραγμά του για τον πατέρα ενός άλλου αγοριού έκανε τον Φαέθοντα να ζητήσει τα ηνία του ήλιου.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.1.3–4
+2 SOUR @SOV@
+3 PAGE 1.747–779
+0 @ISEMELE@ INDI
+1 NAME Semele
+2 TRAN Σεμέλη
+3 LANG el
+2 TRAN Sémele
+3 LANG es
+2 TRAN Sèmele
+3 LANG ca
+2 TRAN Семела
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 940–942
+2 SOUR @SAP@
+3 PAGE 3.4.3, 3.5.3
+2 SOUR @SOV@
+3 PAGE 3.253–315
+2 SOUR @SAP@
+3 PAGE 3.4.2
+1 NAME Thyone
+2 TRAN Θυώνη
+3 LANG el
+1 SEX F
+1 DEAT Y
+2 PLAC Thebes
+3 TRAN Θήβα
+4 LANG el
+3 TRAN Tebas
+4 LANG es
+3 TRAN Tebes
+4 LANG ca
+3 TRAN Фивы
+4 LANG ru
+3 MAP
+4 LATI N38.3239
+4 LONG E23.3172
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q11225429
+2 SOUR @SAP@
+3 PAGE 3.4.3
+2 SOUR @SBA@
+3 PAGE 1–12
+1 FAMC @F40@
+2 PEDI BIRTH
+1 FAMS @F36@
+1 NOTE Hera disguised herself as a nurse and suggested a test of Zeus’s identity. Semele asked him to appear as he did to Hera. The lightning killed her. Her son Dionysus went down to fetch her back. Her parents were Harmonia and Cadmus.
+2 TRAN Η Ήρα μεταμφιέστηκε σε τροφό και πρότεινε μια δοκιμή για την ταυτότητα του Δία. Η Σεμέλη τού ζήτησε να εμφανιστεί όπως στην Ήρα. Η αστραπή τη σκότωσε. Ο γιος της ο Διόνυσος κατέβηκε να τη φέρει πίσω. Γονείς της ήταν η Αρμονία και ο Κάδμος.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 940–942
+2 SOUR @SAP@
+3 PAGE 3.4.3, 3.5.3
+2 SOUR @SOV@
+3 PAGE 3.253–315
+2 SOUR @SAP@
+3 PAGE 3.4.2
+0 @IALCMENE@ INDI
+1 NAME Alcmene
+2 TRAN Αλκμήνη
+3 LANG el
+2 TRAN Alcmena
+3 LANG es
+2 TRAN Alcmena
+3 LANG ca
+2 TRAN Алкмена
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.4.5–11
+2 SOUR @SOV@
+3 PAGE 9.273–323
+1 SEX F
+1 FAMS @F37@
+1 NOTE Zeus impersonated her husband and stretched one night to three times its length. Alcmene bore twins by different fathers. In Ovid a servant tricked the goddess who was blocking the delivery into unclasping her hands.
+2 TRAN Ο Δίας πήρε την όψη του άντρα της και τριπλασίασε τη διάρκεια μιας νύχτας. Η Αλκμήνη γέννησε διδύμους από διαφορετικούς πατέρες. Στον Οβίδιο μια υπηρέτρια ξεγελά τη θεά που εμποδίζει τον τοκετό και την κάνει να ξεσταυρώσει τα χέρια της.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.4.5–11
+2 SOUR @SOV@
+3 PAGE 9.273–323
+0 @IHERACLES@ INDI
+1 NAME Heracles
+2 TRAN Ηρακλής
+3 LANG el
+2 TRAN Heracles
+3 LANG es
+2 TRAN Hèracles
+3 LANG ca
+2 TRAN Геракл
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 2.4.8–12, 2.5.1–12, 2.7.7
+2 SOUR @STH@
+3 PAGE 950–955
+1 NAME Hercules
+2 TRAN Ηρακλής
+3 LANG el
+2 TRAN Hércules
+3 LANG es
+2 TRAN Hèrcules
+3 LANG ca
+2 TRAN Геркулес
+3 LANG ru
+1 NAME Alcides
+2 TRAN Αλκείδης
+3 LANG el
+2 TRAN Alcides
+3 LANG es
+2 TRAN Alcides
+3 LANG ca
+2 TRAN Алкид
+3 LANG ru
+1 SEX M
+1 BIRT
+2 PLAC Thebes
+3 TRAN Θήβα
+4 LANG el
+3 TRAN Tebas
+4 LANG es
+3 TRAN Tebes
+4 LANG ca
+3 TRAN Фивы
+4 LANG ru
+3 MAP
+4 LATI N38.3239
+4 LONG E23.3172
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q11225429
+2 SOUR @SAP@
+3 PAGE 2.4.8
+1 DEAT Y
+2 PLAC Mount Oeta
+3 TRAN Οίτη
+4 LANG el
+3 TRAN Monte Eta
+4 LANG es
+3 TRAN Mont Eta
+4 LANG ca
+3 TRAN Гора Эта
+4 LANG ru
+3 MAP
+4 LATI N38.8167
+4 LONG E22.2833
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q132378
+2 SOUR @SAP@
+3 PAGE 2.7.7
+1 FAMC @F37@
+2 PEDI BIRTH
+1 FAMS @F38@
+1 OBJE @M60408050@
+1 NOTE Two snakes in the cradle, twelve labours, a funeral pyre and a wedding on Olympus. His name honours Hera, who sent the snakes. His final bride Hebe is both his half-sister and Hera’s daughter. His twin Iphicles had a different father, Amphitryon.
+2 TRAN Δύο φίδια στην κούνια, δώδεκα άθλοι, μια νεκρική πυρά κι ένας γάμος στον Όλυμπο. Το όνομά του τιμά την Ήρα που έστειλε τα φίδια. Η τελευταία του νύφη, η Ήβη, είναι και ετεροθαλής αδελφή του και κόρη της Ήρας. Ο δίδυμος αδελφός του ο Ιφικλής είχε άλλον πατέρα, τον Αμφιτρύωνα.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.4.8–12, 2.5.1–12, 2.7.7
+2 SOUR @STH@
+3 PAGE 950–955
+1 NOTE The hydra’s poison went from the monster to an arrow, from the arrow to Nessus and from the centaur to a shirt. Years after the labour at Lerna it finally caught up with Heracles himself. On Mount Oeta he climbed onto his own pyre. Then came Olympus and Hebe.
+2 TRAN Το δηλητήριο της Ύδρας πέρασε στο βέλος, από το βέλος στον Νέσσο κι από τον κένταυρο στον χιτώνα. Χρόνια μετά τον άθλο στη Λέρνα έφτασε και στον ίδιο τον Ηρακλή. Στην Οίτη ανέβηκε στη νεκρική του πυρά. Μετά ήρθαν ο Όλυμπος κι η Ήβη.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.5.2, 2.7.6–7
+2 SOUR @STH@
+3 PAGE 950–955
+0 @IERINYES@ INDI
+1 NAME Erinyes
+2 TRAN Ερινύες
+3 LANG el
+2 TRAN Erinias
+3 LANG es
+2 TRAN Erínies
+3 LANG ca
+2 TRAN Эринии
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 183–187
+2 SOUR @SAP@
+3 PAGE 1.1.4
+1 NAME Alecto
+2 TRAN Αληκτώ
+3 LANG el
+2 TRAN Alecto
+3 LANG es
+2 TRAN Alecto
+3 LANG ca
+2 TRAN Алекто
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Megaera
+2 TRAN Μέγαιρα
+3 LANG el
+2 TRAN Megera
+3 LANG es
+2 TRAN Megera
+3 LANG ca
+2 TRAN Мегера
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Tisiphone
+2 TRAN Τισιφόνη
+3 LANG el
+2 TRAN Tisífone
+3 LANG es
+2 TRAN Tisífone
+3 LANG ca
+2 TRAN Тисифона
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE The avengers of violence within families sprang from the blood of Uranus after his own son attacked him. Their names are Alecto, Megaera and Tisiphone.
+2 TRAN Οι εκδικήτριες των εγκλημάτων μέσα στην οικογένεια γεννήθηκαν από το αίμα του Ουρανού όταν του επιτέθηκε ο ίδιος του ο γιος. Είναι η Αληκτώ, η Μέγαιρα και η Τισιφόνη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 183–187
+2 SOUR @SAP@
+3 PAGE 1.1.4
+0 @IGIGANTES@ INDI
+1 NAME Gigantes
+2 TRAN Γίγαντες
+3 LANG el
+2 TRAN Gigantes
+3 LANG es
+2 TRAN Gegants
+3 LANG ca
+2 TRAN Гиганты
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 183–187
+2 SOUR @SAP@
+3 PAGE 1.6.1–2
+1 NAME Alcyoneus
+2 TRAN Αλκυονέας
+3 LANG el
+2 TRAN Alcioneo
+3 LANG es
+2 TRAN Alcioneu
+3 LANG ca
+2 TRAN Алкионей
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Porphyrion
+2 TRAN Πορφυρίωνας
+3 LANG el
+2 TRAN Porfirión
+3 LANG es
+2 TRAN Porfirió
+3 LANG ca
+2 TRAN Порфирион
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Enceladus
+2 TRAN Εγκέλαδος
+3 LANG el
+2 TRAN Encélado
+3 LANG es
+2 TRAN Encèlad
+3 LANG ca
+2 TRAN Энкелад
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Polybotes
+2 TRAN Πολυβώτης
+3 LANG el
+2 TRAN Polibotes
+3 LANG es
+2 TRAN Polibotes
+3 LANG ca
+2 TRAN Полибот
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE The Giants could only be defeated with mortal help. Heracles dragged Alcyoneus out of his homeland, the one place where the Giant could not die. The attackers included Porphyrion, Enceladus and Polybotes.
+2 TRAN Οι θεοί χρειάζονταν τη βοήθεια θνητού για να νικήσουν τους Γίγαντες. Ο Ηρακλής έσυρε τον Αλκυονέα έξω από την πατρίδα του, το μόνο μέρος όπου ο Γίγαντας δεν μπορούσε να πεθάνει. Ανάμεσα στους επιτιθέμενους ήταν ο Πορφυρίωνας, ο Εγκέλαδος και ο Πολυβώτης.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 183–187
+2 SOUR @SAP@
+3 PAGE 1.6.1–2
+0 @IHECATONCHIRES@ INDI
+1 NAME Hecatonchires
+2 TRAN Εκατόγχειρες
+3 LANG el
+2 TRAN Hecatónquiros
+3 LANG es
+2 TRAN Hecatonquirs
+3 LANG ca
+2 TRAN Гекатонхейры
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 147–153, 617–663, 713–720
+1 NAME Cottus
+2 TRAN Κόττος
+3 LANG el
+2 TRAN Coto
+3 LANG es
+2 TRAN Cotos
+3 LANG ca
+2 TRAN Котт
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Briareus
+2 TRAN Βριάρεως
+3 LANG el
+2 TRAN Briareo
+3 LANG es
+2 TRAN Briareu
+3 LANG ca
+2 TRAN Бриарей
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Gyges
+2 TRAN Γύης
+3 LANG el
+2 TRAN Giges
+3 LANG es
+2 TRAN Gies
+3 LANG ca
+2 TRAN Гиес
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE Cottus, Briareus and Gyges had fifty heads and a hundred arms apiece. Together they could throw three hundred rocks at the Titans in one volley.
+2 TRAN Ο Κόττος, ο Βριάρεως και ο Γύης είχαν από πενήντα κεφάλια και εκατό χέρια. Μαζί μπορούσαν να πετάξουν τριακόσιους βράχους στους Τιτάνες με μια βολή.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 147–153, 617–663, 713–720
+0 @ICYCLOPES@ INDI
+1 NAME Cyclopes
+2 TRAN Κύκλωπες
+3 LANG el
+2 TRAN Cíclopes
+3 LANG es
+2 TRAN Ciclops
+3 LANG ca
+2 TRAN Киклопы
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 139–146, 501–506
+2 SOUR @SAP@
+3 PAGE 1.2.1
+1 NAME Brontes
+2 TRAN Βρόντης
+3 LANG el
+2 TRAN Brontes
+3 LANG es
+2 TRAN Brontes
+3 LANG ca
+2 TRAN Бронт
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Steropes
+2 TRAN Στερόπης
+3 LANG el
+2 TRAN Estéropes
+3 LANG es
+2 TRAN Estèropes
+3 LANG ca
+2 TRAN Стероп
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Arges
+2 TRAN Άργης
+3 LANG el
+2 TRAN Arges
+3 LANG es
+2 TRAN Arges
+3 LANG ca
+2 TRAN Арг
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F6@
+2 PEDI BIRTH
+1 NOTE Brontes, Steropes and Arges had one eye each. They armed Zeus with the thunderbolt, Poseidon with the trident and Hades with a helmet that made him invisible.
+2 TRAN Ο Βρόντης, ο Στερόπης και ο Άργης είχαν από ένα μάτι. Έδωσαν στον Δία τον κεραυνό, στον Ποσειδώνα την τρίαινα και στον Άδη μια περικεφαλαία που τον έκανε αόρατο.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 139–146, 501–506
+2 SOUR @SAP@
+3 PAGE 1.2.1
+0 @IOCEANIDS@ INDI
+1 NAME Oceanids
+2 TRAN Ωκεανίδες
+3 LANG el
+2 TRAN Oceánides
+3 LANG es
+2 TRAN Oceànides
+3 LANG ca
+2 TRAN Океаниды
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 337–370
+1 SEX U
+1 FAMC @F8@
+2 PEDI BIRTH
+1 NOTE Hesiod counts three thousand daughters of Oceanus and Tethys and just as many river sons. Clymene and Dione are two of the sisters he names.
+2 TRAN Ο Ησίοδος μετρά τρεις χιλιάδες κόρες του Ωκεανού και της Τηθύος κι άλλους τόσους γιους ποταμούς. Δύο από τις αδελφές που ονομάζει είναι η Κλυμένη και η Διώνη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 337–370
+0 @IPLEIADES@ INDI
+1 NAME Pleiades
+2 TRAN Πλειάδες
+3 LANG el
+2 TRAN Pléyades
+3 LANG es
+2 TRAN Plèiades
+3 LANG ca
+2 TRAN Плеяды
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.10.1
+2 SOUR @SAS@
+3 PAGE 2.21
+1 NAME Electra
+2 TRAN Ηλέκτρα
+3 LANG el
+2 TRAN Electra la pléyade
+3 LANG es
+2 TRAN Electra la plèiade
+3 LANG ca
+2 TRAN Электра Плеяда
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Taygete
+2 TRAN Ταϋγέτη
+3 LANG el
+2 TRAN Táigete
+3 LANG es
+2 TRAN Taígete
+3 LANG ca
+2 TRAN Тайгета
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Alcyone
+2 TRAN Αλκυόνη
+3 LANG el
+2 TRAN Alcíone
+3 LANG es
+2 TRAN Alcíone
+3 LANG ca
+2 TRAN Алкиона
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Celaeno
+2 TRAN Κελαινώ
+3 LANG el
+2 TRAN Celeno
+3 LANG es
+2 TRAN Celeno
+3 LANG ca
+2 TRAN Келено
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Sterope
+2 TRAN Στερόπη
+3 LANG el
+2 TRAN Estérope
+3 LANG es
+2 TRAN Estèrope
+3 LANG ca
+2 TRAN Стеропа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Merope
+2 TRAN Μερόπη
+3 LANG el
+2 TRAN Mérope
+3 LANG es
+2 TRAN Mèrope
+3 LANG ca
+2 TRAN Меропа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F12@
+2 PEDI BIRTH
+1 NOTE Maia, Electra, Taygete, Alcyone, Celaeno, Sterope and Merope. Only six stars are easy to see. In one story Merope hides because she alone married a mortal.
+2 TRAN Η Μαία, η Ηλέκτρα, η Ταϋγέτη, η Αλκυόνη, η Κελαινώ, η Στερόπη και η Μερόπη. Μόνο έξι αστέρια φαίνονται εύκολα. Σε μια εκδοχή η Μερόπη κρύβεται γιατί μόνο εκείνη παντρεύτηκε θνητό.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.10.1
+2 SOUR @SAS@
+3 PAGE 2.21
+0 @IHYADES@ INDI
+1 NAME Hyades
+2 TRAN Υάδες
+3 LANG el
+2 TRAN Híades
+3 LANG es
+2 TRAN Híades
+3 LANG ca
+2 TRAN Гиады
+3 LANG ru
+2 SOUR @SHG@
+3 PAGE 192
+1 NAME Phaesyla
+2 TRAN Φαισύλη
+3 LANG el
+2 TRAN Fésile
+3 LANG es
+2 TRAN Fèsile
+3 LANG ca
+2 TRAN Фесила
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Ambrosia
+2 TRAN Αμβροσία
+3 LANG el
+2 TRAN Ambrosía
+3 LANG es
+2 TRAN Ambròsia
+3 LANG ca
+2 TRAN Амбросия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Coronis
+2 TRAN Κορωνίδα
+3 LANG el
+2 TRAN Corónide la híade
+3 LANG es
+2 TRAN Coronis la híade
+3 LANG ca
+2 TRAN Коронида Гиада
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Eudora
+2 TRAN Ευδώρα
+3 LANG el
+2 TRAN Eudora
+3 LANG es
+2 TRAN Eudora
+3 LANG ca
+2 TRAN Эвдора
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Polyxo
+2 TRAN Πολυξώ
+3 LANG el
+2 TRAN Polixo
+3 LANG es
+2 TRAN Polixo
+3 LANG ca
+2 TRAN Поликсо
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F12@
+2 PEDI BIRTH
+1 NOTE Hyginus places five sisters between the horns of Taurus. Phaesyla, Ambrosia, Coronis, Eudora and Polyxo mourned their brother Hyas after a fatal hunting trip.
+2 TRAN Ο Υγίνος τοποθετεί πέντε αδελφές ανάμεσα στα κέρατα του Ταύρου. Η Φαισύλη, η Αμβροσία, η Κορωνίδα, η Ευδώρα και η Πολυξώ θρήνησαν τον αδελφό τους τον Ύαντα που σκοτώθηκε στο κυνήγι.
+3 LANG el
+2 SOUR @SHG@
+3 PAGE 192
+0 @IHESPERIDES@ INDI
+1 NAME Hesperides
+2 TRAN Εσπερίδες
+3 LANG el
+2 TRAN Hespérides
+3 LANG es
+2 TRAN Hespèrides
+3 LANG ca
+2 TRAN Геспериды
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 215–216
+2 SOUR @SAP@
+3 PAGE 2.5.11
+2 SOUR @SAR@
+3 PAGE 4.1396–1449
+1 NAME Aegle
+2 TRAN Αίγλη
+3 LANG el
+2 TRAN Egle
+3 LANG es
+2 TRAN Egle
+3 LANG ca
+2 TRAN Эгла
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Erytheia
+2 TRAN Ερύθεια
+3 LANG el
+2 TRAN Eritía
+3 LANG es
+2 TRAN Eritia
+3 LANG ca
+2 TRAN Эрифия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Hesperia
+2 TRAN Εσπερία
+3 LANG el
+2 TRAN Hesperia
+3 LANG es
+2 TRAN Hespèria
+3 LANG ca
+2 TRAN Гесперия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Arethusa
+2 TRAN Αρέθουσα
+3 LANG el
+2 TRAN Aretusa
+3 LANG es
+2 TRAN Aretusa
+3 LANG ca
+2 TRAN Аретуса
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F5@
+2 PEDI BIRTH
+1 FAMC @F4@
+2 STAT CHALLENGED
+1 FAMC @F13@
+2 STAT CHALLENGED
+1 FAMC @F16@
+2 STAT CHALLENGED
+1 ASSO @IEREBUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 123–125
+2 SOUR @SEB@
+3 PAGE Charon
+2 SOUR @SHG@
+3 PAGE Preface
+2 SOUR @SCI@
+3 PAGE 3.44
+1 ASSO @IATLAS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @SAS@
+3 PAGE 2.3.1
+1 ASSO @IZEUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SSEH@
+3 PAGE 742
+1 ASSO @ITHEMIS@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SSEH@
+3 PAGE 742
+1 NOTE Aegle, Erytheia, Hesperia and Arethusa guard the golden apples with a dragon. Heracles once held up the sky while Atlas went to fetch the fruit.
+2 TRAN Η Αίγλη, η Ερύθεια, η Εσπερία και η Αρέθουσα φυλάνε τα χρυσά μήλα μαζί με έναν δράκοντα. Ο Ηρακλής κράτησε τον ουρανό για να πάει ο Άτλας να φέρει τους καρπούς.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 215–216
+2 SOUR @SAP@
+3 PAGE 2.5.11
+2 SOUR @SAR@
+3 PAGE 4.1396–1449
+1 NOTE Who tended the apples? Hesiod’s Hesperides are Night’s daughters. Other accounts give Night and Erebus, Atlas alone, Atlas and Hesperis, Phorcys and Ceto, or Zeus and Themis. Even the number of sisters changes. These are rival pedigrees for the group.
+2 TRAN Ποιες φύλαγαν τα μήλα; Για τον Ησίοδο οι Εσπερίδες είναι κόρες της Νύχτας. Άλλες παραδόσεις δίνουν τη Νύχτα και το Έρεβος, τον Άτλαντα μόνο, τον Άτλαντα και την Εσπερίδα, τον Φόρκυ και την Κητώ ή τον Δία και τη Θέμιδα. Αλλάζει ακόμη κι ο αριθμός των αδελφών. Πρόκειται για διαφορετικές γενεαλογίες ολόκληρης της ομάδας.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 215–216
+2 SOUR @SHG@
+3 PAGE Preface
+2 SOUR @SCI@
+3 PAGE 3.44
+2 SOUR @SAS@
+3 PAGE 2.3.1
+2 SOUR @SDS@
+3 PAGE 4.27.1–5
+2 SOUR @SSAR@
+3 PAGE 4.1399
+2 SOUR @SSEH@
+3 PAGE 742
+0 @IMOIRAE@ INDI
+1 NAME Moirae
+2 TRAN Μοίρες
+3 LANG el
+2 TRAN Moiras
+3 LANG es
+2 TRAN Moires
+3 LANG ca
+2 TRAN Мойры
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 211–222, 901–906
+2 SOUR @SPR@
+3 PAGE 617c–d, 620e
+1 NAME Clotho
+2 TRAN Κλωθώ
+3 LANG el
+2 TRAN Cloto
+3 LANG es
+2 TRAN Cloto
+3 LANG ca
+2 TRAN Клото
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Lachesis
+2 TRAN Λάχεση
+3 LANG el
+2 TRAN Láquesis
+3 LANG es
+2 TRAN Làquesis
+3 LANG ca
+2 TRAN Лахесис
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Atropos
+2 TRAN Άτροπος
+3 LANG el
+2 TRAN Átropos
+3 LANG es
+2 TRAN Àtropos
+3 LANG ca
+2 TRAN Атропос
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F5@
+2 PEDI BIRTH
+1 FAMC @F16@
+2 STAT CHALLENGED
+1 ASSO @IZEUS@
+2 ROLE OTHER
+3 PHRASE Father in another account
+4 _TRAN Πατέρας σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Padre en otra versión
+5 LANG es
+4 _TRAN Pare en una altra versió
+5 LANG ca
+4 _TRAN Отец по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SSEH@
+3 PAGE 742
+1 ASSO @ITHEMIS@
+2 ROLE OTHER
+3 PHRASE Mother in another account
+4 _TRAN Μητέρα σε άλλη εκδοχή
+5 LANG el
+4 _TRAN Madre en otra versión
+5 LANG es
+4 _TRAN Mare en una altra versió
+5 LANG ca
+4 _TRAN Мать по другой версии
+5 LANG ru
+2 SOUR @STH@
+3 PAGE 901–906
+2 SOUR @SSEH@
+3 PAGE 742
+1 NOTE Clotho, Lachesis and Atropos are daughters of Night in one passage and of Zeus and Themis in another, both in the same poem. Plato seats them around the spindle of Necessity.
+2 TRAN Η Κλωθώ, η Λάχεση και η Άτροπος είναι κόρες της Νύχτας σε ένα σημείο και του Δία και της Θέμιδας σε άλλο, μέσα στο ίδιο ποίημα. Ο Πλάτωνας τις βάζει να κάθονται γύρω από το αδράχτι της Ανάγκης.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 211–222, 901–906
+2 SOUR @SPR@
+3 PAGE 617c–d, 620e
+0 @IMUSES@ INDI
+1 NAME Muses
+2 TRAN Μούσες
+3 LANG el
+2 TRAN Musas
+3 LANG es
+2 TRAN Muses
+3 LANG ca
+2 TRAN Музы
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 53–79, 915–917
+1 NAME Calliope
+2 TRAN Καλλιόπη
+3 LANG el
+2 TRAN Calíope
+3 LANG es
+2 TRAN Cal·líope
+3 LANG ca
+2 TRAN Каллиопа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Clio
+2 TRAN Κλειώ
+3 LANG el
+2 TRAN Clío
+3 LANG es
+2 TRAN Clio
+3 LANG ca
+2 TRAN Клио
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Euterpe
+2 TRAN Ευτέρπη
+3 LANG el
+2 TRAN Euterpe
+3 LANG es
+2 TRAN Euterpe
+3 LANG ca
+2 TRAN Эвтерпа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Thalia
+2 TRAN Θάλεια
+3 LANG el
+2 TRAN Talía la Musa
+3 LANG es
+2 TRAN Talia la Musa
+3 LANG ca
+2 TRAN Муза Талия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Melpomene
+2 TRAN Μελπομένη
+3 LANG el
+2 TRAN Melpómene
+3 LANG es
+2 TRAN Melpòmene
+3 LANG ca
+2 TRAN Мельпомена
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Terpsichore
+2 TRAN Τερψιχόρη
+3 LANG el
+2 TRAN Terpsícore
+3 LANG es
+2 TRAN Terpsícore
+3 LANG ca
+2 TRAN Терпсихора
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Erato
+2 TRAN Ερατώ
+3 LANG el
+2 TRAN Érato
+3 LANG es
+2 TRAN Èrato
+3 LANG ca
+2 TRAN Эрато
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Polyhymnia
+2 TRAN Πολύμνια
+3 LANG el
+2 TRAN Polimnia
+3 LANG es
+2 TRAN Polímnia
+3 LANG ca
+2 TRAN Полигимния
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Urania
+2 TRAN Ουρανία
+3 LANG el
+2 TRAN Urania
+3 LANG es
+2 TRAN Urània
+3 LANG ca
+2 TRAN Урания
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F18@
+2 PEDI BIRTH
+1 NOTE Clio, Euterpe, Thalia, Melpomene, Terpsichore, Erato, Polyhymnia, Urania and Calliope. Hesiod puts Calliope last on his list and first in honour. She lends kings the gift of settling arguments with a few words.
+2 TRAN Κλειώ, Ευτέρπη, Θάλεια, Μελπομένη, Τερψιχόρη, Ερατώ, Πολύμνια, Ουρανία και Καλλιόπη. Ο Ησίοδος βάζει την Καλλιόπη τελευταία στον κατάλογο και πρώτη στην τιμή. Χαρίζει στους βασιλιάδες τη δύναμη να λύνουν διαφορές με λίγα λόγια.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 53–79, 915–917
+0 @IHELIADES@ INDI
+1 NAME Heliades
+2 TRAN Ηλιάδες
+3 LANG el
+2 TRAN Helíades
+3 LANG es
+2 TRAN Helíades
+3 LANG ca
+2 TRAN Гелиады
+3 LANG ru
+2 SOUR @SHG@
+3 PAGE 154
+2 SOUR @SOV@
+3 PAGE 2.340–366
+1 NAME Merope
+2 TRAN Μερόπη
+3 LANG el
+2 TRAN Mérope la Helíade
+3 LANG es
+2 TRAN Mèrope l’Helíada
+3 LANG ca
+2 TRAN Гелиада Меропа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Helie
+2 TRAN Ηλίη
+3 LANG el
+2 TRAN Helie
+3 LANG es
+2 TRAN Hèlie
+3 LANG ca
+2 TRAN Гелия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Aegle
+2 TRAN Αίγλη
+3 LANG el
+2 TRAN Egle la Helíade
+3 LANG es
+2 TRAN Egle l’Helíada
+3 LANG ca
+2 TRAN Гелиада Эгла
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Lampetia
+2 TRAN Λαμπετίη
+3 LANG el
+2 TRAN Lampetia
+3 LANG es
+2 TRAN Lampècia
+3 LANG ca
+2 TRAN Лампетия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Phoebe
+2 TRAN Φοίβη
+3 LANG el
+2 TRAN Febe la Helíade
+3 LANG es
+2 TRAN Febe l’Helíada
+3 LANG ca
+2 TRAN Гелиада Феба
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Aetherie
+2 TRAN Αιθερίη
+3 LANG el
+2 TRAN Eteria
+3 LANG es
+2 TRAN Etèria
+3 LANG ca
+2 TRAN Этерия
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 NAME Dioxippe
+2 TRAN Διωξίππη
+3 LANG el
+2 TRAN Dioxipe
+3 LANG es
+2 TRAN Dioxipe
+3 LANG ca
+2 TRAN Диоксиппа
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX U
+1 FAMC @F33@
+2 PEDI BIRTH
+1 NOTE The daughters of the Sun mourned their brother Phaethon until they took root on the riverbank. Their tears hardened into amber. Hyginus names Merope, Helie, Aegle, Lampetia, Phoebe, Aetherie and Dioxippe.
+2 TRAN Οι κόρες του Ήλιου θρηνούσαν τον αδελφό τους τον Φαέθοντα ώσπου ρίζωσαν στην όχθη του ποταμού. Τα δάκρυά τους έγιναν κεχριμπάρι. Ο Υγίνος αναφέρει τη Μερόπη, την Ηλίη, την Αίγλη, τη Λαμπετίη, τη Φοίβη, την Αιθερίη και τη Διωξίππη.
+3 LANG el
+2 SOUR @SHG@
+3 PAGE 154
+2 SOUR @SOV@
+3 PAGE 2.340–366
+0 @F1@ FAM
+1 HUSB @ICHAOS@
+1 CHIL @IEREBUS@
+1 CHIL @INYX@
+1 SOUR @STH@
+2 PAGE 123–125
+0 @F2@ FAM
+1 WIFE @IGAIA@
+1 CHIL @IURANUS@
+1 CHIL @IOUREA@
+1 CHIL @IPONTUS@
+1 SOUR @STH@
+2 PAGE 126–132
+0 @F3@ FAM
+1 HUSB @ITARTARUS@
+1 WIFE @IGAIA@
+1 CHIL @ITYPHON@
+1 CHIL @IECHIDNA@
+1 SOUR @STH@
+2 PAGE 820–822
+1 SOUR @SAP@
+2 PAGE 2.1.2
+0 @F4@ FAM
+1 HUSB @IEREBUS@
+1 WIFE @INYX@
+1 CHIL @IAETHER@
+1 CHIL @IHEMERA@
+1 CHIL @ICHARON@
+1 CHIL @IHESPERIDES@
+1 SOUR @STH@
+2 PAGE 123–125
+1 SOUR @SEB@
+2 PAGE Charon
+1 SOUR @SHG@
+2 PAGE Preface
+1 SOUR @SCI@
+2 PAGE 3.44
+0 @F5@ FAM
+1 WIFE @INYX@
+1 CHIL @IMOROS@
+1 CHIL @IKERES@
+1 CHIL @ITHANATOS@
+1 CHIL @IHYPNOS@
+1 CHIL @IONEIROI@
+1 CHIL @IMOMUS@
+1 CHIL @IOIZYS@
+1 CHIL @INEMESIS@
+1 CHIL @IAPATE@
+1 CHIL @IPHILOTES@
+1 CHIL @IGERAS@
+1 CHIL @IERIS@
+1 CHIL @IHESPERIDES@
+1 CHIL @IMOIRAE@
+1 CHIL @IFIRSTEROS@
+1 SOUR @STH@
+2 PAGE 211–232
+1 SOUR @SBI@
+2 PAGE 685–703
+0 @F6@ FAM
+1 HUSB @IURANUS@
+1 WIFE @IGAIA@
+1 CHIL @IOCEANUS@
+1 CHIL @ICOEUS@
+1 CHIL @ICRIUS@
+1 CHIL @IHYPERION@
+1 CHIL @IIAPETUS@
+1 CHIL @ITHEIA@
+1 CHIL @IRHEA@
+1 CHIL @ITHEMIS@
+1 CHIL @IMNEMOSYNE@
+1 CHIL @IPHOEBE@
+1 CHIL @ITETHYS@
+1 CHIL @ICRONUS@
+1 CHIL @ICYCLOPES@
+1 CHIL @IHECATONCHIRES@
+1 CHIL @IERINYES@
+1 CHIL @IMELIAE@
+1 CHIL @IGIGANTES@
+1 CHIL @IDIONE@
+1 NOTE Earth bore the Titans, Cyclopes and Hundred-Handers with Sky. Later the drops of his blood that fell on her produced the Furies, Giants and ash nymphs.
+2 TRAN Η Γη γέννησε με τον Ουρανό τους Τιτάνες, τους Κύκλωπες και τους Εκατόγχειρες. Αργότερα από τις σταγόνες του αίματός του που έπεσαν πάνω της γεννήθηκαν οι Ερινύες, οι Γίγαντες και οι Μελίες.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 132–187
+2 SOUR @SAP@
+3 PAGE 1.1.1–4, 1.6.1–2
+1 SOUR @STH@
+2 PAGE 132–187
+1 SOUR @SAP@
+2 PAGE 1.1.1–4, 1.6.1–2
+0 @F7@ FAM
+1 HUSB @IURANUS@
+1 CHIL @IAPHRODITE@
+1 SOUR @STH@
+2 PAGE 188–206
+0 @F8@ FAM
+1 HUSB @IOCEANUS@
+1 WIFE @ITETHYS@
+1 CHIL @IOCEANIDS@
+1 CHIL @IDORIS@
+1 CHIL @IAMPHITRITE@
+1 CHIL @IDIONE@
+1 CHIL @ICLYMENE@
+1 CHIL @IPLEIONE@
+1 CHIL @IINACHUS@
+1 CHIL @IMELIA@
+1 CHIL @IPEITHO@
+1 SOUR @STH@
+2 PAGE 337–370
+1 SOUR @SAP@
+2 PAGE 1.2.2, 1.2.4, 2.1.1, 3.10.1, 3.12.6
+0 @F9@ FAM
+1 HUSB @ICOEUS@
+1 WIFE @IPHOEBE@
+1 CHIL @ILETO@
+1 CHIL @IASTERIA@
+1 SOUR @STH@
+2 PAGE 404–411
+0 @F10@ FAM
+1 HUSB @IHYPERION@
+1 WIFE @ITHEIA@
+1 CHIL @IHELIOS@
+1 CHIL @ISELENE@
+1 CHIL @IEOS@
+1 SOUR @STH@
+2 PAGE 371–374
+0 @F11@ FAM
+1 HUSB @IIAPETUS@
+1 WIFE @ICLYMENE@
+1 CHIL @IATLAS@
+1 CHIL @IPROMETHEUS@
+1 CHIL @IEPIMETHEUS@
+1 SOUR @STH@
+2 PAGE 507–534
+0 @F12@ FAM
+1 HUSB @IATLAS@
+1 WIFE @IPLEIONE@
+1 CHIL @IMAIA@
+1 CHIL @IPLEIADES@
+1 CHIL @IHYADES@
+1 SOUR @SAP@
+2 PAGE 3.10.1
+1 SOUR @SHG@
+2 PAGE 192
+0 @F13@ FAM
+1 HUSB @IATLAS@
+1 CHIL @IHESPERIDES@
+1 SOUR @SAS@
+2 PAGE 2.3.1
+0 @F14@ FAM
+1 HUSB @ICRONUS@
+1 WIFE @IRHEA@
+1 MARR Y
+1 CHIL @IHESTIA@
+1 CHIL @IDEMETER@
+1 CHIL @IHERA@
+1 CHIL @IHADES@
+1 CHIL @IPOSEIDON@
+1 CHIL @IZEUS@
+1 SOUR @STH@
+2 PAGE 453–506
+1 SOUR @SAP@
+2 PAGE 1.1.5–7
+0 @F15@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IHERA@
+1 MARR Y
+1 CHIL @IHEBE@
+1 CHIL @IARES@
+1 CHIL @IEILEITHYIA@
+1 CHIL @IENYO@
+1 CHIL @IHEPHAESTUS@
+1 NOTE Two children of Cronus and Rhea married each other. Hephaestus has just one parent in Hesiod. Enyo’s place follows a reference to her as Ares’ sister.
+2 TRAN Δύο παιδιά του Κρόνου και της Ρέας παντρεύτηκαν μεταξύ τους. Ο Ήφαιστος έχει έναν μόνο γονέα στον Ησίοδο. Η θέση της Ενυώς βασίζεται σε αναφορά που την αποκαλεί αδελφή του Άρη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 921–929
+2 SOUR @SAP@
+3 PAGE 1.3.1, 1.3.5
+2 SOUR @SQS@
+3 PAGE 8.424–425
+1 SOUR @STH@
+2 PAGE 921–929
+1 SOUR @SAP@
+2 PAGE 1.3.1, 1.3.5
+1 SOUR @SQS@
+2 PAGE 8.424–425
+0 @F16@ FAM
+1 HUSB @IZEUS@
+1 WIFE @ITHEMIS@
+1 MARR Y
+1 CHIL @IMOIRAE@
+1 CHIL @IHESPERIDES@
+1 SOUR @STH@
+2 PAGE 901–906
+1 SOUR @SSEH@
+2 PAGE 742
+0 @F17@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IDEMETER@
+1 CHIL @IPERSEPHONE@
+1 SOUR @STH@
+2 PAGE 912–914
+0 @F18@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IMNEMOSYNE@
+1 CHIL @IMUSES@
+1 NOTE Nine nights together in Pieria, nine daughters who could make a listener forget every trouble. Their mother is Memory.
+2 TRAN Εννέα νύχτες μαζί στην Πιερία, εννέα κόρες που μπορούσαν να κάνουν όποιον τις άκουγε να ξεχνά κάθε έγνοια. Μητέρα τους η Μνήμη.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 53–79, 915–917
+1 SOUR @STH@
+2 PAGE 53–79, 915–917
+0 @F19@ FAM
+1 HUSB @IZEUS@
+1 WIFE @ILETO@
+1 CHIL @IARTEMIS@
+1 CHIL @IAPOLLO@
+1 SOUR @STH@
+2 PAGE 918–920
+1 SOUR @SAP@
+2 PAGE 1.4.1
+0 @F20@ FAM
+1 WIFE @IHERA@
+1 CHIL @IHEPHAESTUS@
+1 CHIL @ITYPHON@
+1 SOUR @STH@
+2 PAGE 927–929
+1 SOUR @SHY@
+2 PAGE 3.305–355
+0 @F21@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IDIONE@
+1 CHIL @IAPHRODITE@
+1 NOTE Homer gives Aphrodite two parents here. Follow her main branch for Hesiod’s startling sea birth.
+2 TRAN Ο Όμηρος δίνει εδώ δύο γονείς στην Αφροδίτη. Ακολουθήστε το κύριο κλαδί της για την παράξενη γέννησή της στη θάλασσα κατά τον Ησίοδο.
+3 LANG el
+2 SOUR @SIL@
+3 PAGE 5.370–417
+2 SOUR @SAP@
+3 PAGE 1.3.1
+1 SOUR @SIL@
+2 PAGE 5.370–417
+1 SOUR @SAP@
+2 PAGE 1.3.1
+0 @F22@ FAM
+1 HUSB @IHADES@
+1 WIFE @IPERSEPHONE@
+1 MARR Y
+1 NOTE Hades abducted Persephone. Zeus had agreed to the marriage without asking either Persephone or her mother Demeter.
+2 TRAN Ο Άδης απήγαγε την Περσεφόνη. Ο Δίας είχε συναινέσει στον γάμο χωρίς να ρωτήσει ούτε την Περσεφόνη ούτε τη μητέρα της τη Δήμητρα.
+3 LANG el
+2 SOUR @SHY@
+3 PAGE 2.1–32, 360–413
+1 SOUR @SHY@
+2 PAGE 2.1–32, 360–413
+0 @F23@ FAM
+1 HUSB @IHEPHAESTUS@
+1 WIFE @IAPHRODITE@
+1 MARR Y
+1 SOUR @SOD@
+2 PAGE 8.266–366
+0 @F24@ FAM
+1 HUSB @IPOSEIDON@
+1 WIFE @IAMPHITRITE@
+1 MARR Y
+1 CHIL @IRHODE@
+1 SOUR @STH@
+2 PAGE 930–933
+1 SOUR @SAP@
+2 PAGE 1.4.4
+0 @F25@ FAM
+1 HUSB @IPOSEIDON@
+1 WIFE @IAPHRODITE@
+1 CHIL @IRHODE@
+1 SOUR @SPI@
+2 PAGE Olympian 7.13–14
+1 SOUR @STZ@
+2 PAGE 923
+0 @F26@ FAM
+1 WIFE @IAPHRODITE@
+1 CHIL @IPEITHO@
+1 CHIL @IHIMEROS@
+1 NOTE Sappho is credited with the first link. Hesiod describes Longing as a companion at Aphrodite’s birth. His place here as her son is interpretive.
+2 TRAN Η πρώτη συγγένεια αποδίδεται στη Σαπφώ. Ο Ησίοδος παρουσιάζει τον Ίμερο ως συνοδό της Αφροδίτης στη γέννησή της. Η θέση του εδώ ως γιου της αποτελεί ερμηνεία.
+3 LANG el
+2 SOUR @SSA@
+3 PAGE fragment 200
+2 SOUR @STH@
+3 PAGE 188–206
+1 SOUR @SSA@
+2 PAGE fragment 200
+1 SOUR @STH@
+2 PAGE 188–206
+0 @F27@ FAM
+1 HUSB @IARES@
+1 WIFE @IAPHRODITE@
+1 CHIL @IEROS@
+1 CHIL @IANTEROS@
+1 CHIL @IDEIMOS@
+1 CHIL @IPHOBOS@
+1 CHIL @IHARMONIA@
+1 SOUR @SSI@
+2 PAGE fragment 575
+1 SOUR @SCI@
+2 PAGE 3.60
+1 SOUR @STH@
+2 PAGE 933–937
+1 SOUR @SOD@
+2 PAGE 8.266–366
+0 @F28@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IMAIA@
+1 CHIL @IHERMES@
+1 SOUR @STH@
+2 PAGE 938–939
+1 SOUR @SHY@
+2 PAGE 4.1–25
+0 @F29@ FAM
+1 HUSB @IHERMES@
+1 WIFE @IPENELOPE@
+1 CHIL @IPAN@
+1 SOUR @SHD@
+2 PAGE 2.145
+0 @F30@ FAM
+1 HUSB @IHERMES@
+1 WIFE @IAPHRODITE@
+1 CHIL @IHERMAPHRODITUS@
+1 SOUR @SOV@
+2 PAGE 4.285–388
+0 @F31@ FAM
+1 HUSB @IHERMES@
+1 WIFE @IPEITHO@
+1 MARR Y
+1 SOUR @SNO@
+2 PAGE 5.88–89
+0 @F32@ FAM
+1 HUSB @IHELIOS@
+1 WIFE @IRHODE@
+1 MARR Y
+1 SOUR @SDS@
+2 PAGE 5.56–57
+0 @F33@ FAM
+1 HUSB @IHELIOS@
+1 WIFE @ICLYMENE@
+1 CHIL @IHELIADES@
+1 SOUR @SHG@
+2 PAGE 154
+1 SOUR @SOV@
+2 PAGE 1.750–779, 2.340–366
+1 SOUR @SNO@
+2 PAGE 38.108–155
+0 @F34@ FAM
+1 HUSB @IINACHUS@
+1 WIFE @IMELIA@
+1 MARR Y
+1 CHIL @IIO@
+1 NOTE Hyginus gives the name Argia for the mother of Io. Here it is treated as another name for Melia, the Oceanid married to Inachus.
+2 TRAN Ο Υγίνος ονομάζει Αργεία τη μητέρα της Ιούς. Εδώ το όνομα αποδίδεται στη Μελία, την Ωκεανίδα που παντρεύτηκε τον Ίναχο.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.1.1–3
+2 SOUR @SHG@
+3 PAGE 143, 145
+1 SOUR @SAP@
+2 PAGE 2.1.1–3
+1 SOUR @SHG@
+2 PAGE 143, 145
+0 @F35@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IIO@
+1 CHIL @IEPAPHUS@
+1 SOUR @SAP@
+2 PAGE 2.1.3
+0 @F36@ FAM
+1 HUSB @IZEUS@
+1 WIFE @ISEMELE@
+1 CHIL @IDIONYSUS@
+1 SOUR @SAP@
+2 PAGE 3.4.3
+1 SOUR @STH@
+2 PAGE 940–942
+0 @F37@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IALCMENE@
+1 CHIL @IHERACLES@
+1 SOUR @SAP@
+2 PAGE 2.4.8
+0 @F38@ FAM
+1 HUSB @IHERACLES@
+1 WIFE @IHEBE@
+1 MARR
+2 PLAC Mount Olympus
+3 TRAN Όλυμπος
+4 LANG el
+3 TRAN Monte Olimpo
+4 LANG es
+3 TRAN Mont Olimp
+4 LANG ca
+3 TRAN Олимп
+4 LANG ru
+3 MAP
+4 LATI N40.0833
+4 LONG E22.35
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q80344
+2 SOUR @SAP@
+3 PAGE 2.7.7
+2 SOUR @STH@
+3 PAGE 950–955
+1 SOUR @SAP@
+2 PAGE 2.7.7
+1 SOUR @STH@
+2 PAGE 950–955
+0 @F39@ FAM
+1 HUSB @IZEUS@
+1 CHIL @IATHENA@
+1 SOUR @STH@
+2 PAGE 886–900
+1 SOUR @SAP@
+2 PAGE 1.3.6
+0 @F40@ FAM
+1 WIFE @IHARMONIA@
+1 CHIL @ISEMELE@
+1 SOUR @SAP@
+2 PAGE 3.4.2
+1 SOUR @STH@
+2 PAGE 975–978
+0 @F41@ FAM
+1 HUSB @ITYPHON@
+1 WIFE @IECHIDNA@
+1 SOUR @STH@
+2 PAGE 306–325
+1 SOUR @SAP@
+2 PAGE 2.5.11, 3.5.8
+0 @F42@ FAM
+1 HUSB @IPONTUS@
+1 CHIL @INEREUS@
+1 SOUR @STH@
+2 PAGE 233–239
+0 @F43@ FAM
+1 HUSB @INEREUS@
+1 WIFE @IDORIS@
+1 CHIL @IAMPHITRITE@
+1 SOUR @STH@
+2 PAGE 240–264
+1 SOUR @SAP@
+2 PAGE 1.2.7
+0 @M60408050@ OBJE
+1 FILE portraits/60408050.webp
+2 FORM image/webp
+2 TITL Heracles
+3 _TRAN Ηρακλής
+4 LANG el
+3 _TRAN Heracles
+4 LANG es
+3 _TRAN Hèracles
+4 LANG ca
+3 _TRAN Геракл
+4 LANG ru
+1 NOTE Heracles in the lion skin
+2 TRAN Ο Ηρακλής με τη λεοντή
+3 LANG el
+1 SOUR @C60408050@
+1 EXID 60408050
+2 TYPE https://commons.wikimedia.org/
+0 @M60412593@ OBJE
+1 FILE portraits/60412593.webp
+2 FORM image/webp
+2 TITL Hermes
+3 _TRAN Ερμής
+4 LANG el
+3 _TRAN Hermes
+4 LANG es
+3 _TRAN Hermes
+4 LANG ca
+3 _TRAN Гермес
+4 LANG ru
+1 NOTE Head from a herm of Hermes
+2 TRAN Κεφαλή Ερμή από ερμαϊκή στήλη
+3 LANG el
+1 SOUR @C60412593@
+1 EXID 60412593
+2 TYPE https://commons.wikimedia.org/
+0 @M60418768@ OBJE
+1 FILE portraits/60418768.webp
+2 FORM image/webp
+2 TITL Pan
+3 _TRAN Πάνας
+4 LANG el
+3 _TRAN Pan
+4 LANG es
+3 _TRAN Pa
+4 LANG ca
+3 _TRAN Пан
+4 LANG ru
+1 NOTE Pan with grapes and vine leaves
+2 TRAN Πάνας με σταφύλια και κληματόφυλλα
+3 LANG el
+1 SOUR @C60418768@
+1 EXID 60418768
+2 TYPE https://commons.wikimedia.org/
+0 @M60419919@ OBJE
+1 FILE portraits/60419919.webp
+2 FORM image/webp
+2 TITL Apollo
+3 _TRAN Απόλλων
+4 LANG el
+3 _TRAN Apolo
+4 LANG es
+3 _TRAN Apol·lo
+4 LANG ca
+3 _TRAN Аполлон
+4 LANG ru
+1 NOTE Marble head of Apollo
+2 TRAN Μαρμάρινη κεφαλή Απόλλωνα
+3 LANG el
+1 SOUR @C60419919@
+1 EXID 60419919
+2 TYPE https://commons.wikimedia.org/
+0 @M60420770@ OBJE
+1 FILE portraits/60420770.webp
+2 FORM image/webp
+2 TITL Dionysus
+3 _TRAN Διόνυσος
+4 LANG el
+3 _TRAN Dioniso
+4 LANG es
+3 _TRAN Dionís
+4 LANG ca
+3 _TRAN Дионис
+4 LANG ru
+1 NOTE Marble head, probably Dionysus
+2 TRAN Μαρμάρινη κεφαλή, πιθανώς του Διονύσου
+3 LANG el
+1 SOUR @C60420770@
+1 EXID 60420770
+2 TYPE https://commons.wikimedia.org/
+0 @M60425806@ OBJE
+1 FILE portraits/60425806.webp
+2 FORM image/webp
+2 TITL Athena
+3 _TRAN Αθηνά
+4 LANG el
+3 _TRAN Atenea
+4 LANG es
+3 _TRAN Atena
+4 LANG ca
+3 _TRAN Афина
+4 LANG ru
+1 NOTE The Medici Athena
+2 TRAN Η Αθηνά των Μεδίκων
+3 LANG el
+1 SOUR @C60425806@
+1 EXID 60425806
+2 TYPE https://commons.wikimedia.org/
+0 @M61206252@ OBJE
+1 FILE portraits/61206252.webp
+2 FORM image/webp
+2 TITL Zeus
+3 _TRAN Δίας
+4 LANG el
+3 _TRAN Zeus
+4 LANG es
+3 _TRAN Zeus
+4 LANG ca
+3 _TRAN Зевс
+4 LANG ru
+1 NOTE Marble head, probably Zeus
+2 TRAN Μαρμάρινη κεφαλή, πιθανώς του Δία
+3 LANG el
+1 SOUR @C61206252@
+1 EXID 61206252
+2 TYPE https://commons.wikimedia.org/
+0 @M60409720@ OBJE
+1 FILE portraits/60409720.webp
+2 FORM image/webp
+2 TITL Poseidon
+3 _TRAN Ποσειδώνας
+4 LANG el
+3 _TRAN Poseidón
+4 LANG es
+3 _TRAN Posidó
+4 LANG ca
+3 _TRAN Посейдон
+4 LANG ru
+1 NOTE Neptune, Roman counterpart of Poseidon
+2 TRAN Νεπτούνους, ο ρωμαϊκός Ποσειδώνας
+3 LANG el
+1 SOUR @C60409720@
+1 EXID 60409720
+2 TYPE https://commons.wikimedia.org/
+0 @M60411582@ OBJE
+1 FILE portraits/60411582.webp
+2 FORM image/webp
+2 TITL Ares
+3 _TRAN Άρης
+4 LANG el
+3 _TRAN Ares
+4 LANG es
+3 _TRAN Ares
+4 LANG ca
+3 _TRAN Арес
+4 LANG ru
+1 NOTE Mars, Roman counterpart of Ares
+2 TRAN Μαρς, ο ρωμαϊκός Άρης
+3 LANG el
+1 SOUR @C60411582@
+1 EXID 60411582
+2 TYPE https://commons.wikimedia.org/
+0 @M60425410@ OBJE
+1 FILE portraits/60425410.webp
+2 FORM image/webp
+2 TITL Artemis
+3 _TRAN Άρτεμη
+4 LANG el
+3 _TRAN Artemisa
+4 LANG es
+3 _TRAN Àrtemis
+4 LANG ca
+3 _TRAN Артемида
+4 LANG ru
+1 NOTE Bronze bust of Artemis
+2 TRAN Χάλκινη προτομή της Άρτεμης
+3 LANG el
+1 SOUR @C60425410@
+1 EXID 60425410
+2 TYPE https://commons.wikimedia.org/
+0 @M115647973@ OBJE
+1 FILE portraits/115647973.webp
+2 FORM image/webp
+2 TITL Demeter
+3 _TRAN Δήμητρα
+4 LANG el
+3 _TRAN Deméter
+4 LANG es
+3 _TRAN Demèter
+4 LANG ca
+3 _TRAN Деметра
+4 LANG ru
+1 NOTE Ceres, Roman counterpart of Demeter
+2 TRAN Κέρες, η ρωμαϊκή Δήμητρα
+3 LANG el
+1 SOUR @C115647973@
+1 EXID 115647973
+2 TYPE https://commons.wikimedia.org/
+0 @M115648156@ OBJE
+1 FILE portraits/115648156.webp
+2 FORM image/webp
+2 TITL Hestia
+3 _TRAN Εστία
+4 LANG el
+3 _TRAN Hestia
+4 LANG es
+3 _TRAN Hèstia
+4 LANG ca
+3 _TRAN Гестия
+4 LANG ru
+1 NOTE Vesta, Roman counterpart of Hestia
+2 TRAN Βέστα, η ρωμαϊκή Εστία
+3 LANG el
+1 SOUR @C115648156@
+1 EXID 115648156
+2 TYPE https://commons.wikimedia.org/
+0 @M60873074@ OBJE
+1 FILE portraits/60873074.webp
+2 FORM image/webp
+2 TITL Hera
+3 _TRAN Ήρα
+4 LANG el
+3 _TRAN Hera
+4 LANG es
+3 _TRAN Hera
+4 LANG ca
+3 _TRAN Гера
+4 LANG ru
+1 NOTE Juno, Roman counterpart of Hera
+2 TRAN Γιούνο, η ρωμαϊκή Ήρα
+3 LANG el
+1 SOUR @C60873074@
+1 EXID 60873074
+2 TYPE https://commons.wikimedia.org/
+0 @M115648023@ OBJE
+1 FILE portraits/115648023.webp
+2 FORM image/webp
+2 TITL Aphrodite
+3 _TRAN Αφροδίτη
+4 LANG el
+3 _TRAN Afrodita
+4 LANG es
+3 _TRAN Afrodita
+4 LANG ca
+3 _TRAN Афродита
+4 LANG ru
+1 NOTE Venus, Roman counterpart of Aphrodite
+2 TRAN Βένους, η ρωμαϊκή Αφροδίτη
+3 LANG el
+1 SOUR @C115648023@
+1 EXID 115648023
+2 TYPE https://commons.wikimedia.org/
+0 @SAE@ SOUR
+1 TITL Aesopic fables
+0 @SAL@ SOUR
+1 TITL Euripides, Alcestis
+0 @SAP@ SOUR
+1 TITL Pseudo-Apollodorus, Library
+0 @SAR@ SOUR
+1 TITL Apollonius of Rhodes, Argonautica
+0 @SAS@ SOUR
+1 TITL Hyginus, Astronomica
+0 @SBA@ SOUR
+1 TITL Euripides, Bacchae
+0 @SBI@ SOUR
+1 TITL Aristophanes, Birds
+0 @SCA@ SOUR
+1 TITL Callimachus, Hymns
+0 @SCI@ SOUR
+1 TITL Cicero, On the Nature of the Gods
+0 @SDS@ SOUR
+1 TITL Diodorus Siculus, Library of History
+0 @SEB@ SOUR
+1 TITL Encyclopædia Britannica, 11th edition (1911)
+0 @SEU@ SOUR
+1 TITL Aeschylus, Eumenides
+0 @SFR@ SOUR
+1 TITL Aristophanes, Frogs
+0 @SHD@ SOUR
+1 TITL Herodotus, Histories
+0 @SHG@ SOUR
+1 TITL Pseudo-Hyginus, Fabulae
+0 @SHY@ SOUR
+1 TITL Homeric Hymns
+0 @SIL@ SOUR
+1 TITL Homer, Iliad
+0 @SLOC@ SOUR
+1 TITL Wikidata, structured coordinates (CC0) / https://www.wikidata.org/wiki/Wikidata:Licensing
+0 @SNO@ SOUR
+1 TITL Nonnus, Dionysiaca
+0 @SOD@ SOUR
+1 TITL Homer, Odyssey
+0 @SOV@ SOUR
+1 TITL Ovid, Metamorphoses
+0 @SPA@ SOUR
+1 TITL Pausanias, Description of Greece
+0 @SPH@ SOUR
+1 TITL Pherecydes of Athens, fragments
+0 @SPI@ SOUR
+1 TITL Pindar, Odes
+0 @SPL@ SOUR
+1 TITL Plato, Symposium
+0 @SPLP@ SOUR
+1 TITL Plato, Protagoras
+0 @SPR@ SOUR
+1 TITL Plato, Republic
+0 @SQS@ SOUR
+1 TITL Quintus of Smyrna, Posthomerica
+0 @SSA@ SOUR
+1 TITL Sappho, fragments
+0 @SSAR@ SOUR
+1 TITL Ancient scholia on Apollonius of Rhodes, Argonautica
+0 @SSEH@ SOUR
+1 TITL Ancient scholia on Euripides, Hippolytus
+0 @SSH@ SOUR
+1 TITL Shield of Heracles, attributed to Hesiod
+0 @SSI@ SOUR
+1 TITL Simonides of Ceos, fragments
+0 @STH@ SOUR
+1 TITL Hesiod, Theogony
+0 @STZ@ SOUR
+1 TITL Tzetzes, Commentary on Lycophron’s Alexandra
+0 @SWD@ SOUR
+1 TITL Hesiod, Works and Days
+0 @C60408050@ SOUR
+1 TITL Unknown Cypriot sculptor, early 5th century BCE, The Metropolitan Museum of Art 242208 / https://commons.wikimedia.org/?curid=60408050 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60412593@ SOUR
+1 TITL Unknown Roman sculptor after Alkamenes, The Metropolitan Museum of Art 250802 / https://commons.wikimedia.org/?curid=60412593 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60418768@ SOUR
+1 TITL Unknown Roman bronze worker, The Metropolitan Museum of Art 251214 / https://commons.wikimedia.org/?curid=60418768 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60419919@ SOUR
+1 TITL Unknown Roman sculptor, The Metropolitan Museum of Art 255057 / https://commons.wikimedia.org/?curid=60419919 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60420770@ SOUR
+1 TITL Unknown Roman sculptor, The Metropolitan Museum of Art 251347 / https://commons.wikimedia.org/?curid=60420770 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60425806@ SOUR
+1 TITL Unknown Roman sculptor after a Greek work attributed to Pheidias, The Metropolitan Museum of Art 258077 / https://commons.wikimedia.org/?curid=60425806 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C61206252@ SOUR
+1 TITL Unknown Hellenistic Greek sculptor, The Metropolitan Museum of Art 252511 / https://commons.wikimedia.org/?curid=61206252 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60409720@ SOUR
+1 TITL Unknown Roman bronze worker, The Metropolitan Museum of Art 247973 / https://commons.wikimedia.org/?curid=60409720 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60411582@ SOUR
+1 TITL Unknown Roman sculptor, The Metropolitan Museum of Art 250709 / https://commons.wikimedia.org/?curid=60411582 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60425410@ SOUR
+1 TITL Unknown Roman bronze worker, The Metropolitan Museum of Art 254618 / https://commons.wikimedia.org/?curid=60425410 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C115647973@ SOUR
+1 TITL Ketterlinus Lithography Company for William S. Kimball & Company, 1889, The Metropolitan Museum of Art 715013 / https://commons.wikimedia.org/?curid=115647973 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C115648156@ SOUR
+1 TITL Ketterlinus Lithography Company for William S. Kimball & Company, 1889, The Metropolitan Museum of Art 715017 / https://commons.wikimedia.org/?curid=115648156 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C60873074@ SOUR
+1 TITL Giulio Bonasone, The Metropolitan Museum of Art 395427 / https://commons.wikimedia.org/?curid=60873074 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 @C115648023@ SOUR
+1 TITL Ketterlinus Lithography Company for William S. Kimball & Company, 1889, The Metropolitan Museum of Art 715011 / https://commons.wikimedia.org/?curid=115648023 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP thumbnail
+0 TRLR

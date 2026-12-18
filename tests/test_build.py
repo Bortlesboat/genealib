@@ -35,7 +35,8 @@ class BuildTests(unittest.TestCase):
                          viewer.EXAMPLE_SHA256)
 
     def test_language_links_have_localized_previews_before_javascript(self):
-        titles = {"en": "Family tree", "ca": "Arbre genealògic", "es": "Árbol genealógico", "ru": "Семейное древо"}
+        titles = {"en": "Family tree", "ca": "Arbre genealògic", "es": "Árbol genealógico", "ru": "Семейное древо",
+                  "el": "Γενεαλογικό δέντρο"}
         descriptions = set()
         favicon = b64encode((viewer.BRAND / "favicon.png").read_bytes()).decode("ascii")
         icon_link = f'<link rel="icon" type="image/png" href="data:image/png;base64,{favicon}">'
@@ -50,7 +51,7 @@ class BuildTests(unittest.TestCase):
             for path in ("", *titles):
                 lang = path or "en"
                 with (Path(folder) / path / "index.html").open("rb") as file:
-                    head, end, _ = file.read(300_000).partition(b"</head>")
+                    head, end, _ = file.read(400_000).partition(b"</head>")
                 self.assertTrue(end)
                 head = head.decode()
                 title = "Genealib | " + titles[lang]
@@ -172,7 +173,7 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             expected = viewer.public_demos()
-            self.assertEqual(len(json.loads(expected["portraits"])), 714)
+            self.assertEqual(len(json.loads(expected["portraits"])), 728)
             for group in viewer.PORTRAITS_SHA256:
                 (root / group / "portraits").mkdir(parents=True)
                 (root / group / "portraits/123456.webp").write_bytes(b"unrelated")
@@ -193,7 +194,7 @@ class BuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "portrait data"):
                     viewer.build()
                 scan.write_bytes(original)
-                for name in ("royals/spain.ged", "kennedy/kennedy.ged"):
+                for name in ("royals/spain.ged", "kennedy/kennedy.ged", "mythology/mythology.ged"):
                     source = root / name
                     path = source.parent / re.search(r"^1 FILE (.+)$", source.read_text(encoding="utf-8"), re.M)[1]
                     for target, error in [(path, "portrait data"), (source, source.stem + " demo")]:
