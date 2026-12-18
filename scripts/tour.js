@@ -177,9 +177,12 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
     if (event.key === 'Escape' && !event.defaultPrevented &&
         !document.querySelector('dialog:modal, [aria-expanded=true][role=combobox], #language-options:not([hidden])')) end();
   }
+  function goHome() {
+    get('close-tree').click();
+  }
   async function go(to) {
     if (busy || ended || to < 0) return;
-    if (to === steps.length) return get('close-tree').click();
+    if (to === steps.length) return goHome();
     busy = true;
     const step = steps[to], previous = steps[index];
     const keepMap = previous?.key === 'decades' && step.key === 'mapExport';
@@ -224,7 +227,7 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
     paint();
     updateShortcut();
   }
-  get('tour-exit').onclick = end;
+  get('tour-exit').onclick = goHome;
   next.onclick = () => go(index+1);
   back.onclick = () => go(index-1);
   jump.onchange = () => go(Number(jump.value));
