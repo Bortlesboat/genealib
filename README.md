@@ -157,12 +157,12 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 | [Spanish monarchy](https://genealib.com/en/?demo=spain) · [GEDCOM](examples/royals/spain.ged) | 741 | 408 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
 | [Romanov dynasty](https://genealib.com/en/?demo=romanov) · [GEDCOM](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
 | [Kennedy family](https://genealib.com/en/?demo=kennedy) · [GEDCOM](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
-| [Greek Mythology](https://genealib.com/en/?demo=mythology) · [GEDCOM](examples/mythology/mythology.ged) | 101 | 43 | Compare Zeus and Hera to see how they are both siblings and spouses. |
+| [Greek Mythology](https://genealib.com/en/?demo=mythology) · [GEDCOM](examples/mythology/mythology.ged) | 109 | 50 | Compare Zeus and Hera to see how they are both siblings and spouses. |
 | [Fictional Bellmere family](https://genealib.com/en/?demo=sample) · [GEDCOM](examples/demo.ged) | 8 | 3 | Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. |
 
 To share a sample tree, open it on genealib.com, choose the language and copy the browser address. The link opens that example with its default view.
 
-Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,481 people, 718 family groups and 724 images.
+Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,489 people, 725 family groups and 724 images.
 
 Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
 
@@ -171,6 +171,8 @@ Combinations with at least two royal trees open on Queen Victoria. Other combina
 Greek Mythology opens with the whole tree in view and Zeus selected. Click Zeus to trace his family. Open **Tree controls** and switch **View** from **Basic** to **Detailed** for portraits and stories.
 
 Search for `Calliope` or `Καλλιόπη` to open one card for all nine Muses. Open Aphrodite’s card to see how one account of her birth starts with sea foam and another gives her Zeus and Dione as parents.
+
+To see the family at the heart of the Labyrinth story, type `Pasiphae` in **Find a person** and select **Pasiphaë**. Click **Descendants** to see her two children in this tree, Ariadne and the Minotaur. Then turn on **Show partners** and click **Fit branch** to see all seven figures.
 
 Names are available in all five languages. The stories are in English and Greek and include violence and incest. The diagram follows one version of each lineage. The notes describe alternatives, marked with `STAT CHALLENGED` in the file so they do not count toward kinship. [Sources and image credits](examples/mythology/CREDITS.md)
 

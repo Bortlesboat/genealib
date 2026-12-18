@@ -157,12 +157,12 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 | [Monarquía española](https://genealib.com/es/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
 | [Dinastía Románov](https://genealib.com/es/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
 | [Familia Kennedy](https://genealib.com/es/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
-| [Mitología griega](https://genealib.com/es/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 101 | 43 | Compara a Zeus y Hera, hermanos y esposos. |
+| [Mitología griega](https://genealib.com/es/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara a Zeus y Hera, hermanos y esposos. |
 | [Familia Bellmere (ficticia)](https://genealib.com/es/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. |
 
 Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y copia la dirección del navegador. El enlace abre el ejemplo con su vista predeterminada.
 
-Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1481 personas, 718 grupos familiares y 724 imágenes.
+Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1489 personas, 725 grupos familiares y 724 imágenes.
 
 Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
 
@@ -171,6 +171,8 @@ Si combinas al menos dos árboles reales, la vista se centra en la reina Victori
 La mitología griega se abre con todo el árbol a la vista y Zeus seleccionado. Haz clic en Zeus para seguir sus vínculos familiares. Abre **Controles del árbol** y cambia la **Vista** de **Básica** a **Detallada** para ver los retratos y leer las historias.
 
 Busca `Calíope` o `Καλλιόπη` para abrir la ficha que comparten las nueve musas. Abre la ficha de Afrodita. En una versión nace de la espuma del mar y en otra es hija de Zeus y Dione.
+
+Para ver la familia del Minotauro, escribe `Pasífae` en **Buscar persona** y selecciona su nombre. Pulsa **Descendientes** para ver a los dos hijos que aparecen en este árbol, Ariadna y el Minotauro. Después activa **Mostrar parejas** y pulsa **Ajustar rama** para ver a los siete personajes.
 
 Los nombres están en los cinco idiomas. Los relatos están en inglés y griego e incluyen episodios de violencia e incesto. El diagrama sigue una versión de cada genealogía. Las notas recogen otras versiones, marcadas con `STAT CHALLENGED` en el archivo para excluirlas del cálculo del parentesco. [Fuentes y créditos de las imágenes](../examples/mythology/CREDITS.md)
 

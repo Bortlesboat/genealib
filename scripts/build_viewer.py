@@ -41,7 +41,7 @@ DEMO_SHA256 = {
     "royals/spain.ged": "f046a625e41212d9101029c287359aa3bd9726e632b65659f979136f6e20bece",
     "royals/romanov.ged": "046d8fc6a2438fd47f4cab80e0266b42e1efe85418bc87f3ff2428699cff7ecb",
     "kennedy/kennedy.ged": "2025d9c01d208d9b5e18bb29577f31898deafd6e06a810458bdd5cb566f150fa",
-    "mythology/mythology.ged": "f0796e1a10bb75cfcc444ac5c491739cd4471e959c4956a8cd45b718788f60ab",
+    "mythology/mythology.ged": "05f02a21ceaaadafe3861fc5bcddcd3bda60fac3d0d32c6564fb5a565f2490ee",
 }
 PORTRAITS_SHA256 = {
     "royals": "db531d7b57cc37baf8c7f79fab7b8c5f4df27f1cf16839291cb53c1da9886d00",

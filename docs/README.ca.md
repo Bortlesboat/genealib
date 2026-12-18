@@ -157,12 +157,12 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 | [Monarquia espanyola](https://genealib.com/ca/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
 | [Dinastia Romànov](https://genealib.com/ca/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
 | [Família Kennedy](https://genealib.com/ca/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
-| [Mitologia grega](https://genealib.com/ca/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 101 | 43 | Compara Zeus i Hera, germans i esposos. |
+| [Mitologia grega](https://genealib.com/ca/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara Zeus i Hera, germans i esposos. |
 | [Família Bellmere (fictícia)](https://genealib.com/ca/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. |
 
 Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i copia l’adreça del navegador. L’enllaç obre l’exemple amb la vista predeterminada.
 
-Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1481 persones, 718 grups familiars i 724 imatges.
+Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1489 persones, 725 grups familiars i 724 imatges.
 
 Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
 
@@ -171,6 +171,8 @@ Si combines almenys dos arbres de cases reials, la vista se centra en la reina V
 La mitologia grega s’obre amb tot l’arbre a la vista i Zeus seleccionat. Fes clic a Zeus per seguir els seus vincles familiars. Obre **Controls de l’arbre** i canvia la **Vista** de **Bàsica** a **Detallada** per veure els retrats i llegir les històries.
 
 Cerca `Cal·líope` o `Καλλιόπη` per obrir la fitxa que comparteixen les nou muses. Obre la fitxa d’Afrodita. En una versió neix de l’escuma del mar i en una altra és filla de Zeus i Dione.
+
+Per veure la família del Minotaure, escriu `Pasífae` a **Cerca una persona** i selecciona el seu nom. Prem **Descendents** per veure els dos fills que apareixen en aquest arbre, Ariadna i el Minotaure. Després activa **Mostra les parelles** i prem **Ajusta la branca** per veure els set personatges.
 
 Els noms són en els cinc idiomes. Els relats són en anglès i grec i inclouen episodis de violència i incest. El diagrama segueix una versió de cada genealogia. Les notes en recullen d’altres, marcades amb `STAT CHALLENGED` al fitxer per excloure-les del càlcul del parentiu. [Fonts i crèdits de les imatges](../examples/mythology/CREDITS.md)
 

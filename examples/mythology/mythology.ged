@@ -2251,6 +2251,7 @@
 2 PEDI BIRTH
 1 FAMS @F32@
 1 FAMS @F33@
+1 FAMS @F45@
 1 NOTE The Sun saw Ares with Aphrodite and told her husband. His own family crisis began when he promised Phaethon any gift and the boy asked to drive the sun chariot.
 2 TRAN Ο Ήλιος είδε τον Άρη με την Αφροδίτη και το είπε στον άντρα της. Στο δικό του σπίτι η κρίση άρχισε όταν υποσχέθηκε στον Φαέθοντα όποιο δώρο ήθελε κι εκείνος ζήτησε να οδηγήσει το ηλιακό άρμα.
 3 LANG el
@@ -2751,6 +2752,7 @@
 2 PEDI BIRTH
 1 FAMS @F24@
 1 FAMS @F25@
+1 FAMS @F48@
 1 OBJE @M60409720@
 1 NOTE The sea fell to him by lot. Among his children are a herald with a conch, a one-eyed shepherd and two remarkable horses, Pegasus and Arion. The horses have different mothers.
 2 TRAN Η θάλασσα του έλαχε με κλήρο. Παιδιά του είναι ένας κήρυκας με κοχύλι, ένας μονόφθαλμος βοσκός και δύο ξεχωριστά άλογα, ο Πήγασος και ο Αρίων. Τα άλογα έχουν διαφορετικές μητέρες.
@@ -2848,6 +2850,7 @@
 1 FAMS @F36@
 1 FAMS @F37@
 1 FAMS @F39@
+1 FAMS @F44@
 1 OBJE @M61206252@
 1 NOTE Cronus gulped down a stone in swaddling clothes, thinking it was his son Zeus. Zeus later swallowed his own pregnant wife Metis. Athena came out of his head and Dionysus out of his thigh. Compare him with Hera for two kinds of kinship at once.
 2 TRAN Ο πατέρας του νόμισε ότι τον κατάπιε, αλλά κατάπιε μια πέτρα. Αργότερα ο Δίας κατάπιε την έγκυο γυναίκα του, τη Μήτιδα. Από το κεφάλι του βγήκε η Αθηνά και από τον μηρό του ο Διόνυσος. Συγκρίνετέ τον με την Ήρα για να δείτε δύο συγγένειες μαζί.
@@ -3662,6 +3665,7 @@
 3 LANG ru
 1 FAMC @F36@
 2 PEDI BIRTH
+1 FAMS @F50@
 1 OBJE @M60420770@
 1 NOTE After Semele died, Zeus sewed the unborn child into his thigh until the second delivery. Later his son brought Semele up from the dead under the name Thyone. He and Hestia alternate in familiar lists of twelve Olympians.
 2 TRAN Μετά τον θάνατο της Σεμέλης ο Δίας έραψε το αγέννητο παιδί στον μηρό του ώσπου να γεννηθεί για δεύτερη φορά. Ο Διόνυσος έφερε αργότερα τη μητέρα του από τον Άδη με το όνομα Θυώνη. Σε καταλόγους των δώδεκα θεών συναντάμε άλλοτε αυτόν κι άλλοτε την Εστία.
@@ -5204,6 +5208,312 @@
 3 PAGE 154
 2 SOUR @SOV@
 3 PAGE 2.340–366
+0 @IEUROPA@ INDI
+1 NAME Europa
+2 TRAN Ευρώπη
+3 LANG el
+2 TRAN Europa
+3 LANG es
+2 TRAN Europa
+3 LANG ca
+2 TRAN Европа
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.1.1–2
+2 SOUR @SOV@
+3 PAGE 2.833–875
+1 SEX F
+1 FAMS @F44@
+1 NOTE The gentle white bull that let her climb on its back was Zeus. It swam away with her to Crete. A generation later a different bull caused trouble in her son’s household.
+2 TRAN Ο ήμερος λευκός ταύρος που την άφησε να ανέβει στη ράχη του ήταν ο Δίας. Την άρπαξε και κολύμπησε ως την Κρήτη. Μια γενιά αργότερα άλλος ταύρος έφερε τα πάνω κάτω στο σπίτι του γιου της.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.1.1–2
+2 SOUR @SOV@
+3 PAGE 2.833–875
+0 @IMINOS@ INDI
+1 NAME Minos
+2 TRAN Μίνωας
+3 LANG el
+2 TRAN Minos
+3 LANG es
+2 TRAN Minos
+3 LANG ca
+2 TRAN Минос
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.1.1–4, 3.15.1, Epitome 1.14–15
+2 SOUR @SOD@
+3 PAGE 11.568–571
+1 NAME Minos of Crete
+2 TRAN Μίνως
+3 LANG el
+1 SEX M
+1 BIRT
+2 PLAC Crete
+3 TRAN Κρήτη
+4 LANG el
+3 TRAN Creta
+4 LANG es
+3 TRAN Creta
+4 LANG ca
+3 TRAN Крит
+4 LANG ru
+3 MAP
+4 LATI N35.3097
+4 LONG E24.8933
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q34374
+2 SOUR @SAP@
+3 PAGE 3.1.1
+1 FAMC @F44@
+2 PEDI BIRTH
+1 FAMS @F46@
+1 NOTE Minos asked Poseidon for a bull to prove his right to rule Crete. He promised to sacrifice it, then kept it and offered another in its place. It was his wife Pasiphaë who paid for the switch.
+2 TRAN Ο Μίνωας ζήτησε από τον Ποσειδώνα έναν ταύρο για να αποδείξει πως δικαιούνταν τον θρόνο της Κρήτης. Υποσχέθηκε να τον θυσιάσει, αλλά τον κράτησε και θυσίασε άλλον στη θέση του. Την απάτη την πλήρωσε η γυναίκα του, η Πασιφάη.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.1.3–4
+1 NOTE To track down Daedalus, Minos offered a reward to anyone who could pass a thread through a spiral shell. Daedalus tied the thread to an ant. The solution gave away his hiding place.
+2 TRAN Για να εντοπίσει τον Δαίδαλο, ο Μίνωας πρόσφερε αμοιβή σε όποιον περνούσε μια κλωστή μέσα από ένα σπειροειδές κοχύλι. Ο Δαίδαλος έδεσε την κλωστή σε ένα μυρμήγκι. Η λύση πρόδωσε την κρυψώνα του.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE Epitome 1.14–15
+0 @IPERSEIS@ INDI
+1 NAME Perseis
+2 TRAN Περσηίδα
+3 LANG el
+2 TRAN Perseis
+3 LANG es
+2 TRAN Perseis
+3 LANG ca
+2 TRAN Персеида
+3 LANG ru
+2 SOUR @STH@
+3 PAGE 337–370, 956–962
+2 SOUR @SAP@
+3 PAGE 1.9.1, 3.1.2
+1 NAME Perseis (Oceanids)
+2 TRAN Περσηίδα (Ωκεανίδες)
+3 LANG el
+2 TRAN Perseis (Oceánides)
+3 LANG es
+2 TRAN Perseis (Oceànides)
+3 LANG ca
+2 TRAN Персеида (Океаниды)
+3 LANG ru
+2 _GENEALIB_SEARCH_ONLY Y
+1 SEX F
+1 FACT Oceanids
+2 TYPE Group
+3 _TRAN Ομάδα
+4 LANG el
+3 _TRAN Grupo
+4 LANG es
+3 _TRAN Grup
+4 LANG ca
+3 _TRAN Группа
+4 LANG ru
+2 _TRAN Ωκεανίδες
+3 LANG el
+2 _TRAN Oceánides
+3 LANG es
+2 _TRAN Oceànides
+3 LANG ca
+2 _TRAN Океаниды
+3 LANG ru
+1 FAMC @F8@
+2 PEDI BIRTH
+1 FAMS @F45@
+1 NOTE This daughter of Oceanus and Tethys had children with Helios, the Sun. Two of them were Circe and Pasiphaë. Through their brother Aeetes, Medea and the Minotaur were first cousins.
+2 TRAN Η Περσηίδα, κόρη του Ωκεανού και της Τηθύος, απέκτησε με τον Ήλιο την Κίρκη, την Πασιφάη και τον Αιήτη. Η Μήδεια, κόρη του Αιήτη, και ο Μινώταυρος, γιος της Πασιφάης, ήταν πρώτα ξαδέλφια.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 337–370, 956–962
+2 SOUR @SAP@
+3 PAGE 1.9.1, 3.1.2–4
+0 @IPASIPHAE@ INDI
+1 NAME Pasiphaë
+2 TRAN Πασιφάη
+3 LANG el
+2 TRAN Pasífae
+3 LANG es
+2 TRAN Pasífae
+3 LANG ca
+2 TRAN Пасифая
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 1.9.1, 3.1.2–4, 3.15.1
+1 SEX F
+1 FAMC @F45@
+2 PEDI BIRTH
+1 FAMS @F46@
+1 FAMS @F47@
+1 NOTE Poseidon punished Minos by making Pasiphaë fall in love with the Cretan Bull. Daedalus built her a hollow wooden cow on wheels. Later he built the Labyrinth to hold her son, the Minotaur.
+2 TRAN Ο Ποσειδώνας τιμώρησε τον Μίνωα κάνοντας την Πασιφάη να ερωτευτεί τον ταύρο της Κρήτης. Ο Δαίδαλος της έφτιαξε μια κούφια ξύλινη αγελάδα με ρόδες. Αργότερα έχτισε τον Λαβύρινθο για να κλείσουν μέσα τον γιο της, τον Μινώταυρο.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.1.3–4
+1 NOTE In another story Pasiphaë put a spell on her unfaithful husband. Whenever Minos slept with another woman, wild creatures came out of his body and killed her.
+2 TRAN Σε άλλη ιστορία η Πασιφάη έκανε μάγια στον άπιστο άντρα της. Όποτε ο Μίνωας πλάγιαζε με άλλη γυναίκα, άγρια ζώα έβγαιναν από το σώμα του και τη σκότωναν.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.15.1
+0 @ICRETANBULL@ INDI
+1 NAME Cretan Bull
+2 TRAN Ταύρος της Κρήτης
+3 LANG el
+2 TRAN Toro de Creta
+3 LANG es
+2 TRAN Toro de Creta
+3 LANG ca
+2 TRAN Критский бык
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.1.3–4, 2.5.7, Epitome 1.5
+1 NAME Bull of Marathon
+2 TRAN Ταύρος του Μαραθώνα
+3 LANG el
+1 SEX M
+1 DEAT Y
+2 SOUR @SAP@
+3 PAGE Epitome 1.5–6
+1 FAMS @F47@
+1 NOTE Poseidon sent the bull out of the sea. In one telling, Heracles caught the Minotaur’s father for his seventh labour and then let him go. The bull made it all the way to Marathon. Theseus killed him before he ever met the Minotaur.
+2 TRAN Ο Ποσειδώνας έστειλε τον ταύρο από τη θάλασσα. Σύμφωνα με μια εκδοχή, ο Ηρακλής έπιασε τον πατέρα του Μινώταυρου στον έβδομο άθλο του κι έπειτα τον άφησε ελεύθερο. Ο ταύρος έφτασε ως τον Μαραθώνα. Ο Θησέας τον σκότωσε πριν ακόμη συναντήσει τον Μινώταυρο.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 2.5.7, 3.1.3–4, Epitome 1.5–6
+0 @IMINOTAUR@ INDI
+1 NAME Minotaur
+2 TRAN Μινώταυρος
+3 LANG el
+2 TRAN Minotauro
+3 LANG es
+2 TRAN Minotaure
+3 LANG ca
+2 TRAN Минотавр
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.1.4, 3.15.8, Epitome 1.7–9
+1 NAME Asterius
+2 TRAN Αστέριος
+3 LANG el
+1 NAME Asterion
+2 TRAN Αστερίων
+3 LANG el
+2 SOUR @SPA@
+3 PAGE 2.31.1
+1 SEX M
+1 BIRT
+2 PLAC Crete
+3 TRAN Κρήτη
+4 LANG el
+3 TRAN Creta
+4 LANG es
+3 TRAN Creta
+4 LANG ca
+3 TRAN Крит
+4 LANG ru
+3 MAP
+4 LATI N35.3097
+4 LONG E24.8933
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q34374
+2 SOUR @SAP@
+3 PAGE 3.1.4
+1 DEAT Y
+2 PLAC Crete
+3 TRAN Κρήτη
+4 LANG el
+3 TRAN Creta
+4 LANG es
+3 TRAN Creta
+4 LANG ca
+3 TRAN Крит
+4 LANG ru
+3 MAP
+4 LATI N35.3097
+4 LONG E24.8933
+2 SOUR @SLOC@
+3 PAGE https://www.wikidata.org/wiki/Q34374
+2 SOUR @SAP@
+3 PAGE Epitome 1.9
+1 FAMC @F47@
+2 PEDI BIRTH
+1 NOTE His name was Asterius. He had a bull’s head and a human body. Minos shut him in the Labyrinth, where Athens sent seven young men and seven young women as tribute. His half-sister Ariadne gave Theseus the thread that led him back out after he killed the Minotaur with his fists.
+2 TRAN Τον έλεγαν Αστέριο. Είχε κεφάλι ταύρου και σώμα ανθρώπου. Ο Μίνωας τον έκλεισε στον Λαβύρινθο, όπου η Αθήνα έστελνε ως φόρο επτά νέους και επτά νέες. Η ετεροθαλής αδελφή του, η Αριάδνη, έδωσε στον Θησέα τον μίτο που τον οδήγησε στην έξοδο αφού σκότωσε τον Μινώταυρο με τις γροθιές του.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.1.2–4, 3.15.8, Epitome 1.7–9
+0 @IARIADNE@ INDI
+1 NAME Ariadne
+2 TRAN Αριάδνη
+3 LANG el
+2 TRAN Ariadna
+3 LANG es
+2 TRAN Ariadna
+3 LANG ca
+2 TRAN Ариадна
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.1.2, Epitome 1.8–9
+2 SOUR @STH@
+3 PAGE 947–949
+2 SOUR @SOD@
+3 PAGE 11.321–325
+2 SOUR @SOV@
+3 PAGE 8.174–182
+1 SEX F
+1 FAMC @F46@
+2 PEDI BIRTH
+1 FAMS @F49@
+1 FAMS @F50@
+1 NOTE Theseus swore to marry her. Ariadne asked Daedalus how to escape the Labyrinth and gave Theseus a ball of thread. They sailed together as far as Naxos, where Dionysus took her away.
+2 TRAN Ο Θησέας ορκίστηκε να την παντρευτεί. Η Αριάδνη ρώτησε τον Δαίδαλο πώς βγαίνει κανείς από τον Λαβύρινθο κι έδωσε στον Θησέα ένα κουβάρι νήμα. Έφυγαν μαζί με το πλοίο ως τη Νάξο, όπου την πήρε ο Διόνυσος.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE Epitome 1.8–9
+1 NOTE Hesiod gives Ariadne immortality as the wife of Dionysus. Ovid puts her crown among the stars. In the Odyssey, Artemis kills her on the island of Dia.
+2 TRAN Στον Ησίοδο η Αριάδνη γίνεται αθάνατη ως σύζυγος του Διονύσου. Στον Οβίδιο το στεφάνι της γίνεται αστερισμός. Στην Οδύσσεια η Άρτεμη τη σκοτώνει στο νησί Δία.
+3 LANG el
+2 SOUR @STH@
+3 PAGE 947–949
+2 SOUR @SOV@
+3 PAGE 8.174–182
+2 SOUR @SOD@
+3 PAGE 11.321–325
+0 @ITHESEUS@ INDI
+1 NAME Theseus
+2 TRAN Θησέας
+3 LANG el
+2 TRAN Teseo
+3 LANG es
+2 TRAN Teseu
+3 LANG ca
+2 TRAN Тесей
+3 LANG ru
+2 SOUR @SAP@
+3 PAGE 3.15.7–3.16.2, Epitome 1.1–24
+1 NAME Theseus of Athens
+2 TRAN Θησεύς
+3 LANG el
+1 SEX M
+1 FAMC @F48@
+2 PEDI BIRTH
+1 FAMS @F49@
+1 NOTE Aethra was his mother. Aegeus, king of Athens, and Poseidon both lay with her on the same night. When Minos challenged Theseus to prove he was Poseidon’s son, he threw a ring into the sea. Theseus dived in and came up with the ring and a gold crown from Amphitrite.
+2 TRAN Μητέρα του ήταν η Αίθρα. Την ίδια νύχτα πλάγιασαν μαζί της ο Αιγέας, βασιλιάς της Αθήνας, και ο Ποσειδώνας. Ο Μίνωας πέταξε ένα δαχτυλίδι στη θάλασσα και ζήτησε από τον Θησέα να αποδείξει πως ήταν γιος του Ποσειδώνα. Ο Θησέας βούτηξε κι ανέβηκε με το δαχτυλίδι κι ένα χρυσό στεφάνι που του χάρισε η Αμφιτρίτη.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE 3.15.7, 3.16.1
+2 SOUR @SPA@
+3 PAGE 1.17.3
+1 NOTE Theseus remembered to tie Ariadne’s thread to the door of the Labyrinth. On his way home he forgot to change the black sail for a white one. Aegeus saw the ship, thought his son was dead and jumped to his death.
+2 TRAN Ο Θησέας θυμήθηκε να δέσει τον μίτο της Αριάδνης στην πόρτα του Λαβυρίνθου. Στον γυρισμό όμως ξέχασε να αλλάξει το μαύρο πανί με λευκό. Ο Αιγέας είδε το πλοίο, νόμισε πως ο γιος του είχε πεθάνει και έπεσε στο κενό.
+3 LANG el
+2 SOUR @SAP@
+3 PAGE Epitome 1.7–10
 0 @F1@ FAM
 1 HUSB @ICHAOS@
 1 CHIL @IEREBUS@
@@ -5308,6 +5618,7 @@
 1 CHIL @IDIONE@
 1 CHIL @ICLYMENE@
 1 CHIL @IPLEIONE@
+1 CHIL @IPERSEIS@
 1 CHIL @IINACHUS@
 1 CHIL @IMELIA@
 1 CHIL @IPEITHO@
@@ -5653,6 +5964,55 @@
 2 PAGE 240–264
 1 SOUR @SAP@
 2 PAGE 1.2.7
+0 @F44@ FAM
+1 HUSB @IZEUS@
+1 WIFE @IEUROPA@
+1 CHIL @IMINOS@
+1 SOUR @SAP@
+2 PAGE 3.1.1
+0 @F45@ FAM
+1 HUSB @IHELIOS@
+1 WIFE @IPERSEIS@
+1 CHIL @IPASIPHAE@
+1 SOUR @SAP@
+2 PAGE 1.9.1, 3.1.2
+0 @F46@ FAM
+1 HUSB @IMINOS@
+1 WIFE @IPASIPHAE@
+1 MARR Y
+1 CHIL @IARIADNE@
+1 SOUR @SAP@
+2 PAGE 3.1.2
+0 @F47@ FAM
+1 HUSB @ICRETANBULL@
+1 WIFE @IPASIPHAE@
+1 CHIL @IMINOTAUR@
+1 SOUR @SAP@
+2 PAGE 3.1.3–4
+0 @F48@ FAM
+1 HUSB @IPOSEIDON@
+1 CHIL @ITHESEUS@
+1 NOTE This line follows Theseus’ claim to be a son of Poseidon. The Library also names Aegeus as his father. Both accounts name Aethra as his mother.
+2 TRAN Η γραμμή ακολουθεί την εκδοχή του Θησέα πως ήταν γιος του Ποσειδώνα. Η Βιβλιοθήκη αναφέρει ως πατέρα του και τον Αιγέα. Και στις δύο εκδοχές μητέρα του είναι η Αίθρα.
+3 LANG el
+1 SOUR @SPA@
+2 PAGE 1.17.3
+1 SOUR @SAP@
+2 PAGE 3.15.7, 3.16.1
+0 @F49@ FAM
+1 HUSB @ITHESEUS@
+1 WIFE @IARIADNE@
+1 ENGA Y
+1 SOUR @SAP@
+2 PAGE Epitome 1.8–9
+0 @F50@ FAM
+1 HUSB @IDIONYSUS@
+1 WIFE @IARIADNE@
+1 MARR Y
+1 SOUR @STH@
+2 PAGE 947–949
+1 SOUR @SAP@
+2 PAGE Epitome 1.9
 0 @M60408050@ OBJE
 1 FILE portraits/60408050.webp
 2 FORM image/webp

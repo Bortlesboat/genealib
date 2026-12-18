@@ -20,8 +20,8 @@ test('Greek Mythology keeps alternative genealogies visible without merging thei
   const source = read('examples/mythology/mythology.ged');
   const tree = readGedcom(source,{strict:true});
   const person = name => tree.people.find(p => p.name === name);
-  assert.equal(tree.people.length,101);
-  assert.equal(tree.families.length,43);
+  assert.equal(tree.people.length,109);
+  assert.equal(tree.families.length,50);
   assert.ok(tree.people.every(p => !p.unnamed && p.nameForms.length === languages.length));
   assert.equal(source.match(/^2 STAT CHALLENGED$/gm).length,11);
   for (const lang of languages) {
@@ -56,6 +56,25 @@ test('Greek Mythology keeps alternative genealogies visible without merging thei
   assert.ok(muses.searchNames.includes('Calliope'));
   assert.ok(muses.searchNames.includes('Καλλιόπη'));
   assert.equal(person('Καλλιόπη'),undefined);
+});
+
+test('the Labyrinth connects two maternal half-siblings and distinguishes a promise from a marriage', () => {
+  const tree = readGedcom(read('examples/mythology/mythology.ged'),{strict:true});
+  const person = name => tree.people.find(p => p.name === name);
+  for (const [name,father,mother] of [
+    ['Perseis','Oceanus','Tethys'], ['Pasiphaë','Helios','Perseis'],
+    ['Minos','Zeus','Europa'], ['Ariadne','Minos','Pasiphaë'],
+    ['Minotaur','Cretan Bull','Pasiphaë']
+  ]) {
+    assert.equal(person(name).father,person(father).id,name);
+    assert.equal(person(name).mother,person(mother).id,name);
+  }
+  assert.equal(person('Theseus').father,person('Poseidon').id);
+  assert.ok(person('Theseus').notes.some(n => n.text.includes('Aegeus') && n.text.includes('Aethra')));
+  const withAriadne = name => tree.families.find(f => f.partners.includes(person('Ariadne').id)
+    && f.partners.includes(person(name).id));
+  assert.deepEqual(withAriadne('Theseus').facts,['Engagement']);
+  assert.deepEqual(withAriadne('Dionysus').facts,['Marriage']);
 });
 
 const original = `0 HEAD

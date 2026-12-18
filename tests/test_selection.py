@@ -204,7 +204,7 @@ class SelectionTests(unittest.TestCase):
             tree.click();
             send({start,views,child,cleared,single,after:names(),links:tree.querySelectorAll('[data-connected]').length});
         """)
-        self.assertEqual(result["start"], [101, "false", "standard", "basic", "Verdana, sans-serif", "85",
+        self.assertEqual(result["start"], [109, "false", "standard", "basic", "Verdana, sans-serif", "85",
                                            True, True, True, False, True, [], True])
         for names, union, descent, dot, faded in result["views"]:
             self.assertEqual(names, result["views"][0][0])
@@ -217,6 +217,31 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["cleared"], [])
         self.assertEqual(result["after"], [])
         self.assertEqual(result["links"], 0)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_labyrinth_descendants_with_partners(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            get('language-options').querySelector('[lang=en]').click();
+            await get('demo-mythology').onclick();
+            get('demo-controls').click();
+            const input = get('person-search');
+            input.focus();
+            input.value = 'Pasiphae';
+            input.dispatchEvent(new Event('input'));
+            get('person-results').querySelector('[role="option"]').click();
+            await pause();
+            const names = () => [...get('tree').querySelectorAll('.person')].map(n => n.getAttribute('aria-label')).sort();
+            document.querySelector('[data-direction="descendants"]').click();
+            await pause();
+            const children = names();
+            get('show-partners').click();
+            await pause();
+            get('fit').click();
+            send([children,names()]);
+        """)
+        self.assertEqual(result[0], ["Ariadne", "Minotaur", "Pasiphaë"])
+        self.assertEqual(result[1], ["Ariadne", "Cretan Bull", "Dionysus", "Minos", "Minotaur", "Pasiphaë", "Theseus"])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_mythology_cards_keep_aliases_and_kinship_paths_together(self):

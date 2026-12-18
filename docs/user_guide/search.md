@@ -38,7 +38,7 @@ Repeat the lookup if you change the order of the files, the records, the privacy
 
 ## Find the Muses in Greek
 
-The Greek Mythology example opens with all 101 cards in view and Zeus selected. Open **Tree controls** to search for another name. The nine Muses share one card. You can find it by the group name or by the name of any sister. A Greek search accepts upper or lower case, optional accents and either form of lowercase sigma at the end of a word.
+The Greek Mythology example opens with all 109 cards in view and Zeus selected. Open **Tree controls** to search for another name. The nine Muses share one card. You can find it by the group name or by the name of any sister. A Greek search accepts upper or lower case, optional accents and either form of lowercase sigma at the end of a word.
 
 ```sh
 genealib tree examples/mythology/mythology.ged --language el --find ΜΟΥΣΕΣ
@@ -59,6 +59,20 @@ print(pair["comparison"]["description"])
 ```
 
 Some myths give a figure different parents. The example records alternatives in the notes and marks disputed child links with `STAT CHALLENGED`. Those links are excluded from the relationships in the diagram. See the [sources and choices for Greek Mythology](https://github.com/davidbonet/genealib/blob/main/examples/mythology/CREDITS.md).
+
+## Isolate the Labyrinth story
+
+In **Tree controls**, type `Pasiphae` in **Find a person**, then select **Pasiphaë**. Click **Descendants**. This leaves Pasiphaë and the two children shown here, Ariadne and the Minotaur. Turn on **Show partners** after choosing **Descendants**, then click **Fit branch**. The seven cards show why Ariadne and the Minotaur are half-siblings and how Theseus and Dionysus connect to Ariadne.
+
+To see the same branch from one generation further back, start with Perseis. For Minos’s side of the family, start with Europa.
+
+```python
+import genealib
+
+story = genealib.tree_data("examples/mythology/mythology.ged", focus="Pasiphae",
+                           scope="descendants", partners=True)
+assert len(story["people"]) == 7
+```
 
 ## Find a document, place or phrase
 
