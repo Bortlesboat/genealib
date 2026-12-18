@@ -136,6 +136,25 @@ function bindPageLanguage() {
   };
 }
 
+const languageKey = 'genealib.language';
+
+function startingLanguage(initial, supported) {
+  // A shared view can specify its own language without changing the visitor's preference.
+  if (supported.includes(initial)) return initial;
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (supported.includes(saved)) return saved;
+  } catch {} // Local files may have no access to browser storage.
+
+  const browser = globalThis.navigator;
+  const preferences = browser?.languages?.length ? browser.languages : [browser?.language];
+  for (const tag of preferences) {
+    const code = tag?.split('-')[0].toLowerCase();
+    if (supported.includes(code)) return code;
+  }
+  return 'en';
+}
+
 function wireLanguage(onChange,initialLanguage) {
   const translatePage = bindPageLanguage();
   const group = document.getElementById('language');
@@ -143,13 +162,7 @@ function wireLanguage(onChange,initialLanguage) {
   const menu = document.getElementById('language-options');
   const choices = Array.from(menu.querySelectorAll('button'));
   document.querySelector('.welcome-tools').append(group);
-  // Store only the language code. Local file pages can block browser storage.
-  const key = 'genealib.language';
-  try {
-    const saved = localStorage.getItem(key);
-    if (choices.some(choice => choice.lang === saved)) viewerLanguage = saved;
-  } catch {}
-  if (initialLanguage) viewerLanguage = initialLanguage;
+  viewerLanguage = startingLanguage(initialLanguage, choices.map(choice => choice.lang));
   function apply() {
     translatePage();
     for (const choice of choices) choice.setAttribute('aria-checked', String(choice.lang === viewerLanguage));
@@ -168,9 +181,10 @@ function wireLanguage(onChange,initialLanguage) {
   for (const choice of choices) {
     choice.onclick = () => {
       close(true);
+      // Only remember an explicit choice, even if it matches the detected language.
+      try { localStorage.setItem(languageKey, choice.lang); } catch {}
       if (viewerLanguage === choice.lang) return;
       viewerLanguage = choice.lang;
-      try { localStorage.setItem(key, viewerLanguage); } catch {}
       apply();
       onChange();
     };
@@ -192,4 +206,5 @@ function wireLanguage(onChange,initialLanguage) {
     if (!menu.hidden && !group.contains(event.target)) close();
   });
   apply();
+  document.getElementById('welcome').removeAttribute('aria-busy');
 }

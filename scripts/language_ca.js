@@ -93,8 +93,13 @@ const catalanText = {
   'Choose files':'Tria fitxers',
   'Open folder':'Obre una carpeta',
   'Limit the view to names of deceased people':'Mostra només els noms de les persones difuntes',
-  'Files open locally in this tab. Nothing is uploaded.':
-    'Els fitxers s’obren en aquesta pestanya sense enviar-se a cap servidor.',
+  'Your files stay on your device.':'Els teus fitxers es queden al teu dispositiu.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib obre els teus fitxers en aquesta pestanya. No els envia a cap servidor, no en desa cap còpia ni fa cap seguiment de la teva activitat.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'genealib.com és només per comoditat. Per fer servir el mateix visor sense connexió,',
+  'download Genealib (ZIP)':'descarrega Genealib (ZIP)',
+  ', unzip it and open':', descomprimeix-lo i obre',
   'Meet the fictional Bellmere family →':'Coneix els Bellmere, una família fictícia →',
   'Review matches even when none are suggested':'Revisa les coincidències encara que no hi hagi suggeriments',
   'Review possible matches':'Revisa possibles coincidències',

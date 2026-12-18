@@ -562,8 +562,13 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 }
 
 #welcome{width:min(57rem,100%);padding:clamp(1.3rem,4vh,3rem) clamp(.75rem,3vw,1.25rem) 1rem;margin:auto;text-align:center}
+/* Show the name while the bundled translations load, before revealing the instructions. */
+@media (scripting:enabled){
+  #welcome[aria-busy=true]{visibility:hidden}
+  #welcome[aria-busy=true] .brand{visibility:visible}
+}
 #welcome p{color:#526659;font-size:.94rem;line-height:1.55}
-#license{color:#526659;font-size:.86rem}
+#license{margin-top:1rem;color:#526659;font-size:.86rem}
 #license summary{width:fit-content;margin:auto;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 #license pre{max-height:45vh;overflow:auto;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;
   background:#fffdf6;border:1px solid #bcc9bc;border-radius:.5rem;padding:1rem;line-height:1.5}
@@ -571,6 +576,14 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 #welcome .brand{margin:0;font-weight:600;color:#315b46;font-size:1.05rem}
 #welcome h1,#drop h2,#tour-title{font-weight:550;line-height:1.15;margin:.5em 0;text-wrap:balance}
 #welcome h1{max-width:27rem;margin-inline:auto;font-size:clamp(2rem,6vw,2.625rem)}
+.file-notice{max-width:42rem;margin:0 auto .8rem;padding:.85rem 1rem;background:#e4eee6;border-radius:10px;text-wrap:balance}
+#welcome .file-notice p{margin:0;color:#2c4939;font-size:.9rem}
+#welcome .file-notice p+p{margin-top:.4rem}
+.file-notice strong{display:block;margin-bottom:.2rem;font-size:1rem;color:#244d39}
+.file-notice svg{display:inline-block;vertical-align:-.15em;margin-right:.15em}
+.file-notice a{color:inherit;font-weight:600;text-underline-offset:.15em}
+@media(min-width:22rem){.file-notice a{white-space:nowrap}}
+.file-notice code{font-size:1em;white-space:nowrap}
 #drop{max-width:42rem;margin:auto;padding:1.2rem .85rem;border:1px dashed #9cac9f;border-radius:10px}
 #drop.active{background:#e0eee4;outline:3px solid #427259}
 #drop svg{display:block;margin:auto;width:76px;height:auto}
@@ -772,7 +785,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 </style>
 </head>
 <body>
-<section id="welcome" aria-labelledby="brand">
+<section id="welcome" aria-labelledby="brand" aria-busy="true">
   <div class="welcome-tools">
     <a href="https://github.com/davidbonet/genealib" target="_blank" rel="noopener noreferrer" aria-label="Genealib on GitHub">
       GitHub
@@ -841,6 +854,18 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
     </fieldset>
   </details>
   <button id="demo" type="button">Meet the fictional Bellmere family →</button>
+  <div class="file-notice">
+    <p id="file-privacy">
+      <strong>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+        </svg>
+        Your files stay on your device.
+      </strong>
+      Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.
+    </p>
+    <p>genealib.com is just for convenience. To use the same viewer offline, <a href="https://github.com/davidbonet/genealib/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">download Genealib (ZIP)</a>, unzip it and open <code translate="no">index.html</code>.</p>
+  </div>
   <div id="drop">
     <svg width="116" height="65" viewBox="0 0 116 65" fill="#e0eee4" stroke="#427259" stroke-width="1.8" aria-hidden="true">
       <path d="M42 12H74M58 12V34M18 44V34H98V44M58 34V44" fill="none"/>
@@ -860,13 +885,12 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
       <p hidden id="privacy-note">Only confirmed deceased people are named. Family connections remain visible. Dates, notes and photos are omitted.</p>
     </fieldset>
     <div class="file-actions">
-      <button id="choose" type="button">Choose files</button>
-      <button id="choose-folder" type="button">Open folder</button>
+      <button id="choose" type="button" aria-describedby="file-privacy">Choose files</button>
+      <button id="choose-folder" type="button" aria-describedby="file-privacy">Open folder</button>
     </div>
     <label><input type="checkbox" id="always-review" autocomplete="off"> Review matches even when none are suggested</label>
     <p id="message" role="status"></p>
   </div>
-  <p>Files open locally in this tab. Nothing is uploaded.</p>
   <details id="license">
     <summary>Genealib license (AGPLv3)</summary>
     <pre lang="en" translate="no" tabindex="0">                    GNU AFFERO GENERAL PUBLIC LICENSE
@@ -3027,8 +3051,13 @@ const spanishText = {
   'Choose files':'Elegir archivos',
   'Open folder':'Abrir carpeta',
   'Limit the view to names of deceased people':'Mostrar solo los nombres de las personas fallecidas',
-  'Files open locally in this tab. Nothing is uploaded.':
-    'Los archivos se abren en esta pestaña sin enviarse a ningún servidor.',
+  'Your files stay on your device.':'Tus archivos se quedan en tu dispositivo.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib abre tus archivos en esta pestaña. No los envía a ningún servidor, no guarda copias ni rastrea tu actividad.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'genealib.com es opcional. Para usar el mismo visor sin conexión,',
+  'download Genealib (ZIP)':'descarga Genealib (ZIP)',
+  ', unzip it and open':', descomprímelo y abre',
   'Meet the fictional Bellmere family →':'Conoce a los Bellmere, una familia ficticia →',
   'Review matches even when none are suggested':'Revisar coincidencias aunque no haya sugerencias',
   'Review possible matches':'Revisar posibles coincidencias',
@@ -3568,8 +3597,13 @@ const catalanText = {
   'Choose files':'Tria fitxers',
   'Open folder':'Obre una carpeta',
   'Limit the view to names of deceased people':'Mostra només els noms de les persones difuntes',
-  'Files open locally in this tab. Nothing is uploaded.':
-    'Els fitxers s’obren en aquesta pestanya sense enviar-se a cap servidor.',
+  'Your files stay on your device.':'Els teus fitxers es queden al teu dispositiu.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib obre els teus fitxers en aquesta pestanya. No els envia a cap servidor, no en desa cap còpia ni fa cap seguiment de la teva activitat.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'genealib.com és només per comoditat. Per fer servir el mateix visor sense connexió,',
+  'download Genealib (ZIP)':'descarrega Genealib (ZIP)',
+  ', unzip it and open':', descomprimeix-lo i obre',
   'Meet the fictional Bellmere family →':'Coneix els Bellmere, una família fictícia →',
   'Review matches even when none are suggested':'Revisa les coincidències encara que no hi hagi suggeriments',
   'Review possible matches':'Revisa possibles coincidències',
@@ -4105,7 +4139,13 @@ const russianText = {
   'You can include linked photos and PDFs in the same selection.':'Можно также выбрать связанные фотографии и файлы PDF.',
   'Choose files':'Выбрать файлы', 'Open folder':'Открыть папку',
   'Limit the view to names of deceased people':'Показать только имена умерших',
-  'Files open locally in this tab. Nothing is uploaded.':'Файлы открываются в этой вкладке и никуда не отправляются.',
+  'Your files stay on your device.':'Ваши файлы остаются на вашем устройстве.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib открывает файлы в этой вкладке. Программа не отправляет их на сервер, не сохраняет копии и не отслеживает ваши действия.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'Сайт genealib.com создан для удобства. Чтобы пользоваться той же программой без интернета,',
+  'download Genealib (ZIP)':'скачайте Genealib (ZIP)',
+  ', unzip it and open':', распакуйте архив и откройте',
   'Meet the fictional Bellmere family →':'Познакомьтесь с вымышленной семьёй Беллмер →',
   'Review matches even when none are suggested':'Проверить совпадения, даже если нет предложений',
   'Review possible matches':'Проверка возможных совпадений',
@@ -4512,6 +4552,25 @@ function bindPageLanguage() {
   };
 }
 
+const languageKey = 'genealib.language';
+
+function startingLanguage(initial, supported) {
+  // A shared view can specify its own language without changing the visitor's preference.
+  if (supported.includes(initial)) return initial;
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (supported.includes(saved)) return saved;
+  } catch {} // Local files may have no access to browser storage.
+
+  const browser = globalThis.navigator;
+  const preferences = browser?.languages?.length ? browser.languages : [browser?.language];
+  for (const tag of preferences) {
+    const code = tag?.split('-')[0].toLowerCase();
+    if (supported.includes(code)) return code;
+  }
+  return 'en';
+}
+
 function wireLanguage(onChange,initialLanguage) {
   const translatePage = bindPageLanguage();
   const group = document.getElementById('language');
@@ -4519,13 +4578,7 @@ function wireLanguage(onChange,initialLanguage) {
   const menu = document.getElementById('language-options');
   const choices = Array.from(menu.querySelectorAll('button'));
   document.querySelector('.welcome-tools').append(group);
-  // Store only the language code. Local file pages can block browser storage.
-  const key = 'genealib.language';
-  try {
-    const saved = localStorage.getItem(key);
-    if (choices.some(choice => choice.lang === saved)) viewerLanguage = saved;
-  } catch {}
-  if (initialLanguage) viewerLanguage = initialLanguage;
+  viewerLanguage = startingLanguage(initialLanguage, choices.map(choice => choice.lang));
   function apply() {
     translatePage();
     for (const choice of choices) choice.setAttribute('aria-checked', String(choice.lang === viewerLanguage));
@@ -4544,9 +4597,10 @@ function wireLanguage(onChange,initialLanguage) {
   for (const choice of choices) {
     choice.onclick = () => {
       close(true);
+      // Only remember an explicit choice, even if it matches the detected language.
+      try { localStorage.setItem(languageKey, choice.lang); } catch {}
       if (viewerLanguage === choice.lang) return;
       viewerLanguage = choice.lang;
-      try { localStorage.setItem(key, viewerLanguage); } catch {}
       apply();
       onChange();
     };
@@ -4568,6 +4622,7 @@ function wireLanguage(onChange,initialLanguage) {
     if (!menu.hidden && !group.contains(event.target)) close();
   });
   apply();
+  document.getElementById('welcome').removeAttribute('aria-busy');
 }
 
 // Cross-references such as @I1@ are local to one file. Only persistent IDs

@@ -91,7 +91,13 @@ const russianText = {
   'You can include linked photos and PDFs in the same selection.':'Можно также выбрать связанные фотографии и файлы PDF.',
   'Choose files':'Выбрать файлы', 'Open folder':'Открыть папку',
   'Limit the view to names of deceased people':'Показать только имена умерших',
-  'Files open locally in this tab. Nothing is uploaded.':'Файлы открываются в этой вкладке и никуда не отправляются.',
+  'Your files stay on your device.':'Ваши файлы остаются на вашем устройстве.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib открывает файлы в этой вкладке. Программа не отправляет их на сервер, не сохраняет копии и не отслеживает ваши действия.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'Сайт genealib.com создан для удобства. Чтобы пользоваться той же программой без интернета,',
+  'download Genealib (ZIP)':'скачайте Genealib (ZIP)',
+  ', unzip it and open':', распакуйте архив и откройте',
   'Meet the fictional Bellmere family →':'Познакомьтесь с вымышленной семьёй Беллмер →',
   'Review matches even when none are suggested':'Проверить совпадения, даже если нет предложений',
   'Review possible matches':'Проверка возможных совпадений',

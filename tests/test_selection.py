@@ -160,8 +160,39 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(set(payload(page, "portraits")), expected | {s.replace("documents/", "portraits/") for s in expected})
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_homepage_detects_language_and_only_remembers_explicit_choices(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8").replace("<body>", """<body><script>
+            Object.defineProperty(navigator, 'languages', {value:['fr-FR','ca-ES','es-ES']});
+        </script>""", 1)
+        result = run_viewer(page, """
+            const heading = document.querySelector('#welcome h1');
+            const menu = get('language-options');
+            const saved = () => localStorage.getItem('genealib.language');
+            const report = {
+              lang: document.documentElement.lang, heading: heading.textContent,
+              visible: getComputedStyle(heading).visibility,
+              checked: menu.querySelector('[aria-checked=true]').lang,
+              guide: get('tree-guide').href, detected: saved()
+            };
+            menu.querySelector('[lang=ca]').click();
+            report.confirmed = saved();
+            menu.querySelector('[lang=es]').click();
+            report.changed = [saved(), document.documentElement.lang, heading.textContent];
+            send(report);
+        """)
+        self.assertEqual(result["lang"], "ca")
+        self.assertEqual(result["heading"], "Explora un arbre genealògic")
+        self.assertEqual(result["visible"], "visible")
+        self.assertEqual(result["checked"], "ca")
+        self.assertIn("README.ca.md#", result["guide"])
+        self.assertIsNone(result["detected"])
+        self.assertEqual(result["confirmed"], "ca")
+        self.assertEqual(result["changed"], ["es", "es", "Explora un árbol genealógico"])
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_kennedy_tour_uses_live_controls_and_restores_the_viewer(self):
         result = run_viewer((ROOT / "index.html").read_text(encoding="utf-8"), """
+            get('language-options').querySelector('[lang=en]').click();
             const controls = ['person-search','filter-direct','compare-first','tree-layout',
                 'kinship-legend','tree','archive-panel','map-options','save-pdf','save-selection'];
             const parents = controls.map(id => get(id).parentNode);

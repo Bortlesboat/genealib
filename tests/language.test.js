@@ -16,6 +16,36 @@ function locale(language) {
 }
 const ru = locale('ru'), es = locale('es'), ca = locale('ca');
 
+test('startup follows browser preference order, including regional variants and the single-language fallback', () => {
+  const page = locale('en');
+  const supported = ['en','es','ca','ru'];
+  for (const [browser, expected] of [
+    [{languages:['fr-FR','ca-ES-valencia','es-ES']}, 'ca'],
+    [{languages:['es-MX','en-US']}, 'es'],
+    [{languages:['en-GB','ru-RU']}, 'en'],
+    [{languages:[], language:'ru-RU'}, 'ru'],
+    [{language:'es-AR'}, 'es'],
+    [{languages:['de','it-IT']}, 'en'],
+    [undefined, 'en']
+  ]) {
+    page.navigator = browser;
+    assert.equal(page.startingLanguage(undefined, supported), expected);
+  }
+});
+
+test('a shared view takes precedence over a saved choice, then the browser', () => {
+  const page = locale('en');
+  const supported = ['en','es','ca','ru'];
+  page.navigator = {languages:['es-ES']};
+  page.localStorage = {getItem:() => 'ru'};
+  assert.equal(page.startingLanguage('ca', supported), 'ca');
+  assert.equal(page.startingLanguage(undefined, supported), 'ru');
+  page.localStorage = {getItem:() => 'unknown'};
+  assert.equal(page.startingLanguage('unknown', supported), 'es');
+  page.localStorage = {getItem() { throw Error('Storage blocked'); }};
+  assert.equal(page.startingLanguage(undefined, supported), 'es');
+});
+
 test('language menu follows Forward in the requested order and every locale covers the template', () => {
   const page = read('viewer.html.in').split('<script')[0].replace(/<style[^>]*>[\s\S]*?<\/style>/g,'');
   assert.match(page,/id="tree-forward"[^]*?<\/button>\s*<div id="language">\s*<button[^>]*aria-haspopup="menu"/);
@@ -26,7 +56,7 @@ test('language menu follows Forward in the requested order and every locale cove
   assert.doesNotMatch(page,/\p{Regional_Indicator}/u);
   const labels = Array.from(page.matchAll(/>([^<>]+)<|(?:placeholder|title|aria-label|label)="([^"]+)"/g),
     match => (match[1] || match[2]).trim());
-  const shared = ['Genealib', 'GitHub', '{{license}}', ...choices.map(([,label]) => label), 'chrY &amp; chrMT', 'chrY', 'chrMT',
+  const shared = ['Genealib', 'GitHub', 'index.html', '{{license}}', ...choices.map(([,label]) => label), 'chrY &amp; chrMT', 'chrY', 'chrMT',
     'Arial', 'Georgia', 'Times New Roman', 'Verdana', 'A4', 'A3', 'PDF', 'SVG', 'HTML', 'CLI', 'Python',
     'Enable JavaScript to open a tree.'];
   const tables = vm.runInContext('translations', ru);

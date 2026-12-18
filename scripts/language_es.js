@@ -93,8 +93,13 @@ const spanishText = {
   'Choose files':'Elegir archivos',
   'Open folder':'Abrir carpeta',
   'Limit the view to names of deceased people':'Mostrar solo los nombres de las personas fallecidas',
-  'Files open locally in this tab. Nothing is uploaded.':
-    'Los archivos se abren en esta pestaña sin enviarse a ningún servidor.',
+  'Your files stay on your device.':'Tus archivos se quedan en tu dispositivo.',
+  'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
+    'Genealib abre tus archivos en esta pestaña. No los envía a ningún servidor, no guarda copias ni rastrea tu actividad.',
+  'genealib.com is just for convenience. To use the same viewer offline,':
+    'genealib.com es opcional. Para usar el mismo visor sin conexión,',
+  'download Genealib (ZIP)':'descarga Genealib (ZIP)',
+  ', unzip it and open':', descomprímelo y abre',
   'Meet the fictional Bellmere family →':'Conoce a los Bellmere, una familia ficticia →',
   'Review matches even when none are suggested':'Revisar coincidencias aunque no haya sugerencias',
   'Review possible matches':'Revisar posibles coincidencias',
