@@ -70,6 +70,21 @@ test('language menu follows Forward in the requested order and every locale cove
   }
 });
 
+test('the home page and all four READMEs link directly to the manual', () => {
+  const tools = read('viewer.html.in').match(/<div class="welcome-tools">([^]*?)<\/div>/)[1];
+  const links = Array.from(tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>\s*([^<]+)/g),
+    ([,url,label]) => [url,label.trim()]);
+  const manual = 'https://genealib.com/docs/';
+  assert.deepEqual(links.slice(0,2), [
+    ['https://github.com/davidbonet/genealib','GitHub'], [manual,'Documentation']
+  ]);
+  for (const guide of Object.values(vm.runInContext('treeGuide', ru))) {
+    const file = guide.split('#')[0];
+    const intro = read('../' + file).split('<details>')[0];
+    assert.ok(intro.includes('](' + manual + ')'), file);
+  }
+});
+
 test('the home page guides match the creation and download instructions in each README', () => {
   const guides = vm.runInContext('treeGuide', ru);
   const label = read('viewer.html.in').match(/<a id="download-guide"[^>]*>([^<]+)<\/a>/)[1];

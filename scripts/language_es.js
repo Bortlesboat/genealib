@@ -61,6 +61,7 @@ const spanishText = {
   'Genealib – Family tree':'Genealib – Árbol genealógico',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib en GitHub',
+  'Documentation':'Documentación',
   'Explore a family tree':'Explora un árbol genealógico',
   'Choose one or more sample trees or open your own GEDCOM files.':'Elige uno o más árboles de ejemplo o abre tus propios archivos GEDCOM.',
   'British monarchy':'Monarquía británica',

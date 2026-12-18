@@ -2,13 +2,13 @@
 
 # Genealib
 
-**[Obre genealib.com](https://genealib.com)** al navegador. No cal que baixis ni instal·lis res.
+**[Obre genealib.com](https://genealib.com)** | **[Documentació en anglès](https://genealib.com/docs/)**
 
-**El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
+**El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. No cal que baixis ni instal·lis res. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
 
 Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Fes clic a la bola del món de dalt a la dreta i tria **Català**.
 
-**Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python) · [Documentació en anglès](https://genealib.com/docs/)
+**Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python)
 
 **Comença amb un exemple.** Prem **Veure com funciona** per fer una visita guiada per l’arbre dels Kennedy. Prova els controls de cada pas o prem **Següent** per veure un altre exemple. A l’últim pas, prem **Torna a l’inici**.
 
@@ -205,7 +205,7 @@ Genealib no mostra aquest ajust a les targetes, les biografies ni les exportacio
 
 ### Mapa de la monarquia espanyola
 
-Aquest mapa s’ha generat amb l’**API de Python**. Pots obtenir la mateixa imatge des de la **CLI** o el navegador. El mapa mostra 63 naixements i defuncions en 32 llocs entre el 1701 i el 1800.
+Aquest mapa s’ha generat amb l’[**API de Python**](https://genealib.com/docs/api.html#genealib.export_map). Pots obtenir la mateixa imatge des de la [**CLI**](https://genealib.com/docs/cli.html#map) o el navegador. El mapa mostra 63 naixements i defuncions en 32 llocs entre el 1701 i el 1800.
 
 ![Mapa d’esdeveniments de la família reial espanyola a Europa, amb la concentració més gran al voltant de Madrid](screenshots/spanish-monarchy-map.ca.svg)
 
@@ -742,9 +742,9 @@ Selecciona una persona i tria **Avantpassats** o **Descendents**. Totes dues vis
 
 **Desa la selecció en HTML** crea un arbre interactiu sense connexió que només inclou les persones del diagrama. Fins i tot quan es mostra tot l’arbre es manté aquest límit. Abans de compartir-lo, revisa si a les notes, les fonts o les fotos hi apareixen altres persones. A la CLI o a Python, fes servir `--selection-only` o `selection_only=True`. Les exportacions HTML habituals d’arbres i mapes conserven tot l’arbre en el mode de privacitat triat. Fes servir `--filtered` per incloure només els noms de persones mortes o `--anonymize` per substituir les persones vives per identificadors numerats. Revisa els informes JSON abans de compartir-los.
 
-Prem **Copia el codi** a l’arbre, al mapa o al tauler d’impressió per revisar la configuració i triar **Copia l’ordre de la CLI** o **Copia el codi Python**. Executa els exemples des de l’arrel del repositori. Amb fitxers propis, comprova els camins relatius i conserva l’ordre dels fitxers. Si has importat coordenades, desa també el fitxer `coordinates.json`.
+Prem [**Copia el codi**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) a l’arbre, al mapa o al tauler d’impressió per revisar la configuració i triar **Copia l’ordre de la CLI** o **Copia el codi Python**. Executa els exemples des de l’arrel del repositori. Amb fitxers propis, comprova els camins relatius i conserva l’ordre dels fitxers. Si has importat coordenades, desa també el fitxer `coordinates.json`.
 
-Consulta `genealib tree --help` i `genealib map --help` per veure totes les opcions. En Python els guionets es converteixen en guions baixos, per exemple `white_background=True` o `partners=False`. Revisa els noms i les proves de les coincidències a `suggestions`. Accepta una parella de registres amb `--match 1:I1 2:I8` o `matches=[("1:I1", "2:I8")]`. Els números indiquen l’ordre dels fitxers. Fes servir `--match-all` o `matches="all"` per acceptar els suggeriments compatibles de cop. L’opció per defecte, `--match-none` o `matches="none"`, només conserva les coincidències automàtiques per identificador.
+Consulta `genealib tree --help` i `genealib map --help` per veure [totes les opcions](https://genealib.com/docs/options.html). En Python els guionets es converteixen en guions baixos, per exemple `white_background=True` o `partners=False`. Revisa els noms i les proves de les coincidències a `suggestions`. Accepta una parella de registres amb `--match 1:I1 2:I8` o `matches=[("1:I1", "2:I8")]`. Els números indiquen l’ordre dels fitxers. Fes servir `--match-all` o `matches="all"` per acceptar els suggeriments compatibles de cop. L’opció per defecte, `--match-none` o `matches="none"`, només conserva les coincidències automàtiques per identificador.
 
 ## Com aportar contingut als exemples
 

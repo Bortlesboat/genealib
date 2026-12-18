@@ -2,13 +2,13 @@
 
 # Genealib
 
-**[Open genealib.com](https://genealib.com)** in your browser. There’s nothing to download or install.
+**[Open genealib.com](https://genealib.com)** | **[Documentation](https://genealib.com/docs/)**
 
-**Your family tree stays private on your device.** The website runs entirely in your browser. Genealib never uploads your files or keeps a copy.
+**Your family tree stays private on your device.** Everything runs in your browser, with nothing to download or install. Genealib never uploads your files or keeps a copy.
 
 Genealib lets you explore a family tree, find relatives, see places on a map and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
 
-**Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library) · [Documentation](https://genealib.com/docs/)
+**Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library)
 
 **Start with an example.** Click **See how it works** for a guided tour of the Kennedy family tree. Try the controls at each step or click **Next** to see another example. On the last step, click **Back to home**.
 
@@ -205,7 +205,7 @@ Genealib never labels the override on cards, in biographies or in PDF and SVG ex
 
 ### Map the Spanish monarchy
 
-This map was generated with the **Python API**. The **CLI** or browser can produce the same image. It shows 63 births and deaths at 32 locations from 1701 to 1800.
+This map was generated with the [**Python API**](https://genealib.com/docs/api.html#genealib.export_map). The [**CLI**](https://genealib.com/docs/cli.html#map) or browser can produce the same image. It shows 63 births and deaths at 32 locations from 1701 to 1800.
 
 ![Map of Spanish royal family events across Europe, with the largest cluster around Madrid](docs/screenshots/spanish-monarchy-map.svg)
 
@@ -740,9 +740,9 @@ Select a person and choose **Ancestors** or **Descendants**. Both start at three
 
 **Save selection as HTML** creates an offline interactive tree containing only the people on the diagram. Even **Show full tree** stays within that selection. Check notes, sources and photos for references to others before sharing. With the CLI or Python, use `--selection-only` or `selection_only=True`. Regular tree and map HTML exports keep the entire tree in the chosen privacy mode. Use `--filtered` for deceased names only or `--anonymize` to replace living people with numbered placeholders. Check personal JSON reports before sharing.
 
-Use **Copy code** on the tree, map or print panel to preview your settings and choose **Copy as CLI** or **Copy as Python**. Run sample commands from the repository root. For local files, check the relative paths and keep the input order. If you imported map coordinates, save the accompanying `coordinates.json` too.
+Use [**Copy code**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) on the tree, map or print panel to preview your settings and choose **Copy as CLI** or **Copy as Python**. Run sample commands from the repository root. For local files, check the relative paths and keep the input order. If you imported map coordinates, save the accompanying `coordinates.json` too.
 
-Use `genealib tree --help` and `genealib map --help` for the full list. Python uses underscores for hyphens in option names, for example `white_background=True` or `partners=False`. For a closer look at a proposed match, check the names and evidence in `suggestions`. Accept a reviewed pair with `--match 1:I1 2:I8` or `matches=[("1:I1", "2:I8")]`. The numbers identify the files in input order. Use `--match-all` or `matches="all"` to accept compatible suggestions in one pass. The default, `--match-none` or `matches="none"`, keeps only automatic ID matches.
+Use `genealib tree --help` and `genealib map --help` for [the full list of options](https://genealib.com/docs/options.html). Python uses underscores for hyphens in option names, for example `white_background=True` or `partners=False`. For a closer look at a proposed match, check the names and evidence in `suggestions`. Accept a reviewed pair with `--match 1:I1 2:I8` or `matches=[("1:I1", "2:I8")]`. The numbers identify the files in input order. Use `--match-all` or `matches="all"` to accept compatible suggestions in one pass. The default, `--match-none` or `matches="none"`, keeps only automatic ID matches.
 
 ## Contributing demo content
 

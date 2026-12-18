@@ -2,13 +2,13 @@
 
 # Genealib
 
-**[Abre genealib.com](https://genealib.com)** en tu navegador. No hace falta descargar ni instalar nada.
+**[Abre genealib.com](https://genealib.com)** | **[Documentación en inglés](https://genealib.com/docs/)**
 
-**Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. Genealib no envía tus archivos a ningún servidor ni guarda copias.
+**Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. No hace falta descargar ni instalar nada. Genealib no envía tus archivos a ningún servidor ni guarda copias.
 
 Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver lugares en el mapa y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Haz clic en el globo terráqueo de arriba a la derecha y elige **Español**.
 
-**Python y línea de comandos** · `pip install genealib` · [Instalación y ejemplos de la CLI](#instala-la-cli-y-la-biblioteca-de-python) · [Documentación en inglés](https://genealib.com/docs/)
+**Python y línea de comandos** · `pip install genealib` · [Instalación y ejemplos de la CLI](#instala-la-cli-y-la-biblioteca-de-python)
 
 **Empieza con un ejemplo.** Pulsa **Ver cómo funciona** para hacer una visita guiada por el árbol de los Kennedy. Prueba los controles de cada paso o pulsa **Siguiente** para ver otro ejemplo. En el último paso, pulsa **Volver al inicio**.
 
@@ -205,7 +205,7 @@ Genealib no muestra este ajuste en las tarjetas, las biografías ni las exportac
 
 ### Mapa de la monarquía española
 
-Este mapa se generó con la **API de Python**. Puedes obtener la misma imagen desde la **CLI** o el navegador. El mapa muestra 63 nacimientos y defunciones en 32 lugares entre 1701 y 1800.
+Este mapa se generó con la [**API de Python**](https://genealib.com/docs/api.html#genealib.export_map). Puedes obtener la misma imagen desde la [**CLI**](https://genealib.com/docs/cli.html#map) o el navegador. El mapa muestra 63 nacimientos y defunciones en 32 lugares entre 1701 y 1800.
 
 ![Mapa de eventos de la familia real española en Europa, con la mayor concentración en torno a Madrid](screenshots/spanish-monarchy-map.es.svg)
 
@@ -740,9 +740,9 @@ Selecciona a una persona y elige **Antepasados** o **Descendientes**. Ambas vist
 
 **Guardar selección en HTML** crea un árbol interactivo sin conexión que solo incluye a las personas del diagrama. Incluso al mostrar el árbol completo se mantiene ese límite. Antes de compartirlo, revisa si en las notas, fuentes o fotos aparecen otras personas. En la CLI o en Python, usa `--selection-only` o `selection_only=True`. Las exportaciones HTML habituales de árboles y mapas conservan todo el árbol en el modo de privacidad elegido. Usa `--filtered` para incluir solo los nombres de personas fallecidas o `--anonymize` para sustituir a las personas vivas por identificadores numerados. Revisa los informes JSON antes de compartirlos.
 
-Pulsa **Copiar código** en el árbol, el mapa o el panel de impresión para revisar los ajustes y elegir **Copiar comando CLI** o **Copiar código Python**. Ejecuta los ejemplos desde la raíz del repositorio. Con archivos propios, comprueba las rutas relativas y conserva el orden de los archivos. Si has importado coordenadas, guarda también el archivo `coordinates.json`.
+Pulsa [**Copiar código**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) en el árbol, el mapa o el panel de impresión para revisar los ajustes y elegir **Copiar comando CLI** o **Copiar código Python**. Ejecuta los ejemplos desde la raíz del repositorio. Con archivos propios, comprueba las rutas relativas y conserva el orden de los archivos. Si has importado coordenadas, guarda también el archivo `coordinates.json`.
 
-Consulta `genealib tree --help` y `genealib map --help` para ver todas las opciones. En Python los guiones se convierten en guiones bajos, por ejemplo `white_background=True` o `partners=False`. Revisa los nombres y las pruebas de las coincidencias en `suggestions`. Acepta una pareja de registros con `--match 1:I1 2:I8` o `matches=[("1:I1", "2:I8")]`. Los números indican el orden de los archivos. Usa `--match-all` o `matches="all"` para aceptar las sugerencias compatibles de una vez. La opción predeterminada, `--match-none` o `matches="none"`, conserva solo las coincidencias automáticas por identificador.
+Consulta `genealib tree --help` y `genealib map --help` para ver [todas las opciones](https://genealib.com/docs/options.html). En Python los guiones se convierten en guiones bajos, por ejemplo `white_background=True` o `partners=False`. Revisa los nombres y las pruebas de las coincidencias en `suggestions`. Acepta una pareja de registros con `--match 1:I1 2:I8` o `matches=[("1:I1", "2:I8")]`. Los números indican el orden de los archivos. Usa `--match-all` o `matches="all"` para aceptar las sugerencias compatibles de una vez. La opción predeterminada, `--match-none` o `matches="none"`, conserva solo las coincidencias automáticas por identificador.
 
 ## Cómo aportar contenido a los ejemplos
 

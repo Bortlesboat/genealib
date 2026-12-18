@@ -61,6 +61,7 @@ const russianText = {
   'Genealib – Family tree':'Genealib – Семейное древо',
   'Language':'Язык',
   'Genealib on GitHub':'Genealib на GitHub',
+  'Documentation':'Документация',
   'Explore a family tree':'Семейное древо',
   'Choose one or more sample trees or open your own GEDCOM files.':'Выберите одно или несколько деревьев из примеров или откройте свои файлы GEDCOM.',
   'British monarchy':'Британская монархия',

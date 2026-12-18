@@ -590,8 +590,9 @@ border:2px solid #fffdf6;background:#eee9db;box-shadow:0 0 0 1px #28433826}
 #demo:hover{text-decoration:underline}
 #drop #message{color:#95381c;font-weight:600}
 #message:empty{display:none}
-.welcome-tools{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-@media(min-width:26rem){
+.welcome-tools{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.welcome-tools #language{margin-left:auto}
+@media(min-width:44rem){
   .welcome-tools{height:0;margin:0;transform:translateY(10px);position:relative;z-index:1}
 }
 .welcome-tools a{background:#fffefa;color:#253d32;border:1px solid #9cac9f;border-radius:2px;text-decoration:none}
@@ -605,6 +606,13 @@ padding:4px;background:white;border:1px solid #a8b9ac;border-radius:8px;box-shad
 #language-options [aria-checked=true]::after{content:"";width:5px;height:10px;border:solid #315b46;
 border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .welcome-tools a:hover,#language button:hover,#language-options button:focus{background:#e8f0e8}
+@media(max-width:27rem){
+  .welcome-tools{flex-wrap:wrap}
+  .welcome-tools a,.welcome-tools #language-button{padding-inline:8px}
+  .welcome-tools #language-button{justify-content:center}
+  .welcome-tools #language-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .welcome-tools #language-button::after{display:none}
+}
 @media(max-width:33rem){
   #tree-controls #language-button{padding-inline:8px;justify-content:center}
   #tree-controls #language-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}

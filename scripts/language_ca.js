@@ -61,6 +61,7 @@ const catalanText = {
   'Genealib – Family tree':'Genealib – Arbre genealògic',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib a GitHub',
+  'Documentation':'Documentació',
   'Explore a family tree':'Explora un arbre genealògic',
   'Choose one or more sample trees or open your own GEDCOM files.':'Tria un o més arbres d’exemple o obre els teus fitxers GEDCOM.',
   'British monarchy':'Monarquia britànica',

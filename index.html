@@ -632,8 +632,9 @@ border:2px solid #fffdf6;background:#eee9db;box-shadow:0 0 0 1px #28433826}
 #demo:hover{text-decoration:underline}
 #drop #message{color:#95381c;font-weight:600}
 #message:empty{display:none}
-.welcome-tools{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-@media(min-width:26rem){
+.welcome-tools{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.welcome-tools #language{margin-left:auto}
+@media(min-width:44rem){
   .welcome-tools{height:0;margin:0;transform:translateY(10px);position:relative;z-index:1}
 }
 .welcome-tools a{background:#fffefa;color:#253d32;border:1px solid #9cac9f;border-radius:2px;text-decoration:none}
@@ -647,6 +648,13 @@ padding:4px;background:white;border:1px solid #a8b9ac;border-radius:8px;box-shad
 #language-options [aria-checked=true]::after{content:"";width:5px;height:10px;border:solid #315b46;
 border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .welcome-tools a:hover,#language button:hover,#language-options button:focus{background:#e8f0e8}
+@media(max-width:27rem){
+  .welcome-tools{flex-wrap:wrap}
+  .welcome-tools a,.welcome-tools #language-button{padding-inline:8px}
+  .welcome-tools #language-button{justify-content:center}
+  .welcome-tools #language-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .welcome-tools #language-button::after{display:none}
+}
 @media(max-width:33rem){
   #tree-controls #language-button{padding-inline:8px;justify-content:center}
   #tree-controls #language-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -789,6 +797,12 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
   <div class="welcome-tools">
     <a href="https://github.com/davidbonet/genealib" target="_blank" rel="noopener noreferrer" aria-label="Genealib on GitHub">
       GitHub
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12 12 4M5 4h7v7"/>
+      </svg>
+    </a>
+    <a href="https://genealib.com/docs/" target="_blank" rel="noopener noreferrer">
+      Documentation
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 12 12 4M5 4h7v7"/>
       </svg>
@@ -3023,6 +3037,7 @@ const spanishText = {
   'Genealib – Family tree':'Genealib – Árbol genealógico',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib en GitHub',
+  'Documentation':'Documentación',
   'Explore a family tree':'Explora un árbol genealógico',
   'Choose one or more sample trees or open your own GEDCOM files.':'Elige uno o más árboles de ejemplo o abre tus propios archivos GEDCOM.',
   'British monarchy':'Monarquía británica',
@@ -3570,6 +3585,7 @@ const catalanText = {
   'Genealib – Family tree':'Genealib – Arbre genealògic',
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib a GitHub',
+  'Documentation':'Documentació',
   'Explore a family tree':'Explora un arbre genealògic',
   'Choose one or more sample trees or open your own GEDCOM files.':'Tria un o més arbres d’exemple o obre els teus fitxers GEDCOM.',
   'British monarchy':'Monarquia britànica',
@@ -4115,6 +4131,7 @@ const russianText = {
   'Genealib – Family tree':'Genealib – Семейное древо',
   'Language':'Язык',
   'Genealib on GitHub':'Genealib на GitHub',
+  'Documentation':'Документация',
   'Explore a family tree':'Семейное древо',
   'Choose one or more sample trees or open your own GEDCOM files.':'Выберите одно или несколько деревьев из примеров или откройте свои файлы GEDCOM.',
   'British monarchy':'Британская монархия',
