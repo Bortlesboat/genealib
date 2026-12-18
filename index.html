@@ -76,18 +76,15 @@ body{margin:0}main{margin:auto;max-width:1800px;padding:clamp(12px,2vw,30px)}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin:14px 0}
 #tree-controls{--control-height:2.375rem;display:grid;grid-template-columns:minmax(0,1fr);
-gap:12px;margin:0 0 14px;font-size:.875rem}
-.search-row{display:grid;grid-template-columns:clamp(16rem,23vw,23rem) 13.5rem minmax(0,1fr) auto;
+gap:10px 14px;margin:0 0 12px;font-size:.875rem}
+.search-row{display:grid;grid-template-columns:clamp(13rem,20vw,21rem) 12rem minmax(0,1fr) auto;
 align-items:start;gap:10px 14px}
 #compare-toggle{grid-column:1;grid-row:2}
 #tree-controls #compare-toggle,#tree-controls #compare-controls :is(input,select){font-size:1rem}
 #tree-controls #compare-controls label{font-size:.9375rem}
-.branch-actions{grid-column:2/-1}
-.tree-summary{display:grid;gap:2px;text-align:center;min-width:9rem;max-width:clamp(12rem,20vw,19rem)}
-@media(min-width:64.01rem){
-  .tree-summary{grid-column:4;grid-row:1/3}
-  .branch-actions{grid-column:2/4}
-}
+.branch-actions{grid-column:2/4}
+.tree-summary{display:grid;grid-column:4;grid-row:1/3;align-self:start;gap:2px;overflow-wrap:anywhere;
+text-align:center;min-width:9rem;max-width:clamp(12rem,20vw,19rem)}
 #tree-controls #open-map{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:8px;
 height:2.875rem;font-size:1.0625rem;font-weight:650;border-radius:5px}
 #tree-count,#matched-count{color:#526659;font-size:.83rem;font-variant-numeric:tabular-nums}
@@ -108,7 +105,7 @@ background:#315b46;color:#fff;border-color:#315b46;opacity:1}
 #tree-controls button:is([aria-pressed=true],[aria-expanded=true]):enabled:hover,#tree-controls #fit:hover,#tree-controls #open-map:hover{background:#234634}
 .direct-select{position:relative;display:inline-flex;min-width:0}
 .direct-choice,.view-choice select{appearance:none;padding-inline-end:2rem}
-.save-button::after,.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
+.save-button::after,#demo-controls::after,.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
 border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .direct-select:has(select:disabled)::after{opacity:.45}
 @media(forced-colors:active){.direct-choice,.view-choice select{appearance:auto;padding-inline-end:8px}
@@ -164,38 +161,99 @@ padding-block:12px;font-size:1rem}
 #compare-relationships li+li{border-top:1px solid #d2dbcd;margin-top:5px;padding-top:5px}
 #compare-status:has([aria-expanded=false]) li+li{display:none}
 #compare-collapse{margin-inline-start:6px}
-.branch-actions,.branch-filters,.lineage-actions,.display-row,.display-options,
-.view-row,.zoom,.zoom-steps{display:flex;align-items:center;gap:8px}
-.branch-actions,.display-row{flex-wrap:wrap;gap:10px 18px}
+.branch-actions,.branch-filters,.lineage-actions,.display-row,.view-actions,.view-details,.export-actions,
+.view-row,.output-tools,.zoom,.zoom-steps{display:flex;align-items:center;gap:8px}
+.branch-actions{flex-wrap:wrap;gap:8px 16px}
 .lineage-actions,.zoom-steps{gap:0}
 .lineage-actions button:not(:last-child),#minus{border-radius:2px 0 0 2px}
 .lineage-actions button:not(:first-child){border-radius:0;margin-left:-1px}
 .lineage-actions button:last-child,#plus{border-radius:0 2px 2px 0}
 .lineage-actions button[hidden]+button:last-child{border-radius:2px;margin-left:0}
 .lineage-actions button:is(:hover,:focus-visible),.zoom-steps button:focus-visible{z-index:1}
-.display-row{justify-content:space-between}
-.display-options{flex-wrap:wrap;gap:8px 22px}
-.display-options label,.word-actions label,.export-appendix{display:inline-flex;align-items:center;gap:7px;min-height:26px;cursor:pointer}
-.display-options label:has(:disabled){color:#6c786f;cursor:default}
-.display-options input,.word-actions input,.export-appendix input{margin:0;width:1rem;height:1rem;accent-color:#315b46}
+.display-options{display:contents}
+.display-row{flex-wrap:wrap;gap:6px 14px}
+.display-row label,.word-actions label,.export-appendix{display:inline-flex;align-items:center;gap:7px;min-height:26px;cursor:pointer}
+.display-row label:has(:disabled){color:#6c786f;cursor:default}
+.display-row input,.word-actions input,.export-appendix input{margin:0;width:1rem;height:1rem;accent-color:#315b46}
 #tree-width-control,#generation-control{display:flex;align-items:center;gap:8px;grid-column:1/-1;min-width:0}
-#generation-control{flex-wrap:wrap;flex-basis:100%}
+#generation-control{flex-wrap:wrap;flex:auto}
 #generation-hint{font-size:.8rem;color:#526659}
 #tree-width-control label{white-space:nowrap}
 #tree-controls #tree-width,#tree-controls #generations{width:10rem;min-width:3rem;height:1.75rem;padding:0;background:transparent;cursor:pointer}
 #tree-controls #generations{accent-color:#315b46}
 #generation-value{min-width:3ch;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
 #tree-width-value{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums;color:#315b46;font-weight:600}
-#font-control{grid-column:1/-1;justify-self:start;max-width:100%}
-#tree-controls #tree-font{width:12rem;max-width:100%}
 .display-row .legend{margin:0;font-size:.81rem}
-.view-row{padding-top:12px;align-items:flex-end;flex-wrap:wrap;gap:10px 24px}
-.view-actions,.export-actions{display:grid;align-items:center;gap:10px 8px}
-.view-actions{flex:1;min-width:0;grid-template-columns:max-content minmax(0,21rem) max-content}
-.view-actions:not(:has(>:not([hidden]))){display:none}
-.view-choice{position:relative;display:grid;grid-column:1/3;grid-template-columns:subgrid;align-items:center;column-gap:8px}
-#toggle-info{grid-column:3;grid-row:2}
-.export-actions{grid-template-columns:auto auto;margin-inline-start:auto}
+.view-row,.view-actions,.output-tools{flex-wrap:wrap;gap:8px clamp(12px,1vw,18px)}
+.view-actions,.output-tools{flex:auto}
+.output-tools{justify-content:space-between}
+.view-details:has(#view-control[hidden]){display:none}
+.view-choice{position:relative;display:flex;align-items:center;gap:7px}
+#tree-controls .view-choice select{width:auto;max-width:15rem}
+@media(min-width:54.01rem){
+  #tree-controls .view-choice select{field-sizing:content;min-width:clamp(7rem,calc(12vw - 2.5rem),8.5rem)}
+}
+/* Desktop controls share the columns of the search fields above them. */
+@media(min-width:64.01rem){
+  #tree-controls{--tools-width:clamp(14rem,16vw,18rem);--gutter:clamp(10px,.8vw,14px);
+    --fields:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);
+    grid-template-columns:minmax(0,1.08fr) minmax(min-content,1.08fr) minmax(min-content,1.12fr) minmax(0,1fr) var(--tools-width);
+    column-gap:var(--gutter);align-items:center}
+  .archive-actions,#compare-controls,.word-actions,.view-row{grid-column:1/-1}
+  .search-row,.word-search,.display-row,.branch-actions{display:contents}
+  #compare-toggle,.branch-filters,.lineage-actions{grid-row:3}
+  .search-row .word-actions{order:0}
+  .word-search>label{grid-column:3;max-width:none}
+  .tree-summary{grid-column:5;grid-row:2/4;max-width:none;min-width:0;align-self:stretch;
+    grid-template-rows:auto auto 1fr auto}
+  #tree-controls #open-map{grid-row:4;height:var(--control-height);margin-top:0}
+  .display-row .legend{grid-column:4;grid-row:2;align-self:end;text-align:center;
+    display:grid;align-items:center;min-height:var(--control-height);text-wrap:balance}
+  #tree-controls .branch-actions button{flex:auto;min-width:min-content;height:auto;min-height:var(--control-height)}
+  #tree-controls #compare-toggle{height:auto;min-height:var(--control-height);line-height:1.1}
+  .lineage-actions,.branch-filters{align-items:stretch}
+  #clear-branch{grid-column:1}
+  #generation-control{grid-column:2/-1}
+  .display-options{grid-column:1/5;display:grid;grid-template-columns:var(--fields);gap:4px var(--gutter)}
+  .display-options:has(>label:not([hidden])>#all-card-relationships){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #tree-width-control{grid-column:5}
+  #tree-controls #tree-width{flex:1}
+  .view-row{display:grid;grid-template-columns:var(--fields) var(--tools-width);column-gap:var(--gutter)}
+  .view-actions,.output-tools,.export-actions{display:contents}
+  .view-row .view-choice{flex:1}
+  #tree-controls .view-choice select{flex:1;min-width:0;max-width:none}
+  .save-actions{grid-column:5;display:flex;gap:8px}
+  .save-actions .save-picker,.save-actions #copy-tree,.view-row #fit{flex:1}
+  .view-row .zoom{grid-column:-2}
+  #tree-controls .view-row #fit{height:auto;min-height:var(--control-height)}
+}
+@media(min-width:64.01rem) and (max-width:96rem){
+  #tree-controls :is(.branch-actions,.view-row) button:not(.save-button){padding-inline:clamp(4px,calc(1.5vw - 12px),10px)}
+  .display-row .legend{font-size:.75rem}
+  #tree-controls .view-row .zoom-steps button{width:2rem}
+  .view-row .zoom-steps output{min-width:3.125rem}
+}
+@media(min-width:64.01rem) and (max-width:92rem){
+  #tree-controls{--fields:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.7fr)}
+  .display-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .view-row,.view-details{align-items:end}
+  .view-row .view-choice{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  .view-row .view-choice::after{top:calc(100% - var(--control-height)/2)}
+  #tree-controls .view-row select{width:100%}
+  #tree-controls .save-button{padding-inline-start:8px}
+  #tree-controls :is(.branch-actions,.view-row) button,#tree-controls .view-choice select{font-size:.8125rem}
+}
+@media(min-width:64.01rem) and (max-width:72rem){
+  #tree-controls{grid-template-columns:minmax(0,1fr) minmax(min-content,1.15fr) minmax(min-content,1fr) minmax(0,1fr) var(--tools-width)}
+  #tree-controls #compare-toggle{font-size:.875rem}
+  .view-row{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) var(--tools-width)}
+  .view-row .view-choice{display:flex;gap:7px}
+  .view-row .view-choice::after{top:50%}
+  .save-actions{grid-column:2}
+}
+@media(max-width:64rem){
+  .save-actions{display:contents}
+}
 .save-picker{position:relative}
 #tree-controls .save-button,.save-picker .save-button{position:relative;width:100%;padding-inline-end:2rem;text-align:start}
 .save-options{position:absolute;inset:calc(100% + 5px) auto auto 0;z-index:4;display:grid;
@@ -311,70 +369,104 @@ dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;padding:
   .word-search{display:contents}
   .word-actions{grid-column:1/-1;order:1}
 }
-@media(max-width:64rem){
-  .search-row{grid-template-columns:minmax(0,1fr) 13.5rem minmax(0,1fr)}
-  .tree-summary{grid-column:1/-1;grid-row:1;justify-self:center;width:100%;max-width:24rem}
-  #compare-toggle{grid-row:3}
-  .view-actions{flex-basis:100%}
-  .export-actions{margin-inline-start:0}
-  .zoom{margin-inline-start:auto}
-  .branch-actions{gap:8px 12px}
-  .display-row{gap:8px}
-  .display-options{column-gap:16px}
+@media(max-width:75rem){
+  .search-row,.branch-actions{gap:8px 12px}
+  #tree-controls .branch-actions button{padding-inline:8px}
+  .display-row .legend{font-size:.75rem}
 }
 @media(max-width:60rem){
-  .branch-actions{grid-column:1/-1}
-  .branch-filters,.lineage-actions{flex:1}
-  .branch-filters button,.lineage-actions button{flex:auto}
-  #clear-branch{flex-basis:100%}
   #compare-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
   #compare-controls > label{grid-column:1/-1}
   #compare-status{flex-direction:column;align-items:stretch}
   #compare-collapse{align-self:flex-start;margin:0}
 }
-@media(max-width:44rem){
+@media(max-width:54rem){
+  .tree-summary{grid-column:1/-1;grid-row:1;grid-template-columns:minmax(0,1fr) auto;
+    text-align:start;max-width:none;align-content:center;column-gap:10px}
+  #tree-controls #open-map{grid-column:2;grid-row:1/4;margin-top:0;min-width:clamp(6rem,24vw,11rem);align-self:center}
+  .search-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #compare-toggle{grid-row:3;align-self:end}
+  .word-search>label{grid-column:2;max-width:none}
+  .branch-actions{grid-column:1/-1}
+  .branch-filters,.lineage-actions{flex:auto}
+  .branch-filters button,.lineage-actions button{flex:auto}
+  .display-row{column-gap:12px}
+  .view-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .view-actions,.output-tools,.export-actions{display:contents}
+  .view-row :is(.view-choice,.view-details,.zoom){grid-column:span 2}
+  .view-details .view-choice,.view-row #fit{flex:1}
+  #tree-controls .view-choice select{flex:1;max-width:none}
+  .view-row .zoom{flex-wrap:wrap}
+}
+@media(max-width:48rem){
   #tree-controls{--control-height:2.625rem}
-  .search-row{grid-template-columns:minmax(0,1fr) 13.5rem;gap:9px}
-  .word-search>label,.word-actions{grid-column:1/-1;max-width:none;order:0}
-  .branch-actions{display:grid;grid-template-columns:minmax(0,1fr)}
-  .branch-filters button{flex:1}
-  .display-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;width:100%}
-  .display-options label{min-height:32px}
+  .display-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 12px}
+  .display-row label{min-height:32px}
+  #tree-width-control{grid-column:span 2}
   #tree-controls #tree-width{flex:1;height:2rem}
-  .display-row .legend{font-size:.75rem}
-  .view-actions{grid-template-columns:max-content minmax(0,1fr) max-content}
+  .display-row .legend{grid-column:1/-1}
 }
 @media(max-width:38rem){
-  .view-actions{grid-template-columns:max-content minmax(0,1fr)}
-  .export-actions,.zoom{flex-basis:100%}
-  .zoom{flex-wrap:wrap}
-  #fit{flex:1}
-  #toggle-info{grid-column:2;grid-row:3;justify-self:start}
+  .display-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view-row{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+  .view-actions{display:grid;grid-column:1/-1;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:7px}
+  .view-details{display:contents}
+  .view-row .view-actions .view-choice{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+  #view-control:has(+ #toggle-info:not([hidden])){grid-column:1/3}
+  #tree-controls .view-actions select{width:100%;grid-column:2/-1}
 }
 @media(max-width:30rem){
   .search-row,#compare-controls{grid-template-columns:minmax(0,1fr)}
+  .word-search>label{grid-column:1}
+  .branch-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .branch-filters button{flex:1}
   #tree-controls button{padding-inline:8px;font-size:.8125rem}
   .word-actions{gap:6px}
   #word-status{flex-basis:100%}
-  #tree-controls .display-options label{font-size:.78rem}
+  #tree-controls .display-row label{font-size:.78rem}
 }
 .archive-actions,.archive-actions>div,.panel-filters,.map-tools,.result-meta,.tool-panel form{
 display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.archive-actions{justify-content:space-between;padding-bottom:10px}
+.archive-actions{justify-content:space-between;padding-bottom:4px}
 #tree-controls .archive-actions button{height:2rem;font-size:.82rem}
 #tree-controls .archive-actions>div+div button{border-color:transparent;color:#30563f;background:#ecf2e9}
 #tree-controls .archive-actions>div+div button:hover{border-color:#688975}
-/* Only collapse demo tools when the user chooses to. */
-#demo-controls{display:none}
-@media(max-width:64rem){
-  #demo-controls:not([hidden]){display:block}
-  #demo-controls::after{content:"";display:inline-block;margin-left:.6rem;width:6px;height:6px;
-    border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
-  #demo-controls[aria-expanded=true]::after{transform:rotate(225deg)}
-  #tree-controls:has(#demo-controls:not([hidden])[aria-expanded=false])
-    :is(.search-row>:not(.person-search,.tree-summary),.display-row,.export-actions,.view-actions,#compare-controls){display:none}
-  #tree-controls:has(#demo-controls:not([hidden])[aria-expanded=false]) .view-row{padding:0}
-  #tree-controls:has(#demo-controls:not([hidden])[aria-expanded=false]) .search-row{grid-template-columns:1fr}
+#tree-controls #demo-controls{position:relative;padding-inline-end:2rem}
+#demo-controls[aria-expanded=true]::after{transform:translateY(-30%) rotate(225deg)}
+@media(min-width:64.01rem){
+  .archive-actions>div+div{flex:1}
+  #demo-controls{margin-inline-end:auto}
+}
+/* Keep the same zoom controls and tree when the settings are folded away. */
+@media screen{
+  #tree-controls.collapsed{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  #tree-controls.collapsed ~ .viewport{height:max(340px,70vh,100dvh - 7rem)}
+}
+#tree-controls.collapsed :is(.archive-actions,.view-row,.output-tools){display:contents}
+#tree-controls.collapsed .archive-actions>div+div{width:auto;flex:none}
+#tree-controls.collapsed :is(.search-row,#compare-controls,.display-row,.view-actions,.export-actions,#demo-paths,#open-print),
+#tree-controls.collapsed ~ #word-results{display:none}
+#tree-controls.collapsed .zoom{margin-inline-start:auto}
+@media(max-width:60rem){
+  #tree-controls.collapsed .zoom-steps button{width:2.375rem}
+  #tree-controls.collapsed .zoom-steps output{min-width:3.25rem}
+  #tree-controls.collapsed #fit{padding-inline:4px;font-size:.8125rem}
+}
+@media(min-width:46rem) and (max-width:60rem){
+  #tree-controls.collapsed :is(#tree-back,#tree-forward,#language-button) span{
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #tree-controls.collapsed #language-button::after{display:none}
+  #tree-controls.collapsed .archive-actions button:not(#demo-controls){padding-inline:6px}
+  #tree-controls.collapsed #language-button{justify-content:center}
+}
+@media screen and (max-width:45.99rem){
+  #tree-controls.collapsed .archive-actions>div:first-child{width:100%}
+  #tree-controls.collapsed .archive-actions>div+div{flex:1 0 min-content}
+  #tree-controls.collapsed .zoom{flex:1 0 min-content;flex-wrap:nowrap}
+  #tree-controls.collapsed .zoom-steps{flex:none}
+  #tree-controls.collapsed :is(#demo-controls,#fit){
+    flex:1;min-width:min-content;min-height:var(--control-height);height:auto}
+  #tree-controls.collapsed ~ .viewport{height:max(340px,70vh,100dvh - 10rem)}
 }
 .result-meta{color:#526659;font-size:.84rem;margin:.55rem 0;gap:6px 12px}
 .result-meta button{width:auto;color:#28543d;font-weight:650}
@@ -698,6 +790,7 @@ border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
   #tree-controls #language{margin-left:auto}
 }
 @media(max-width:23rem){
+  .view-row .view-actions #view-control{display:flex}
   #tree-controls :is(#tree-back,#tree-forward) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 .card-info,.description,details,figcaption{overflow-wrap:anywhere}
@@ -760,7 +853,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-tools .person-search-field button{border-radius:0 6px 6px 0}
 #tour-tools :is(label,select){font-size:1rem;min-width:0}
 #tour-tools select{width:100%;font-weight:400}
-#tour-tools .view-choice{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+#tour-tools .view-choice{display:grid;grid-template-columns:minmax(0,1fr)}
 #tour-tools label:has(>select)::after{top:calc(100% - var(--control-height)/2)}
 #tour-tools label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.6rem;min-height:2.5rem;cursor:pointer}
 #tour-tools input{accent-color:#315b46}
@@ -1664,12 +1757,13 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     </div>
   </div>
   <div role="group" aria-label="Tools">
+    <button type="button" id="demo-controls" aria-expanded="true"
+            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print word-results">Tree controls</button>
     <button type="button" id="demo-paths" aria-controls="compare-controls tree" hidden>Five paths from Queen Victoria</button>
-    <button type="button" id="demo-controls" aria-expanded="true" hidden>Tree controls</button>
     <button type="button" id="open-print" aria-haspopup="dialog">Print PDF</button>
   </div>
 </div>
-<div class="search-row">
+<div class="search-row" id="tree-search">
   <div class="person-search">
     <label for="person-search">Find a person</label>
     <div class="person-search-field">
@@ -1802,8 +1896,8 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     <button type="button" id="compare-collapse" aria-controls="compare-relationships" aria-expanded="true" hidden></button>
   </div>
 </div>
-<div class="display-row">
-  <div class="display-options" role="group" aria-label="Tree options">
+<div class="display-row" id="tree-options" role="group" aria-label="Tree options">
+  <div class="display-options">
     <label id="recent-control" data-full><input type="checkbox" id="recent-only" aria-controls="tree"> Recent only</label>
     <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
     <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
@@ -1815,11 +1909,35 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     <label hidden title="Line up the ends of branches and spread the extra space across generations."><input type="checkbox" id="align-tips" aria-controls="tree"> Align branch tips</label>
     <label><input type="checkbox" id="oldest-at-bottom" aria-controls="tree"> Oldest at bottom</label>
     <label><input type="checkbox" id="flip-horizontal" aria-controls="tree"> Flip horizontally</label>
-    <div id="tree-width-control" hidden>
-      <label for="tree-width">Tree width</label>
-      <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
-             aria-controls="tree" title="Adjust branch spacing without resizing cards.">
-      <output id="tree-width-value" for="tree-width">100%</output>
+    <label><input type="checkbox" id="white-background" aria-controls="tree"> White background</label>
+  </div>
+  <div id="tree-width-control" hidden>
+    <label for="tree-width">Tree width</label>
+    <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
+           aria-controls="tree" title="Adjust branch spacing without resizing cards.">
+    <output id="tree-width-value" for="tree-width">100%</output>
+  </div>
+  <p class="legend">✳ Birth　 † Death　 ≈ Approximate date</p>
+  <p class="legend" id="pedigree-legend" hidden>□ Male　 ○ Female　 ◇ Other or unknown</p>
+</div>
+<div class="view-row">
+  <div class="view-actions" id="view-actions">
+    <label class="view-choice">Layout
+      <select id="tree-layout" aria-controls="tree">
+        <option value="standard" selected>Standard</option>
+        <option value="pedigree">Pedigree</option>
+        <option value="wildwood" title="Spread branches toward younger relatives using birth years when available.">Wildwood tree</option>
+      </select>
+    </label>
+    <div class="view-details">
+      <label class="view-choice" id="view-control" data-full>View
+        <select id="view-mode" aria-controls="tree">
+          <option value="basic">Basic</option>
+          <option value="dates-places">Dates and places</option>
+          <option value="detailed" selected>Detailed</option>
+        </select>
+      </label>
+      <button type="button" id="toggle-info" aria-controls="tree" aria-expanded="false" hidden>Show details</button>
     </div>
     <label class="view-choice" id="font-control">Font
       <select id="tree-font" aria-controls="tree">
@@ -1830,55 +1948,37 @@ For more information on this, and how to apply and follow the GNU AGPL, see
         <option value="Verdana, sans-serif">Verdana</option>
       </select>
     </label>
-    <label><input type="checkbox" id="white-background" aria-controls="tree"> White background</label>
   </div>
-  <p class="legend">✳ Birth　 † Death　 ≈ Approximate date</p>
-  <p class="legend" id="pedigree-legend" hidden>□ Male　 ○ Female　 ◇ Other or unknown</p>
-</div>
-<div class="view-row">
-  <div class="view-actions">
-    <label class="view-choice">Layout
-      <select id="tree-layout" aria-controls="tree">
-        <option value="standard" selected>Standard</option>
-        <option value="pedigree">Pedigree</option>
-        <option value="wildwood" title="Spread branches toward younger relatives using birth years when available.">Wildwood tree</option>
-      </select>
-    </label>
-    <label class="view-choice" id="view-control" data-full>View
-      <select id="view-mode" aria-controls="tree">
-        <option value="basic">Basic</option>
-        <option value="dates-places">Dates and places</option>
-        <option value="detailed" selected>Detailed</option>
-      </select>
-    </label>
-    <button type="button" id="toggle-info" aria-controls="tree" aria-expanded="false" hidden>Show details</button>
-    <label class="view-choice" data-full>Export
-      <select id="export-content" aria-label="Export content">
-        <option value="tree" selected>Tree only</option>
-        <option value="portraits">Tree with portraits</option>
-        <option value="profiles">Portraits and biographies</option>
-      </select>
-    </label>
-  </div>
-  <div class="export-actions" role="group" aria-label="Export">
-    <div class="save-picker" id="tree-save">
-      <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
-      <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
-        <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
-        <button type="button" id="save-pdf">PDF</button>
-        <button type="button" id="save-svg">SVG</button>
-        <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+  <div class="output-tools">
+    <div class="export-actions" id="export-actions" role="group" aria-label="Export">
+      <label class="view-choice" data-full>Export
+        <select id="export-content" aria-label="Export content">
+          <option value="tree" selected>Tree only</option>
+          <option value="portraits">Tree with portraits</option>
+          <option value="profiles">Portraits and biographies</option>
+        </select>
+      </label>
+      <div class="save-actions">
+        <div class="save-picker" id="tree-save">
+          <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
+          <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
+            <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
+            <button type="button" id="save-pdf">PDF</button>
+            <button type="button" id="save-svg">SVG</button>
+            <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+          </div>
+        </div>
+        <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
       </div>
     </div>
-    <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
-  </div>
-  <div class="zoom" role="group" aria-label="Zoom">
-    <div class="zoom-steps">
-      <button type="button" id="minus" aria-label="Zoom out">−</button>
-      <output id="level" aria-label="Zoom"></output>
-      <button type="button" id="plus" aria-label="Zoom in">+</button>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <div class="zoom-steps">
+        <button type="button" id="minus" aria-label="Zoom out">−</button>
+        <output id="level" aria-label="Zoom"></output>
+        <button type="button" id="plus" aria-label="Zoom in">+</button>
+      </div>
+      <button type="button" id="fit">Fit tree</button>
     </div>
-    <button type="button" id="fit">Fit tree</button>
   </div>
 </div>
 </nav>
@@ -15552,11 +15652,6 @@ async function mountViewer(model, edition, source, template, guided = false) {
   let tour;
   const viewport = document.querySelector('.viewport');
   const main = document.querySelector('main');
-  const demoControls = document.getElementById('demo-controls');
-  demoControls.hidden = !model.initialPerson;
-  demoControls.onclick = () => {
-    demoControls.setAttribute('aria-expanded', demoControls.getAttribute('aria-expanded') !== 'true');
-  };
   const photoViewer = document.getElementById('photo-viewer');
   const photoBody = photoViewer.querySelector('.photo-body');
   const familyViewer = document.getElementById('family-viewer');
@@ -15964,6 +16059,17 @@ async function mountViewer(model, edition, source, template, guided = false) {
     resize(fitScale());
     viewport.scrollTo(0,0);
   }
+  const treeControls = document.getElementById('tree-controls');
+  const controlsToggle = document.getElementById('demo-controls');
+  controlsToggle.onclick = () => {
+    // Keep the same part of a zoomed tree in view as the viewport changes height.
+    const centerY = viewport.scrollTop + Math.min(viewport.clientHeight, svg.getBoundingClientRect().height) / 2;
+    const collapsed = treeControls.classList.toggle('collapsed');
+    controlsToggle.setAttribute('aria-expanded', String(!collapsed));
+    if (overview) return fit();
+    resize(zoom);
+    viewport.scrollTop = centerY - viewport.clientHeight / 2;
+  };
   function nearestCard(box) {
     const centerX = box.left + box.width / 2, centerY = box.top + box.height / 2;
     const {clientWidth, clientHeight} = viewport;
@@ -17231,7 +17337,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       reader.readAsDataURL(blob);
     }
   }
-  document.querySelector('#tree-controls').inert = false;
+  treeControls.inert = false;
   if (model.initialMap) openMap(model.initialMap);
   if (guided) {
     const defaults = viewState();

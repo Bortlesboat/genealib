@@ -299,6 +299,31 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(result["modal"])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_tree_controls_collapse_on_an_offline_tree_without_resetting_the_view(self):
+        page = genealib.export_tree(DEMO, self.folder / "tree.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            const toggle = get('demo-controls'), tree = get('tree');
+            const visible = id => !!get(id).getClientRects().length;
+            const tools = ['person-search','word-search','tree-layout','white-background','save-as','open-print'];
+            const navigation = ['demo-controls','close-tree','language-button','minus','plus','fit'];
+            const report = {initial:toggle.getAttribute('aria-expanded') === 'true' && tools.every(visible)};
+            get('white-background').click();
+            const height = tree.clientHeight, people = count();
+            toggle.click();
+            report.collapsed = toggle.getAttribute('aria-expanded') === 'false' && !tools.some(visible)
+                && navigation.every(visible) && tree.clientHeight >= height && count() === people;
+            const level = get('level').value;
+            get('plus').click();
+            const zoomed = get('level').value;
+            report.zoom = zoomed !== level;
+            toggle.click();
+            report.restored = toggle.getAttribute('aria-expanded') === 'true' && tools.every(visible)
+                && get('level').value === zoomed && get('white-background').checked && count() === people;
+            send(report);
+        """)
+        self.assertTrue(all(result.values()), result)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_save_picker_appendix_and_keyboard(self):
         page = genealib.export_tree(DEMO, self.folder / "base.html", view="detailed").read_text(encoding="utf-8")
         result = run_viewer(page, """

@@ -35,11 +35,6 @@ async function mountViewer(model, edition, source, template, guided = false) {
   let tour;
   const viewport = document.querySelector('.viewport');
   const main = document.querySelector('main');
-  const demoControls = document.getElementById('demo-controls');
-  demoControls.hidden = !model.initialPerson;
-  demoControls.onclick = () => {
-    demoControls.setAttribute('aria-expanded', demoControls.getAttribute('aria-expanded') !== 'true');
-  };
   const photoViewer = document.getElementById('photo-viewer');
   const photoBody = photoViewer.querySelector('.photo-body');
   const familyViewer = document.getElementById('family-viewer');
@@ -447,6 +442,17 @@ async function mountViewer(model, edition, source, template, guided = false) {
     resize(fitScale());
     viewport.scrollTo(0,0);
   }
+  const treeControls = document.getElementById('tree-controls');
+  const controlsToggle = document.getElementById('demo-controls');
+  controlsToggle.onclick = () => {
+    // Keep the same part of a zoomed tree in view as the viewport changes height.
+    const centerY = viewport.scrollTop + Math.min(viewport.clientHeight, svg.getBoundingClientRect().height) / 2;
+    const collapsed = treeControls.classList.toggle('collapsed');
+    controlsToggle.setAttribute('aria-expanded', String(!collapsed));
+    if (overview) return fit();
+    resize(zoom);
+    viewport.scrollTop = centerY - viewport.clientHeight / 2;
+  };
   function nearestCard(box) {
     const centerX = box.left + box.width / 2, centerY = box.top + box.height / 2;
     const {clientWidth, clientHeight} = viewport;
@@ -1714,7 +1720,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       reader.readAsDataURL(blob);
     }
   }
-  document.querySelector('#tree-controls').inert = false;
+  treeControls.inert = false;
   if (model.initialMap) openMap(model.initialMap);
   if (guided) {
     const defaults = viewState();

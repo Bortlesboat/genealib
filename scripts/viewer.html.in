@@ -223,12 +223,13 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     </div>
   </div>
   <div role="group" aria-label="Tools">
+    <button type="button" id="demo-controls" aria-expanded="true"
+            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print word-results">Tree controls</button>
     <button type="button" id="demo-paths" aria-controls="compare-controls tree" hidden>Five paths from Queen Victoria</button>
-    <button type="button" id="demo-controls" aria-expanded="true" hidden>Tree controls</button>
     <button type="button" id="open-print" aria-haspopup="dialog">Print PDF</button>
   </div>
 </div>
-<div class="search-row">
+<div class="search-row" id="tree-search">
   <div class="person-search">
     <label for="person-search">Find a person</label>
     <div class="person-search-field">
@@ -361,8 +362,8 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     <button type="button" id="compare-collapse" aria-controls="compare-relationships" aria-expanded="true" hidden></button>
   </div>
 </div>
-<div class="display-row">
-  <div class="display-options" role="group" aria-label="Tree options">
+<div class="display-row" id="tree-options" role="group" aria-label="Tree options">
+  <div class="display-options">
     <label id="recent-control" data-full><input type="checkbox" id="recent-only" aria-controls="tree"> Recent only</label>
     <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
     <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
@@ -374,11 +375,35 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     <label hidden title="Line up the ends of branches and spread the extra space across generations."><input type="checkbox" id="align-tips" aria-controls="tree"> Align branch tips</label>
     <label><input type="checkbox" id="oldest-at-bottom" aria-controls="tree"> Oldest at bottom</label>
     <label><input type="checkbox" id="flip-horizontal" aria-controls="tree"> Flip horizontally</label>
-    <div id="tree-width-control" hidden>
-      <label for="tree-width">Tree width</label>
-      <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
-             aria-controls="tree" title="Adjust branch spacing without resizing cards.">
-      <output id="tree-width-value" for="tree-width">100%</output>
+    <label><input type="checkbox" id="white-background" aria-controls="tree"> White background</label>
+  </div>
+  <div id="tree-width-control" hidden>
+    <label for="tree-width">Tree width</label>
+    <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
+           aria-controls="tree" title="Adjust branch spacing without resizing cards.">
+    <output id="tree-width-value" for="tree-width">100%</output>
+  </div>
+  <p class="legend">✳ Birth　 † Death　 ≈ Approximate date</p>
+  <p class="legend" id="pedigree-legend" hidden>□ Male　 ○ Female　 ◇ Other or unknown</p>
+</div>
+<div class="view-row">
+  <div class="view-actions" id="view-actions">
+    <label class="view-choice">Layout
+      <select id="tree-layout" aria-controls="tree">
+        <option value="standard" selected>Standard</option>
+        <option value="pedigree">Pedigree</option>
+        <option value="wildwood" title="Spread branches toward younger relatives using birth years when available.">Wildwood tree</option>
+      </select>
+    </label>
+    <div class="view-details">
+      <label class="view-choice" id="view-control" data-full>View
+        <select id="view-mode" aria-controls="tree">
+          <option value="basic">Basic</option>
+          <option value="dates-places">Dates and places</option>
+          <option value="detailed" selected>Detailed</option>
+        </select>
+      </label>
+      <button type="button" id="toggle-info" aria-controls="tree" aria-expanded="false" hidden>Show details</button>
     </div>
     <label class="view-choice" id="font-control">Font
       <select id="tree-font" aria-controls="tree">
@@ -389,55 +414,37 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <option value="Verdana, sans-serif">Verdana</option>
       </select>
     </label>
-    <label><input type="checkbox" id="white-background" aria-controls="tree"> White background</label>
   </div>
-  <p class="legend">✳ Birth　 † Death　 ≈ Approximate date</p>
-  <p class="legend" id="pedigree-legend" hidden>□ Male　 ○ Female　 ◇ Other or unknown</p>
-</div>
-<div class="view-row">
-  <div class="view-actions">
-    <label class="view-choice">Layout
-      <select id="tree-layout" aria-controls="tree">
-        <option value="standard" selected>Standard</option>
-        <option value="pedigree">Pedigree</option>
-        <option value="wildwood" title="Spread branches toward younger relatives using birth years when available.">Wildwood tree</option>
-      </select>
-    </label>
-    <label class="view-choice" id="view-control" data-full>View
-      <select id="view-mode" aria-controls="tree">
-        <option value="basic">Basic</option>
-        <option value="dates-places">Dates and places</option>
-        <option value="detailed" selected>Detailed</option>
-      </select>
-    </label>
-    <button type="button" id="toggle-info" aria-controls="tree" aria-expanded="false" hidden>Show details</button>
-    <label class="view-choice" data-full>Export
-      <select id="export-content" aria-label="Export content">
-        <option value="tree" selected>Tree only</option>
-        <option value="portraits">Tree with portraits</option>
-        <option value="profiles">Portraits and biographies</option>
-      </select>
-    </label>
-  </div>
-  <div class="export-actions" role="group" aria-label="Export">
-    <div class="save-picker" id="tree-save">
-      <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
-      <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
-        <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
-        <button type="button" id="save-pdf">PDF</button>
-        <button type="button" id="save-svg">SVG</button>
-        <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+  <div class="output-tools">
+    <div class="export-actions" id="export-actions" role="group" aria-label="Export">
+      <label class="view-choice" data-full>Export
+        <select id="export-content" aria-label="Export content">
+          <option value="tree" selected>Tree only</option>
+          <option value="portraits">Tree with portraits</option>
+          <option value="profiles">Portraits and biographies</option>
+        </select>
+      </label>
+      <div class="save-actions">
+        <div class="save-picker" id="tree-save">
+          <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
+          <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
+            <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
+            <button type="button" id="save-pdf">PDF</button>
+            <button type="button" id="save-svg">SVG</button>
+            <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+          </div>
+        </div>
+        <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
       </div>
     </div>
-    <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
-  </div>
-  <div class="zoom" role="group" aria-label="Zoom">
-    <div class="zoom-steps">
-      <button type="button" id="minus" aria-label="Zoom out">−</button>
-      <output id="level" aria-label="Zoom"></output>
-      <button type="button" id="plus" aria-label="Zoom in">+</button>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <div class="zoom-steps">
+        <button type="button" id="minus" aria-label="Zoom out">−</button>
+        <output id="level" aria-label="Zoom"></output>
+        <button type="button" id="plus" aria-label="Zoom in">+</button>
+      </div>
+      <button type="button" id="fit">Fit tree</button>
     </div>
-    <button type="button" id="fit">Fit tree</button>
   </div>
 </div>
 </nav>
