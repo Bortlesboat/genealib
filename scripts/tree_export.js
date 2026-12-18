@@ -47,10 +47,30 @@ function downloadTree(file, filename) {
   }
 }
 
-function treeProfiles(drawing) {
+// A family can be represented by a descent without a clickable partner line.
+// For a selection, require the family relationship itself, not just two names
+// that happen to be visible on separate paths.
+function treeProfileFamilies(families, graph) {
+  if (!graph) return families;
+  const edges = new Set(graph.edges.map(edge => edge.join(',')));
+  return families.filter(({partners, children}, index) => {
+    if (!partners.length) {
+      // These headings name every sibling. Don't expose an omitted child.
+      return graph.people.has('siblings-' + index) && children.every(id => graph.people.has(id));
+    }
+    if (partners.length === 2) {
+      if (graph.unions) return graph.unions.has(index);
+      const [a,b] = partners;
+      if (edges.has([a,b,0].join(',')) || edges.has([b,a,0].join(','))) return true;
+    }
+    return children.some(child => partners.every(parent => edges.has([parent,child,1].join(','))));
+  });
+}
+
+function treeProfiles(drawing, families, graph) {
   const ids = [
     ...Array.from(drawing.querySelectorAll('.person[id] .gallery-link'), link => link.hash.slice(1)),
-    ...Array.from(drawing.querySelectorAll('.family-hit'), hit => hit.dataset.family)
+    ...treeProfileFamilies(families, graph).filter(family => family.notes.length).map(family => family.id)
   ];
   const profiles = [];
   for (const id of new Set(ids)) {

@@ -1798,6 +1798,29 @@ test('PDF card text fits the embedded font with padding and preserves short line
   assert.equal(parseFloat(lines[0].style.fontSize), 15 * 124 / 248);
 });
 
+test('custom-font PDF search text follows the drawing scale and print margins', async () => {
+  const renderer = vm.createContext({});
+  vm.runInContext(read('scripts/tree_pdf.js'),renderer);
+  const chart = {viewBox:{baseVal:{width:400}}};
+  const labels = [{value:'Ποσειδώνας',x:20,y:60,width:120,size:16}];
+  renderer.styleTreePdf = (_,font) => font ? labels : [];
+  const written = [];
+  const pdf = {
+    async svg() {},
+    setFont(name) { assert.equal(name,'tree-sans'); },
+    setFontSize(size) { this.size = size; },
+    getTextWidth() { return this.size * 6; },
+    text(value,x,y,options) { written.push({value,x,y,size:this.size,...options}); }
+  };
+  await renderer.drawTreePdf(pdf,chart,'Verdana',{x:18,y:30,width:200,height:150});
+  await renderer.drawTreePdf(pdf,chart,'Georgia');
+  await renderer.drawTreePdf(pdf,chart,null);
+  assert.deepEqual(written,[
+    {value:'Ποσειδώνας',x:28,y:60,size:8,renderingMode:'invisible',horizontalScale:1.25},
+    {value:'Ποσειδώνας',x:20,y:60,size:16,renderingMode:'invisible',horizontalScale:1.25}
+  ]);
+});
+
 test('PDF preserves portrait and document credits when combining the four historical samples', async () => {
   const tree = readGedcom(['spain','britain','romanov','kennedy'].map(historical),{strict:true,language:'en'});
   const images = new Map();
@@ -4145,6 +4168,22 @@ test('uses explicit map coordinates and bounded dates', () => {
 test('search is accent insensitive and print layouts cover all selected people', () => {
   assert.equal(api.foldTreeText('Café'),'cafe');
   assert.equal(api.printFamilies([kite,moss],families).length,2);
+});
+
+test('family notes follow the selected relationships even without a clickable couple', () => {
+  const couple = {partners:['a','b'],children:['c']};
+  const single = {partners:['a'],children:['c']};
+  const other = {partners:['a','b'],children:[]};
+  const siblings = {partners:[],children:['d','e']};
+  const records = [couple,single,other,siblings];
+  const select = (edges, extra) => api.treeProfileFamilies(records,{edges,people:new Set(),...extra});
+  assert.deepEqual(api.treeProfileFamilies(records,null), records);
+  assert.deepEqual(select([['a','c',1]]),[single]);
+  assert.deepEqual(select([['a','c',1],['b','c',1]]),[couple,single]);
+  assert.deepEqual(select([['b','a',0]]),[couple,other]);
+  assert.deepEqual(select([['a','c',1]],{unions:new Set([2])}),[single,other]);
+  assert.deepEqual(select([],{people:new Set(['a','b','siblings-3','d'])}),[]);
+  assert.deepEqual(select([],{people:new Set(['siblings-3','d','e'])}),[siblings]);
 });
 
 test('PDF and SVG share the opt-in biography appendix for detailed trees', () => {

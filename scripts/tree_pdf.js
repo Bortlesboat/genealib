@@ -22,9 +22,11 @@ function paintTreePdfLabels(chart) {
   const pen = canvas.getContext('2d');
   const scale = 4;
   const replacements = [];
+  const labels = [];
   for (const text of chart.querySelectorAll('text')) {
     // Appended profiles have one positioned tspan per line.
     const lines = text.children.length ? text.children : [text];
+    const transform = text.getCTM();
     const images = [];
     for (const line of lines) {
       const value = line.textContent;
@@ -44,12 +46,16 @@ function paintTreePdfLabels(chart) {
       pen.fillStyle = fill;
       pen.fillText(value,left,top);
       const offset = textAnchor === 'middle' ? metrics.width/2 : textAnchor === 'end' ? metrics.width : 0;
-      images.push(treeSvgElement('image',{x:Number(line.getAttribute('x'))-left-offset,
-        y:Number(line.getAttribute('y'))-top,width,height,href:canvas.toDataURL()}));
+      const x = Number(line.getAttribute('x')) - offset, y = Number(line.getAttribute('y'));
+      images.push(treeSvgElement('image',{x:x-left, y:y-top, width,height,href:canvas.toDataURL()}));
+      // Keep the baseline in chart coordinates before replacing the SVG text.
+      const origin = new DOMPoint(x,y).matrixTransform(transform);
+      labels.push({value, x:origin.x, y:origin.y, size:parseFloat(fontSize), width:metrics.width});
     }
     replacements.push([text,images]);
   }
   for (const [text,images] of replacements) text.replaceWith(...images);
+  return labels;
 }
 
 function styleTreePdf(chart, font) {
@@ -60,8 +66,8 @@ function styleTreePdf(chart, font) {
   try {
     for (const name of chart.querySelectorAll('.name')) name.style.fontFamily = font || 'tree-serif';
     joinVectorNames(chart, font || 'tree-serif');
-    if (font) paintTreePdfLabels(chart);
-    else fitTreePdfCardText(chart);
+    const labels = font ? paintTreePdfLabels(chart) : [];
+    if (!font) fitTreePdfCardText(chart);
     // Capture the same colors and strokes the viewer uses, including
     // kinship highlights and monochrome, before handing off the SVG.
     const properties = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-dasharray', 'text-anchor', 'font-family', 'font-size'];
@@ -72,8 +78,28 @@ function styleTreePdf(chart, font) {
         if (value) element.setAttribute(property, value);
       }
     }
+    return labels;
   } finally {
     host.remove();
+  }
+}
+
+async function drawTreePdf(pdf, chart, font, box) {
+  const labels = styleTreePdf(chart, font);
+  await pdf.svg(chart, box);
+  if (!labels?.length) return;
+
+  // Local typefaces stay in the images. An invisible, embedded Unicode text
+  // layer gives PDF readers searchable words at the same size and position.
+  const scale = box ? box.width / chart.viewBox.baseVal.width : 1;
+  const left = box?.x || 0, top = box?.y || 0;
+  pdf.setFont('tree-sans', 'normal');
+  for (const {value, x, y, size, width} of labels) {
+    pdf.setFontSize(size * scale);
+    const advance = pdf.getTextWidth(value);
+    if (advance > 0) pdf.text(value, left + x * scale, top + y * scale, {
+      renderingMode:'invisible', horizontalScale:width * scale / advance
+    });
   }
 }
 
@@ -123,17 +149,16 @@ async function makeTreePdf(source, images, print, legend, profiles = []) {
   await loadTreePdfFonts();
   const font = source.getAttribute('font-family');
   const {drawing: chart, width, height} = treeExportDrawing(source, images, legend, font || 'tree-sans', profiles);
-  styleTreePdf(chart, font);
   if (print) {
     // Fit the final vector drawing, including the legend and expanded content.
     const {orientation,box} = fitTreePage({width,height},print.paper);
     const pdf = await treePdfDocument(print.paper,orientation,images);
-    await pdf.svg(chart,box);
+    await drawTreePdf(pdf,chart,font,box);
     return pdf.output('blob');
   }
   const scale = Math.min(0.75, 14000 / Math.max(width, height));
   const pageWidth = width * scale, pageHeight = height * scale;
   const pdf = await treePdfDocument([pageWidth,pageHeight], pageWidth >= pageHeight ? 'landscape' : 'portrait', images);
-  await pdf.svg(chart, {width: pageWidth, height: pageHeight});
+  await drawTreePdf(pdf,chart,font,{width: pageWidth, height: pageHeight});
   return pdf.output('blob');
 }

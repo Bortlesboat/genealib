@@ -1439,8 +1439,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
       if (print?.mode === 'groups') {
         const pdf = await treePdfDocument(print.paper,print.orientation);
         const sheet = print.font ? print.sheet.cloneNode(true) : print.sheet;
-        if (print.font) styleTreePdf(sheet,print.font);
-        await pdf.svg(sheet);
+        if (print.font) await drawTreePdf(pdf,sheet,print.font);
+        else await pdf.svg(sheet);
         return deliver(pdf.output('blob'),filename);
       }
       const drawing = portraitMode ? portraitDrawingForExport() : vectorDrawingForExport();
@@ -1458,7 +1458,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
       const copy = portraitMode ? (layouts.get(drawing)?.copyCollapsed() ?? drawing.cloneNode(true)) : drawing;
       const source = exportWithDisplayOptions(copy);
       const legend = exportKinshipLegend();
-      const profiles = appendix ? treeProfiles(svg) : [];
+      const profiles = appendix
+        ? treeProfiles(svg, model.families, displayGraph || (lineage && lineageGraph(lineage))) : [];
       const images = portraitMode ? await prepareTreeImages(source, inCards, model.portraitCredits, model.documentImages) : undefined;
       if (inCards) {
         if (isPdf) await loadTreePdfFonts();

@@ -8,7 +8,7 @@ Use **Copy code** in the viewer for a starting command or Python call. Keep the 
 | --- | --- | --- |
 | `.html` | An interactive page. A normal page embeds the whole imported edition, even with a narrow starting view. | Open the page in a browser. Add `selection_only=True` to restrict the embedded records. |
 | `.svg` | A scalable drawing with editable text. Fonts can fall back on another computer. | Local Chrome or Chromium for rendering. |
-| `.pdf` | A diagram or a print layout. Use the default font for searchable diagram text. Custom diagram fonts render as high-resolution images. | Same renderer as SVG. |
+| `.pdf` | A diagram or a print layout. You can search and select diagram text with any of the available fonts. | Same renderer as SVG. |
 
 Use `view` to launch a saved HTML page. For an unattended run, use `export_tree` or `view(..., open_browser=False)`. [Installation](../installation.md) covers renderer discovery.
 
@@ -57,7 +57,9 @@ genealib tree examples/demo.ged --layout wildwood --width 145 \
 
 ## Include portraits and documents
 
-Use `content="tree"` for the diagram alone, `"portraits"` to include pictures, and `"profiles"` for portraits and biographies in the cards. For a separate biography section below the diagram, use `appendix=True` with `view="detailed"` and `content="tree"` in Standard or Wildwood. This option is for ordinary PDF or SVG exports.
+Use `content="tree"` for the diagram alone, `"portraits"` to include pictures, and `"profiles"` for portraits and biographies in the cards.
+
+To put biographies and family notes below the diagram, use `appendix=True` with `view="detailed"` and `content="tree"` in Standard or Wildwood. In the viewer, choose **Detailed** and **Tree only**, open **Save as**, check **Append biographies** and select **PDF** or **SVG**. The full tree includes all family notes, even for a family with one recorded parent. A filtered tree includes notes for the selected relationships.
 
 ```sh
 genealib tree examples/kennedy/kennedy.ged \

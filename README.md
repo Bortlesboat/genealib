@@ -556,7 +556,7 @@ Switch between dates, dates with places and detailed cards. Keyword search inclu
 
 Use **Font** beside **Tree width** to choose Arial, Georgia, Times New Roman or Verdana for the whole diagram. In the viewer and SVG exports, **Default** uses Georgia for names and Inter for other labels. Genealib adjusts card widths and line breaks to fit. The viewer and SVG use a fallback if the chosen font is missing on the device.
 
-SVG keeps text editable. With a custom font, PDF preserves the appearance of each label as a high-resolution image, so you cannot select or search the text. Choose **Default** for searchable PDF text. The font choice also applies to **Tree by family (one page)**. **One page per family** and **Book of biographies** keep their own typography.
+SVG keeps text editable. You can search and select PDF text with any font. For custom fonts, Genealib pairs each high-resolution label image with a searchable text layer. The font choice also applies to **Tree by family (one page)**. **One page per family** and **Book of biographies** keep their own typography.
 
 **Tree only** is the default for PDF and SVG. **Tree with portraits** adds photos. Both omit biographies by default, even when details are open on screen. Choose **Portraits and biographies** to put biographies inside the cards.
 

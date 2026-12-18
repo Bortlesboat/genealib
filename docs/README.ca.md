@@ -558,7 +558,7 @@ Alterna entre dates, dates amb llocs i fitxes detallades. La cerca per paraula c
 
 A **Tipus de lletra**, al costat d’**Amplada de l’arbre**, tria Arial, Georgia, Times New Roman o Verdana per a tot el diagrama. Al visor i a les exportacions SVG, l’opció **Per defecte** fa servir Georgia per als noms i Inter per a les altres etiquetes. Genealib ajusta l’amplada de les fitxes i els salts de línia. Si el dispositiu no té el tipus de lletra triat, el visor i l’SVG en fan servir un d’alternatiu.
 
-El text de l’SVG continua sent editable. Amb un tipus de lletra personalitzat, el PDF conserva l’aspecte de cada etiqueta com una imatge d’alta resolució i no s’hi pot seleccionar ni cercar el text. Tria **Per defecte** per poder cercar text al PDF. El tipus de lletra també s’aplica a **Arbre per famílies (una pàgina)**. Les opcions **Una pàgina per família** i **Llibre de biografies** mantenen la tipografia pròpia.
+El text de l’SVG continua sent editable. Pots cercar i seleccionar text al PDF amb qualsevol tipus de lletra. Si en tries un de personalitzat, Genealib combina la imatge d’alta resolució de cada etiqueta amb una capa de text que permet fer cerques. El tipus de lletra també s’aplica a **Arbre per famílies (una pàgina)**. Les opcions **Una pàgina per família** i **Llibre de biografies** mantenen la tipografia pròpia.
 
 **Només arbre** és l’opció per defecte en PDF i SVG. **Arbre amb retrats** hi afegeix fotos. Totes dues ometen les biografies per defecte, encara que tinguis els detalls oberts a la pantalla. Tria **Retrats i biografies** per incloure les biografies dins de les fitxes.
 

@@ -556,7 +556,7 @@ Alterna entre fechas, fechas con lugares y fichas detalladas. La búsqueda por p
 
 En **Fuente**, junto a **Ancho del árbol**, elige Arial, Georgia, Times New Roman o Verdana para todo el diagrama. En el visor y en las exportaciones SVG, la opción **Predeterminada** usa Georgia para los nombres e Inter para el resto del texto. Genealib ajusta el ancho de las fichas y los saltos de línea. Si la fuente elegida no está en el dispositivo, el visor y el SVG usan otra de reserva.
 
-En SVG, el texto sigue siendo editable. Con una fuente personalizada, el PDF conserva el aspecto de cada etiqueta mediante una imagen de alta resolución y el texto no se puede seleccionar ni buscar. Elige **Predeterminada** para buscar texto en el PDF. La fuente elegida también se aplica a **Árbol por familias (una página)**. Las opciones **Una página por familia** y **Libro de biografías** conservan su propia tipografía.
+En SVG, el texto sigue siendo editable. Puedes buscar y seleccionar texto en el PDF con cualquier fuente. Si eliges una fuente personalizada, Genealib combina la imagen de alta resolución de cada etiqueta con una capa de texto que permite hacer búsquedas. La fuente elegida también se aplica a **Árbol por familias (una página)**. Las opciones **Una página por familia** y **Libro de biografías** conservan su propia tipografía.
 
 **Solo árbol** es la opción predeterminada para PDF y SVG. **Árbol con retratos** añade fotos. Ambas omiten las biografías de forma predeterminada, aunque tengas abiertos los detalles en pantalla. Elige **Retratos y biografías** para incluir las biografías dentro de las fichas.
 

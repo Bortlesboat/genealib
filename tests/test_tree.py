@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from xml.etree import ElementTree as ET
@@ -16,6 +18,7 @@ if not find_spec("py_mini_racer"):
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "examples/demo.ged"
 KENNEDY = ROOT / "examples/kennedy/kennedy.ged"
+MYTHOLOGY = ROOT / "examples/mythology/mythology.ged"
 ROYALS = [ROOT / "examples/royals" / file for file in ("britain.ged", "spain.ged")]
 
 
@@ -153,6 +156,29 @@ class TreeTests(unittest.TestCase):
             genealib.export_tree(DEMO, self.folder / "x.svg", width=101)
         with self.assertRaisesRegex(ValueError, "search_scope"):
             genealib.export_tree(DEMO, self.folder / "x.html", search_scope="bad")
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_mythology_appendix_includes_all_person_and_family_notes(self):
+        data = genealib.tree_data(MYTHOLOGY)
+        target = genealib.export_tree(MYTHOLOGY, self.folder / "myths.svg", appendix=True)
+        root = ET.parse(target).getroot()
+        paragraphs = [" ".join("".join(el.itertext()).split()) for el in root.findall(".//{*}text")]
+        for record in data["people"] + data["families"]:
+            for note in record["notes"]:
+                self.assertIn(" ".join(note["text"].split()), paragraphs, record["id"])
+        self.assertEqual(sum(p.startswith("Family group of ") for p in paragraphs), 8)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER") and shutil.which("pdftotext"),
+                         "Requires Chrome or Chromium and Poppler")
+    def test_custom_font_pdf_searches_only_the_selected_profiles(self):
+        target = genealib.export_tree(MYTHOLOGY, self.folder / "theseus.pdf", language="el",
+                                      compare=("Poseidon", "Theseus"), scope="nearest",
+                                      partners=False, font="Verdana", appendix=True)
+        text = subprocess.check_output(["pdftotext", "-raw", str(target), "-"], encoding="utf-8")
+        self.assertIn("Θησέας", text)
+        self.assertIn("Οικογένεια – Ποσειδώνας", text)
+        self.assertIn("Αίθρα", text)
+        self.assertEqual(text.count("Οικογένεια – "), 1)
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Set GENEALIB_TEST_RENDER=1 with local Chrome or Chromium")
     def test_offline_tree_rendering(self):
