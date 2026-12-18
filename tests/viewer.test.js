@@ -325,6 +325,8 @@ test('public demos use the shared importer, local portraits and traceable source
         'Margaret of England','Edmund Crouchback','Alexander III of Scotland','Henry of Grosmont, Duke of Lancaster'
       ],
     spain:[
+        'Federico Guillermo de Nassau-Weilburg','Luisa Isabel de Kirchberg',
+        'Luis de Wurtemberg','Enriqueta de Nassau-Weilburg, duquesa de Wurtemberg',
         'Luis I de Borbón','Constantino I de Escocia','Juan Manuel de Portugal','Margarita de Provenza',
         'Beatriz de Borgoña, señora de Borbón','Juan I de La Marche','Catalina de Vendôme','Luis I de Vendôme',
         'Juana III de Navarra','Gastón IV de Foix','Pilar de Borbón','Margarita de Borbón','Elena de Borbón',
@@ -467,7 +469,7 @@ test('public demos use the shared importer, local portraits and traceable source
       'Димитрий Романович Романов','Наталия Константиновна Романова','Всеволод Иоаннович Романов',
       'Екатерина Иоанновна Романова']
   };
-  for (const [key,people,groups,living] of [['britain',759,419,'Charles III'],['spain',741,408,'Felipe VI'],['romanov',292,118,'Карл III']]) {
+  for (const [key,people,groups,living] of [['britain',759,419,'Charles III'],['spain',745,410,'Felipe VI'],['romanov',292,118,'Карл III']]) {
     const raw = asset(key);
     assert.equal(raw,read('examples/royals/'+key+'.ged'));
     const royal = readGedcom(raw,{strict:true});
@@ -739,12 +741,12 @@ test('combining sample trees displays a single separate Kennedy group in either 
   for (const inputs of [[kennedy,...royals],[...royals,kennedy]]) {
     const demo = readGedcom(inputs,{strict:true,language:'en'});
     assert.deepEqual(demo.matched,{people:559,families:325});
-    assert.equal(demo.families.length,675);
+    assert.equal(demo.families.length,676);
     const families = demo.families.map(f=>[f.partners,f.children]);
     const graph = api.treeKinshipGraph(demo);
     const scope = api.branchKinshipScope('',graph,families,{allPeople:new Set(demo.people.map(p=>p.id))});
     const panels = api.connectedPanels(scope.people,scope.edges);
-    assert.deepEqual(Array.from(panels,p=>p.people.size),[1214,166]);
+    assert.deepEqual(Array.from(panels,p=>p.people.size),[1216,166]);
     const id = name => demo.people.find(p=>p.name===name).id;
     assert.ok(panels[0].people.has(id('Queen Victoria')));
     assert.ok(panels[1].people.has(id('John F. Kennedy')));
@@ -1010,6 +1012,20 @@ test('the British demo traces both parents of Henry VIII back to William the Con
   }
 });
 
+test('the Spanish demo traces all 16 great-great-grandparent positions for Alfonso XII and XIII', () => {
+  const demo = readGedcom(historical('spain'),{strict:true});
+  const {birthParents} = api.treeKinshipGraph(demo);
+  for (const [name,counts] of [['Alfonso XII',[2,4,4,8]],['Alfonso XIII',[2,4,8,10]]]) {
+    let generation = [demo.people.find(p => p.name === name).id];
+    for (const [depth,distinct] of counts.entries()) {
+      // Keep each path through a shared ancestor until we count distinct people.
+      generation = generation.flatMap(id => [...(birthParents.get(id) || [])]);
+      assert.equal(generation.length,2 ** (depth+1),name);
+      assert.equal(new Set(generation).size,distinct,name);
+    }
+  }
+});
+
 test('the Spanish demo distinguishes Pelayo’s descendants from the reigning line', () => {
   const demo = readGedcom(read('examples/royals/spain.ged'),{strict:true});
   const graph = api.treeKinshipGraph(demo);
@@ -1205,8 +1221,8 @@ test('Spain and the Romanovs trace Felipe VI back to Nicholas I through Queen So
   const files = ['spain','romanov'].map(key => read('examples/royals/'+key+'.ged'));
   for (const inputs of [files,files.slice().reverse()]) {
     const demo = readGedcom(inputs,{strict:true,language:'en'});
-    assert.equal(demo.people.length,1012);
-    assert.equal(demo.families.length,516);
+    assert.equal(demo.people.length,1014);
+    assert.equal(demo.families.length,517);
     const graph = api.treeKinshipGraph(demo);
     const id = name => {
       const matches = demo.people.filter(p => p.name === name);
@@ -1370,7 +1386,7 @@ test('both monarchies record the twelve marriages once, individually and in eith
   for (const keys of [['britain'],['spain'],['britain','spain'],['spain','britain']]) {
     const {tree,people,marriage,compare} = historicalFamilies(...keys);
     assert.equal(people.size,tree.people.length);
-    assert.deepEqual(tree.matched,keys.length === 2 ? {people:428,families:257} : undefined);
+    assert.deepEqual(tree.matched,keys.length === 2 ? {people:430,families:258} : undefined);
     marriage(1170,'Eleanor of England','Alfonso VIII of Castile');
     marriage(1191,'Richard I','Berengaria of Navarre');
     assert.deepEqual(marriage(1254,'Edward I','Eleanor of Castile').sort(),
@@ -1417,8 +1433,9 @@ test('the merged pedigree connects the Greek, Prussian, Danish, Battenberg and H
   const a = 'Felipe VI of Spain', b = 'Charles III';
   const all = compare(a,b);
   assert.equal(all.ancestors.size,118);
-  assert.equal(all.people.size,479);
-  assert.equal(all.edges.length,732);
+  assert.equal(all.people.size,480);
+  assert.equal(all.edges.length,735);
+  assert.ok(all.people.has(id('Duchess Maria Dorothea of Württemberg')));
   const {families} = api.diagramFamilies(tree);
   const shown = api.withDocumentedPartners(all,families);
   const addedChildren = shown.edges.filter(([,child,n]) => n === 1 && !all.people.has(child));
@@ -3004,7 +3021,7 @@ test('narrow and wide pedigrees retain every union and clear the labels in the c
       {pedigree:true,treeWidth,alignTips:true,inverted:treeWidth === 60});
     assert.ok(width > previous);
     previous = width;
-    assert.equal(position.size,1380);
+    assert.equal(position.size,1382);
     assert.deepEqual(Array.from(couples,key).sort(),Array.from(facts.keys()).sort());
     for (const [a,b] of couples) assert.equal(position.get(a).y,position.get(b).y);
     const boxes = [];
@@ -3064,8 +3081,8 @@ test('Kennedy and royal trees occupy separate columns on one timeline', () => {
 
 test('historical layouts draw every person once and preserve family links', () => {
   for (const [names,count] of [
-    [['britain','spain'],1072], [['britain','romanov'],903], [['spain','romanov'],1012],
-    [['britain','spain','romanov'],1214], [['kennedy'],166], [['britain','spain','romanov','kennedy'],1380]
+    [['britain','spain'],1074], [['britain','romanov'],903], [['spain','romanov'],1014],
+    [['britain','spain','romanov'],1216], [['kennedy'],166], [['britain','spain','romanov','kennedy'],1382]
   ]) {
     const {position,edges,couples,key,facts,width,height} = historicalLayout(names,'');
     assert.equal(position.size,count);

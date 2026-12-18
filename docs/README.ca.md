@@ -154,7 +154,7 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 | Exemple | Persones | Famílies | Què pots provar |
 | --- | ---: | ---: | --- |
 | [Monarquia britànica](https://genealib.com/ca/?demo=britain) · [GEDCOM](../examples/royals/britain.ged) | 759 | 419 | Compara l’emperadriu Matilde amb Alfred el Gran per veure com en descendeix tant per part de pare com de mare. |
-| [Monarquia espanyola](https://genealib.com/ca/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
+| [Monarquia espanyola](https://genealib.com/ca/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 745 | 410 | Compara Alfons II d’Astúries amb Pelai per seguir la línia que passa per Fruela I i Ermessenda. |
 | [Dinastia Romànov](https://genealib.com/ca/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
 | [Família Kennedy](https://genealib.com/ca/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
 | [Mitologia grega](https://genealib.com/ca/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara Zeus i Hera, germans i esposos. |
@@ -162,7 +162,7 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 
 Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i copia l’adreça del navegador. L’enllaç obre l’exemple amb la vista predeterminada.
 
-Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1214 persones, 612 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1489 persones, 725 grups familiars i 724 imatges.
+Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 724 imatges.
 
 Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
 
@@ -229,7 +229,7 @@ Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, 
 ### Segueix cinc camins des de la reina Victòria
 
 1. A l’arbre britànic, compara **Carles III del Regne Unit** amb **Victòria del Regne Unit**. A l’espanyol, compara **Felip VI d’Espanya** amb **Victòria del Regne Unit**. Tria Victòria a **Abast** per veure dos camins al fitxer britànic i tres a l’espanyol.
-2. Combina només els arbres britànic i espanyol. L’importador identifica 428 persones i 257 famílies comunes als dos fitxers. L’arbre combinat té 1072 persones i 570 famílies, amb una sola fitxa per a Victòria.
+2. Combina només els arbres britànic i espanyol. L’importador identifica 430 persones i 258 famílies comunes als dos fitxers. L’arbre combinat té 1074 persones i 571 famílies, amb una sola fitxa per a Victòria.
 3. Selecciona **Cinc camins des de la reina Victòria**. El visor compara **Felip VI d’Espanya** i **Carles III del Regne Unit** en un diagrama de 22 persones. Per crear aquesta vista, tria **Compara dues persones**, introdueix els noms dels dos monarques, selecciona **Victòria del Regne Unit** a **Abast** i desactiva **Mostra les parelles**.
 4. Mantén seleccionats tots dos monarques. A **Abast**, prova amb **Albert de Saxònia-Coburg i Gotha** per seguir els mateixos cinc camins des de l’altre avantpassat comú. Canvia a **Jordi I de Grècia** per seguir els germans Constantí i Andreu, o a **Alexandre de Hessen** per seguir els germans Enric i Lluís de Battenberg.
 

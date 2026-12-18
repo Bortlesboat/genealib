@@ -18,7 +18,7 @@ print(report["matched"], len(report["people"]), len(report["families"]))
 print(len(report["suggestions"]))
 ```
 
-These files link 428 people and 257 family groups by default. The result contains 1,072 people and 570 families. A matched person counts once even if present in three files. Always start with an unrestricted report when comparing totals.
+These files link 430 people and 258 family groups by default. The result contains 1,074 people and 571 families. A matched person counts once even if present in three files. Always start with an unrestricted report when comparing totals.
 
 | Identifier | Meaning | Where to use it |
 | --- | --- | --- |

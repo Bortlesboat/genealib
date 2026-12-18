@@ -154,7 +154,7 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 | Demo | People | Families | Try it |
 | --- | ---: | ---: | --- |
 | [British monarchy](https://genealib.com/en/?demo=britain) · [GEDCOM](examples/royals/britain.ged) | 759 | 419 | Compare Empress Matilda with Alfred the Great to see how she descends from him through both parents. |
-| [Spanish monarchy](https://genealib.com/en/?demo=spain) · [GEDCOM](examples/royals/spain.ged) | 741 | 408 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
+| [Spanish monarchy](https://genealib.com/en/?demo=spain) · [GEDCOM](examples/royals/spain.ged) | 745 | 410 | Compare Alfonso II of Asturias with Pelagius of Asturias to see the line through Fruela I and Ermesinda. |
 | [Romanov dynasty](https://genealib.com/en/?demo=romanov) · [GEDCOM](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
 | [Kennedy family](https://genealib.com/en/?demo=kennedy) · [GEDCOM](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
 | [Greek Mythology](https://genealib.com/en/?demo=mythology) · [GEDCOM](examples/mythology/mythology.ged) | 109 | 50 | Compare Zeus and Hera to see how they are both siblings and spouses. |
@@ -162,7 +162,7 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 
 To share a sample tree, open it on genealib.com, choose the language and copy the browser address. The link opens that example with its default view.
 
-Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,214 people, 612 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,489 people, 725 family groups and 724 images.
+Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 724 images.
 
 Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
 
@@ -229,7 +229,7 @@ Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18
 ### Follow five paths from Queen Victoria
 
 1. In the British tree, compare **Charles III** with **Queen Victoria**. In the Spanish tree, compare **Felipe VI of Spain** with **Queen Victoria**. Choose Victoria under **Scope** to see two paths in the British file and three in the Spanish file.
-2. Combine just the British and Spanish trees. The importer matches 428 people and 257 families across the files. The combined tree has 1,072 people and 570 families, with one record for Victoria.
+2. Combine just the British and Spanish trees. The importer matches 430 people and 258 families across the files. The combined tree has 1,074 people and 571 families, with one record for Victoria.
 3. Select **Five paths from Queen Victoria**. The viewer compares **Felipe VI of Spain** and **Charles III** in a diagram of 22 people. To build that view yourself, choose **Compare two people**, enter the two monarchs, select **Queen Victoria** under **Scope** and turn off **Show partners**.
 4. Keep the two monarchs selected. In **Scope**, try **Prince Albert** to trace the same five paths from their other shared ancestor. Switch to **George I of Greece** to follow the brothers Constantine and Andrew, or **Prince Alexander of Hesse** to follow the brothers Henry and Louis of Battenberg.
 

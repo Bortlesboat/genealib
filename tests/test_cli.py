@@ -51,7 +51,7 @@ class CommandTests(unittest.TestCase):
         self.run_cli("tree", *files, "--match-none", "--filtered")
 
     def test_validate_combined_and_failure(self):
-        self.assertIn("1072 people and 570 family groups", self.run_cli("validate", SPAIN, SPAIN.with_name("britain.ged")))
+        self.assertIn("1074 people and 571 family groups", self.run_cli("validate", SPAIN, SPAIN.with_name("britain.ged")))
         self.source.write_text("0 HEAD\n1 GEDC\n2 VERS 7.0\n0 @A@ INDI\n1 FAMC @missing@\n0 TRLR\n")
         error = self.run_cli("validate", self.source, code=1)
         self.assertIn("genealib validate:", error)

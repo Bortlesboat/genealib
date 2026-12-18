@@ -193,7 +193,7 @@ test('renumbering the Spanish file leaves the bilingual matches and merged famil
     return pointers.get(key);
   });
   const tree = readGedcom([demos[0],spanish],{strict:true,language:'en'});
-  assert.deepEqual(tree.matched,{people:428,families:257});
+  assert.deepEqual(tree.matched,{people:430,families:258});
   const [victoria] = tree.people.filter(p=>p.name==='Queen Victoria');
   assert.ok(victoria.nameForms.some(form=>form.name==='Victoria del Reino Unido'));
   const names = new Map(tree.people.map(p=>[p.id,p.name]));
@@ -245,13 +245,13 @@ test('the opening controls keep all sample trees and combinations searchable', a
   const english = new Map(kennedy.people.map(p=>[p.name,[...p.notes.map(n=>n.text),...p.media.map(m=>m.title)]]));
   // Exercise the importer and real viewer model without drawing SVG cards.
   const historical = [
-    [['britain'],759,'Elizabeth II'], [['spain'],741,'Juan Carlos I of Spain'],
-    [['romanov'],292,'Nicholas II of Russia'], [['britain','spain'],1072],
-    [['britain','romanov'],903], [['spain','romanov'],1012], [['britain','spain','romanov'],1214],
+    [['britain'],759,'Elizabeth II'], [['spain'],745,'Juan Carlos I of Spain'],
+    [['romanov'],292,'Nicholas II of Russia'], [['britain','spain'],1074],
+    [['britain','romanov'],903], [['spain','romanov'],1014], [['britain','spain','romanov'],1216],
     [['kennedy'],166,'John F. Kennedy'], [['britain','kennedy'],925,'John F. Kennedy'],
-    [['spain','kennedy'],907,'John F. Kennedy'], [['romanov','kennedy'],458,'John F. Kennedy'],
-    [['britain','spain','kennedy'],1238], [['britain','romanov','kennedy'],1069],
-    [['spain','romanov','kennedy'],1178], [choices.slice(0,-1),1380]
+    [['spain','kennedy'],911,'John F. Kennedy'], [['romanov','kennedy'],458,'John F. Kennedy'],
+    [['britain','spain','kennedy'],1240], [['britain','romanov','kennedy'],1069],
+    [['spain','romanov','kennedy'],1180], [choices.slice(0,-1),1382]
   ];
   const myths = readGedcom(JSON.parse(assets.get('mythology').textContent),{strict:true});
   const size = myths.people.length;
@@ -396,8 +396,8 @@ test('all royal names, notes, events and portraits switch in place in any file o
   const expected = new Map();
   for (const order of [[0,1,2],[1,2,0],[2,0,1],[2,1,0],[1,0,2],[0,2,1]]) {
     const tree = readGedcom(order.map(i=>demos[i]), {strict:true});
-    assert.equal(tree.people.length,1214);
-    assert.equal(tree.families.length,612);
+    assert.equal(tree.people.length,1216);
+    assert.equal(tree.families.length,613);
     assert.deepEqual(tree.matched,{people:559,families:325});
     assert.equal(tree.archive.events.some(e => e.alias),false);
     const facts = tree.archive.events.map(e => e.owner + '/' + e.tag);
@@ -432,7 +432,7 @@ test('all royal names, notes, events and portraits switch in place in any file o
       assert.deepEqual(tree.people.map(p=>p.id),originals);
       assert.equal(nicholas.name,names[lang]);
       assert.equal(nicholas.media[0].title,names[lang]);
-      assert.equal(new Set(tree.people.map(p => p.name)).size,1214);
+      assert.equal(new Set(tree.people.map(p => p.name)).size,1216);
       const text = media.flatMap(m=>[m.title,m.caption]);
       for (const p of tree.people) {
         text.push(p.name,...p.facts,...p.notes.map(n=>n.text));

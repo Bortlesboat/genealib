@@ -23461,6 +23461,7 @@
 2 DATE 1829
 2 SOUR @SQ242178@
 3 PAGE P570
+1 FAMC @F409@
 1 FAMS @F374@
 0 @Q447448@ INDI
 1 NAME Carlos Fernando de Austria
@@ -23508,6 +23509,7 @@
 2 DATE 1855
 2 SOUR @SQ61103@
 3 PAGE P570
+1 FAMC @F410@
 1 FAMS @F375@
 0 @Q237132@ INDI
 1 NAME Isabel Francisca de Austria
@@ -24964,6 +24966,98 @@
 2 SOUR @SQ3492362@
 3 PAGE P570
 1 FAMS @F408@
+0 @Q699481@ INDI
+1 NAME Federico Guillermo de Nassau-Weilburg
+2 TRAN Frederick William, Prince of Nassau-Weilburg
+3 LANG en
+2 TRAN Frederic Guillem de Nassau-Weilburg
+3 LANG ca
+2 TRAN Фридрих Вильгельм Нассау-Вейльбургский
+3 LANG ru
+2 TRAN Φρειδερίκος Γουλιέλμος του Νάσσαου-Βάιλμπουργκ
+3 LANG el
+2 SOUR @SQ699481@
+1 EXID Q699481
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1768
+2 SOUR @SQ699481@
+3 PAGE P569
+1 DEAT
+2 DATE 1816
+2 SOUR @SQ699481@
+3 PAGE P570
+1 FAMS @F409@
+0 @Q2007238@ INDI
+1 NAME Luisa Isabel de Kirchberg
+2 TRAN Louise Isabelle of Kirchberg
+3 LANG en
+2 TRAN Lluïsa Isabel de Kirchberg
+3 LANG ca
+2 TRAN Луиза Изабелла Кирхбергская
+3 LANG ru
+2 TRAN Λουίζα Ισαβέλλα του Κίρχμπεργκ
+3 LANG el
+2 SOUR @SQ2007238@
+1 EXID Q2007238
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1772
+2 SOUR @SQ2007238@
+3 PAGE P569
+1 DEAT
+2 DATE 1827
+2 SOUR @SQ2007238@
+3 PAGE P570
+1 FAMS @F409@
+0 @Q213618@ INDI
+1 NAME Luis de Wurtemberg
+2 TRAN Duke Ludwig of Württemberg
+3 LANG en
+2 TRAN Lluís de Württemberg
+3 LANG ca
+2 TRAN Людвиг Вюртембергский
+3 LANG ru
+2 TRAN Δούκας Λουδοβίκος της Βυρτεμβέργης
+3 LANG el
+2 SOUR @SQ213618@
+1 EXID Q213618
+2 TYPE https://www.wikidata.org/
+1 SEX M
+1 BIRT
+2 DATE 1756
+2 SOUR @SQ213618@
+3 PAGE P569
+1 DEAT
+2 DATE 1817
+2 SOUR @SQ213618@
+3 PAGE P570
+1 FAMS @F410@
+0 @Q261381@ INDI
+1 NAME Enriqueta de Nassau-Weilburg, duquesa de Wurtemberg
+2 TRAN Henriette of Nassau-Weilburg, Duchess of Württemberg
+3 LANG en
+2 TRAN Enriqueta de Nassau-Weilburg, duquessa de Württemberg
+3 LANG ca
+2 TRAN Генриетта Нассау-Вейльбургская
+3 LANG ru
+2 TRAN Ερριέττα του Νάσσαου-Βάιλμπουργκ, δούκισσα της Βυρτεμβέργης
+3 LANG el
+2 SOUR @SQ261381@
+1 EXID Q261381
+2 TYPE https://www.wikidata.org/
+1 SEX F
+1 BIRT
+2 DATE 1780
+2 SOUR @SQ261381@
+3 PAGE P569
+1 DEAT
+2 DATE 1857
+2 SOUR @SQ261381@
+3 PAGE P570
+1 FAMS @F410@
 0 @F1@ FAM
 1 HUSB @Q7742@
 1 WIFE @Q152549@
@@ -29023,6 +29117,28 @@
 1 SOUR @SQ617496@
 2 PAGE P22, P25
 1 UID 34be2d1f-f134-5cfe-8d6d-658cf0eda9b4
+0 @F409@ FAM
+1 HUSB @Q699481@
+1 WIFE @Q2007238@
+1 MARR
+2 DATE 1788
+2 SOUR @SQ699481@
+3 PAGE P26
+1 CHIL @Q242178@
+1 SOUR @SQ242178@
+2 PAGE P22, P25
+1 UID 594ecfa3-066a-5aa2-b9c8-d9001d2f675d
+0 @F410@ FAM
+1 HUSB @Q213618@
+1 WIFE @Q261381@
+1 MARR
+2 DATE 1797
+2 SOUR @SQ213618@
+3 PAGE P26
+1 CHIL @Q61103@
+1 SOUR @SQ61103@
+2 PAGE P22, P25
+1 UID 3a4a1ea5-a0cf-50e5-b5c0-973104f74184
 0 @SQ266215@ SOUR
 1 TITL Wikidata Q266215 / https://www.wikidata.org/wiki/Q266215
 0 @SQ984685@ SOUR
@@ -36328,6 +36444,14 @@
 1 TITL Wikidata Q916305 / https://www.wikidata.org/wiki/Q916305
 0 @SQ617496@ SOUR
 1 TITL Wikidata Q617496 / https://www.wikidata.org/wiki/Q617496
+0 @SQ699481@ SOUR
+1 TITL Wikidata Q699481 / https://www.wikidata.org/wiki/Q699481
+0 @SQ2007238@ SOUR
+1 TITL Wikidata Q2007238 / https://www.wikidata.org/wiki/Q2007238
+0 @SQ213618@ SOUR
+1 TITL Wikidata Q213618 / https://www.wikidata.org/wiki/Q213618
+0 @SQ261381@ SOUR
+1 TITL Wikidata Q261381 / https://www.wikidata.org/wiki/Q261381
 0 @SQ203829@ SOUR
 1 TITL Wikidata Q203829 / https://www.wikidata.org/wiki/Q203829
 0 @SQ126531@ SOUR

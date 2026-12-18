@@ -154,7 +154,7 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 | Ejemplo | Personas | Familias | Qué puedes probar |
 | --- | ---: | ---: | --- |
 | [Monarquía británica](https://genealib.com/es/?demo=britain) · [GEDCOM](../examples/royals/britain.ged) | 759 | 419 | Compara a la emperatriz Matilde con Alfredo el Grande para ver cómo desciende de él tanto por parte de padre como de madre. |
-| [Monarquía española](https://genealib.com/es/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 741 | 408 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
+| [Monarquía española](https://genealib.com/es/?demo=spain) · [GEDCOM](../examples/royals/spain.ged) | 745 | 410 | Compara a Alfonso II de Asturias con Pelayo para seguir la línea que pasa por Fruela I y Ermesinda. |
 | [Dinastía Románov](https://genealib.com/es/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
 | [Familia Kennedy](https://genealib.com/es/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
 | [Mitología griega](https://genealib.com/es/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara a Zeus y Hera, hermanos y esposos. |
@@ -162,7 +162,7 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 
 Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y copia la dirección del navegador. El enlace abre el ejemplo con su vista predeterminada.
 
-Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1214 personas, 612 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1489 personas, 725 grupos familiares y 724 imágenes.
+Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 724 imágenes.
 
 Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
 
@@ -229,7 +229,7 @@ Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**
 ### Sigue cinco vías desde la reina Victoria
 
 1. En el árbol británico, compara a **Carlos III del Reino Unido** con **Victoria del Reino Unido**. En el español, compara a **Felipe VI** con **Victoria del Reino Unido**. Elige a Victoria en **Alcance** para ver dos vías en el archivo británico y tres en el español.
-2. Combina solo los árboles británico y español. El importador identifica 428 personas y 257 familias comunes a ambos archivos. El árbol combinado contiene 1072 personas y 570 familias, con una sola ficha para Victoria.
+2. Combina solo los árboles británico y español. El importador identifica 430 personas y 258 familias comunes a ambos archivos. El árbol combinado contiene 1074 personas y 571 familias, con una sola ficha para Victoria.
 3. Selecciona **Cinco vías desde la reina Victoria**. El visor compara a **Felipe VI** y **Carlos III del Reino Unido** en un diagrama de 22 personas. Para crear tú mismo esa vista, elige **Comparar dos personas**, introduce los nombres de los monarcas, selecciona a **Victoria del Reino Unido** en **Alcance** y desactiva **Mostrar parejas**.
 4. Mantén seleccionados a los dos monarcas. En **Alcance**, prueba con **Alberto de Sajonia-Coburgo-Gotha** para seguir las mismas cinco vías desde su otro antepasado común. Cambia a **Jorge I de Grecia** para seguir a los hermanos Constantino y Andrés, o a **Alejandro de Hesse** para seguir a los hermanos Enrique y Luis de Battenberg.
 

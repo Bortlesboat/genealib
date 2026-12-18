@@ -38,7 +38,7 @@ EXAMPLE_SHA256 = "22d209497ec7000a70700531b23e023b87fce1dc5861ba896d08a411385fb6
 EXAMPLES = ROOT / "examples"
 DEMO_SHA256 = {
     "royals/britain.ged": "3abf92f6f986e660d0b55145f9df945a88205ab76f67ce05b045a383c9421881",
-    "royals/spain.ged": "f046a625e41212d9101029c287359aa3bd9726e632b65659f979136f6e20bece",
+    "royals/spain.ged": "f6fe5aecaf11252858971788c744b3ff3f1587bd40ca9f8039f5734751082be7",
     "royals/romanov.ged": "046d8fc6a2438fd47f4cab80e0266b42e1efe85418bc87f3ff2428699cff7ecb",
     "kennedy/kennedy.ged": "2025d9c01d208d9b5e18bb29577f31898deafd6e06a810458bdd5cb566f150fa",
     "mythology/mythology.ged": "05f02a21ceaaadafe3861fc5bcddcd3bda60fac3d0d32c6564fb5a565f2490ee",
