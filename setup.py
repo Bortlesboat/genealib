@@ -16,7 +16,7 @@ class BuildViewer(build_py):
         super().run()
         # Only literal public assets are shared by the source archive and wheel.
         for line in Path("MANIFEST.in").read_text(encoding="utf-8").splitlines():
-            if not line.startswith("include "):
+            if not line.startswith(("include index.html", "include scripts/")):
                 continue
             source = line.removeprefix("include ")
             target = Path(self.build_lib) / "genealib" / "_bundle" / source

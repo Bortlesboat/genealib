@@ -1,3 +1,9 @@
+# setuptools-scm starts with every tracked file. Keep the source archive
+# limited to the package, its build inputs, tests and public viewer assets.
+global-exclude *
+include LICENSE MANIFEST.in README.md pyproject.toml setup.py
+include genealib/*.py tests/test*.py
+
 include index.html
 include scripts/language_es.js
 include scripts/language_ca.js
