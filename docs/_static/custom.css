@@ -15,8 +15,21 @@ article .sig { border-radius: .4rem; padding: .55rem .75rem; line-height: 1.7; }
 article .sig .sig-name, article .sig .sig-prename { color: var(--color-brand-content); }
 article img { border-radius: .5rem; }
 
+/* Keep the whole prompt visible beside its copy button. */
+.family-guide .highlight pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 2.7rem;
+}
+
 /* Pair each flag and keyword, with the explanation below on narrow screens. */
 @media (max-width: 40rem) {
+  /* Put the service link above its instructions on phones. */
+  .family-guide table thead { display: none; }
+  .family-guide table :is(tbody, tr, td) { display: block; }
+  .family-guide table td:first-child { font-weight: 650; padding-bottom: 0; }
+  .family-guide table td + td { border-top: 0; padding-top: .2rem; }
+
   #cli-flags-and-python-keywords table :is(thead, tbody) { display: block; }
   #cli-flags-and-python-keywords table tr {
     display: grid;

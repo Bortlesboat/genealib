@@ -129,8 +129,8 @@ test('the home page and all READMEs link to the manual and each README opens its
   assert.deepEqual(links.slice(0,2), [
     ['https://github.com/davidbonet/genealib','GitHub'], [manual,'Documentation']
   ]);
-  for (const [language,guide] of Object.entries(vm.runInContext('treeGuide', ru))) {
-    const file = guide.split('#')[0];
+  for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {
+    const file = language === 'en' ? 'README.md' : `docs/README.${language}.md`;
     const guideText = read('../' + file);
     const intro = guideText.split('<details>')[0];
     assert.ok(intro.includes('](' + manual + ')'), file);
@@ -141,18 +141,21 @@ test('the home page and all READMEs link to the manual and each README opens its
   }
 });
 
-test('the home page guides match the creation and download instructions in each README', () => {
-  const guides = vm.runInContext('treeGuide', ru);
+test('each language has matching family tree guides in Docs and its README', () => {
   const label = read('viewer.html.in').match(/<a id="download-guide"[^>]*>([^<]+)<\/a>/)[1];
   for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {
-    const [file, anchor] = guides[language].split('#');
-    assert.equal(file, language === 'en' ? 'README.md' : `docs/README.${language}.md`);
+    const file = language === 'en' ? 'README.md' : `docs/README.${language}.md`;
     const readme = read('../' + file);
-    const sections = readme.split(/^## /m).slice(1);
-    const guide = sections.find(section => section.split('\n')[0].toLowerCase().replaceAll(' ', '-') === anchor);
-    assert.ok(guide?.includes('family.ged'), guides[language]);
+    const start = read(`../docs/family-tree/${language}/start.md`);
+    const title = start.match(/^# (.+)$/m)[1];
+    const guide = readme.split(/^## /m).find(section => section.startsWith(title + '\n'));
+    assert.ok(guide?.includes('family.ged') && start.includes('family.ged'), file);
+    const local = locale(language);
+    assert.ok(start.includes(local.ui('Choose files')), language);
+    const instructions = read(`../docs/family-tree/${language}/download.md`);
+    assert.ok(instructions.includes('# ' + local.ui(label)), language);
     const download = readme.split('</details>').find(section => section.includes('<a name="download-gedcom">'));
-    assert.ok(download?.includes(locale(language).ui(label)), file);
+    assert.ok(download?.includes(local.ui(label)), file);
     for (const service of ['Ancestry', 'MyHeritage', 'FamilySearch', 'Geneanet', 'Findmypast', 'Gramps']) {
       assert.ok(download.includes(`[${service}](https://`), `${file} – ${service}`);
     }

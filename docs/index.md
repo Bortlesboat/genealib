@@ -1,17 +1,19 @@
 ---
 myst:
   html_meta:
-    description: Query GEDCOM files, compare relatives and export trees and maps with the Genealib command line and Python API.
+    description: Create or download a family tree file, open it in Genealib, or work with GEDCOM files using the command line and Python API.
 ---
 
 # Genealib
+
+To open your tree in [Genealib](https://genealib.com/), [create a file from your family notes](family-tree/en/start.md) or [download your tree from another site or program](family-tree/en/download.md). You can explore your tree in your browser without installing anything.
 
 Use the **command line** to turn a GEDCOM file into a diagram, a map or a JSON report. Use **Python** to check a selection, combine records and repeat an export across families. Both use the same genealogy code as the interactive viewer.
 
 ::::{grid} 1 1 2 2
 :gutter: 2
 
-:::{grid-item-card} Start here
+:::{grid-item-card} CLI and Python quickstart
 :link: quickstart
 :link-type: doc
 Find the right Kennedy, follow one branch and save a tree you can open offline.
@@ -54,6 +56,8 @@ Resolve ambiguous names, inspect results and check files before handing them ove
 :caption: Getting started
 :maxdepth: 1
 
+family-tree/en/start
+family-tree/en/download
 installation
 quickstart
 agents

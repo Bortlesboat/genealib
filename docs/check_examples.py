@@ -49,11 +49,30 @@ def check_reference():
     for page in pages():
         url = page.relative_to(DOCS).with_suffix(".html").as_posix()
         assert f"/{url})" in index and f"/{url}</loc>" in sitemap, url
+    assert "[Ancestry](https://" in manual and "```{include}" not in manual
     print("All public functions, command options and discovery files checked.", flush=True)
 
 
+def check_family_guides():
+    languages = ("en", "es", "ca", "el", "ru")
+    for language in languages:
+        for name in ("start", "download"):
+            path = HTML / "family-tree" / language / f"{name}.html"
+            page = path.read_text(encoding="utf-8")
+            assert f'lang="{language}"' in page and f'href="https://genealib.com/{language}/"' in page, path
+            for other in languages:
+                if other != language:
+                    assert f'href="../{other}/{name}.html"' in page, path
+            if name == "start":
+                assert "family.ged" in page and 'href="download.html"' in page, path
+            else:
+                assert 'href="start.html"' in page and ".ged" in page, path
+                for service in ("Ancestry", "MyHeritage", "FamilySearch", "Geneanet", "Findmypast", "Gramps"):
+                    assert f">{service}</a>" in page, (path, service)
+
+
 def pages():
-    for folder in (DOCS, DOCS / "user_guide"):
+    for folder in (DOCS, DOCS / "user_guide", DOCS / "family-tree" / "en"):
         for page in sorted(folder.glob("*.md")):
             if not page.name.startswith(("README", "index.")):
                 yield page
@@ -109,6 +128,7 @@ def run(work, language, source):
 
 def main():
     check_reference()
+    check_family_guides()
     counts = {"sh": 0, "python": 0, "notebook": 0, "skipped": 0}
     with TemporaryDirectory() as directory:
         work = Path(directory)

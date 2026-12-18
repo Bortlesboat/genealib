@@ -349,7 +349,11 @@ class SelectionTests(unittest.TestCase):
             menu.querySelector('[lang=es]').click();
             report.changed = [saved(), document.documentElement.lang, heading.textContent];
             report.changedTitle = document.title;
-            report.changedDownload = get('download-guide').href;
+            report.guides = {};
+            for (const button of menu.querySelectorAll('button[lang]')) {
+              button.click();
+              report.guides[button.lang] = [get('tree-guide').href, get('download-guide').href];
+            }
             send(report);
         """)
         self.assertEqual(result["fonts"], ["loaded"] * 5)
@@ -360,9 +364,13 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["changedTitle"], "Genealib | Árbol genealógico")
         self.assertEqual(result["visible"], "visible")
         self.assertEqual(result["checked"], "ca")
-        self.assertIn("README.ca.md#", result["guide"])
-        self.assertTrue(result["download"].endswith("/docs/README.ca.md#download-gedcom"))
-        self.assertTrue(result["changedDownload"].endswith("/docs/README.es.md#download-gedcom"))
+        base = "https://genealib.com/docs/family-tree"
+        self.assertEqual(result["guide"], f"{base}/ca/start.html")
+        self.assertEqual(result["download"], f"{base}/ca/download.html")
+        for language in ("en", "es", "ca", "el", "ru"):
+            self.assertEqual(result["guides"][language], [
+                f"{base}/{language}/start.html", f"{base}/{language}/download.html",
+            ])
         self.assertIsNone(result["detected"])
         self.assertEqual(result["confirmed"], "ca")
         self.assertEqual(result["changed"], ["es", "es", "Explora un árbol genealógico"])

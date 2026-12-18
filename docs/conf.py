@@ -64,3 +64,14 @@ sitemap_show_lastmod = False
 copybutton_prompt_text = r"^\$ "
 copybutton_prompt_is_regexp = True
 copybutton_only_copy_prompt_lines = False
+
+
+def family_guide_language(app, pagename, templatename, context, doctree):
+    # Only the guide is translated. The surrounding manual navigation is in English.
+    if pagename.startswith("family-tree/"):
+        language = pagename.split("/")[1]
+        context["body"] = f'<div class="family-guide" lang="{language}">{context["body"]}</div>'
+
+
+def setup(app):
+    app.connect("html-page-context", family_guide_language)

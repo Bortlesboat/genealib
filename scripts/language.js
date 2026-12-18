@@ -85,14 +85,6 @@ function importErrorText(message) {
   return match ? uiMessage('Line {0} – {1}', match[1], ui(match[2])) : ui(message);
 }
 
-const treeGuide = {
-  en:'README.md#start-your-family-tree',
-  es:'docs/README.es.md#empieza-tu-árbol-genealógico',
-  ca:'docs/README.ca.md#comença-el-teu-arbre-genealògic',
-  el:'docs/README.el.md#ξεκινήστε-το-γενεαλογικό-σας-δέντρο',
-  ru:'docs/README.ru.md#начните-составлять-своё-древо'
-};
-
 // Only link the format name in introductory text. Leave imported records alone.
 const gedcomHelp = {
   en:'https://articles.familysearch.org/hc/en-us/articles/41700508794139-What-is-a-GEDCOM-file',
@@ -150,8 +142,9 @@ function bindPageLanguage(publicUrl) {
         document.querySelector('meta[property="og:'+key+'"]').content = value;
       }
     }
-    guide.href = 'https://github.com/davidbonet/genealib/blob/main/' + (treeGuide[viewerLanguage] || treeGuide.en);
-    downloadGuide.href = new URL('#download-gedcom', guide.href);
+    const guides = 'https://genealib.com/docs/family-tree/' + viewerLanguage + '/';
+    guide.href = guides + 'start.html';
+    downloadGuide.href = guides + 'download.html';
     for (const apply of bindings) apply();
   };
 }

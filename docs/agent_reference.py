@@ -89,6 +89,13 @@ def _plain_source(path, api):
         entry = api[match[1]]
         return "```text\n" + entry["signature"] + "\n```\n\n" + entry["description"]
 
+    def readme_section(match):
+        source = (path.parent / match[1]).read_text(encoding="utf-8")
+        return source.split(match[2], 1)[1].split(match[3], 1)[0].strip()
+
+    # Mirror the bounded MyST include used by the family tree download guide.
+    text = re.sub(r"```\{include\} (\S*README\.md)\n:start-after: (.+)\n:end-before: (.+)\n```",
+                  readme_section, text)
     return re.sub(r"```\{eval-rst\}\n\.\. autofunction:: genealib\.(\w+)\n```", function, text)
 
 
