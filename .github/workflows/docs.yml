@@ -17,12 +17,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Install Genealib and the docs tools
         run: python -m pip install -e '.[docs]'
       - name: Build Sphinx, check interface coverage and run examples
-        run: make -C docs check
+        run: |
+          google-chrome --version
+          make -C docs check
         env:
           GENEALIB_TEST_RENDER: "1"
+          GENEALIB_CHROME: google-chrome
