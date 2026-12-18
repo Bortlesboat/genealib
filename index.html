@@ -4581,8 +4581,10 @@ function bindPageLanguage() {
 
 const languageKey = 'genealib.language';
 
-function startingLanguage(initial, supported) {
-  // A shared view can specify its own language without changing the visitor's preference.
+function startingLanguage(initial, supported, search = '') {
+  // Opening a link or an exported view never changes the visitor's saved preference.
+  const linked = new URLSearchParams(search).get('lang')?.toLowerCase();
+  if (supported.includes(linked)) return linked;
   if (supported.includes(initial)) return initial;
   try {
     const saved = localStorage.getItem(languageKey);
@@ -4598,6 +4600,13 @@ function startingLanguage(initial, supported) {
   return 'en';
 }
 
+function updateLanguageLink(code) {
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  const url = new URL(location.href);
+  url.searchParams.set('lang',code);
+  try { history.replaceState(history.state,'',url); } catch {} // Some embedded viewers restrict navigation.
+}
+
 function wireLanguage(onChange,initialLanguage) {
   const translatePage = bindPageLanguage();
   const group = document.getElementById('language');
@@ -4605,7 +4614,7 @@ function wireLanguage(onChange,initialLanguage) {
   const menu = document.getElementById('language-options');
   const choices = Array.from(menu.querySelectorAll('button'));
   document.querySelector('.welcome-tools').append(group);
-  viewerLanguage = startingLanguage(initialLanguage, choices.map(choice => choice.lang));
+  viewerLanguage = startingLanguage(initialLanguage, choices.map(choice => choice.lang), location.search);
   function apply() {
     translatePage();
     for (const choice of choices) choice.setAttribute('aria-checked', String(choice.lang === viewerLanguage));
@@ -4626,6 +4635,7 @@ function wireLanguage(onChange,initialLanguage) {
       close(true);
       // Only remember an explicit choice, even if it matches the detected language.
       try { localStorage.setItem(languageKey, choice.lang); } catch {}
+      updateLanguageLink(choice.lang);
       if (viewerLanguage === choice.lang) return;
       viewerLanguage = choice.lang;
       apply();

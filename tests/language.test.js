@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const {readGedcom, formatGedcomFacts} = require('../scripts/gedcom.js');
 const read = name => fs.readFileSync(path.join(__dirname,'../scripts', name), 'utf8');
 function locale(language) {
-  const context = vm.createContext({});
+  const context = vm.createContext({URL, URLSearchParams});
   for (const file of ['language_es', 'language_ca', 'language_ru', 'language']) {
     vm.runInContext(read(file + '.js'), context);
   }
@@ -46,6 +46,40 @@ test('a shared view takes precedence over a saved choice, then the browser', () 
   assert.equal(page.startingLanguage(undefined, supported), 'es');
 });
 
+test('language links override saved and browser preferences for this visit only', () => {
+  const page = locale('en');
+  const supported = ['en','es','ca','ru'];
+  page.navigator = {languages:['en-US']};
+  assert.equal(page.startingLanguage(undefined, supported, '?lang=ca'), 'ca');
+  assert.equal(page.startingLanguage(undefined, supported), 'en');
+  page.localStorage = {getItem:() => 'ru'};
+  for (const code of supported) {
+    assert.equal(page.startingLanguage('es', supported, '?from=mail&lang='+code), code);
+  }
+  assert.equal(page.startingLanguage(undefined, supported, '?lang=CA'), 'ca');
+  for (const query of ['?lang=', '?lang=invalid', '?lang=constructor', '?other=ca']) {
+    assert.equal(page.startingLanguage('es', supported, query), 'es');
+    assert.equal(page.startingLanguage(undefined, supported, query), 'ru');
+  }
+});
+
+test('language selection updates the shareable URL without losing the current page or fragment', () => {
+  const page = locale('en');
+  const saved = {id:1};
+  page.location = new URL('https://genealib.com/?from=mail#open');
+  page.history = {state:saved, replaceState(state, title, url) {
+    assert.equal(state, saved);
+    page.location = url;
+  }};
+  page.updateLanguageLink('ca');
+  assert.equal(page.location.href, 'https://genealib.com/?from=mail&lang=ca#open');
+  page.updateLanguageLink('en');
+  assert.equal(page.location.href, 'https://genealib.com/?from=mail&lang=en#open');
+  page.location = new URL('file:///family.html');
+  page.updateLanguageLink('es');
+  assert.equal(page.location.href, 'file:///family.html');
+});
+
 test('language menu follows Forward in the requested order and every locale covers the template', () => {
   const page = read('viewer.html.in').split('<script')[0].replace(/<style[^>]*>[\s\S]*?<\/style>/g,'');
   assert.match(page,/id="tree-forward"[^]*?<\/button>\s*<div id="language">\s*<button[^>]*aria-haspopup="menu"/);
@@ -70,7 +104,7 @@ test('language menu follows Forward in the requested order and every locale cove
   }
 });
 
-test('the home page and all four READMEs link directly to the manual', () => {
+test('the home page and all four READMEs link to the manual and each README opens its own language', () => {
   const tools = read('viewer.html.in').match(/<div class="welcome-tools">([^]*?)<\/div>/)[1];
   const links = Array.from(tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>\s*([^<]+)/g),
     ([,url,label]) => [url,label.trim()]);
@@ -78,10 +112,11 @@ test('the home page and all four READMEs link directly to the manual', () => {
   assert.deepEqual(links.slice(0,2), [
     ['https://github.com/davidbonet/genealib','GitHub'], [manual,'Documentation']
   ]);
-  for (const guide of Object.values(vm.runInContext('treeGuide', ru))) {
+  for (const [language,guide] of Object.entries(vm.runInContext('treeGuide', ru))) {
     const file = guide.split('#')[0];
     const intro = read('../' + file).split('<details>')[0];
     assert.ok(intro.includes('](' + manual + ')'), file);
+    assert.ok(intro.includes('](https://genealib.com/?lang=' + language + ')'), file);
   }
 });
 

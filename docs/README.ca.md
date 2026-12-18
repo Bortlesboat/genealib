@@ -2,11 +2,11 @@
 
 # Genealib
 
-**[Obre genealib.com](https://genealib.com)** | **[Documentació en anglès](https://genealib.com/docs/)**
+**[Obre genealib.com](https://genealib.com/?lang=ca)** | **[Documentació en anglès](https://genealib.com/docs/)**
 
 **El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. No cal que baixis ni instal·lis res. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
 
-Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Fes clic a la bola del món de dalt a la dreta i tria **Català**.
+Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Per canviar d’idioma, fes clic a la bola del món de dalt a la dreta.
 
 **Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python)
 
@@ -28,7 +28,7 @@ Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al
 | [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Ves a **My Family Tree → View all trees**. Prem la icona **Export tree** a la dreta de l’arbre. Si apareix el botó **Download tree**, prem-lo. |
 | [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Obre l’arbre i prem **Ctrl+E** (**⌘+E** si fas servir un Mac) per exportar-lo. A l’assistent, tria **GEDCOM**, revisa els filtres de privadesa, selecciona el nom i la carpeta del fitxer i prem **Aplica**. |
 
-Si has baixat un ZIP, descomprimeix-lo primer. A [genealib.com](https://genealib.com), prem **Tria fitxers** i selecciona el fitxer `.ged`. Genealib el llegeix al navegador.
+Si has baixat un ZIP, descomprimeix-lo primer. A [genealib.com](https://genealib.com/?lang=ca), prem **Tria fitxers** i selecciona el fitxer `.ged`. Genealib el llegeix al navegador.
 
 **On són les meves fotos?** El GEDCOM pot contenir enllaços a fotos i documents. Si els vols conservar, baixa’ls per separat. Genealib no els baixa d’internet.
 
@@ -77,7 +77,7 @@ Passa a la teva IA aquest repositori i els [arbres d’exemple](../examples/). E
 
 > Mira https://github.com/davidbonet/genealib per veure com es pot estructurar el fitxer d’un arbre genealògic. Fes servir les meves notes i els documents que hi adjunti per crear un fitxer GEDCOM per a Genealib que em pugui baixar amb el nom de `family.ged`. Omet les dades que no es coneguin i pregunta’m si trobes informació contradictòria.
 
-Baixa el fitxer `family.ged` del xat. Obre [genealib.com](https://genealib.com), fes clic a **Tria fitxers** i selecciona `family.ged` per comprovar els noms i els parentius. Quan mires, explores o exportes el teu arbre amb Genealib, tot es fa en local, al teu navegador.
+Baixa el fitxer `family.ged` del xat. Obre [genealib.com](https://genealib.com/?lang=ca), fes clic a **Tria fitxers** i selecciona `family.ged` per comprovar els noms i els parentius. Quan mires, explores o exportes el teu arbre amb Genealib, tot es fa en local, al teu navegador.
 
 Si vols que se n’encarregui el teu assistent d’IA, amb [la CLI i la biblioteca de Python de Genealib](#com-configurar-la-cli-i-la-biblioteca-de-python) és molt més còmode i ràpid anar provant canvis. L’assistent pot editar `family.ged`, comprovar els parentius i exportar un PDF nou després de cada canvi. Ni tan sols cal fer servir eines de navegador.
 
@@ -252,7 +252,9 @@ Selecciona un retrat per veure’n l’autor, la font i l’avís de domini púb
 
 Abans d’afegir un idioma a Genealib, m’agradaria que un parlant nadiu o algú que el domini revisés la traducció, sobretot els termes de parentiu. No cal saber programar per donar-hi un cop de mà. Si t’hi animes, [escriu-me a GitHub](https://github.com/davidbonet/genealib/issues/new) o [obre una pull request](https://github.com/davidbonet/genealib/compare).
 
-Fes servir el botó del globus terraqüi de la pantalla d’inici o del costat d’**Endavant** per triar **English**, **Español**, **Català** o **Русский**. Es mantenen l’arbre actual, la selecció, la comparació, l’historial de navegació i el text de cerca. Si el navegador permet desar dades, Genealib només recorda el codi de l’idioma.
+Fes servir el botó del globus terraqüi de la pantalla d’inici o del costat d’**Endavant** per triar [**English**](https://genealib.com/?lang=en), [**Español**](https://genealib.com/?lang=es), [**Català**](https://genealib.com/?lang=ca) o [**Русский**](https://genealib.com/?lang=ru). Es mantenen l’arbre actual, la selecció, la comparació, l’historial de navegació i el text de cerca. Si el navegador permet desar dades, Genealib només recorda el codi de l’idioma.
+
+Per compartir Genealib en un idioma concret, tria’l al menú de la bola del món de genealib.com i copia l’adreça del navegador. Obrir l’enllaç no canvia la preferència d’idioma de qui el rep.
 
 La interfície, les dates, la cerca per parentiu, els diagrames i les impressions s’adapten a l’idioma triat. Els exemples de les cases reials també inclouen noms, llocs, notes, indicacions dels regnats i peus de retrat en els quatre idiomes. Els títols de les fonts i els crèdits originals conserven el text publicat. Cerca `Nicolau II` a l’arbre dels Romànov i canvia d’idioma. Genealib reconeix totes les [formes del nom que consten a la seva fitxa](../examples/royals/romanov.ged#L2424-L2432) i mostra la de l’idioma triat.
 
