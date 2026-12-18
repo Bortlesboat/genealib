@@ -258,8 +258,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
       try {
         const atlas = await loadMapAtlas();
         const encoded = JSON.parse(get('tree-pdf-fonts').textContent);
-        const fonts = {DejaVuSans:atob(encoded['tree-sans']),DejaVuSerif:atob(encoded['tree-serif'])};
-        const content = mapVector(pins,atlas,fonts,config,format);
+        const content = mapVector(pins,atlas,atob(encoded['tree-sans']),config,format);
         downloadTree(new Blob([content],{type:format === 'svg' ? 'image/svg+xml' : 'application/pdf'}),'genealib-map.'+format);
       } catch (error) {
         status.textContent = ui('Could not export the map.');

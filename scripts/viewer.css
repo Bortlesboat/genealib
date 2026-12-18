@@ -312,6 +312,7 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tool-panel{font-size:.91rem;background:#f8f8f1}
 .tool-panel form{justify-content:space-between;padding:14px 20px;z-index:2}
 .tool-panel h2{font:normal 1.55rem/1.15 Georgia,serif;margin:0}
+#archive-heading{font-family:inherit}
 #selection-panel,#code-panel{width:min(94vw,38rem);max-height:90vh;overflow:auto}
 #selection-panel .panel-body,#code-panel .panel-body{display:block;padding:0 20px 20px}
 #selection-panel p,#code-panel p{line-height:1.5;overflow-wrap:anywhere}

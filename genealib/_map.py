@@ -86,10 +86,8 @@ def _render(engine, pins, options, fmt):
 
     engine.eval((VENDOR / "jspdf.umd.min.js").read_text(encoding="utf-8"))
     engine.eval((SCRIPTS / "map_export.js").read_text(encoding="utf-8"))
-    engine.eval("const atlas = {}, fonts = {};")
-    for font in ("DejaVuSans", "DejaVuSerif"):
-        load((VENDOR / (font + ".ttf")).read_bytes())
-        engine.eval(f"fonts.{font} = binaryString(buffer); void 0")
+    load((VENDOR / "DejaVuSans.ttf").read_bytes())
+    engine.eval("const atlas = {}, mapFont = binaryString(buffer);")
     load(gzip.decompress((VENDOR / "map-shapes.gz").read_bytes()))
     engine.eval("atlas.shapes = atlasShapes(buffer); void 0")
     if options["detailed"]:
@@ -98,7 +96,7 @@ def _render(engine, pins, options, fmt):
     with gzip.open(VENDOR / "map-names.gz", "rt", encoding="utf-8") as file:
         engine.call("(text => { atlas.names = JSON.parse(text); return true; })", file.read())
     engine.call("((pins, options) => { globalThis.job = {pins,options}; return true; })", pins, options)
-    result = engine.eval("mapVector(job.pins,atlas,fonts,job.options,'" + fmt + "')")
+    result = engine.eval("mapVector(job.pins,atlas,mapFont,job.options,'" + fmt + "')")
     return result.encode("utf-8") if fmt == "svg" else bytes(result)
 
 

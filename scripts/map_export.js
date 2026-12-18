@@ -1,6 +1,6 @@
 // One vector writer for the interactive map and the Python runtime. jsPDF
 // measures embedded DejaVu glyphs for both formats, independent of host fonts.
-function mapVector(pins, atlas, fonts, options, format) {
+function mapVector(pins, atlas, font, options, format) {
   const {title,century,decade,event,bounds,detailed} = options;
   const width = 1200, height = 680, header = 84, footer = 52, page = height+header+footer;
   const paper = '#fffdf7', ink = '#143f36', sea = '#dcecef';
@@ -11,17 +11,15 @@ function mapVector(pins, atlas, fonts, options, format) {
   const vector = format === 'svg';
   const pdf = new jspdf.jsPDF({unit:'pt',format:[width,page],orientation:'landscape',
     precision:3,compress:true,putOnlyUsedFonts:true});
-  for (const [family,bytes] of Object.entries(fonts)) {
-    pdf.addFileToVFS(family+'.ttf',bytes);
-    pdf.addFont(family+'.ttf',family,'normal');
-  }
+  pdf.addFileToVFS('DejaVuSans.ttf',font);
+  pdf.addFont('DejaVuSans.ttf','DejaVuSans','normal');
+  pdf.setFont('DejaVuSans');
   const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const n = v => Math.round(v*100)/100;
   const svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+page+
     '" width="'+width+'" height="'+page+'" font-family="DejaVu Sans, sans-serif">',
     '<title>'+escape(title)+'</title>'];
-  function measure(value,size,serif=false) {
-    pdf.setFont(serif ? 'DejaVuSerif' : 'DejaVuSans');
+  function measure(value,size) {
     pdf.setFontSize(size);
     return pdf.getTextWidth(value);
   }
@@ -29,13 +27,12 @@ function mapVector(pins, atlas, fonts, options, format) {
     if (vector) svg.push('<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(w)+'" height="'+n(h)+'" fill="'+color+'"/>');
     else pdf.setFillColor(color).rect(x,y,w,h,'F');
   }
-  function text(label,x,y,size,color,halo=false,serif=false) {
+  function text(label,x,y,size,color,halo=false) {
     if (vector) {
-      const font = serif ? ' font-family="DejaVu Serif, Georgia, serif"' : '';
       const stroke = halo ? ' stroke="'+paper+'" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"' : '';
-      svg.push('<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'" fill="'+color+'"'+font+stroke+'>'+escape(label)+'</text>');
+      svg.push('<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'" fill="'+color+'"'+stroke+'>'+escape(label)+'</text>');
     } else {
-      measure(label,size,serif);
+      pdf.setFontSize(size);
       pdf.setTextColor(color);
       if (halo) pdf.setDrawColor(paper).setLineWidth(3.5).text(label,x,y,{renderingMode:'stroke'});
       pdf.text(label,x,y,{renderingMode:'fill'});
@@ -107,12 +104,12 @@ function mapVector(pins, atlas, fonts, options, format) {
     .filter(Boolean).join('   |   ');
   const right = width-28-measure(stats,18);
   let heading = title;
-  if (measure(heading,34,true) > right-54) {
+  if (measure(heading,34) > right-54) {
     const chars = Array.from(heading).slice(0,100);
-    while (chars.length && measure(chars.join('')+'…',34,true) > right-54) chars.pop();
+    while (chars.length && measure(chars.join('')+'…',34) > right-54) chars.pop();
     heading = chars.join('')+'…';
   }
-  text(heading,28,54,34,ink,false,true);
+  text(heading,28,54,34,ink);
   text(stats,right,50,18,ink);
   circle(34,page-26,7,'#206750',ui('Event location'));
   text(ui('Larger circles indicate more events at a location.'),52,page-21,15,ink);

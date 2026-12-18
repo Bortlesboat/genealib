@@ -53,12 +53,12 @@ test('the browser vector writer reproduces the installed API example from viewer
     shapes:runtime.atlasShapes(gunzipSync(vendor('map-shapes.gz'))),
     names:JSON.parse(gunzipSync(vendor('map-names.gz')))
   };
-  const fonts = Object.fromEntries(['DejaVuSans','DejaVuSerif'].map(f => [f,vendor(f+'.ttf').toString('latin1')]));
+  const font = vendor('DejaVuSans.ttf').toString('latin1');
   const config = {title:'Spanish monarchy',century:'18',detailed:false};
-  const svg = runtime.mapVector(pins,atlas,fonts,config,'svg');
+  const svg = runtime.mapVector(pins,atlas,font,config,'svg');
   const expected = source('docs/screenshots/spanish-monarchy-map.svg');
   assert.equal(svg.length,expected.length);
   assert.ok(svg === expected);
-  const pdf = runtime.mapVector(pins,atlas,fonts,config,'pdf');
+  const pdf = runtime.mapVector(pins,atlas,font,config,'pdf');
   assert.equal(Buffer.from(pdf.subarray(0,5)).toString(),'%PDF-');
 });

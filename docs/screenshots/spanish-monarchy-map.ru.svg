@@ -77,7 +77,7 @@
 <circle cx="366.2" cy="594.72" r="8.91" fill="#206750" stroke="white" stroke-width="2"><title>Мадрид (14)</title></circle>
 <text x="382.11" y="607.63" font-size="16" fill="#143f36" stroke="#fffdf7" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">Мадрид</text>
 </g>
-<text x="28" y="54" font-size="34" fill="#143f36" font-family="DejaVu Serif, Georgia, serif">Испанская монархия</text>
+<text x="28" y="54" font-size="34" fill="#143f36">Испанская монархия</text>
 <text x="796.4" y="50" font-size="18" fill="#143f36">1701–1800   |   63 события   |   32 метки</text>
 <circle cx="34" cy="790" r="7" fill="#206750" stroke="white" stroke-width="2"><title>Место события</title></circle>
 <text x="52" y="795" font-size="15" fill="#143f36">Чем больше круг, тем больше событий в этом месте.</text>

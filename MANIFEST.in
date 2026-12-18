@@ -29,7 +29,6 @@ include scripts/vendor/map-names.gz
 include scripts/vendor/map-towns.gz
 include scripts/vendor/map.LICENSE
 include scripts/vendor/DejaVuSans.ttf
-include scripts/vendor/DejaVuSerif.ttf
 include scripts/vendor/dejavu-fonts-ttf-2.37.3.LICENSE
 include scripts/vendor/jspdf.umd.min.js
 include scripts/vendor/jspdf-4.2.1.LICENSE

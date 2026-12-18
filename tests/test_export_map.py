@@ -103,6 +103,7 @@ class ExportMapTests(unittest.TestCase):
         self.assertTrue(data.startswith(b"%PDF-"))
         self.assertTrue(data.rstrip().endswith(b"%%EOF"))
         self.assertIn(b"DejaVuSans", data)
+        self.assertNotIn(b"DejaVuSerif", data)
         self.assertNotIn(b"/Subtype /Image", data)
 
     def test_spanish_readme_map(self):
@@ -111,7 +112,9 @@ class ExportMapTests(unittest.TestCase):
         root = ET.parse(path).getroot()
         self.assertIn("63 events", "".join(root.itertext()))
         self.assertEqual(len(root.findall(".//{*}circle/{*}title")), 33)  # Includes the legend.
-        self.assertIn("Madrid", [t.text for t in root.findall(".//{*}text")])
+        fonts = {t.text: t.get("font-family", root.get("font-family")) for t in root.findall(".//{*}text")}
+        self.assertEqual(fonts["Madrid"], "DejaVu Sans, sans-serif")
+        self.assertEqual(fonts["Spanish monarchy"], fonts["Madrid"])
         for path_element in root.findall(".//{*}path"):
             self.assertRegex(path_element.get("d"), r"^(?:[ML][-0-9.,]+|Z)+$")
         self.assertEqual(path.read_bytes(), (ROOT / "docs/screenshots/spanish-monarchy-map.svg").read_bytes())
