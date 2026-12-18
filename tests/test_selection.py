@@ -168,11 +168,12 @@ class SelectionTests(unittest.TestCase):
             const heading = document.querySelector('#welcome h1');
             const menu = get('language-options');
             const fonts = await document.fonts.load('550 13.12px Inter', 'Català Łódź Русский');
-            const labels = [get('language-button'), ...menu.querySelectorAll('button')];
+            const labels = [get('language-button'), ...menu.querySelectorAll('button'),
+                            ...document.querySelectorAll('.demo-trees .demo-name')];
             const saved = () => localStorage.getItem('genealib.language');
             const report = {
               fonts: fonts.map(face => face.status),
-              menuStyle: labels.every(label => {
+              labelStyle: labels.every(label => {
                 const style = getComputedStyle(label);
                 return style.fontFamily.startsWith('Inter') && style.fontWeight === '550';
               }),
@@ -190,7 +191,7 @@ class SelectionTests(unittest.TestCase):
             send(report);
         """)
         self.assertEqual(result["fonts"], ["loaded"] * 3)
-        self.assertTrue(result["menuStyle"])
+        self.assertTrue(result["labelStyle"])
         self.assertEqual(result["lang"], "ca")
         self.assertEqual(result["heading"], "Explora un arbre genealògic")
         self.assertEqual(result["title"], "Genealib | Arbre genealògic")
