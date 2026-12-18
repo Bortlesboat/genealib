@@ -6,6 +6,8 @@
 
 Genealib lets you explore a family tree, find relatives, see places on a map and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own.
 
+**Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library) · [Documentation](https://genealib.com/docs/)
+
 **Start with an example.** Click **See how it works** for a guided tour of the Kennedy family tree. Try the controls at each step or click **Next** to see another example. On the last step, click **Back to home**.
 
 **Have your own tree?** On the home page, click **Choose files**, select your [GEDCOM file](https://articles.familysearch.org/hc/en-us/articles/41700508794139-What-is-a-GEDCOM-file) (for example, `family.ged`) and click **Open**.
@@ -587,28 +589,30 @@ Keep personal files outside the checkout when possible. Git ignores local builds
 
 **The browser, CLI and Python API have feature parity for tree layouts, searches, comparisons, lineage tracing, maps and exports.**
 
-Read the [CLI and Python manual](docs/README.md), try the [Kennedy quickstart](docs/quickstart.md) or point your assistant to the [guide for AI agents](docs/agents.md).
+Read the [CLI and Python manual](https://genealib.com/docs/), try the [Kennedy quickstart](https://genealib.com/docs/quickstart.html) or point your assistant to the [guide for AI agents](https://genealib.com/docs/agents.html).
 
-**CLI**
-
-To use `genealib` from any folder, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run this once from the repository root (the folder with `pyproject.toml`).
+**Python and CLI.** In a Python 3.9+ virtual environment, install both the library and the `genealib` command from [PyPI](https://pypi.org/project/genealib/).
 
 ```sh
-uv tool install --python 3.13 --editable .
+pip install genealib
+```
+
+**CLI only.** To run `genealib` from any folder, you can install it separately with [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```sh
+uv tool install genealib
+```
+
+**Try it on your tree.** Replace `family.ged` with the path to your GEDCOM file. The first command lists the available commands. The second saves an interactive tree you can open offline.
+
+```sh
 genealib --help
+genealib tree family.ged -o tree.html
 ```
 
-The `.` points to this folder. With `--editable`, the command picks up changes to the source code without reinstalling. If you still get `command not found: genealib`, run [`uv tool update-shell`](https://docs.astral.sh/uv/concepts/tools/#tool-executables) and open a new terminal.
+Open `tree.html` in your browser. It can contain the whole tree, so [check what’s included](https://genealib.com/docs/user_guide/sharing.html) before sharing it.
 
-**Python library**
-
-`uv tool install` gives the CLI its own environment. To use `import genealib` in your scripts, activate your project’s Python 3.9+ virtual environment and run this from the repository root. It also installs the CLI in that environment.
-
-```sh
-python3 -m pip install .
-```
-
-Run the examples below from the repository root so the paths to the sample trees work.
+See the [installation guide](https://genealib.com/docs/installation.html) for setup from source or the [CLI reference](https://genealib.com/docs/cli.html) for more commands. Run the examples below from the repository root so the paths to the sample trees work.
 
 ### [Map the Spanish monarchy](#map-the-spanish-monarchy)
 

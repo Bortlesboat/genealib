@@ -1,15 +1,29 @@
 # Genealib CLI and Python manual
 
-Start with the [Kennedy quickstart](quickstart.md) or the [guide for AI agents](agents.md). All the guides below are readable here on GitHub. For full Python signatures, search, source links and machine-readable references, [build the Sphinx site](building.md) from the repository root.
-
-```bash
-python -m pip install -e '.[docs]'
-make -C docs html
-```
-
-Open `docs/_build/html/index.html` in your browser.
+[Read the searchable manual on genealib.com](https://genealib.com/docs/) or browse the guides below.
 
 <!-- guide-index -->
+
+## Install and run Genealib
+
+Install the command-line interface (CLI) and Python library together in a Python 3.9+ virtual environment.
+
+```bash
+pip install genealib
+```
+
+For the CLI alone, use `uv tool install genealib` instead. See [installation](installation.md) for environment setup and other options.
+
+Replace `family.ged` with the path to your GEDCOM file.
+
+```bash
+genealib --help
+genealib tree family.ged -o tree.html
+```
+
+Open `tree.html` in a browser to explore the tree offline. The file can include the entire tree. [Check what’s included](user_guide/sharing.md) before sharing it.
+
+For a worked example, try the [Kennedy quickstart](quickstart.md). The [CLI reference](cli.md) and [Python reference](api.md) cover the same operations.
 
 ## Choose a starting point
 

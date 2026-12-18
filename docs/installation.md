@@ -2,13 +2,31 @@
 
 ## Install from PyPI
 
-To use the Python API and CLI in the same environment, run the following command.
+Activate a Python 3.9+ virtual environment and install the Python library and CLI together from [PyPI](https://pypi.org/project/genealib/).
 
 ```bash
-python -m pip install "genealib>=0.2.0"
+pip install genealib
 ```
 
-For just the CLI, you can also use `uv tool install "genealib>=0.2.0"`. Version 0.2.0 is the first release with the Python API and CLI.
+If you have Genealib 0.1.0, run `pip install --upgrade genealib`. Version 0.2.0 introduced the Python API and CLI.
+
+For the CLI alone, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run the following command from any folder.
+
+```bash
+uv tool install genealib
+```
+
+If your terminal can’t find `genealib` after installing it with uv, run `uv tool update-shell` and open a new terminal.
+
+## Try the CLI
+
+Run `genealib --help` to list commands. To save an interactive tree and open it in your browser, replace `family.ged` with your GEDCOM file path.
+
+```bash
+genealib view family.ged -o tree.html
+```
+
+For a script that saves the file without opening a browser, use `genealib tree family.ged -o tree.html`. See the [CLI reference](cli.md) for more commands and the [privacy guide](user_guide/sharing.md) before sharing an export.
 
 ## Install from the repository
 
@@ -45,12 +63,17 @@ uv tool install --python 3.13 --editable .
 genealib --help
 ```
 
-If the executable is missing from your shell, run `uv tool update-shell` and restart the terminal. A tool environment is separate from your notebook or project's Python interpreter. Install the package there too if you need `import genealib`.
-
 ## Check the installation
+
+For either installation method, check that the terminal can find the CLI.
 
 ```sh
 genealib --help
+```
+
+For Python scripts and notebooks, install the library in the environment you use for your project. A CLI installed with `uv tool install` has its own environment. Check the Python installation with these examples.
+
+```sh
 python -m genealib tree --help
 ```
 

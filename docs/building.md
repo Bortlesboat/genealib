@@ -36,7 +36,7 @@ GENEALIB_TEST_RENDER=1 make -C docs check
 
 Without Make, run `python docs/check_examples.py` after the HTML build. The checker executes the manual's `sh` and `python` examples and notebook code in a temporary working directory with the bundled examples. It checks report and export files and compares the option tables with the CLI and API. A temporary directory keeps outputs separate. It is not a security sandbox. Only run the checker on trusted code.
 
-The Documentation workflow runs the strict build and examples on pull requests and pushes to `main`. It includes local Chrome rendering on the runner. The workflow has read access to the repository and no deployment step.
+Pull requests run the strict build and examples, including Chrome rendering. On pushes to `main`, the website workflow runs the same checks and publishes the viewer at [genealib.com](https://genealib.com/) and the rendered manual at [genealib.com/docs/](https://genealib.com/docs/).
 
 ## Maintain the sources
 

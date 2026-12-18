@@ -1,10 +1,12 @@
 name: Documentation
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_call:
+    inputs:
+      upload_site:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -32,3 +35,20 @@ jobs:
         env:
           GENEALIB_TEST_RENDER: "1"
           GENEALIB_CHROME: google-chrome
+      - name: Assemble the public viewer and rendered manual
+        if: inputs.upload_site
+        run: |
+          python scripts/build_viewer.py
+          git diff --exit-code --stat -- index.html
+          mkdir _site
+          cp -R docs/_build/html _site/docs
+          # Keep existing links to sample trees and illustrations working.
+          git archive HEAD index.html LICENSE CNAME examples docs/screenshots docs/github-download.svg | tar -x -C _site
+          test -s _site/index.html
+          test -s _site/docs/_static/custom.css
+          test -s _site/docs/searchindex.js
+          grep -Fq 'href="quickstart.html"' _site/docs/index.html
+      - uses: actions/upload-pages-artifact@v5
+        if: inputs.upload_site
+        with:
+          path: _site

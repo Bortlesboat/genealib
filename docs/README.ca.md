@@ -6,6 +6,8 @@
 
 Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet.
 
+**Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python) · [Documentació en anglès](https://genealib.com/docs/)
+
 **Comença amb un exemple.** Prem **Veure com funciona** per fer una visita guiada per l’arbre dels Kennedy. Prova els controls de cada pas o prem **Següent** per veure un altre exemple. A l’últim pas, prem **Torna a l’inici**.
 
 **Ja tens el teu arbre?** A la pantalla d’inici, fes clic a **Tria fitxers**, selecciona el teu [fitxer GEDCOM](https://ca.wikipedia.org/wiki/GEDCOM) (per exemple, `family.ged`) i prem **Obre**.
@@ -589,28 +591,30 @@ Sempre que puguis, desa els fitxers personals fora de la còpia del repositori. 
 
 **El navegador, la CLI i l’API de Python ofereixen les mateixes funcions de disseny de l’arbre, cerca, comparació, seguiment de llinatges, mapes i exportació.**
 
-Pots consultar el [manual de la CLI i de Python](README.md), provar l’[exemple pas a pas dels Kennedy](quickstart.md) o passar al teu assistent la [guia per a agents d’IA](agents.md). Tots tres recursos són en anglès.
+Pots consultar el [manual de la CLI i de Python](https://genealib.com/docs/), provar l’[exemple pas a pas dels Kennedy](https://genealib.com/docs/quickstart.html) o passar al teu assistent la [guia per a agents d’IA](https://genealib.com/docs/agents.html). Tots tres recursos són en anglès.
 
-**CLI**
-
-Per fer servir `genealib` des de qualsevol carpeta, [instal·la uv](https://docs.astral.sh/uv/getting-started/installation/) i executa aquestes ordres un cop des de l’arrel del repositori (la carpeta que conté `pyproject.toml`).
+**Python i CLI.** En un entorn virtual amb Python 3.9 o posterior, instal·la la biblioteca i l’ordre `genealib` des de [PyPI](https://pypi.org/project/genealib/).
 
 ```sh
-uv tool install --python 3.13 --editable .
+pip install genealib
+```
+
+**Només la CLI.** Per executar `genealib` des de qualsevol carpeta, pots instal·lar la CLI per separat amb [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```sh
+uv tool install genealib
+```
+
+**Prova-ho amb el teu arbre.** Substitueix `family.ged` pel camí del teu fitxer GEDCOM. La primera ordre mostra les ordres disponibles. La segona desa un arbre interactiu que pots obrir sense connexió.
+
+```sh
 genealib --help
+genealib tree family.ged -o tree.html --language ca
 ```
 
-El punt (`.`) indica la carpeta actual. Amb `--editable`, la CLI incorpora els canvis al codi sense que l’hagis de tornar a instal·lar. Si encara et surt `command not found: genealib`, executa [`uv tool update-shell`](https://docs.astral.sh/uv/concepts/tools/#tool-executables) i obre un terminal nou.
+Obre `tree.html` al navegador. El fitxer pot contenir l’arbre sencer, així que [revisa què inclou](https://genealib.com/docs/user_guide/sharing.html) abans de compartir-lo.
 
-**Biblioteca de Python**
-
-`uv tool install` crea un entorn propi per a la CLI. Per fer servir `import genealib` als teus scripts, activa l’entorn virtual del teu projecte amb Python 3.9 o posterior i executa aquesta ordre des de l’arrel del repositori. També s’hi instal·larà la CLI.
-
-```sh
-python3 -m pip install .
-```
-
-Executa els exemples següents des de l’arrel del repositori perquè funcionin els camins als arbres d’exemple.
+Consulta la [guia d’instal·lació](https://genealib.com/docs/installation.html) per instal·lar Genealib des del codi font o la [referència de la CLI](https://genealib.com/docs/cli.html) per veure més ordres. Executa els exemples següents des de l’arrel del repositori perquè funcionin els camins als arbres d’exemple.
 
 ### [Mapa de la monarquia espanyola](#mapa-de-la-monarquia-espanyola)
 

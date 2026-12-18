@@ -13,7 +13,7 @@ keywords = ["genealogy", "GEDCOM", "family tree", "pedigree", "maps"]
 
 [project.urls]
 Repository = "https://github.com/davidbonet/genealib"
-Documentation = "https://github.com/davidbonet/genealib/blob/main/docs/README.md"
+Documentation = "https://genealib.com/docs/"
 Issues = "https://github.com/davidbonet/genealib/issues"
 
 [project.readme]
@@ -25,9 +25,13 @@ Explore GEDCOM family trees locally from Python or the command line. Compare rel
 
 ## Install
 
+Install the Python library and command-line interface (CLI) together.
+
 ```sh
-python -m pip install genealib
+pip install genealib
 ```
+
+For the CLI alone, use `uv tool install genealib` instead. Run `genealib --help` to list commands or see the [CLI reference](https://genealib.com/docs/cli.html).
 
 ## Try it with your own GEDCOM
 
@@ -45,9 +49,9 @@ genealib.export_tree("family.ged", "tree.html")
 
 Tree PDF and SVG exports require Chrome or Chromium. GEDCOM validation requires Node.js 18 or newer. Map exports and interactive HTML generation work with the Python package alone.
 
-An interactive HTML file can include the entire family tree. See [Privacy and sharing](https://github.com/davidbonet/genealib/blob/main/docs/user_guide/sharing.md) before sending it to someone.
+An interactive HTML file can include the entire family tree. See [Privacy and sharing](https://genealib.com/docs/user_guide/sharing.html) before sending it to someone.
 
-[CLI and Python manual](https://github.com/davidbonet/genealib/blob/main/docs/README.md) | [Example family trees](https://github.com/davidbonet/genealib/tree/main/examples)
+[CLI and Python manual](https://genealib.com/docs/) | [Example family trees](https://github.com/davidbonet/genealib/tree/main/examples)
 """
 
 [project.scripts]
