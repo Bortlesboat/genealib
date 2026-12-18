@@ -108,7 +108,7 @@ background:#315b46;color:#fff;border-color:#315b46;opacity:1}
 #tree-controls button:is([aria-pressed=true],[aria-expanded=true]):enabled:hover,#tree-controls #fit:hover,#tree-controls #open-map:hover{background:#234634}
 .direct-select{position:relative;display:inline-flex;min-width:0}
 .direct-choice,.view-choice select{appearance:none;padding-inline-end:2rem}
-.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
+.save-button::after,.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
 border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .direct-select:has(select:disabled)::after{opacity:.45}
 @media(forced-colors:active){.direct-choice,.view-choice select{appearance:auto;padding-inline-end:8px}
@@ -196,10 +196,14 @@ padding-block:12px;font-size:1rem}
 .view-choice{position:relative;display:grid;grid-column:1/3;grid-template-columns:subgrid;align-items:center;column-gap:8px}
 #toggle-info{grid-column:3;grid-row:2}
 .export-actions{grid-template-columns:auto auto;margin-inline-start:auto}
-@media(min-width:86rem){
-  .export-actions{grid-template-columns:repeat(4,auto)}
-}
-.export-appendix{grid-column:1/-1;min-height:var(--control-height);justify-self:center}
+.save-picker{position:relative}
+#tree-controls .save-button,.save-picker .save-button{position:relative;width:100%;padding-inline-end:2rem;text-align:start}
+.save-options{position:absolute;inset:calc(100% + 5px) auto auto 0;z-index:4;display:grid;
+width:max-content;min-width:max(100%,9rem);max-width:min(17rem,80vw);padding:5px;
+background:white;border:1px solid #a8b9ac;border-radius:8px;box-shadow:0 5px 16px #253d3226}
+.save-options .export-appendix{min-height:2.5rem;padding:6px 10px;border-bottom:1px solid #d2dbcd;margin-bottom:4px}
+.save-picker .save-options button{text-align:start;min-height:2.375rem;border:0;border-radius:4px;background:white;padding:6px 10px;font-weight:550}
+.save-options button:hover,.save-options button:focus-visible{background:#e8f0e8}
 .zoom-steps output{display:grid;place-items:center;min-width:3.75rem;height:var(--control-height);
 border-block:1px solid #a8b9ac;background:white;font-variant-numeric:tabular-nums}
 #tree-controls .zoom-steps button{width:var(--control-height);min-width:0;font-size:1.125rem;padding:0}
@@ -464,7 +468,7 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 .map-area label{flex:1 1 16rem}
 .map-settings .map-detail{display:flex;align-items:center;min-height:2.4rem}
 .map-settings .map-save{grid-column:1/-1}
-#map-pdf,#map-svg{color:white;background:#315b46;border-color:#315b46}
+#map-save-as{color:white;background:#315b46;border-color:#315b46}
 #map-people:empty{display:none}
 #map-people button{overflow-wrap:anywhere}
 #map-status:not(:empty){font-size:.86rem;margin-top:6px;color:#315b46}
@@ -751,8 +755,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-guide :is(button,select){min-height:var(--control-height);border-radius:6px}
 #tour-guide button:enabled:hover:not(#tour-next,[aria-pressed=true]),#tour-canvas .zoom button:hover{background:#e7efe7}
 #tour-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
-#tour-tools:has(#save-pdf){grid-template-columns:repeat(2,minmax(0,1fr))}
-#tour-tools:has(#save-pdf) > :not(#save-pdf,#save-svg){grid-column:1/-1}
+#tour-tools .save-options{position:static;width:100%;max-width:none;margin-top:5px}
 #tour-tools .person-suggestions{position:static}
 #tour-tools .person-search-field button{border-radius:0 6px 6px 0}
 #tour-tools :is(label,select){font-size:1rem;min-width:0}
@@ -789,7 +792,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-canvas .archive-layout{margin-top:0}
 #tour-canvas .map-surface{height:clamp(15rem,48dvh,34rem);min-height:0;aspect-ratio:auto}
 #tour-tools .map-settings{grid-template-columns:minmax(0,1fr)}
-#tour-tools .map-save button{flex:auto}
+#tour-tools .map-save .save-picker{flex:auto}
 @media(max-width:50rem),(max-height:48rem){
   main.touring{--inset:1rem}
   .tour-head{display:grid;grid-template-columns:1fr minmax(0,1.5fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}
@@ -1858,10 +1861,15 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     </label>
   </div>
   <div class="export-actions" role="group" aria-label="Export">
-    <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies to PDF/SVG</label>
-    <button type="button" id="save-pdf">Save as PDF</button>
-    <button type="button" id="save-svg">Save as SVG</button>
-    <button type="button" id="save-selection" aria-haspopup="dialog">Save selection as HTML</button>
+    <div class="save-picker" id="tree-save">
+      <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
+      <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
+        <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
+        <button type="button" id="save-pdf">PDF</button>
+        <button type="button" id="save-svg">SVG</button>
+        <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+      </div>
+    </div>
     <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
   </div>
   <div class="zoom" role="group" aria-label="Zoom">
@@ -1974,9 +1982,14 @@ For more information on this, and how to apply and follow the GNU AGPL, see
         <label>Map title<input id="map-title" type="text" maxlength="120" placeholder="Family events"></label>
         <label class="map-detail"><input id="map-detail" type="checkbox" checked> Detailed geography</label>
         <div class="map-tools map-save">
-          <button id="map-pdf">Save as PDF</button>
-          <button id="map-svg">Save as SVG</button>
-          <button id="map-data">Save events with names (JSON)</button>
+          <div class="save-picker">
+            <button type="button" class="save-button" id="map-save-as" aria-expanded="false" aria-controls="map-save-options">Save as</button>
+            <div class="save-options" id="map-save-options" role="group" aria-labelledby="map-save-as" hidden>
+              <button type="button" id="map-pdf">PDF</button>
+              <button type="button" id="map-svg">SVG</button>
+              <button type="button" id="map-data">Events with names (JSON)</button>
+            </div>
+          </div>
           <button id="copy-map" aria-haspopup="dialog">Copy code</button>
         </div>
       </div>
@@ -2695,8 +2708,8 @@ const kennedyLessons = {
     lineage: ["Follow fathers and mothers", "For Bobby Shriver, the Y chromosome line (chrY) traces seven generations of fathers. The mitochondrial line (chrMT) traces five generations of mothers. Both follow family records without a DNA test.", "Try chrY alone, then chrMT. Choose chrY & chrMT to bring both back together."],
     map: ["Where did they live?", "The Map button opens this view. Current tree shows events for the people in JFK’s branch. A pin can hold several events.", "Select a pin, then a name to open that person’s profile. Try All records to include the rest of the family."],
     decades: ["Travel through the decades", "We’ve set the map to the 1960s. Each bar represents a decade. Taller bars mean more recorded events.", "Drag the slider below the map to the left or right. Choose All years to bring every decade back."],
-    mapExport: ["Save your map", "Map options and export lets you give the map a title. You can save the area and period you’ve chosen.", "Drag the map or use + to zoom in. Try saving a PDF for printing or an SVG for editing. You can skip saving."],
-    save: ["Share a branch", "Save JFK and his brother Robert with their parents and wives. An HTML file lets someone explore just these six people offline.", "Under Export, choose Tree with portraits, then PDF or SVG. Before sharing, check photos and notes for information about other people."],
+    mapExport: ["Save your map", "Map options and export lets you give the map a title. You can save the area and period you’ve chosen.", "Drag the map or use + to zoom in. Open Save as and choose PDF for printing or SVG for editing. You can skip saving."],
+    save: ["Share a branch", "Save JFK and his brother Robert with their parents and wives. An HTML file lets someone explore just these six people offline.", "Under Export, choose Tree with portraits. Open Save as and choose PDF or SVG. Before sharing, check photos and notes for information about other people."],
     finish: ["Try your own tree", "A GEDCOM file stores your family tree, including names, dates and how people are related. Its name usually ends in .ged.", "Click Back to home. On the home page, click Choose files and select your .ged file."]
   },
   es: {
@@ -2716,8 +2729,8 @@ const kennedyLessons = {
     lineage: ["De padre en padre y de madre en madre", "Desde Bobby Shriver, la línea del cromosoma Y (chrY) sigue siete generaciones de padres. La línea mitocondrial, chrMT, sigue cinco de madres. Las líneas se basan en los registros familiares, sin pruebas de ADN.", "Prueba primero chrY y luego chrMT. Pulsa chrY & chrMT para volver a ver las dos líneas juntas."],
     map: ["¿Dónde vivían?", "El botón Mapa abre esta vista. Árbol actual muestra los acontecimientos de la rama de JFK. Cada punto puede reunir varios acontecimientos.", "Pulsa un punto y luego un nombre para ver la ficha de esa persona. Elige Todos los registros para incluir al resto de la familia."],
     decades: ["Recorre las décadas", "Estamos en los años sesenta. Cada barra representa una década. Cuanto más alta es, más acontecimientos hay registrados.", "Arrastra el control que hay debajo del mapa hacia la izquierda o la derecha. Pulsa Todos los años para volver a ver todas las décadas."],
-    mapExport: ["Guarda el mapa", "En Opciones del mapa y exportación puedes ponerle un título. Se guardarán la zona y el período que hayas elegido.", "Arrastra el mapa o pulsa + para acercarte. Puedes guardar un PDF para imprimir o un SVG para editar, o seguir sin guardar."],
-    save: ["Comparte una rama", "Aquí están JFK y su hermano Robert con sus padres y sus esposas. Puedes elegir qué incluir en el PDF o el SVG. Con un HTML, otra persona puede explorar solo esta rama sin conexión.", "En Exportar, elige la opción con retratos y luego PDF o SVG. Antes de compartir, revisa si las fotos y las notas incluyen a otras personas."],
+    mapExport: ["Guarda el mapa", "En Opciones del mapa y exportación puedes ponerle un título. Se guardarán la zona y el período que hayas elegido.", "Arrastra el mapa o pulsa + para acercarte. En Guardar como, elige PDF para imprimir o SVG para editar. También puedes seguir sin guardar."],
+    save: ["Comparte una rama", "Aquí están JFK y su hermano Robert con sus padres y sus esposas. Puedes elegir qué incluir en el PDF o el SVG. Con un HTML, otra persona puede explorar solo esta rama sin conexión.", "En Exportar, elige la opción con retratos. Abre Guardar como y elige PDF o SVG. Antes de compartir, revisa si las fotos y las notas incluyen a otras personas."],
     finish: ["Prueba con tu árbol", "Un archivo GEDCOM guarda tu árbol genealógico con los nombres, las fechas y los parentescos. El nombre del archivo suele acabar en .ged.", "Pulsa Volver al inicio. En la pantalla de inicio, pulsa Elegir archivos y selecciona tu archivo .ged."]
   },
   ca: {
@@ -2737,8 +2750,8 @@ const kennedyLessons = {
     lineage: ["De pare en pare i de mare en mare", "Des d’en Bobby Shriver, la línia del cromosoma Y (chrY) segueix set generacions de pares. La línia mitocondrial, chrMT, en segueix cinc de mares. Les línies es basen en els registres familiars, sense proves d’ADN.", "Prova primer chrY i després chrMT. Prem chrY & chrMT per tornar a veure les dues línies juntes."],
     map: ["On vivien?", "El botó Mapa obre aquesta vista. Arbre actual mostra els esdeveniments de la branca d’en JFK. Cada punt pot aplegar diversos esdeveniments.", "Fes clic en un punt i després en un nom per veure la fitxa d’aquella persona. Tria Tots els registres per incloure la resta de la família."],
     decades: ["Recorre les dècades", "Som als anys seixanta. Cada barra representa una dècada. Com més alta és, més esdeveniments hi ha registrats.", "Arrossega el control de sota el mapa cap a l’esquerra o cap a la dreta. Prem Tots els anys per tornar a veure totes les dècades."],
-    mapExport: ["Desa el mapa", "A Opcions del mapa i exportació pots posar-hi un títol. Es desaran la zona i el període que hagis triat.", "Arrossega el mapa o prem + per apropar-t’hi. Pots desar un PDF per imprimir o un SVG per editar, o continuar sense desar res."],
-    save: ["Comparteix una branca", "Aquí tens en JFK i el seu germà Robert amb els pares i les esposes. Pots triar què incloure al PDF o a l’SVG. Amb un HTML, algú altre pot explorar només aquesta branca sense connexió.", "A Exporta, tria l’opció amb retrats i després PDF o SVG. Abans de compartir el fitxer, revisa si a les fotos i a les notes hi surt algú més."],
+    mapExport: ["Desa el mapa", "A Opcions del mapa i exportació pots posar-hi un títol. Es desaran la zona i el període que hagis triat.", "Arrossega el mapa o prem + per apropar-t’hi. A Desa com a, tria PDF per imprimir o SVG per editar. També pots continuar sense desar res."],
+    save: ["Comparteix una branca", "Aquí tens en JFK i el seu germà Robert amb els pares i les esposes. Pots triar què incloure al PDF o a l’SVG. Amb un HTML, algú altre pot explorar només aquesta branca sense connexió.", "A Exporta, tria l’opció amb retrats. Obre Desa com a i tria PDF o SVG. Abans de compartir el fitxer, revisa si a les fotos i a les notes hi surt algú més."],
     finish: ["Prova-ho amb el teu arbre", "Un fitxer GEDCOM desa el teu arbre genealògic amb els noms, les dates i els parentius. El nom del fitxer sol acabar en .ged.", "Prem Torna a l’inici. A la pantalla d’inici, prem Tria fitxers i selecciona el teu fitxer .ged."]
   },
   ru: {
@@ -2758,8 +2771,8 @@ const kennedyLessons = {
     lineage: ["По отцовской и материнской линиям", "У Бобби Шрайвера по линии Y-хромосомы (chrY) можно проследить семь поколений отцов, а по митохондриальной линии (chrMT) пять поколений матерей. Схема построена по семейным записям без анализа ДНК.", "Выберите сначала chrY, затем chrMT. Нажмите «chrY & chrMT», чтобы снова увидеть обе линии."],
     map: ["Где они жили?", "Кнопка «Карта» открывает этот вид. Режим «Текущий вид древа» показывает события в ветви Джона Кеннеди. Одна точка может обозначать несколько событий.", "Нажмите на точку, а затем на имя, чтобы открыть карточку человека. Выберите «Все записи», чтобы увидеть события всей семьи."],
     decades: ["От десятилетия к десятилетию", "Сейчас на карте 1960-е годы. Каждый столбик соответствует десятилетию. Чем он выше, тем больше событий записано.", "Перетащите ползунок под картой влево или вправо. Нажмите «Все годы», чтобы снова увидеть все десятилетия."],
-    mapExport: ["Сохраните карту", "В разделе «Настройки и экспорт карты» можно дать карте название. В файл попадут выбранная область и период.", "Перетащите карту или нажмите + для увеличения. Сохраните PDF для печати или SVG для редактирования. Можно продолжить и без сохранения."],
-    save: ["Поделитесь ветвью", "Здесь братья Джон и Роберт Кеннеди с родителями и жёнами. Выберите, что включить в PDF или SVG. В файле HTML другой человек сможет изучить только эту ветвь даже без интернета.", "В меню «Экспорт» выберите вариант с портретами, затем PDF или SVG. Перед отправкой проверьте, нет ли на фото и в заметках сведений о других людях."],
+    mapExport: ["Сохраните карту", "В разделе «Настройки и экспорт карты» можно дать карте название. В файл попадут выбранная область и период.", "Перетащите карту или нажмите + для увеличения. В меню «Сохранить как» выберите PDF для печати или SVG для редактирования. Можно продолжить и без сохранения."],
+    save: ["Поделитесь ветвью", "Здесь братья Джон и Роберт Кеннеди с родителями и жёнами. Выберите, что включить в PDF или SVG. В файле HTML другой человек сможет изучить только эту ветвь даже без интернета.", "В меню «Экспорт» выберите вариант с портретами. В меню «Сохранить как» выберите PDF или SVG. Перед отправкой проверьте, нет ли на фото и в заметках сведений о других людях."],
     finish: ["Откройте своё семейное древо", "В файле GEDCOM хранятся имена, даты и сведения о родственных связях в вашей семье. Имя файла обычно заканчивается на .ged.", "Нажмите «На главную». На главной странице нажмите «Выбрать файлы» и выберите свой файл .ged."]
   }
 };
@@ -2798,7 +2811,7 @@ function kennedySteps(byName) {
     {key:'decades',state:map,map:true,decade:1960},
     {key:'mapExport',state:map,map:true,decade:1960},
     {key:'save',state:{...compare(jfk,'Robert F. Kennedy'),partners:true,compact:false,view:'detailed'},
-      tools:['export-content','save-pdf','save-svg','save-selection','pdf-status','svg-status']},
+      tools:['export-content','tree-save','pdf-status','svg-status']},
     {key:'finish',state:{...ancestors,view:'detailed'},tools:[]}
   ];
 }
@@ -3044,7 +3057,7 @@ const spanishText = {
   'Map title':'Título del mapa',
   'Family events':'Eventos familiares',
   'Detailed geography':'Geografía detallada',
-  'Save events with names (JSON)':'Guardar eventos con nombres (JSON)',
+  'Events with names (JSON)':'Eventos con nombres (JSON)',
   'Copy map bounds':'Copiar límites del mapa',
   'Map bounds copied.':'Límites del mapa copiados.',
   'No mapped events in this area.':'No hay eventos con coordenadas en esta zona.',
@@ -3260,10 +3273,9 @@ const spanishText = {
   'Export content':'Contenido de la exportación',
   'Tree only':'Solo árbol',
   'Tree with portraits':'Árbol con retratos',
-  'Append biographies to PDF/SVG':'Añadir biografías al PDF/SVG',
+  'Append biographies':'Añadir biografías',
   'Portraits and biographies':'Retratos y biografías',
-  'Save as PDF':'Guardar en PDF',
-  'Save as SVG':'Guardar en SVG',
+  'Save as':'Guardar como',
   'Zoom':'Escala',
   'Zoom out':'Alejar',
   'Zoom in':'Acercar',
@@ -3591,7 +3603,7 @@ const catalanText = {
   'Map title':'Títol del mapa',
   'Family events':'Esdeveniments familiars',
   'Detailed geography':'Geografia detallada',
-  'Save events with names (JSON)':'Desa els esdeveniments amb noms (JSON)',
+  'Events with names (JSON)':'Esdeveniments amb noms (JSON)',
   'Copy map bounds':'Copia els límits del mapa',
   'Map bounds copied.':'S’han copiat els límits del mapa.',
   'No mapped events in this area.':'No hi ha esdeveniments amb coordenades en aquesta zona.',
@@ -3805,10 +3817,9 @@ const catalanText = {
   'Export content':'Contingut de l’exportació',
   'Tree only':'Només arbre',
   'Tree with portraits':'Arbre amb retrats',
-  'Append biographies to PDF/SVG':'Afegeix biografies al PDF/SVG',
+  'Append biographies':'Afegeix biografies',
   'Portraits and biographies':'Retrats i biografies',
-  'Save as PDF':'Desa en PDF',
-  'Save as SVG':'Desa en SVG',
+  'Save as':'Desa com a',
   'Zoom':'Escala',
   'Zoom out':'Allunya',
   'Zoom in':'Apropa',
@@ -4136,7 +4147,7 @@ const russianText = {
   'Map title':'Название карты',
   'Family events':'Семейные события',
   'Detailed geography':'Подробная карта',
-  'Save events with names (JSON)':'Сохранить события с именами (JSON)',
+  'Events with names (JSON)':'События с именами (JSON)',
   'Copy map bounds':'Копировать границы карты',
   'Map bounds copied.':'Границы карты скопированы.',
   'No mapped events in this area.':'В этой области нет событий с координатами.',
@@ -4308,8 +4319,8 @@ const russianText = {
   'Show details':'Подробнее', 'Hide details':'Скрыть детали',
   'Export':'Экспорт', 'Export content':'Содержимое экспорта', 'Tree only':'Только древо',
   'Tree with portraits':'Древо с портретами',
-  'Append biographies to PDF/SVG':'Добавить биографии в PDF/SVG', 'Portraits and biographies':'Портреты и биографии',
-  'Save as PDF':'Сохранить в PDF', 'Save as SVG':'Сохранить в SVG',
+  'Append biographies':'Добавить биографии', 'Portraits and biographies':'Портреты и биографии',
+  'Save as':'Сохранить как',
   'Zoom':'Масштаб', 'Zoom out':'Уменьшить', 'Zoom in':'Увеличить', 'Fit tree':'Всё древо в окне',
   'Fit comparison':'Сравнение в окне', 'Fit lineages':'Обе линии в окне', 'Fit line':'Линия в окне', 'Fit branch':'Ветвь в окне',
   'Collections':'Коллекции', 'Green – direct ancestors':'Зелёный – прямые предки',
@@ -14862,9 +14873,9 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
     if (filters.detailed) delete filters.detailed;
     copyMap({filters,people:[...people],reference:anchorChoice.value,current:scope.value === 'visible',imported});
   };
+  const saveAs = get('map-save-as');
   for (const format of ['svg','pdf','data']) {
-    const button = get('map-'+format);
-    button.onclick = async () => {
+    get('map-'+format).onclick = async () => {
       const config = exportSettings();
       const {bounds} = config;
       const records = bounds ? items.filter(e => mapContains(bounds,point(e))) : items;
@@ -14875,7 +14886,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
         return;
       }
       if (!pins.length) { status.textContent = ui('No mapped events in this area.'); return; }
-      button.disabled = true;
+      saveAs.disabled = true;
       status.textContent = '';
       try {
         const atlas = await loadMapAtlas();
@@ -14886,7 +14897,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
         status.textContent = ui('Could not export the map.');
         console.error(error);
       } finally {
-        button.disabled = false;
+        saveAs.disabled = false;
       }
     };
   }
@@ -15504,6 +15515,39 @@ function viewerModel(tree) {
   return {...tree,options,cards,refreshLanguage,familyCards};
 }
 
+function setupSavePicker(picker) {
+  const trigger = picker.querySelector('.save-button'), options = picker.querySelector('.save-options');
+  function toggle(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    options.hidden = !open;
+    if (open) options.scrollIntoView({block:'nearest'});
+  }
+  function dismiss() {
+    toggle(false);
+    trigger.focus({preventScroll:true});
+  }
+  trigger.onclick = () => toggle(options.hidden);
+  // Return focus before a format opens a dialog. Leave the checkbox interactive.
+  options.addEventListener('click', event => {
+    if (event.target.closest('button')) dismiss();
+  }, true);
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !options.hidden) dismiss();
+    else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+      if (options.hidden) toggle(true);
+      const items = Array.from(options.querySelectorAll('input,button')).filter(item => item.getClientRects().length);
+      const index = items.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+        : event.key === 'ArrowDown' ? (index + 1) % items.length : index <= 0 ? items.length - 1 : index - 1;
+      items[next].focus();
+    } else return;
+    event.preventDefault();
+  });
+  for (const type of ['pointerdown','focusin']) document.addEventListener(type, event => {
+    if (!options.hidden && !picker.contains(event.target)) toggle(false);
+  });
+}
+
 async function mountViewer(model, edition, source, template, guided = false) {
   let tour;
   const viewport = document.querySelector('.viewport');
@@ -15857,8 +15901,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
   let dnaPercent = percentFormat();
   const recent = document.querySelector('#recent-only'), recentLegend = document.querySelector('#recent-legend');
   const viewPicker = document.querySelector('#view-mode'), toggle = document.querySelector('#toggle-info');
-  const savePdf = document.querySelector('#save-pdf'), pdfStatus = document.querySelector('#pdf-status');
-  const saveSvg = document.querySelector('#save-svg'), svgStatus = document.querySelector('#svg-status');
+  document.querySelectorAll('.save-picker').forEach(setupSavePicker);
+  const saveAs = document.querySelector('#save-as');
+  const pdfStatus = document.querySelector('#pdf-status'), svgStatus = document.querySelector('#svg-status');
   const exportContent = document.querySelector('#export-content');
   const exportAppendix = document.querySelector('#export-appendix');
   function updateExportAppendix() {
@@ -16368,8 +16413,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const empty = !drawing.querySelector('.person[id]');
     widthControl.hidden = !drawing.querySelector('[data-adjustable-width]');
     syncWidthValue();
-    saveSvg.disabled = savePdf.disabled = exporting || empty;
-    document.getElementById('save-selection').disabled = empty;
+    saveAs.disabled = exporting || empty;
     showDrawing(drawing, centered);
     if (focus && selected) focusDemoFamily(drawing.querySelector('.person.selected'));
     wordSearch.refresh(drawing);
@@ -16489,7 +16533,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     // Card dimensions depend on the current reference person and comparison.
     cardCache.clear();
     if (!branchOption && !fontPicker.value) cardCache.set('detailed', originalCards);
-    saveSvg.disabled = savePdf.disabled = true;
+    saveAs.disabled = true;
     recentLegend.hidden = true;
     lineageLegend.hidden = !lineage || showPartners.checked;
     main.classList.toggle('filtered', scoped);
@@ -16715,7 +16759,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   };
   filter.onclick = () => {
     changeScope(peopleOptions.get(selected), selected, 'branch');
-    (savePdf.disabled ? clear : savePdf).focus();
+    (saveAs.disabled ? clear : saveAs).focus();
   };
   strictFilter.onclick = () => changeScope(peopleOptions.get(selected), selected, 'blood-branch');
   for (const button of directions) button.onclick = () => {
@@ -16892,7 +16936,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const label = labelNode.data;
     svgStatus.hidden = pdfStatus.hidden = true;
     exporting = true;
-    saveSvg.disabled = savePdf.disabled = true;
+    saveAs.disabled = true;
     const languageButton = document.getElementById('language-button');
     languageButton.disabled = true;
     labelNode.data = ui('Preparing ') + format + '…';
@@ -16937,15 +16981,15 @@ async function mountViewer(model, edition, source, template, guided = false) {
       labelNode.data = label;
       languageButton.disabled = false;
       exporting = false;
-      saveSvg.disabled = savePdf.disabled = !svg.querySelector('.person[id]');
+      saveAs.disabled = !svg.querySelector('.person[id]');
     }
   }
-  saveSvg.onclick = () => saveTree('SVG', saveSvg, svgStatus);
-  savePdf.onclick = () => saveTree('PDF', savePdf, pdfStatus);
+  document.getElementById('save-svg').onclick = () => saveTree('SVG', saveAs, svgStatus);
+  document.getElementById('save-pdf').onclick = () => saveTree('PDF', saveAs, pdfStatus);
   const printSnapshot = () => ({
     title: exportTitle(), people:visiblePeople || allPersonIds,
     view: treeExportLayout(svg, exportKinshipLegend(), fontPicker.value || undefined), font:fontPicker.value,
-    families:diagramView.families, records:model.families, name:personName, archive, enabled:!exporting && !savePdf.disabled, privateEdition,
+    families:diagramView.families, records:model.families, name:personName, archive, enabled:!exporting && !saveAs.disabled, privateEdition,
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
@@ -17173,7 +17217,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
         degree ? 'direct-expanded' : preset.scope,null,degree,preset);
     }
     if (preset.render) {
-      if (saveSvg.disabled) throw new Error('No people to export.');
+      if (saveAs.disabled) throw new Error('No people to export.');
       const format = preset.render;
       const print = preset.print_mode && {mode:preset.print_mode,paper:preset.paper,
         font:preset.font,content:preset.print_mode === 'book' ? 'profiles' : preset.content,progress:async () => {}};
@@ -17181,7 +17225,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
         await loadTreePdfFonts();
         Object.assign(print,makeFamilySheet(printSnapshot(),print.paper,preset.years));
       }
-      const blob = await saveTree(format,format === 'SVG' ? saveSvg : savePdf,svgStatus,print,file => file);
+      const blob = await saveTree(format,saveAs,svgStatus,print,file => file);
       const reader = new FileReader();
       reader.onload = () => { document.body.textContent = 'GenealibFile:' + reader.result.split(',')[1]; };
       reader.readAsDataURL(blob);

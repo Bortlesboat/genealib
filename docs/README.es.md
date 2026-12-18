@@ -211,7 +211,7 @@ Este mapa se generó con la [**API de Python**](https://genealib.com/docs/api.ht
 
 **Visor interactivo**
 
-Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**, elige **Siglo XVIII** y pulsa **Ver todas las marcas**. Selecciona una marca para ver los eventos registrados allí. En **Opciones del mapa y exportación**, escribe `Monarquía española` en **Título del mapa**, desmarca **Geografía detallada** y guarda el resultado en SVG o PDF. Elige el español para que las etiquetas se vean como en la imagen.
+Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**, elige **Siglo XVIII** y pulsa **Ver todas las marcas**. Selecciona una marca para ver los eventos registrados allí. En **Opciones del mapa y exportación**, escribe `Monarquía española` en **Título del mapa**, desmarca **Geografía detallada** y elige **SVG** o **PDF** en el menú **Guardar como**. Elige el español para que las etiquetas se vean como en la imagen.
 
 ### Sigue cinco vías desde la reina Victoria
 
@@ -545,7 +545,7 @@ En SVG, el texto sigue siendo editable. Con una fuente personalizada, el PDF con
 
 **Solo árbol** es la opción predeterminada para PDF y SVG. **Árbol con retratos** añade fotos. Ambas omiten las biografías de forma predeterminada, aunque tengas abiertos los detalles en pantalla. Elige **Retratos y biografías** para incluir las biografías dentro de las fichas.
 
-En la vista **Detallada**, con **Solo árbol** seleccionado, marca **Añadir biografías al PDF/SVG** para incluir las fichas biográficas y las notas debajo del árbol al usar **Guardar en PDF** o **Guardar en SVG**. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en ambas exportaciones. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
+Abre **Guardar como** y elige **PDF**, **SVG** o **HTML**. En la vista **Detallada**, con **Solo árbol** seleccionado, puedes marcar **Añadir biografías** antes de elegir **PDF** o **SVG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en ambas exportaciones. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
 
 ### Explora el mapa sin conexión
 
@@ -742,7 +742,7 @@ Las búsquedas por palabra clave abarcan todo el árbol en el modo de privacidad
 
 Selecciona a una persona y elige **Antepasados** o **Descendientes**. Ambas vistas empiezan con tres generaciones y sin parejas. Mueve el control **Generaciones** para ajustar el número o verlas todas. Para seguir una sola rama, selecciona a alguien en el extremo y pulsa **Ampliar desde aquí**. Al mover el control se reinician las ampliaciones individuales. Usa `--expand "Nombre"` o `expand=["Nombre"]` para hacer lo mismo desde el código. Estos filtros también funcionan en los mapas.
 
-**Guardar selección en HTML** crea un árbol interactivo sin conexión que solo incluye a las personas del diagrama. Incluso al mostrar el árbol completo se mantiene ese límite. Antes de compartirlo, revisa si en las notas, fuentes o fotos aparecen otras personas. En la CLI o en Python, usa `--selection-only` o `selection_only=True`. Las exportaciones HTML habituales de árboles y mapas conservan todo el árbol en el modo de privacidad elegido. Usa `--filtered` para incluir solo los nombres de personas fallecidas o `--anonymize` para sustituir a las personas vivas por identificadores numerados. Revisa los informes JSON antes de compartirlos.
+**Guardar como → HTML** crea un árbol interactivo sin conexión que solo incluye a las personas del diagrama. Incluso al mostrar el árbol completo se mantiene ese límite. Antes de compartirlo, revisa si en las notas, fuentes o fotos aparecen otras personas. En la CLI o en Python, usa `--selection-only` o `selection_only=True`. Las exportaciones HTML habituales de árboles y mapas conservan todo el árbol en el modo de privacidad elegido. Usa `--filtered` para incluir solo los nombres de personas fallecidas o `--anonymize` para sustituir a las personas vivas por identificadores numerados. Revisa los informes JSON antes de compartirlos.
 
 Pulsa [**Copiar código**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) en el árbol, el mapa o el panel de impresión para revisar los ajustes y elegir **Copiar comando CLI** o **Copiar código Python**. Ejecuta los ejemplos desde la raíz del repositorio. Con archivos propios, comprueba las rutas relativas y conserva el orden de los archivos. Si has importado coordenadas, guarda también el archivo `coordinates.json`.
 

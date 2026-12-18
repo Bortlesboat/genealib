@@ -420,10 +420,15 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     </label>
   </div>
   <div class="export-actions" role="group" aria-label="Export">
-    <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies to PDF/SVG</label>
-    <button type="button" id="save-pdf">Save as PDF</button>
-    <button type="button" id="save-svg">Save as SVG</button>
-    <button type="button" id="save-selection" aria-haspopup="dialog">Save selection as HTML</button>
+    <div class="save-picker" id="tree-save">
+      <button type="button" class="save-button" id="save-as" aria-expanded="false" aria-controls="save-options">Save as</button>
+      <div class="save-options" id="save-options" role="group" aria-labelledby="save-as" hidden>
+        <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
+        <button type="button" id="save-pdf">PDF</button>
+        <button type="button" id="save-svg">SVG</button>
+        <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
+      </div>
+    </div>
     <button type="button" id="copy-tree" aria-haspopup="dialog">Copy code</button>
   </div>
   <div class="zoom" role="group" aria-label="Zoom">
@@ -536,9 +541,14 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <label>Map title<input id="map-title" type="text" maxlength="120" placeholder="Family events"></label>
         <label class="map-detail"><input id="map-detail" type="checkbox" checked> Detailed geography</label>
         <div class="map-tools map-save">
-          <button id="map-pdf">Save as PDF</button>
-          <button id="map-svg">Save as SVG</button>
-          <button id="map-data">Save events with names (JSON)</button>
+          <div class="save-picker">
+            <button type="button" class="save-button" id="map-save-as" aria-expanded="false" aria-controls="map-save-options">Save as</button>
+            <div class="save-options" id="map-save-options" role="group" aria-labelledby="map-save-as" hidden>
+              <button type="button" id="map-pdf">PDF</button>
+              <button type="button" id="map-svg">SVG</button>
+              <button type="button" id="map-data">Events with names (JSON)</button>
+            </div>
+          </div>
           <button id="copy-map" aria-haspopup="dialog">Copy code</button>
         </div>
       </div>

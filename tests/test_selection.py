@@ -209,7 +209,7 @@ class SelectionTests(unittest.TestCase):
         result = run_viewer((ROOT / "index.html").read_text(encoding="utf-8"), """
             get('language-options').querySelector('[lang=en]').click();
             const controls = ['person-search','filter-direct','compare-first','tree-layout',
-                'kinship-legend','tree','archive-panel','map-options','save-pdf','save-selection'];
+                'kinship-legend','tree','archive-panel','map-options','tree-save','save-pdf','save-selection'];
             const parents = controls.map(id => get(id).parentNode);
             const next = () => get('tour-next').onclick();
             const report = {sizes:[],relationships:[],files:[]};
@@ -246,14 +246,18 @@ class SelectionTests(unittest.TestCase):
                 report.preview = get('family-viewer').open && get('archive-panel').open;
                 get('family-viewer').close();
               }
-              if (key === 'mapExport') {
-                report.year = get('map-period').textContent;
-                for (const id of ['map-pdf','map-svg']) await get(id).onclick();
-              }
-              if (key === 'save') {
-                for (const id of ['save-pdf','save-svg']) {
-                  if (!get('tour-guide').contains(get(id))) throw Error('Missing export button');
-                  await get(id).onclick();
+              if (key === 'mapExport') report.year = get('map-period').textContent;
+              if (key === 'mapExport' || key === 'save') {
+                const map = key === 'mapExport';
+                const trigger = get(map ? 'map-save-as' : 'save-as');
+                for (const format of ['pdf','svg']) {
+                  trigger.click();
+                  const button = get((map ? 'map-' : 'save-') + format);
+                  if (!get('tour-guide').contains(button) || !button.getClientRects().length)
+                    throw Error('Missing export button');
+                  button.click();
+                  if (trigger.getAttribute('aria-expanded') !== 'false') throw Error('Menu stayed open');
+                  while (trigger.disabled) await pause();
                 }
               }
             }
@@ -295,6 +299,38 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(result["modal"])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_save_picker_appendix_and_keyboard(self):
+        page = genealib.export_tree(DEMO, self.folder / "base.html", view="detailed").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            const trigger = get('save-as'), options = get('save-options'), appendix = get('export-appendix');
+            const key = (node, key) => node.dispatchEvent(new KeyboardEvent('keydown', {key,bubbles:true,cancelable:true}));
+            const report = {initial:options.hidden && !appendix.checked};
+            trigger.click();
+            report.available = !!appendix.getClientRects().length;
+            appendix.click();
+            report.open = !options.hidden && appendix.checked;
+            key(appendix, 'Escape');
+            report.closed = options.hidden && document.activeElement === trigger;
+            key(trigger, 'End');
+            report.last = document.activeElement.id;
+            get('export-content').focus();
+            report.dismissed = options.hidden;
+            trigger.click();
+            downloadTree = (blob, name) => { report.file = name; };
+            get('save-svg').click();
+            while (trigger.disabled) await pause();
+            report.saved = options.hidden && trigger.getAttribute('aria-expanded') === 'false';
+            get('export-content').value = 'portraits';
+            get('export-content').onchange();
+            trigger.click();
+            report.cleared = appendix.parentElement.hidden && !appendix.checked;
+            send(report);
+        """)
+        self.assertEqual(result.pop("last"), "save-selection")
+        self.assertIn("_notes", result.pop("file"))
+        self.assertTrue(all(result.values()), result)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_browser_reopens_selection_and_replays_copied_settings(self):
         page = genealib.export_tree(DEMO, self.folder / "base.html", focus="Arthur Bellmere",
                                     scope="descendants", generations=1).read_text(encoding="utf-8")
@@ -313,7 +349,9 @@ class SelectionTests(unittest.TestCase):
             get('code-panel').close();
             let file;
             downloadTree = blob => { file = blob };
+            get('save-as').click();
             get('save-selection').click();
+            if (!get('selection-panel').open || !get('save-options').hidden) throw Error('Missing HTML review');
             await get('selection-go').onclick();
             const html = await file.text();
             const sizes = [];

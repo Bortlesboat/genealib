@@ -37,7 +37,7 @@ background:#315b46;color:#fff;border-color:#315b46;opacity:1}
 #tree-controls button:is([aria-pressed=true],[aria-expanded=true]):enabled:hover,#tree-controls #fit:hover,#tree-controls #open-map:hover{background:#234634}
 .direct-select{position:relative;display:inline-flex;min-width:0}
 .direct-choice,.view-choice select{appearance:none;padding-inline-end:2rem}
-.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
+.save-button::after,.direct-select::after,.view-choice::after,:is(.tool-panel,.tour-lesson) label:has(>select)::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:7px;height:7px;
 border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .direct-select:has(select:disabled)::after{opacity:.45}
 @media(forced-colors:active){.direct-choice,.view-choice select{appearance:auto;padding-inline-end:8px}
@@ -125,10 +125,14 @@ padding-block:12px;font-size:1rem}
 .view-choice{position:relative;display:grid;grid-column:1/3;grid-template-columns:subgrid;align-items:center;column-gap:8px}
 #toggle-info{grid-column:3;grid-row:2}
 .export-actions{grid-template-columns:auto auto;margin-inline-start:auto}
-@media(min-width:86rem){
-  .export-actions{grid-template-columns:repeat(4,auto)}
-}
-.export-appendix{grid-column:1/-1;min-height:var(--control-height);justify-self:center}
+.save-picker{position:relative}
+#tree-controls .save-button,.save-picker .save-button{position:relative;width:100%;padding-inline-end:2rem;text-align:start}
+.save-options{position:absolute;inset:calc(100% + 5px) auto auto 0;z-index:4;display:grid;
+width:max-content;min-width:max(100%,9rem);max-width:min(17rem,80vw);padding:5px;
+background:white;border:1px solid #a8b9ac;border-radius:8px;box-shadow:0 5px 16px #253d3226}
+.save-options .export-appendix{min-height:2.5rem;padding:6px 10px;border-bottom:1px solid #d2dbcd;margin-bottom:4px}
+.save-picker .save-options button{text-align:start;min-height:2.375rem;border:0;border-radius:4px;background:white;padding:6px 10px;font-weight:550}
+.save-options button:hover,.save-options button:focus-visible{background:#e8f0e8}
 .zoom-steps output{display:grid;place-items:center;min-width:3.75rem;height:var(--control-height);
 border-block:1px solid #a8b9ac;background:white;font-variant-numeric:tabular-nums}
 #tree-controls .zoom-steps button{width:var(--control-height);min-width:0;font-size:1.125rem;padding:0}
@@ -393,7 +397,7 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 .map-area label{flex:1 1 16rem}
 .map-settings .map-detail{display:flex;align-items:center;min-height:2.4rem}
 .map-settings .map-save{grid-column:1/-1}
-#map-pdf,#map-svg{color:white;background:#315b46;border-color:#315b46}
+#map-save-as{color:white;background:#315b46;border-color:#315b46}
 #map-people:empty{display:none}
 #map-people button{overflow-wrap:anywhere}
 #map-status:not(:empty){font-size:.86rem;margin-top:6px;color:#315b46}
@@ -680,8 +684,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-guide :is(button,select){min-height:var(--control-height);border-radius:6px}
 #tour-guide button:enabled:hover:not(#tour-next,[aria-pressed=true]),#tour-canvas .zoom button:hover{background:#e7efe7}
 #tour-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
-#tour-tools:has(#save-pdf){grid-template-columns:repeat(2,minmax(0,1fr))}
-#tour-tools:has(#save-pdf) > :not(#save-pdf,#save-svg){grid-column:1/-1}
+#tour-tools .save-options{position:static;width:100%;max-width:none;margin-top:5px}
 #tour-tools .person-suggestions{position:static}
 #tour-tools .person-search-field button{border-radius:0 6px 6px 0}
 #tour-tools :is(label,select){font-size:1rem;min-width:0}
@@ -718,7 +721,7 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-canvas .archive-layout{margin-top:0}
 #tour-canvas .map-surface{height:clamp(15rem,48dvh,34rem);min-height:0;aspect-ratio:auto}
 #tour-tools .map-settings{grid-template-columns:minmax(0,1fr)}
-#tour-tools .map-save button{flex:auto}
+#tour-tools .map-save .save-picker{flex:auto}
 @media(max-width:50rem),(max-height:48rem){
   main.touring{--inset:1rem}
   .tour-head{display:grid;grid-template-columns:1fr minmax(0,1.5fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}

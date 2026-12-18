@@ -211,7 +211,7 @@ This map was generated with the [**Python API**](https://genealib.com/docs/api.h
 
 **Interactive viewer**
 
-Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18** and click **Fit pins**. Select a pin to see the events recorded there. In **Map options and export**, set **Map title** to `Spanish monarchy`, clear **Detailed geography** and save as SVG or PDF. Use English for the labels shown here.
+Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18** and click **Fit pins**. Select a pin to see the events recorded there. In **Map options and export**, set **Map title** to `Spanish monarchy`, clear **Detailed geography** and choose **SVG** or **PDF** from **Save as**. Use English for the labels shown here.
 
 ### Follow five paths from Queen Victoria
 
@@ -545,7 +545,7 @@ SVG keeps text editable. With a custom font, PDF preserves the appearance of eac
 
 **Tree only** is the default for PDF and SVG. **Tree with portraits** adds photos. Both omit biographies by default, even when details are open on screen. Choose **Portraits and biographies** to put biographies inside the cards.
 
-In **Detailed** view with **Tree only** selected, check **Append biographies to PDF/SVG** to include profiles and notes below the tree with either **Save as PDF** or **Save as SVG**. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in both exports. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
+Open **Save as** and choose **PDF**, **SVG** or **HTML**. In **Detailed** view with **Tree only** selected, you can check **Append biographies** before choosing **PDF** or **SVG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in both exports. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
 
 ### Explore the offline map
 
@@ -742,7 +742,7 @@ Keyword searches cover the whole tree in the selected privacy mode. Each resultâ
 
 Select a person and choose **Ancestors** or **Descendants**. Both start at three generations with partners off. Move **Generations** to change the depth or show **All**. To follow one line further, select a person on the edge and click **Expand here**. Moving the slider resets individual expansions. Use `--expand "Name"` or `expand=["Name"]` to do the same in code. These filters also work on maps.
 
-**Save selection as HTML** creates an offline interactive tree containing only the people on the diagram. Even **Show full tree** stays within that selection. Check notes, sources and photos for references to others before sharing. With the CLI or Python, use `--selection-only` or `selection_only=True`. Regular tree and map HTML exports keep the entire tree in the chosen privacy mode. Use `--filtered` for deceased names only or `--anonymize` to replace living people with numbered placeholders. Check personal JSON reports before sharing.
+**Save as â†’ HTML** creates an offline interactive tree containing only the people on the diagram. Even **Show full tree** stays within that selection. Check notes, sources and photos for references to others before sharing. With the CLI or Python, use `--selection-only` or `selection_only=True`. Regular tree and map HTML exports keep the entire tree in the chosen privacy mode. Use `--filtered` for deceased names only or `--anonymize` to replace living people with numbered placeholders. Check personal JSON reports before sharing.
 
 Use [**Copy code**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) on the tree, map or print panel to preview your settings and choose **Copy as CLI** or **Copy as Python**. Run sample commands from the repository root. For local files, check the relative paths and keep the input order. If you imported map coordinates, save the accompanying `coordinates.json` too.
 

@@ -1,3 +1,36 @@
+function setupSavePicker(picker) {
+  const trigger = picker.querySelector('.save-button'), options = picker.querySelector('.save-options');
+  function toggle(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    options.hidden = !open;
+    if (open) options.scrollIntoView({block:'nearest'});
+  }
+  function dismiss() {
+    toggle(false);
+    trigger.focus({preventScroll:true});
+  }
+  trigger.onclick = () => toggle(options.hidden);
+  // Return focus before a format opens a dialog. Leave the checkbox interactive.
+  options.addEventListener('click', event => {
+    if (event.target.closest('button')) dismiss();
+  }, true);
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !options.hidden) dismiss();
+    else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+      if (options.hidden) toggle(true);
+      const items = Array.from(options.querySelectorAll('input,button')).filter(item => item.getClientRects().length);
+      const index = items.indexOf(document.activeElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+        : event.key === 'ArrowDown' ? (index + 1) % items.length : index <= 0 ? items.length - 1 : index - 1;
+      items[next].focus();
+    } else return;
+    event.preventDefault();
+  });
+  for (const type of ['pointerdown','focusin']) document.addEventListener(type, event => {
+    if (!options.hidden && !picker.contains(event.target)) toggle(false);
+  });
+}
+
 async function mountViewer(model, edition, source, template, guided = false) {
   let tour;
   const viewport = document.querySelector('.viewport');
@@ -351,8 +384,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
   let dnaPercent = percentFormat();
   const recent = document.querySelector('#recent-only'), recentLegend = document.querySelector('#recent-legend');
   const viewPicker = document.querySelector('#view-mode'), toggle = document.querySelector('#toggle-info');
-  const savePdf = document.querySelector('#save-pdf'), pdfStatus = document.querySelector('#pdf-status');
-  const saveSvg = document.querySelector('#save-svg'), svgStatus = document.querySelector('#svg-status');
+  document.querySelectorAll('.save-picker').forEach(setupSavePicker);
+  const saveAs = document.querySelector('#save-as');
+  const pdfStatus = document.querySelector('#pdf-status'), svgStatus = document.querySelector('#svg-status');
   const exportContent = document.querySelector('#export-content');
   const exportAppendix = document.querySelector('#export-appendix');
   function updateExportAppendix() {
@@ -862,8 +896,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const empty = !drawing.querySelector('.person[id]');
     widthControl.hidden = !drawing.querySelector('[data-adjustable-width]');
     syncWidthValue();
-    saveSvg.disabled = savePdf.disabled = exporting || empty;
-    document.getElementById('save-selection').disabled = empty;
+    saveAs.disabled = exporting || empty;
     showDrawing(drawing, centered);
     if (focus && selected) focusDemoFamily(drawing.querySelector('.person.selected'));
     wordSearch.refresh(drawing);
@@ -983,7 +1016,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     // Card dimensions depend on the current reference person and comparison.
     cardCache.clear();
     if (!branchOption && !fontPicker.value) cardCache.set('detailed', originalCards);
-    saveSvg.disabled = savePdf.disabled = true;
+    saveAs.disabled = true;
     recentLegend.hidden = true;
     lineageLegend.hidden = !lineage || showPartners.checked;
     main.classList.toggle('filtered', scoped);
@@ -1209,7 +1242,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   };
   filter.onclick = () => {
     changeScope(peopleOptions.get(selected), selected, 'branch');
-    (savePdf.disabled ? clear : savePdf).focus();
+    (saveAs.disabled ? clear : saveAs).focus();
   };
   strictFilter.onclick = () => changeScope(peopleOptions.get(selected), selected, 'blood-branch');
   for (const button of directions) button.onclick = () => {
@@ -1386,7 +1419,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const label = labelNode.data;
     svgStatus.hidden = pdfStatus.hidden = true;
     exporting = true;
-    saveSvg.disabled = savePdf.disabled = true;
+    saveAs.disabled = true;
     const languageButton = document.getElementById('language-button');
     languageButton.disabled = true;
     labelNode.data = ui('Preparing ') + format + '…';
@@ -1431,15 +1464,15 @@ async function mountViewer(model, edition, source, template, guided = false) {
       labelNode.data = label;
       languageButton.disabled = false;
       exporting = false;
-      saveSvg.disabled = savePdf.disabled = !svg.querySelector('.person[id]');
+      saveAs.disabled = !svg.querySelector('.person[id]');
     }
   }
-  saveSvg.onclick = () => saveTree('SVG', saveSvg, svgStatus);
-  savePdf.onclick = () => saveTree('PDF', savePdf, pdfStatus);
+  document.getElementById('save-svg').onclick = () => saveTree('SVG', saveAs, svgStatus);
+  document.getElementById('save-pdf').onclick = () => saveTree('PDF', saveAs, pdfStatus);
   const printSnapshot = () => ({
     title: exportTitle(), people:visiblePeople || allPersonIds,
     view: treeExportLayout(svg, exportKinshipLegend(), fontPicker.value || undefined), font:fontPicker.value,
-    families:diagramView.families, records:model.families, name:personName, archive, enabled:!exporting && !savePdf.disabled, privateEdition,
+    families:diagramView.families, records:model.families, name:personName, archive, enabled:!exporting && !saveAs.disabled, privateEdition,
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
@@ -1667,7 +1700,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
         degree ? 'direct-expanded' : preset.scope,null,degree,preset);
     }
     if (preset.render) {
-      if (saveSvg.disabled) throw new Error('No people to export.');
+      if (saveAs.disabled) throw new Error('No people to export.');
       const format = preset.render;
       const print = preset.print_mode && {mode:preset.print_mode,paper:preset.paper,
         font:preset.font,content:preset.print_mode === 'book' ? 'profiles' : preset.content,progress:async () => {}};
@@ -1675,7 +1708,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
         await loadTreePdfFonts();
         Object.assign(print,makeFamilySheet(printSnapshot(),print.paper,preset.years));
       }
-      const blob = await saveTree(format,format === 'SVG' ? saveSvg : savePdf,svgStatus,print,file => file);
+      const blob = await saveTree(format,saveAs,svgStatus,print,file => file);
       const reader = new FileReader();
       reader.onload = () => { document.body.textContent = 'GenealibFile:' + reader.result.split(',')[1]; };
       reader.readAsDataURL(blob);

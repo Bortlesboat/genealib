@@ -240,9 +240,9 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
     if (filters.detailed) delete filters.detailed;
     copyMap({filters,people:[...people],reference:anchorChoice.value,current:scope.value === 'visible',imported});
   };
+  const saveAs = get('map-save-as');
   for (const format of ['svg','pdf','data']) {
-    const button = get('map-'+format);
-    button.onclick = async () => {
+    get('map-'+format).onclick = async () => {
       const config = exportSettings();
       const {bounds} = config;
       const records = bounds ? items.filter(e => mapContains(bounds,point(e))) : items;
@@ -253,7 +253,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
         return;
       }
       if (!pins.length) { status.textContent = ui('No mapped events in this area.'); return; }
-      button.disabled = true;
+      saveAs.disabled = true;
       status.textContent = '';
       try {
         const atlas = await loadMapAtlas();
@@ -264,7 +264,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
         status.textContent = ui('Could not export the map.');
         console.error(error);
       } finally {
-        button.disabled = false;
+        saveAs.disabled = false;
       }
     };
   }

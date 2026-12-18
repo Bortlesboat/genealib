@@ -211,7 +211,7 @@ Aquest mapa s’ha generat amb l’[**API de Python**](https://genealib.com/docs
 
 **Visor interactiu**
 
-Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, tria **Segle XVIII** i prem **Mostra totes les marques**. Selecciona una marca per veure els esdeveniments registrats en aquell lloc. A **Opcions del mapa i exportació**, escriu `Monarquia espanyola` a **Títol del mapa**, desmarca **Geografia detallada** i desa el resultat en SVG o PDF. Tria el català perquè les etiquetes es vegin com a la imatge.
+Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, tria **Segle XVIII** i prem **Mostra totes les marques**. Selecciona una marca per veure els esdeveniments registrats en aquell lloc. A **Opcions del mapa i exportació**, escriu `Monarquia espanyola` a **Títol del mapa**, desmarca **Geografia detallada** i tria **SVG** o **PDF** al menú **Desa com a**. Tria el català perquè les etiquetes es vegin com a la imatge.
 
 ### Segueix cinc camins des de la reina Victòria
 
@@ -547,7 +547,7 @@ El text de l’SVG continua sent editable. Amb un tipus de lletra personalitzat,
 
 **Només arbre** és l’opció per defecte en PDF i SVG. **Arbre amb retrats** hi afegeix fotos. Totes dues ometen les biografies per defecte, encara que tinguis els detalls oberts a la pantalla. Tria **Retrats i biografies** per incloure les biografies dins de les fitxes.
 
-A la vista **Detallada**, amb **Només arbre** seleccionat, marca **Afegeix biografies al PDF/SVG** per incloure les fitxes biogràfiques i les notes sota l’arbre quan facis servir **Desa en PDF** o **Desa en SVG**. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en totes dues exportacions. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
+Obre **Desa com a** i tria **PDF**, **SVG** o **HTML**. A la vista **Detallada**, amb **Només arbre** seleccionat, pots marcar **Afegeix biografies** abans de triar **PDF** o **SVG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en totes dues exportacions. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
 
 ### Explora el mapa sense connexió
 
@@ -744,7 +744,7 @@ Les cerques per paraula clau abasten tot l’arbre en el mode de privacitat tria
 
 Selecciona una persona i tria **Avantpassats** o **Descendents**. Totes dues vistes comencen amb tres generacions i sense parelles. Mou el control **Generacions** per ajustar-ne el nombre o veure-les totes. Per seguir una sola branca, tria algú a l’extrem i prem **Amplia des d’aquí**. En moure el control es reinicien les ampliacions individuals. Fes servir `--expand "Nom"` o `expand=["Nom"]` per fer el mateix des del codi. Aquests filtres també funcionen als mapes.
 
-**Desa la selecció en HTML** crea un arbre interactiu sense connexió que només inclou les persones del diagrama. Fins i tot quan es mostra tot l’arbre es manté aquest límit. Abans de compartir-lo, revisa si a les notes, les fonts o les fotos hi apareixen altres persones. A la CLI o a Python, fes servir `--selection-only` o `selection_only=True`. Les exportacions HTML habituals d’arbres i mapes conserven tot l’arbre en el mode de privacitat triat. Fes servir `--filtered` per incloure només els noms de persones mortes o `--anonymize` per substituir les persones vives per identificadors numerats. Revisa els informes JSON abans de compartir-los.
+**Desa com a → HTML** crea un arbre interactiu sense connexió que només inclou les persones del diagrama. Fins i tot quan es mostra tot l’arbre es manté aquest límit. Abans de compartir-lo, revisa si a les notes, les fonts o les fotos hi apareixen altres persones. A la CLI o a Python, fes servir `--selection-only` o `selection_only=True`. Les exportacions HTML habituals d’arbres i mapes conserven tot l’arbre en el mode de privacitat triat. Fes servir `--filtered` per incloure només els noms de persones mortes o `--anonymize` per substituir les persones vives per identificadors numerats. Revisa els informes JSON abans de compartir-los.
 
 Prem [**Copia el codi**](https://genealib.com/docs/user_guide/trees.html#reproduce-a-viewer-setup) a l’arbre, al mapa o al tauler d’impressió per revisar la configuració i triar **Copia l’ordre de la CLI** o **Copia el codi Python**. Executa els exemples des de l’arrel del repositori. Amb fitxers propis, comprova els camins relatius i conserva l’ordre dels fitxers. Si has importat coordenades, desa també el fitxer `coordinates.json`.
 

@@ -32,7 +32,7 @@ function kennedySteps(byName) {
     {key:'decades',state:map,map:true,decade:1960},
     {key:'mapExport',state:map,map:true,decade:1960},
     {key:'save',state:{...compare(jfk,'Robert F. Kennedy'),partners:true,compact:false,view:'detailed'},
-      tools:['export-content','save-pdf','save-svg','save-selection','pdf-status','svg-status']},
+      tools:['export-content','tree-save','pdf-status','svg-status']},
     {key:'finish',state:{...ancestors,view:'detailed'},tools:[]}
   ];
 }
