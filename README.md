@@ -430,7 +430,9 @@ Pedigree normally keeps generations on separate rows. Turn on **Align branch tip
 
 The first generation where branches separate stays level when those lines continue. Genealib spreads the extra space evenly over the remaining generations of each shorter line, leaving room for names and connections. When recorded birth decades show how far a child falls between a parent and the end of the line, those decades guide the spacing. This only affects the drawing. You can turn alignment off to see the original generation rows.
 
-Enable **Wildwood tree** to group relatives by birth decade along curved branches. Within each decade, later birth years sit farther from the root. Crowded decades can span several rows. Siblings born in different decades appear on separate rows. Partners stay together, using the birth year of the person who connects the couple to the branch. Wildwood estimates placement from family links when dates are missing. Keep **Compact layout** on for narrower cards.
+**Wildwood tree** makes it easier to see which relatives lived around the same time, even when they belong to different generations or distant branches of the family. It groups people by birth decade and uses curved branches to show how they’re related.
+
+Within each decade, later birth years sit farther from the root. Crowded decades can span several rows. Siblings born in different decades appear on separate rows. Partners stay together, using the birth year of the person who connects the couple to the branch. Wildwood estimates placement from family links when dates are missing. Keep **Compact layout** on for narrower cards.
 
 When unrelated families have birth dates, Standard and Wildwood place them side by side and align their birth decades across the canvas. If a crowded decade wraps in one family, the others follow the same row breaks. Households with the same birth year stay level, even if the canvas needs to widen. A family without any birth dates keeps its own generation order. Pedigree always uses family links to place generations.
 
