@@ -1,4 +1,5 @@
 /* Keep the viewer's palette and give option tables and signatures room. */
+body { --font-stack: Inter, sans-serif; }
 .content { line-height: 1.6; }
 main .content { max-width: 58rem; }
 .sidebar-brand-text { font-weight: 650; letter-spacing: -.025em; }

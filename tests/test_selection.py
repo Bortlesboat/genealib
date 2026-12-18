@@ -167,8 +167,15 @@ class SelectionTests(unittest.TestCase):
         result = run_viewer(page, """
             const heading = document.querySelector('#welcome h1');
             const menu = get('language-options');
+            const fonts = await document.fonts.load('550 13.12px Inter', 'Català Łódź Русский');
+            const labels = [get('language-button'), ...menu.querySelectorAll('button')];
             const saved = () => localStorage.getItem('genealib.language');
             const report = {
+              fonts: fonts.map(face => face.status),
+              menuStyle: labels.every(label => {
+                const style = getComputedStyle(label);
+                return style.fontFamily.startsWith('Inter') && style.fontWeight === '550';
+              }),
               lang: document.documentElement.lang, heading: heading.textContent, title: document.title,
               visible: getComputedStyle(heading).visibility,
               checked: menu.querySelector('[aria-checked=true]').lang,
@@ -182,6 +189,8 @@ class SelectionTests(unittest.TestCase):
             report.changedDownload = get('download-guide').href;
             send(report);
         """)
+        self.assertEqual(result["fonts"], ["loaded"] * 3)
+        self.assertTrue(result["menuStyle"])
         self.assertEqual(result["lang"], "ca")
         self.assertEqual(result["heading"], "Explora un arbre genealògic")
         self.assertEqual(result["title"], "Genealib | Arbre genealògic")
@@ -260,6 +269,7 @@ class SelectionTests(unittest.TestCase):
             report.misplaced = controls.filter((id,i) => get(id).parentNode !== parents[i]);
             report.restored = get('tree-controls').contains(get('language')) &&
               get('tour-guide').hidden && !get('tree-controls').inert;
+            report.menuWeight = getComputedStyle(get('language-button')).fontWeight;
             get('open-map').click();
             report.modal = get('archive-panel').matches(':modal');
             send(report);
@@ -281,6 +291,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["files"], ["application/pdf", "image/svg+xml"] * 2)
         self.assertEqual(result["misplaced"], [])
         self.assertTrue(result["restored"])
+        self.assertEqual(result["menuWeight"], "550")
         self.assertTrue(result["modal"])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")

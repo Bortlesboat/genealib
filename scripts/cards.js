@@ -156,7 +156,7 @@ function renderGroups(tree) {
 // Reserve the widest complete term before wrapping the name and facts.
 function kinshipCardLabels(labels, context, showAll, font) {
   if (!labels?.length) return [];
-  context.font = '13px ' + (font || 'system-ui, sans-serif');
+  context.font = '13px ' + (font || 'Inter, sans-serif');
   const more = showAll ? 0 : labels[0].more ?? labels.length - 1;
   const visible = showAll ? labels : labels.slice(0, 1);
   const counts = new Map();
@@ -210,7 +210,7 @@ function pedigreeCard(person, context, font) {
 function cardFactory(incoming, font) {
   const context = document.createElement('canvas').getContext('2d');
   function lines(text, name, limit) {
-    context.font = name ? '15px ' + (font || 'Georgia, serif') : '12px ' + (font || 'system-ui, sans-serif');
+    context.font = name ? '15px ' + (font || 'Georgia, serif') : '12px ' + (font || 'Inter, sans-serif');
     if (name) return treeCardLines(text, context, limit, true).map(row => ({...row, style:'name'}));
     return wrapTreeSvgText(text, line => context.measureText(line).width <= limit)
       .map((line, i) => ({text:line, width:Math.ceil(context.measureText(line).width),

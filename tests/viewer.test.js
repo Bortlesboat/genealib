@@ -1693,7 +1693,7 @@ test('a font change remeasures names, relationships, facts, family labels and pe
   const code = {name:'A12', sex:'F'};
   const width = standard(person,'basic',true).width;
   assert.equal(standard(code,'pedigree').node['data-label-height'],0);
-  assert.deepEqual([...fonts],['15px Georgia, serif','12px system-ui, sans-serif','17px Georgia, serif']);
+  assert.deepEqual([...fonts],['15px Georgia, serif','12px Inter, sans-serif','17px Georgia, serif']);
   fonts.clear();
   assert.ok(chosen(person,'basic',true,[{term:'aunt'}]).width > width);
   assert.ok(chosen(code,'pedigree').node['data-label-height'] > 0);

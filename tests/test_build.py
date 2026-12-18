@@ -81,8 +81,8 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(html.unescape(license_block[1]), license_text)
             notices = json.loads(re.search(
                 r'<script id="third-party-notices" type="application/json">(.*?)</script>', page, re.S)[1])
-            self.assertEqual(notices, {p.name: p.read_text(encoding="utf-8")
-                                      for p in viewer.VENDOR.glob("*.LICENSE")})
+            self.assertEqual(notices, {p.relative_to(viewer.VENDOR).as_posix(): p.read_text(encoding="utf-8")
+                                      for p in viewer.VENDOR.rglob("*.LICENSE")})
 
     def test_public_portrait_rights_are_bound_to_the_image(self):
         media = "0 @M12@ OBJE\n1 FILE portraits/12.webp\n1 SOUR @C12@\n"

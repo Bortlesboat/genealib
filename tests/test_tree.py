@@ -160,6 +160,9 @@ class TreeTests(unittest.TestCase):
         genealib.export_tree(KENNEDY, target, focus="Bobby Shriver", scope="chrY-chrMT", view="basic",
                              compact=False, diagonal=True, white_background=True)
         root = ET.parse(target).getroot()
+        self.assertEqual(root.get("font-family"), "Inter,sans-serif")
+        self.assertIn("data:font/woff2;base64,", root.find("{*}style").text)
+        self.assertIn("SIL OPEN FONT LICENSE", root.find("{*}style").text)
         self.assertIn("Bobby Shriver", "".join(root.itertext()))
         self.assertEqual(sum(el.get("id", "").startswith("person-") for el in root.iter()), 13)
         genealib.export_tree(KENNEDY, target, compare=("John F. Kennedy", "Robert F. Kennedy"),
@@ -199,6 +202,7 @@ class TreeTests(unittest.TestCase):
         genealib.export_tree(DEMO, target, layout="pedigree", width=65, oldest_at_bottom=True,
                              align_tips=True, font="Arial", junction_dots=True)
         self.assertIn("pedigree", target.read_text(encoding="utf-8"))
+        self.assertNotIn("data:font/woff2", ET.parse(target).getroot().find("{*}style").text)
         for mode in (None, "diagram", "groups", "book", "families"):
             with self.subTest(mode=mode):
                 path = genealib.export_tree(DEMO, self.folder / "print.pdf", print_mode=mode,

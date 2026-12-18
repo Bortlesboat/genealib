@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; base-uri 'none'; form-action 'none'">
 {{page_head}}
 <link rel="icon" type="image/png" href="data:image/png;base64,{{favicon}}">
+<style id="inter-font">{{inter}}</style>
 <style id="tree-styles">
 .link{stroke-linecap:square;fill:none;stroke:#647e6d;stroke-width:2.5}.link.union{stroke:#365d49;stroke-width:3}
 .link.rounded{stroke-linecap:round}
@@ -13,7 +14,7 @@
 .kinship-label{font-size:12px;fill:#67446f}
 .kinship-route{font-size:11px;fill:#526659}
 .bridge-gap{fill:none;stroke:#fffdf5;stroke-width:7}.joint{fill:#365d49}
-.family-question{font:600 21px system-ui,sans-serif;fill:#24392c;pointer-events:none}
+.family-question{font-weight:600;font-size:21px;fill:#24392c;pointer-events:none}
 .person{fill:#fffdf6}
 .person rect{stroke:#67816f;stroke-width:1.4}
 .person.pedigree rect{stroke:#365d49;stroke-width:2.3}

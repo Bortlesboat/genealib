@@ -539,7 +539,7 @@ In the first family the question mark appears in the gap beside `@I1@`. In the s
 
 Switch between dates, dates with places and detailed cards. Keyword search includes notes, media captions, events and citations. **Map** plots explicit `PLAC / MAP / LATI` and `LONG` coordinates, with filters for event, generation, century and decade. Places without coordinates remain in the list.
 
-Use **Font** beside **Tree width** to choose Arial, Georgia, Times New Roman or Verdana for the whole diagram. **Default** keeps Georgia for names and the system font for other labels. Genealib adjusts card widths and line breaks to fit. The viewer and SVG use a fallback if the chosen font is missing on the device.
+Use **Font** beside **Tree width** to choose Arial, Georgia, Times New Roman or Verdana for the whole diagram. In the viewer and SVG exports, **Default** uses Georgia for names and Inter for other labels. Genealib adjusts card widths and line breaks to fit. The viewer and SVG use a fallback if the chosen font is missing on the device.
 
 SVG keeps text editable. With a custom font, PDF preserves the appearance of each label as a high-resolution image, so you cannot select or search the text. Choose **Default** for searchable PDF text. The font choice also applies to **Tree by family (one page)**. **One page per family** and **Book of biographies** keep their own typography.
 
@@ -801,6 +801,7 @@ The packer uses only the Python standard library. When updating the source data,
 Genealib uses the [GNU Affero General Public License v3](LICENSE). Open **Genealib license (AGPLv3)** on the welcome screen to read the full text offline. Each standalone page also embeds the [third-party notices](scripts/vendor). When distributing the viewer, provide the corresponding source under the AGPL. The software, fonts and map data have their own licenses, separate from the public domain and CC0 policy for demo inputs.
 
 - jsPDF 4.2.1 and svg2pdf.js 2.8.1 provide PDF output. The bundles omit source map references and the unused jsPDF language metadata plugin.
+- The viewer and manual use [Inter](scripts/vendor/inter/Inter.LICENSE) under the SIL Open Font License 1.1.
 - DejaVu Sans and Serif from dejavu-fonts-ttf 2.37.3 supply PDF fonts.
 - [Natural Earth physical](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) and [cultural](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) layers at 1:10m provide land, lakes, rivers, borders, regions and selected labels. The fallback uses [1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Both scales are [public domain](https://www.naturalearthdata.com/about/terms-of-use/).
 - Settlement labels are adapted from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Genealib selects fields from [cities500 and alternative names](https://download.geonames.org/export/dump/), rounds map coordinates to thousandths of a degree, groups labels by zoom level and compresses the data. Family coordinates keep their original precision.

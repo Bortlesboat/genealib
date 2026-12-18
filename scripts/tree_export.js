@@ -408,7 +408,7 @@ function treeLeftmostCard(source) {
   return {rect, left: rect ? left : source.viewBox.baseVal.x};
 }
 
-function treeExportLayout(source, legend, family = 'system-ui,sans-serif', minWidth = 0) {
+function treeExportLayout(source, legend, family = 'Inter,sans-serif', minWidth = 0) {
   const view = source.viewBox.baseVal;
   let width = Math.max(view.width, minWidth);
   const diagramX = (width - view.width) / 2 - view.x;
@@ -479,10 +479,15 @@ function treeExportDrawing(source, images, legend, family, profiles = []) {
 
 function makeTreeSvg(source, title, profiles, images, legend) {
   const font = source.getAttribute('font-family');
-  const {drawing} = treeExportDrawing(source, images, legend, font || 'system-ui,sans-serif', profiles);
+  const {drawing} = treeExportDrawing(source, images, legend, font || 'Inter,sans-serif', profiles);
   joinVectorNames(drawing, font || undefined);
   drawing.setAttribute('lang', viewerLanguage);
-  const style = treeSvgElement('style', {}, document.getElementById('tree-styles').textContent);
+  let css = document.getElementById('tree-styles').textContent;
+  if (!font) {
+    const notices = JSON.parse(document.getElementById('third-party-notices').textContent);
+    css += '\n/* ' + notices['inter/Inter.LICENSE'] + ' */\n' + document.getElementById('inter-font').textContent;
+  }
+  const style = treeSvgElement('style', {}, css);
   drawing.prepend(treeSvgElement('title', {}, title), style);
   const credits = treeImageCredits(images);
   if (credits) drawing.append(treeSvgElement('metadata', {}, credits));

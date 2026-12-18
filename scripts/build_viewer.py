@@ -100,6 +100,18 @@ def public_demos():
     return assets
 
 
+def inter_styles():
+    """Inline the manual's font files so the viewer and SVGs work offline."""
+    folder = VENDOR / "inter"
+    css = (folder / "inter.css").read_text(encoding="utf-8")
+
+    def inline(match):
+        data = b64encode((folder / match[1]).read_bytes()).decode("ascii")
+        return f"url(data:font/woff2;base64,{data})"
+
+    return re.sub(r"url\((inter-[a-z-]+\.woff2)\)", inline, css)
+
+
 def viewer_assets(tree=None):
     sample = DEMO.read_text(encoding="utf-8")
     if sha256(sample.encode()).hexdigest() != EXAMPLE_SHA256:
@@ -112,10 +124,12 @@ def viewer_assets(tree=None):
         **public_demos(),
         "favicon": b64encode((BRAND / "favicon.png").read_bytes()).decode("ascii"),
         "page_info": script_json(PAGE_INFO),
+        "inter": inter_styles(),
         "styles": (SOURCE / "viewer.css").read_text(encoding="utf-8"),
         "license": escape((ROOT / "LICENSE").read_text(encoding="utf-8"), quote=False),
         "fonts": script_json(fonts),
         "notices": script_json({name: (VENDOR / name).read_text(encoding="utf-8") for name in (
+            "inter/Inter.LICENSE",
             "dejavu-fonts-ttf-2.37.3.LICENSE", "jspdf-4.2.1.LICENSE", "svg2pdf.js-2.8.1.LICENSE", "map.LICENSE",
         )}),
         **{"map_" + layer: b64encode((VENDOR / f"map-{layer}.gz").read_bytes()).decode("ascii")

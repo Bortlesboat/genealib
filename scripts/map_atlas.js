@@ -198,7 +198,7 @@ function drawMapNames(ctx, atlas, view, reserve, labeled) {
   function areas(entries) {
     const country = entries === countries;
     if (country ? scale > 72 : scale < 25 || scale > 520) return;
-    ctx.font = country ? (scale < 2 ? '600 10px system-ui' : '600 12px system-ui') : 'italic 13px Georgia, serif';
+    ctx.font = country ? (scale < 2 ? '600 10px Inter, sans-serif' : '600 12px Inter, sans-serif') : 'italic 13px Georgia, serif';
     for (const row of entries) {
       const [lng,latitude,rank,iso] = row;
       if (country ? rank > 1.7 && scale < 2**(rank-.9) : scale < 25*2**((rank-2)/2)) break;
@@ -211,7 +211,7 @@ function drawMapNames(ctx, atlas, view, reserve, labeled) {
   const left = Math.max(0,Math.floor((lon-width/(2*dx))/2)+90);
   const right = Math.min(180,Math.floor((lon+width/(2*dx))/2)+91);
   function settlements(min,max) {
-    ctx.font = min < 35 ? '500 12px system-ui' : '11.5px system-ui';
+    ctx.font = min < 35 ? '500 12px Inter, sans-serif' : '11.5px Inter, sans-serif';
     for (const {rows,bands,base,minScale} of groups) {
       if (scale < minScale || minScale >= max) break;
       if (minScale < min) continue;

@@ -404,7 +404,7 @@ function archiveMap(choose,areaChanged) {
       ctx.fill(outline,'evenodd');
       ctx.restore();
     }
-    ctx.font = 'bold 13px system-ui';
+    ctx.font = 'bold 13px Inter, sans-serif';
     const {pins:visible,reserve,labeled} = mapPinLayout(fixedBounds ?
       points.filter(p => mapContains(fixedBounds,p.coord)) : points,view,selected,s => ctx.measureText(s).width);
     const pins = document.createDocumentFragment();

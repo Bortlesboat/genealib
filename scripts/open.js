@@ -213,6 +213,12 @@ function startImporter() {
       for (const item of document.querySelectorAll('[data-full]')) item.hidden = !full;
       const edition = tree.anonymized ? 'Living people hidden' :
         examples?.map(example => example.label) || (full ? 'Local tree' : 'Filtered tree');
+      // Canvas measurements are cached. Load all subsets before the first
+      // layout, including scripts absent from the current UI language.
+      if (document.fonts) {
+        const faces = [...document.fonts].filter(face => face.family === 'Inter');
+        await Promise.allSettled(faces.map(face => face.load()));
+      }
       const model = viewerModel(tree);
       welcome.hidden = true;
       main.hidden = false;
