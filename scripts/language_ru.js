@@ -90,12 +90,13 @@ const russianText = {
   'Drop one or more .ged files here':'Перетащите сюда один или несколько файлов .ged',
   'You can include linked photos and PDFs in the same selection.':'Можно также выбрать связанные фотографии и файлы PDF.',
   'Choose files':'Выбрать файлы', 'Open folder':'Открыть папку',
+  'How do I download my family tree?':'Как скачать своё семейное древо?',
   'Limit the view to names of deceased people':'Показать только имена умерших',
   'Your files stay on your device.':'Ваши файлы остаются на вашем устройстве.',
+  'Your tree stays private on genealib.com and offline.':'Данные древа конфиденциальны и на genealib.com, и в скачанной версии.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
     'Genealib открывает файлы в этой вкладке. Программа не отправляет их на сервер, не сохраняет копии и не отслеживает ваши действия.',
-  'genealib.com is just for convenience. To use the same viewer offline,':
-    'Сайт genealib.com создан для удобства. Чтобы пользоваться той же программой без интернета,',
+  'To open the same viewer without an internet connection,':'Чтобы открыть ту же программу без интернета,',
   'download Genealib (ZIP)':'скачайте Genealib (ZIP)',
   ', unzip it and open':', распакуйте архив и откройте',
   'Meet the fictional Bellmere family →':'Познакомьтесь с вымышленной семьёй Беллмер →',

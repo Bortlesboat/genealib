@@ -92,12 +92,13 @@ const catalanText = {
     'També pots seleccionar les fotos i els PDF vinculats.',
   'Choose files':'Tria fitxers',
   'Open folder':'Obre una carpeta',
+  'How do I download my family tree?':'Com baixo el meu arbre genealògic?',
   'Limit the view to names of deceased people':'Mostra només els noms de les persones difuntes',
   'Your files stay on your device.':'Els teus fitxers es queden al teu dispositiu.',
+  'Your tree stays private on genealib.com and offline.':'El teu arbre és privat tant a genealib.com com sense connexió.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
     'Genealib obre els teus fitxers en aquesta pestanya. No els envia a cap servidor, no en desa cap còpia ni fa cap seguiment de la teva activitat.',
-  'genealib.com is just for convenience. To use the same viewer offline,':
-    'genealib.com és només per comoditat. Per fer servir el mateix visor sense connexió,',
+  'To open the same viewer without an internet connection,':'Per obrir el mateix visor sense connexió a internet,',
   'download Genealib (ZIP)':'descarrega Genealib (ZIP)',
   ', unzip it and open':', descomprimeix-lo i obre',
   'Meet the fictional Bellmere family →':'Coneix els Bellmere, una família fictícia →',

@@ -92,12 +92,13 @@ const spanishText = {
     'También puedes seleccionar las fotos y los PDF vinculados.',
   'Choose files':'Elegir archivos',
   'Open folder':'Abrir carpeta',
+  'How do I download my family tree?':'¿Cómo descargo mi árbol genealógico?',
   'Limit the view to names of deceased people':'Mostrar solo los nombres de las personas fallecidas',
   'Your files stay on your device.':'Tus archivos se quedan en tu dispositivo.',
+  'Your tree stays private on genealib.com and offline.':'Tu árbol es privado tanto en genealib.com como sin conexión.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
     'Genealib abre tus archivos en esta pestaña. No los envía a ningún servidor, no guarda copias ni rastrea tu actividad.',
-  'genealib.com is just for convenience. To use the same viewer offline,':
-    'genealib.com es opcional. Para usar el mismo visor sin conexión,',
+  'To open the same viewer without an internet connection,':'Para abrir el mismo visor sin conexión a internet,',
   'download Genealib (ZIP)':'descarga Genealib (ZIP)',
   ', unzip it and open':', descomprímelo y abre',
   'Meet the fictional Bellmere family →':'Conoce a los Bellmere, una familia ficticia →',

@@ -172,12 +172,13 @@ class SelectionTests(unittest.TestCase):
               lang: document.documentElement.lang, heading: heading.textContent,
               visible: getComputedStyle(heading).visibility,
               checked: menu.querySelector('[aria-checked=true]').lang,
-              guide: get('tree-guide').href, detected: saved()
+              guide: get('tree-guide').href, download: get('download-guide').href, detected: saved()
             };
             menu.querySelector('[lang=ca]').click();
             report.confirmed = saved();
             menu.querySelector('[lang=es]').click();
             report.changed = [saved(), document.documentElement.lang, heading.textContent];
+            report.changedDownload = get('download-guide').href;
             send(report);
         """)
         self.assertEqual(result["lang"], "ca")
@@ -185,6 +186,8 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["visible"], "visible")
         self.assertEqual(result["checked"], "ca")
         self.assertIn("README.ca.md#", result["guide"])
+        self.assertTrue(result["download"].endswith("/docs/README.ca.md#download-gedcom"))
+        self.assertTrue(result["changedDownload"].endswith("/docs/README.es.md#download-gedcom"))
         self.assertIsNone(result["detected"])
         self.assertEqual(result["confirmed"], "ca")
         self.assertEqual(result["changed"], ["es", "es", "Explora un árbol genealógico"])

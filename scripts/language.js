@@ -128,10 +128,12 @@ function bindPageLanguage() {
   }
   const title = document.title;
   const guide = document.getElementById('tree-guide');
+  const downloadGuide = document.getElementById('download-guide');
   return () => {
     document.documentElement.lang = viewerLanguage;
     document.title = ui(title);
     guide.href = 'https://github.com/davidbonet/genealib/blob/main/' + (treeGuide[viewerLanguage] || treeGuide.en);
+    downloadGuide.href = new URL('#download-gedcom', guide.href);
     for (const apply of bindings) apply();
   };
 }

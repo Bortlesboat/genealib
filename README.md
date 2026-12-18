@@ -2,9 +2,11 @@
 
 # Genealib
 
-**[Open genealib.com](https://genealib.com)** in your browser. There’s nothing to download or install. Use the globe at the top right to change the language if you like.
+**[Open genealib.com](https://genealib.com)** in your browser. There’s nothing to download or install.
 
-Genealib lets you explore a family tree, find relatives, see places on a map and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own.
+**Your family tree stays private on your device.** The website runs entirely in your browser. Genealib never uploads your files or keeps a copy.
+
+Genealib lets you explore a family tree, find relatives, see places on a map and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
 
 **Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library) · [Documentation](https://genealib.com/docs/)
 
@@ -13,7 +15,29 @@ Genealib lets you explore a family tree, find relatives, see places on a map and
 **Have your own tree?** On the home page, click **Choose files**, select your [GEDCOM file](https://articles.familysearch.org/hc/en-us/articles/41700508794139-What-is-a-GEDCOM-file) (for example, `family.ged`) and click **Open**.
 
 <details>
-<summary>How to download Genealib for offline use (optional)</summary>
+<summary><strong>How do I download my family tree?</strong></summary>
+
+<a name="download-gedcom"></a>Export a copy of your tree as a **GEDCOM** file (`.ged`). Your original tree stays where it is. Click the name of your website or program below for its full instructions.
+
+| Website or program | How to save a GEDCOM file |
+| --- | --- |
+| [Ancestry](https://help.ancestry.com/hc/en-us/articles/53933352542867-Uploading-and-Downloading-Trees) | Only the tree owner can export it. Open the tree and click the three dots on the left. Choose **Tree Settings → Export tree → Export**. When the file is ready, click **Download your GEDCOM file**. |
+| [MyHeritage](https://www.myheritage.com/help/en/articles/12851866-how-do-i-download-export-a-gedcom-file-of-my-family-tree-from-my-family-site) | On your family site, go to **Family tree → Manage Trees**. Click **Export to GEDCOM** next to your tree, then **Begin the export**. Check your email for the download link. If you created the tree in [Family Tree Builder](https://www.myheritage.com/help/en/articles/12851975-how-do-i-export-a-gedcom-file-from-the-family-tree-builder), use **File → Export GEDCOM** in that program. |
+| [FamilySearch](https://articles.familysearch.org/hc/en-us/articles/41603549884187-How-do-I-create-a-GEDCOM-file) | Family Tree has no direct GEDCOM download. One option is to [create a new file in RootsMagic](https://help.rootsmagic.com/RM12/creating-a-new-database.html), choose **Download from an online tree → FamilySearch** and sign in. After the import, choose [**Export Data → GEDCOM File**](https://help.rootsmagic.com/RM12/exporting-data.html). |
+| [Geneanet](https://en.geneanet.org/help/how-to-export-your-geneanet-family-tree) | Go to **Family Tree → Import/Export a GEDCOM File → Export → Export Family Tree**. Choose your current tree, select **GEDCOM** with **UTF-8** encoding and click **Download**. |
+| [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Open **My Family Tree → View all trees**. Click the **Export tree** icon to the right of your tree. If **Download tree** appears, click it. |
+| [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Open your tree and choose **Family Trees → Export**. In the assistant, select **GEDCOM**, review the privacy filters, choose a filename and folder, then click **Apply**. |
+
+If you downloaded a ZIP file, unzip it first. On [genealib.com](https://genealib.com), click **Choose files** and select the `.ged` file. Genealib reads it locally in your browser.
+
+**Where are my photos?** A GEDCOM can link to photos and documents. Save them separately if you want to keep them. Genealib doesn’t download them from the web.
+
+</details>
+
+<details>
+<summary>How to open Genealib without an internet connection (optional)</summary>
+
+Download the viewer if you want to open it later without internet access. Your files stay on your device whether you use genealib.com or the downloaded copy.
 
 ### If you’ve never used a tool or downloaded a code repository like this
 
@@ -573,7 +597,7 @@ Labels use neutral wording when sex is unspecified. If there’s no term for a r
 
 ## Privacy
 
-Opening a file locally shows the full tree by default, including living people and restricted records. For a limited view, check **Limit the view to names of deceased people** before opening a file.
+Both genealib.com and the downloaded viewer process your files locally in your browser. By default you see the full tree, including living people and restricted records. For a limited view, check **Limit the view to names of deceased people** before opening a file.
 
 The filter keeps primary names and their translations for named people with an explicit or dated death in every matched record. It omits conflicting death assertions, restricted people and families, disputed child links, alternate names, separate nicknames, dates, notes, media and citations. Eligible family connections remain visible without adoption labels, events or conflict warnings. Names and connections can still identify relatives. Review every export before sharing it.
 

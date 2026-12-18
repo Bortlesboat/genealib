@@ -56,7 +56,10 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   <div class="intro">
     <p class="brand" id="brand">Genealib</p>
     <h1>Explore a family tree</h1>
-    <p data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</p>
+    <p>
+      <strong>Your files stay on your device.</strong><br>
+      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
+    </p>
     <div class="intro-actions">
       <button type="button" id="start-tour" aria-labelledby="tour-label" aria-describedby="tour-description">
         <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
@@ -119,11 +122,11 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
         </svg>
-        Your files stay on your device.
+        Your tree stays private on genealib.com and offline.
       </strong>
       Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.
     </p>
-    <p>genealib.com is just for convenience. To use the same viewer offline, <a href="https://github.com/davidbonet/genealib/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">download Genealib (ZIP)</a>, unzip it and open <code translate="no">index.html</code>.</p>
+    <p>To open the same viewer without an internet connection, <a href="https://github.com/davidbonet/genealib/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">download Genealib (ZIP)</a>, unzip it and open <code translate="no">index.html</code>.</p>
   </div>
   <div id="drop">
     <svg width="116" height="65" viewBox="0 0 116 65" fill="#e0eee4" stroke="#427259" stroke-width="1.8" aria-hidden="true">
@@ -147,6 +150,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
       <button id="choose" type="button" aria-describedby="file-privacy">Choose files</button>
       <button id="choose-folder" type="button" aria-describedby="file-privacy">Open folder</button>
     </div>
+    <p><a id="download-guide" target="_blank" rel="noopener noreferrer">How do I download my family tree?</a></p>
     <label><input type="checkbox" id="always-review" autocomplete="off"> Review matches even when none are suggested</label>
     <p id="message" role="status"></p>
   </div>

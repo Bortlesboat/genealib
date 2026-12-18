@@ -2,9 +2,11 @@
 
 # Genealib
 
-**[Obre genealib.com](https://genealib.com)** al navegador. No cal que et descarreguis res. Fes clic a la bola del món de dalt a la dreta i tria **Català**.
+**[Obre genealib.com](https://genealib.com)** al navegador. No cal que baixis ni instal·lis res.
 
-Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet.
+**El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
+
+Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Fes clic a la bola del món de dalt a la dreta i tria **Català**.
 
 **Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python) · [Documentació en anglès](https://genealib.com/docs/)
 
@@ -13,7 +15,29 @@ Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al
 **Ja tens el teu arbre?** A la pantalla d’inici, fes clic a **Tria fitxers**, selecciona el teu [fitxer GEDCOM](https://ca.wikipedia.org/wiki/GEDCOM) (per exemple, `family.ged`) i prem **Obre**.
 
 <details>
-<summary>Com baixar Genealib per fer-lo servir sense connexió (opcional)</summary>
+<summary><strong>Com baixo el meu arbre genealògic?</strong></summary>
+
+<a name="download-gedcom"></a>Exporta una còpia del teu arbre en format **GEDCOM** (`.ged`). L’arbre original es queda on és. Fes clic al nom del web o del programa que fas servir per veure les instruccions completes.
+
+| Web o programa | Com desar un fitxer GEDCOM |
+| --- | --- |
+| [Ancestry](https://help.ancestry.com/hc/en-us/articles/53933352542867-Uploading-and-Downloading-Trees) | Només el propietari de l’arbre el pot exportar. Obre l’arbre i fes clic als tres punts de l’esquerra. Tria **Tree Settings → Export tree → Export**. Quan el fitxer estigui a punt, prem **Download your GEDCOM file**. |
+| [MyHeritage](https://www.myheritage.com/help/en/articles/12851866-how-do-i-download-export-a-gedcom-file-of-my-family-tree-from-my-family-site) | Al web de la família, ves a **Family tree → Manage Trees**. Prem **Export to GEDCOM** al costat del nom de l’arbre i després **Begin the export**. Rebràs l’enllaç de descàrrega per correu electrònic. Si vas crear l’arbre amb el [Family Tree Builder](https://www.myheritage.com/help/en/articles/12851975-how-do-i-export-a-gedcom-file-from-the-family-tree-builder), obre el programa i tria **File → Export GEDCOM**. |
+| [FamilySearch](https://articles.familysearch.org/hc/en-us/articles/41603549884187-How-do-I-create-a-GEDCOM-file) | Family Tree no permet baixar directament un GEDCOM. Una opció és [crear un fitxer nou al RootsMagic](https://help.rootsmagic.com/RM12/creating-a-new-database.html), triar **Download from an online tree → FamilySearch** i iniciar la sessió. Un cop importat l’arbre, tria [**Export Data → GEDCOM File**](https://help.rootsmagic.com/RM12/exporting-data.html). |
+| [Geneanet](https://en.geneanet.org/help/how-to-export-your-geneanet-family-tree) | Ves a **Family Tree → Import/Export a GEDCOM File → Export → Export Family Tree**. Tria la versió actual de l’arbre, selecciona el format **GEDCOM** i la codificació **UTF-8** i prem **Download**. |
+| [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Ves a **My Family Tree → View all trees**. Prem la icona **Export tree** a la dreta de l’arbre. Si apareix el botó **Download tree**, prem-lo. |
+| [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Obre l’arbre i prem **Ctrl+E** (**⌘+E** si fas servir un Mac) per exportar-lo. A l’assistent, tria **GEDCOM**, revisa els filtres de privadesa, selecciona el nom i la carpeta del fitxer i prem **Aplica**. |
+
+Si has baixat un ZIP, descomprimeix-lo primer. A [genealib.com](https://genealib.com), prem **Tria fitxers** i selecciona el fitxer `.ged`. Genealib el llegeix al navegador.
+
+**On són les meves fotos?** El GEDCOM pot contenir enllaços a fotos i documents. Si els vols conservar, baixa’ls per separat. Genealib no els baixa d’internet.
+
+</details>
+
+<details>
+<summary>Com obrir Genealib sense connexió a internet (opcional)</summary>
+
+Baixa el visor si el vols obrir més endavant sense connexió a internet. Els fitxers es queden al teu dispositiu tant si fas servir genealib.com com si fas servir la còpia que has baixat.
 
 ### Si mai no has fet servir una eina com aquesta ni t’has descarregat un repositori de codi
 
@@ -575,7 +599,7 @@ Si no s’especifica el sexe, s’utilitzen termes neutres. Si no hi ha cap term
 
 ## Privadesa
 
-Quan obres un fitxer local, per defecte es mostra tot l’arbre, incloses les persones vives i els registres restringits. Per limitar la vista, marca **Mostra només els noms de les persones difuntes** abans d’obrir el fitxer.
+Tant genealib.com com el visor que has baixat processen els fitxers localment al navegador. Per defecte es mostra tot l’arbre, incloses les persones vives i els registres restringits. Per limitar la vista, marca **Mostra només els noms de les persones difuntes** abans d’obrir el fitxer.
 
 El filtre conserva els noms principals i les traduccions de les persones identificades pel nom si la defunció consta explícitament o amb data a tots els registres coincidents. Omet les declaracions de defunció contradictòries, les persones i famílies restringides, els vincles de filiació en disputa, els noms alternatius, els sobrenoms registrats per separat, les dates, les notes, els fitxers multimèdia i les citacions. Els vincles familiars que compleixen els requisits continuen visibles sense indicacions d’adopció, esdeveniments ni avisos de conflicte. Els noms i les connexions encara poden permetre identificar familiars. Revisa cada exportació abans de compartir-la.
 

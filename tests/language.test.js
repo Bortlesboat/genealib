@@ -70,14 +70,21 @@ test('language menu follows Forward in the requested order and every locale cove
   }
 });
 
-test('the file creation guide points to the instructions in each language’s README', () => {
+test('the home page guides match the creation and download instructions in each README', () => {
   const guides = vm.runInContext('treeGuide', ru);
+  const label = read('viewer.html.in').match(/<a id="download-guide"[^>]*>([^<]+)<\/a>/)[1];
   for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {
     const [file, anchor] = guides[language].split('#');
     assert.equal(file, language === 'en' ? 'README.md' : `docs/README.${language}.md`);
-    const sections = read('../' + file).split(/^## /m).slice(1);
+    const readme = read('../' + file);
+    const sections = readme.split(/^## /m).slice(1);
     const guide = sections.find(section => section.split('\n')[0].toLowerCase().replaceAll(' ', '-') === anchor);
     assert.ok(guide?.includes('family.ged'), guides[language]);
+    const download = readme.split('</details>').find(section => section.includes('<a name="download-gedcom">'));
+    assert.ok(download?.includes(locale(language).ui(label)), file);
+    for (const service of ['Ancestry', 'MyHeritage', 'FamilySearch', 'Geneanet', 'Findmypast', 'Gramps']) {
+      assert.ok(download.includes(`[${service}](https://`), `${file} – ${service}`);
+    }
   }
 });
 

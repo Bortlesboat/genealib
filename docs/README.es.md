@@ -2,9 +2,11 @@
 
 # Genealib
 
-**[Abre genealib.com](https://genealib.com)** en tu navegador. No hace falta descargar ni instalar nada. Haz clic en el globo terráqueo de arriba a la derecha y elige **Español**.
+**[Abre genealib.com](https://genealib.com)** en tu navegador. No hace falta descargar ni instalar nada.
 
-Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver lugares en el mapa y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol.
+**Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. Genealib no envía tus archivos a ningún servidor ni guarda copias.
+
+Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver lugares en el mapa y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Haz clic en el globo terráqueo de arriba a la derecha y elige **Español**.
 
 **Python y línea de comandos** · `pip install genealib` · [Instalación y ejemplos de la CLI](#instala-la-cli-y-la-biblioteca-de-python) · [Documentación en inglés](https://genealib.com/docs/)
 
@@ -13,7 +15,29 @@ Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver l
 **¿Ya tienes tu árbol?** En la pantalla de inicio, haz clic en **Elegir archivos**, selecciona tu [archivo GEDCOM](https://articles.familysearch.org/hc/es/articles/41700508794139--Qu%C3%A9-es-un-archivo-GEDCOM) (por ejemplo, `family.ged`) y pulsa **Abrir**.
 
 <details>
-<summary>Cómo descargar Genealib para usarlo sin conexión (opcional)</summary>
+<summary><strong>¿Cómo descargo mi árbol genealógico?</strong></summary>
+
+<a name="download-gedcom"></a>Exporta una copia de tu árbol en formato **GEDCOM** (`.ged`). El árbol original se queda donde está. Haz clic en el nombre de la web o del programa que usas para ver las instrucciones completas.
+
+| Web o programa | Cómo guardar un archivo GEDCOM |
+| --- | --- |
+| [Ancestry](https://help.ancestry.com/hc/es-mx/articles/53933352542867-C%C3%B3mo-cargar-y-descargar-%C3%A1rboles?geo-lang=es) | Solo el propietario del árbol puede exportarlo. Abre el árbol y pulsa los tres puntos de la izquierda. Elige **Configuración del árbol → Exportar árbol → Exportar**. Cuando esté listo, pulsa **Descargar tu archivo GEDCOM**. |
+| [MyHeritage](https://www.myheritage.com/help/es/articles/12851866-como-descargo-exporto-un-archivo-gedcom-de-mi-arbol-familiar-desde-mi-sitio-familiar) | En tu sitio familiar, ve a **Árbol familiar → Administrar árboles**. Pulsa **Exportar a GEDCOM** junto al nombre de tu árbol y luego **Comenzar la exportación**. Recibirás el enlace de descarga por correo electrónico. Si creaste el árbol en [Family Tree Builder](https://www.myheritage.com/help/es/articles/12851975-como-puedo-exportar-un-archivo-gedcom-desde-el-family-tree-builder), abre el programa y elige **Archivo → Exportar GEDCOM**. |
+| [FamilySearch](https://articles.familysearch.org/hc/es/articles/41603549884187--C%C3%B3mo-creo-un-archivo-GEDCOM) | El Árbol Familiar no permite descargar un GEDCOM directamente. Una opción es [crear un archivo nuevo en RootsMagic](https://help.rootsmagic.com/RM12/creating-a-new-database.html), elegir **Download from an online tree → FamilySearch** e iniciar sesión. Una vez importado el árbol, elige [**Export Data → GEDCOM File**](https://help.rootsmagic.com/RM12/exporting-data.html). |
+| [Geneanet](https://es.geneanet.org/ayuda/como-exportar-su-arbol-genealogico-geneanet) | Ve a **Árbol genealógico → Import/Export y otras herramientas → Descarga**. Selecciona la versión actual de tu árbol, elige el formato **GEDCOM** y la codificación **UTF-8** y descarga el archivo. |
+| [Findmypast](https://www.findmypast.co.uk/help/articles/206598369) | Ve a **My Family Tree → View all trees**. Pulsa el icono **Export tree** a la derecha de tu árbol. Si aparece **Download tree**, púlsalo. |
+| [Gramps](https://gramps-project.org/wiki/index.php/Gramps_6.0_Wiki_Manual_-_Manage_Family_Trees#Exporting_data) | Abre tu árbol y pulsa **Ctrl+E** (**⌘+E** en Mac) para exportarlo. En el asistente, selecciona **GEDCOM**, revisa los filtros de privacidad, elige el nombre y la carpeta del archivo y pulsa **Aplicar**. |
+
+Si has descargado un ZIP, descomprímelo primero. En [genealib.com](https://genealib.com), pulsa **Elegir archivos** y selecciona el archivo `.ged`. Genealib lo lee en tu navegador.
+
+**¿Dónde están mis fotos?** El GEDCOM puede contener enlaces a fotos y documentos. Si quieres conservarlos, descárgalos por separado. Genealib no los descarga de internet.
+
+</details>
+
+<details>
+<summary>Cómo abrir Genealib sin conexión a internet (opcional)</summary>
+
+Descarga el visor si quieres abrirlo más tarde sin conexión a internet. Tus archivos se quedan en tu dispositivo tanto si usas genealib.com como si usas la copia descargada.
 
 ### Si nunca has usado una herramienta como esta ni te has descargado un repositorio de código
 
@@ -573,7 +597,7 @@ Si no se especifica el sexo, se usan términos neutros. Si no existe un término
 
 ## Privacidad
 
-Al abrir un archivo local se muestra de forma predeterminada todo el árbol, incluidas las personas vivas y los registros restringidos. Para limitar la vista, marca **Mostrar solo los nombres de las personas fallecidas** antes de abrir el archivo.
+Tanto genealib.com como el visor descargado procesan tus archivos localmente en tu navegador. De forma predeterminada se muestra todo el árbol, incluidas las personas vivas y los registros restringidos. Para limitar la vista, marca **Mostrar solo los nombres de las personas fallecidas** antes de abrir el archivo.
 
 El filtro conserva los nombres principales y sus traducciones de las personas identificadas por su nombre cuya defunción consta de forma explícita o con fecha en todos los registros coincidentes. Omite las declaraciones de defunción contradictorias, las personas y familias restringidas, los vínculos de filiación en disputa, los nombres alternativos, los apodos registrados por separado, las fechas, las notas, los medios y las citas. Los vínculos familiares que cumplen los requisitos siguen visibles sin indicaciones de adopción, eventos ni avisos de conflicto. Los nombres y las conexiones aún pueden identificar a familiares. Revisa cada exportación antes de compartirla.
 
