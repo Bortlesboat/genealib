@@ -113,6 +113,13 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
       syncDegrees();
     } else {
       const node = groups[key] || get(key);
+      if (key === 'compare-scope') {
+        // The lesson names the common ancestors. Keep the option short
+        // enough to read in the guide, then restore its full wording.
+        const paths = node.querySelector('[value="all-paths"]');
+        paths.label = ui('All paths');
+        temporary.push(() => paths.removeAttribute('label'));
+      }
       move(node.matches('select,input') ? node.closest('label') : node,tools);
     }
   }

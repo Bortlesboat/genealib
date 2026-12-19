@@ -5,6 +5,7 @@ const spanishText = {
   'How to create your family tree file':'Cómo crear el archivo de tu árbol genealógico',
   'End tour':'Terminar la visita',
   'Next':'Siguiente',
+  'All paths':'Todas las vías',
   'Jump to a step':'Ir a un paso',
   'Tree':'Árbol',
   'Guide':'Guía',

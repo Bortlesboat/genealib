@@ -506,7 +506,8 @@ function pedigreeLayout(panels, cards, partners, familyCards, options) {
   const families = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const tipSpacing = aligned.length ? {blocks:aligned,years:options.birthYears} : null;
   const drawing = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+padding*2,padding,min:0,max,compact:true,pedigree:true,diagonal:options.diagonal,tipSpacing},families,familyCards);
+    {width:width+padding*2,padding,min:0,max,compact:true,pedigree:true,diagonal:options.diagonal,tipSpacing,
+      ancestry:options.ancestry},families,familyCards);
   for (const id of relays) position.delete(id);
   return {...drawing,position,adjustable:position.size > 1};
 }

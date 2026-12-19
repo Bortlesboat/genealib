@@ -73,7 +73,7 @@ Use these with `tree -o`, `view`, `export_tree` and `view()`. They do not change
 | --- | --- | --- |
 | `--layout` | `layout` | `standard`, `pedigree` or `wildwood`. Default `standard`. |
 | `--view` | `view` | `basic`, `dates-places` or `detailed`. Default `detailed`. |
-| `--width` | `width` | Integer percent from 60 to 250 in steps of 5. Default 100. |
+| `--width` | `width` | Integer percent from 60 to 500 in steps of 5. Default 100. |
 | `--font` | `font` | `default`, `Arial`, `Georgia`, `"Times New Roman"` or `Verdana`. |
 | `--compact`, `--no-compact` | `compact` | True. Wrap and pack branches in Standard. |
 | `--kinship-colors`, `--no-kinship-colors` | `kinship_colors` | True. Color cards by kinship when available. |

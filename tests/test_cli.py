@@ -142,4 +142,4 @@ class CommandTests(unittest.TestCase):
         actual = self.run_cli("tree", ROOT / "examples/kennedy/kennedy.ged",
                               "--focus", "Bobby Shriver", "--scope", "chrY-chrMT")
         self.assertEqual(len(json.loads(actual)["people"]), 13)
-        self.run_cli("tree", SPAIN, "--width", 350, "-o", self.folder / "x.svg", code=1)
+        self.run_cli("tree", SPAIN, "--width", 505, "-o", self.folder / "x.svg", code=1)

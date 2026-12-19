@@ -138,7 +138,7 @@ def _display(command):
     group.add_argument("--layout", choices=LAYOUTS, default="standard")
     group.add_argument("--view", choices=VIEWS, default="detailed")
     group.add_argument("--font", choices=FONTS, default="default")
-    group.add_argument("--width", type=int, default=100, help="Tree width in percent, 60 to 250 in steps of 5.")
+    group.add_argument("--width", type=int, default=100, help="Tree width in percent, 60 to 500 in steps of 5.")
     group.add_argument("--content", choices=CONTENTS, default="tree")
     group.add_argument("--appendix", action="store_true", help="Append biographies to a detailed tree export.")
     for flag in ("compact", "kinship-colors"):

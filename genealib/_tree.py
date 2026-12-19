@@ -179,7 +179,8 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
 
     Pass one path or an ordered sequence as ``source``. The output extension
     selects the format. Returns the destination as a ``pathlib.Path`` after
-    writing it. Existing exports can be replaced.
+    writing it. Existing exports can be replaced. Set ``width`` to a
+    percentage from 60 to 500 in steps of 5 to adjust branch spacing.
 
     HTML includes the whole privacy edition unless ``selection_only=True``.
     Selected records can contain notes or photos mentioning other people.
@@ -201,8 +202,8 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
         raise ValueError("Use selection_only for interactive HTML trees.")
     if layout not in LAYOUTS or view not in VIEWS or font not in FONTS or content not in CONTENTS:
         raise ValueError("Unsupported layout, view, font or export content.")
-    if type(width) is not int or width not in range(60, 251, 5):
-        raise ValueError("Use a tree width from 60 to 250 in steps of 5.")
+    if type(width) is not int or width not in range(60, 501, 5):
+        raise ValueError("Use a tree width from 60 to 500 in steps of 5.")
     if print_mode and (fmt != "PDF" or print_mode not in PRINT_MODES or paper not in ("a3", "a4")):
         raise ValueError("Print layouts require a PDF and A3 or A4 paper.")
     if appendix and (print_mode or view != "detailed" or content != "tree" or layout == "pedigree"):

@@ -5,6 +5,7 @@ const greekText = {
   'How to create your family tree file':'Πώς να φτιάξετε το αρχείο του δέντρου σας',
   'End tour':'Τέλος ξενάγησης',
   'Next':'Επόμενο',
+  'All paths':'Όλες οι διαδρομές',
   'Jump to a step':'Μετάβαση σε βήμα',
   'Tree':'Δέντρο',
   'Guide':'Οδηγός',

@@ -386,7 +386,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   </div>
   <div id="tree-width-control" hidden>
     <label for="tree-width">Tree width</label>
-    <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
+    <input type="range" id="tree-width" min="60" max="500" step="5" value="100"
            aria-controls="tree" title="Adjust branch spacing without resizing cards.">
     <output id="tree-width-value" for="tree-width">100%</output>
   </div>

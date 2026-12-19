@@ -121,13 +121,13 @@ class TreeTests(unittest.TestCase):
             self.assertNotIn("SensitiveCanary", json.dumps(report))
             self.assertEqual(report["events"], [])
         path = genealib.view(file, self.folder / "safe.html", language="es", anonymize=True,
-                             layout="pedigree", mirror=True, width=65, open_browser=False)
+                             layout="pedigree", mirror=True, width=500, open_browser=False)
         page = path.read_text(encoding="utf-8")
         self.assertNotIn("SensitiveCanary", page)
         tree = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
         self.assertEqual(tree["preset"]["layout"], "pedigree")
         self.assertTrue(tree["preset"]["mirror"])
-        self.assertEqual(tree["preset"]["width"], 65)
+        self.assertEqual(tree["preset"]["width"], 500)
         self.assertEqual(tree["preset"]["language"], "es")
 
     def test_media_is_opt_in_and_confined_to_selected_directory(self):
@@ -152,8 +152,9 @@ class TreeTests(unittest.TestCase):
                       dict(focus="Leo Bellmere", anonymize=True, scope="chrMT")):
             with self.subTest(flags=flags), self.assertRaises(ValueError):
                 genealib.tree_data(DEMO, **flags)
-        with self.assertRaisesRegex(ValueError, "width"):
-            genealib.export_tree(DEMO, self.folder / "x.svg", width=101)
+        for width in (101, 505):
+            with self.subTest(width=width), self.assertRaisesRegex(ValueError, "width"):
+                genealib.export_tree(DEMO, self.folder / "x.svg", width=width)
         with self.assertRaisesRegex(ValueError, "search_scope"):
             genealib.export_tree(DEMO, self.folder / "x.html", search_scope="bad")
 

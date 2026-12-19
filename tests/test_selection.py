@@ -398,6 +398,26 @@ class SelectionTests(unittest.TestCase):
               if (i < 3) continue;
               await next();
               if (get('tour-title').textContent !== kennedyLessons.en[key][0]) throw Error('Missing step '+key);
+              const tools = get('tour-tools');
+              if (tools.scrollWidth > tools.clientWidth + 1) throw Error('Clipped tour controls on '+key);
+              for (const button of tools.querySelectorAll('button')) {
+                if (button.scrollWidth > button.clientWidth + 1) throw Error('Clipped button on '+key);
+              }
+              if (key === 'generations' && [...tools.querySelectorAll('[data-direction]')].some(b => b.clientWidth < 100))
+                throw Error('Direction buttons are too narrow');
+              if (key === 'compact' || key === 'wildwood') {
+                if (get('tree-layout').offsetWidth < tools.clientWidth - 1 ||
+                    get('tree-width-control').offsetWidth < tools.clientWidth - 1)
+                  throw Error('Layout and width must have their own rows');
+                for (const id of ['tree-layout','tour-jump']) {
+                  const menu = get(id), parent = menu.parentElement;
+                  const arrow = getComputedStyle(parent,'::after');
+                  const box = menu.getBoundingClientRect();
+                  const y = parent.getBoundingClientRect().top + parseFloat(arrow.top);
+                  if (arrow.right !== '13px' || Math.abs(y - box.top - box.height/2) > 1 ||
+                      getComputedStyle(menu).paddingRight !== '32px') throw Error('Misplaced arrow on '+id);
+                }
+              }
               if (['nephew','arnold','pratt','grandfather','paths'].includes(key))
                 report.relationships.push(get('compare-relationships').textContent);
               if (key === 'grandfather') {

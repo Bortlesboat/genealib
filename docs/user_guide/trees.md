@@ -50,7 +50,7 @@ genealib tree examples/demo.ged --layout wildwood --width 145 \
 
 ### Adjust spacing and lines
 
-- `width` controls horizontal spacing across all layouts. Supply an integer from 60 to 250 in steps of 5. A value of 100 starts with the default spacing. Use wider settings to separate crowded routes.
+- `width` controls horizontal spacing across all layouts. Supply an integer from 60 to 500 in steps of 5. A value of 100 starts with the default spacing. Use wider settings to separate crowded routes. For a tree that grows upward from one person, select `scope="ancestors"` and `generations="all"`. Standard and Pedigree center each child under their parents when the branches are independent. Shared ancestors can require bends.
 - `diagonal` allows sloping branches. A small bridge marks a crossing. A line may bend to clear an obstacle. `rounded` curves connections. With both off, Standard uses right angles.
 - `junction_dots` marks joins. `mirror` flips left and right while keeping the text upright. `oldest_at_bottom` reverses the vertical direction.
 - `kinship_colors` and `all_relationships` control the display of existing relationships. `white_background` gives a plain backdrop. See the [complete option list](../options.md#tree-appearance-and-export) for defaults and font names.

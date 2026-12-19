@@ -878,7 +878,10 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-hint{border:1px solid #e3d6ae;border-radius:6px;padding:.7rem .8rem;background:#faf3de;margin-bottom:1.2rem}
 #tour-guide :is(button,select){min-height:var(--control-height);border-radius:6px}
 #tour-guide button:enabled:hover:not(#tour-next,[aria-pressed=true]),#tour-canvas .zoom button:hover{background:#e7efe7}
-#tour-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+/* Tour controls move out of the main grid. Stack them independently of
+   their normal row and column assignments at every breakpoint. */
+#tour-tools{display:flex;flex-direction:column;gap:.8rem}
+#tour-tools>*{min-width:0}
 #tour-tools .save-options{position:static;width:100%;max-width:none;margin-top:5px}
 #tour-tools .person-suggestions{position:static}
 #tour-tools .person-search-field button{border-radius:0 6px 6px 0}
@@ -888,11 +891,13 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-tools label:has(>select)::after{top:calc(100% - var(--control-height)/2)}
 #tour-tools label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.6rem;min-height:2.5rem;cursor:pointer}
 #tour-tools input{accent-color:#315b46}
-#tour-tools input[type=checkbox]{width:1.15rem;height:1.15rem;margin:0}
+#tour-tools input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:0}
 #tour-tools input[type=range]{flex:1;min-width:5rem;cursor:pointer;height:2rem;margin:0}
-#tour-tools #tree-width-control{flex-wrap:wrap}
+#tour-tools :is(#tree-width-control,#generation-control){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+#tour-tools :is(#tree-width-control,#generation-control) :is(label,button,span){grid-column:1/-1}
+#tour-tools :is(#tree-width,#generations){width:100%;min-width:0}
 #tour-tools .lineage-actions,#tour-tools .branch-filters,.tour-degrees{display:flex;flex-wrap:wrap;gap:5px}
-#tour-tools :is(.lineage-actions,.branch-filters,.tour-degrees) button{flex:auto;padding-inline:.45rem;margin:0}
+#tour-tools :is(.lineage-actions,.branch-filters,.tour-degrees) button{flex:auto;min-width:min-content;padding-inline:.45rem;margin:0}
 #tour-tools button[aria-pressed=true],#tour-next{background:#315b46;border-color:#315b46;color:white;opacity:1}
 .tour-buttons{border-top:1px solid #dae2d7;padding-block:.85rem}
 .tour-buttons button{padding-inline:1.1rem;font-weight:600}
@@ -919,9 +924,8 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-tools .map-save .save-picker{flex:auto}
 @media(max-width:50rem),(max-height:48rem){
   main.touring{--inset:1rem}
-  .tour-head{display:grid;grid-template-columns:1fr minmax(0,1.5fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}
-  .tour-head .tour-row{display:contents}
-  #tour-exit{justify-self:end}
+  .tour-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}
+  .tour-head .tour-row{grid-column:1/-1}
   .tour-progress{margin:0}
   .tour-lesson p{margin:.65rem 0}
   #tour-hint{margin-bottom:.85rem}
@@ -943,8 +947,8 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
   #tour-zoom{order:1;width:100%}
   #tour-zoom .zoom{justify-content:space-between}
   .tour-buttons{order:2;position:sticky;bottom:0;background:#fffefa;z-index:3;padding:.65rem;gap:.4rem}
-  .tour-buttons button{padding-inline:.6rem}
-  #tour-switch{display:block;white-space:nowrap}
+  .tour-buttons button{min-width:min-content;padding-inline:clamp(.35rem,2vw,.6rem)}
+  #tour-switch{display:block}
 }
 
 </style>
@@ -1952,7 +1956,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
   </div>
   <div id="tree-width-control" hidden>
     <label for="tree-width">Tree width</label>
-    <input type="range" id="tree-width" min="60" max="250" step="5" value="100"
+    <input type="range" id="tree-width" min="60" max="500" step="5" value="100"
            aria-controls="tree" title="Adjust branch spacing without resizing cards.">
     <output id="tree-width-value" for="tree-width">100%</output>
   </div>
@@ -2838,7 +2842,7 @@ const kennedyLessons = {
     wider: ["Who else is connected?", "Here’s RFK Jr. with three extra layers. In the full viewer, use Line scope to choose how many layers to include.", "Turn off Show partners. Turn it back on, then choose Direct line to see how much of the tree you can hide."],
     generations: ["Go back in time", "We’re back with JFK. Above him are his parents and grandparents. You decide how many generations to show.", "Move the Generations slider. Then choose Descendants to see his children and their families."],
     compact: ["Give the branches room", "Let’s keep the same people for three different layouts. The standard layout packs the branches close together when Compact layout is on.", "Turn Compact layout off and back on. Try moving Tree width to spread the branches apart."],
-    wildwood: ["Why Wildwood?", "We called this layout Wildwood because the branches spread out like trees in a forest. Birth years help position each person when dates are available.", "Try flipping the tree horizontally. You can switch back to Standard in the Layout menu."],
+    wildwood: ["Wildwood", "Birth years help position each person when dates are available.", "Try flipping the tree horizontally. You can switch back to Standard in the Layout menu."],
     pedigree: ["Read a pedigree", "Squares represent men and circles represent women. A diamond means other or unknown. It’s a way to fit many generations on one page.", "Select any symbol to open that person’s profile. Try turning off diagonal branches or putting the oldest generation at the bottom."],
     nephew: ["Compare two people", "The first person is your point of reference. JFK’s brother Robert is RFK Jr.’s father, so the answer above the tree is nephew.", "Choose Swap people. How does the relationship above the tree change?"],
     arnold: ["Where does Arnold fit?", "RFK Jr. and Maria Shriver are first cousins. Maria was married to Arnold Schwarzenegger. That’s how he connects to the Kennedys.", "Follow the line from RFK Jr. up to his grandparents and back down to Maria. Try showing partners."],
@@ -2859,7 +2863,7 @@ const kennedyLessons = {
     wider: ["¿Quién más forma parte de la familia?", "Aquí tienes a RFK Jr. con tres grados más de parentesco. En el menú de la línea directa puedes añadir todavía más.", "Desmarca Mostrar parejas. Vuelve a marcarlo y elige Línea directa para ver cuánto se reduce el árbol."],
     generations: ["Viaja al pasado", "Volvemos a JFK. Encima de él están sus padres y sus abuelos. Tú decides cuántas generaciones quieres ver.", "Mueve el control de Generaciones. Después pulsa Descendientes para ver a sus hijos y sus familias."],
     compact: ["Separa las ramas", "Vamos a ver a las mismas personas de tres maneras distintas. En la distribución estándar, la vista compacta acerca las ramas entre sí.", "Desmarca Vista compacta y vuelve a marcarla. Prueba a separar las ramas con el control Ancho del árbol."],
-    wildwood: ["¿Por qué Wildwood?", "Nos inventamos el nombre porque las ramas se abren como los árboles de un bosque. Si se conocen los años de nacimiento, Genealib los usa para situar a cada persona.", "Prueba a invertir el árbol de izquierda a derecha. Puedes volver a Estándar en el menú Distribución."],
+    wildwood: ["Wildwood", "Si se conocen los años de nacimiento, Genealib los usa para situar a cada persona.", "Prueba a invertir el árbol de izquierda a derecha. Puedes volver a Estándar en el menú Distribución."],
     pedigree: ["Un árbol con símbolos", "Los cuadrados representan a los hombres y los círculos a las mujeres. El rombo indica otro sexo o que se desconoce. Así caben muchas generaciones en una página.", "Pulsa un símbolo para ver a quién representa. Prueba a desactivar las ramas diagonales o a poner a los antepasados abajo."],
     nephew: ["Compara dos personas", "Al comparar dos personas ves qué parentesco tiene la segunda con la primera. Robert, el hermano de JFK, es el padre de RFK Jr. Por eso RFK Jr. es sobrino de JFK.", "Pulsa Intercambiar personas. ¿Cómo cambia el parentesco que aparece encima del árbol?"],
     arnold: ["¿Y Arnold Schwarzenegger?", "RFK Jr. y Maria Shriver son primos hermanos. Maria estuvo casada con Arnold Schwarzenegger. Por ahí viene su relación con los Kennedy.", "Desde RFK Jr., sube hasta sus abuelos y baja hasta Maria. Prueba a marcar Mostrar parejas."],
@@ -2880,7 +2884,7 @@ const kennedyLessons = {
     wider: ["Qui més hi ha a la família?", "Aquí tens en RFK Jr. amb tres graus més de parentiu. Al menú de la línia directa encara n’hi pots afegir més.", "Desmarca Mostra les parelles. Torna a marcar-ho i tria Línia directa per veure com es redueix l’arbre."],
     generations: ["Viatja al passat", "Tornem a en JFK. Al damunt hi ha els seus pares i els seus avis. Tu decideixes quantes generacions vols veure.", "Mou el control de Generacions. Després prem Descendents per veure els seus fills i les seves famílies."],
     compact: ["Separa les branques", "Veurem les mateixes persones de tres maneres diferents. Amb la distribució estàndard, la vista compacta acosta les branques entre si.", "Desmarca Vista compacta i torna a marcar-ho. Prova de separar les branques amb el control Amplada de l’arbre."],
-    wildwood: ["Per què Wildwood?", "Ens vam inventar el nom perquè les branques s’obren com els arbres d’un bosc. Si se saben els anys de naixement, Genealib els fa servir per situar cada persona.", "Prova d’invertir l’arbre d’esquerra a dreta. Pots tornar a Estàndard al menú Distribució."],
+    wildwood: ["Wildwood", "Si se saben els anys de naixement, Genealib els fa servir per situar cada persona.", "Prova d’invertir l’arbre d’esquerra a dreta. Pots tornar a Estàndard al menú Distribució."],
     pedigree: ["Un arbre amb símbols", "Els quadrats representen els homes i els cercles, les dones. El rombe indica un altre sexe o que es desconeix. Així hi caben moltes generacions en una pàgina.", "Fes clic en un símbol per veure qui és. Prova de desactivar les branques diagonals o de posar els avantpassats a baix."],
     nephew: ["Compara dues persones", "Quan compares dues persones, veus quin parentiu té la segona amb la primera. En Robert, el germà d’en JFK, és el pare d’en RFK Jr. Per això en RFK Jr. és nebot d’en JFK.", "Prem Intercanvia les persones. Com canvia el parentiu que surt damunt de l’arbre?"],
     arnold: ["I l’Arnold Schwarzenegger?", "En RFK Jr. i la Maria Shriver són cosins germans. La Maria havia estat casada amb l’Arnold Schwarzenegger. D’aquí ve el seu lligam amb els Kennedy.", "Des d’en RFK Jr., puja fins als avis i baixa fins a la Maria. Prova de marcar Mostra les parelles."],
@@ -2901,7 +2905,7 @@ const kennedyLessons = {
     wider: ["Ποιοι άλλοι συγγενεύουν μαζί του;", "Εδώ βλέπετε τον RFK Jr. με τρεις επιπλέον ομάδες συγγενών. Στην πλήρη προβολή επιλέγετε πόσες θα δείτε από το «Εύρος γραμμής».", "Απενεργοποιήστε την «Εμφάνιση συντρόφων». Ενεργοποιήστε την ξανά και επιλέξτε «Ευθεία γραμμή». Δείτε πόσο μικραίνει το δέντρο."],
     generations: ["Πίσω στον χρόνο", "Επιστρέψαμε στον JFK. Πάνω του φαίνονται οι γονείς, οι παππούδες και οι γιαγιάδες του. Εσείς επιλέγετε πόσες γενιές θα δείτε.", "Μετακινήστε το ρυθμιστικό «Γενιές». Έπειτα επιλέξτε «Απόγονοι» για να δείτε τα παιδιά του και τις οικογένειές τους."],
     compact: ["Δώστε χώρο στους κλάδους", "Θα δούμε τα ίδια πρόσωπα σε τρεις διαφορετικές διατάξεις. Στην τυπική διάταξη η επιλογή «Συμπαγής διάταξη» φέρνει τους κλάδους πιο κοντά.", "Απενεργοποιήστε τη «Συμπαγή διάταξη» και ενεργοποιήστε την ξανά. Αυξήστε το «Πλάτος δέντρου» για να απομακρύνετε τους κλάδους."],
-    wildwood: ["Γιατί Wildwood;", "Ονομάσαμε τη διάταξη Wildwood επειδή οι κλάδοι απλώνονται σαν δέντρα στο δάσος. Όταν γνωρίζουμε το έτος γέννησης, το χρησιμοποιούμε για να τοποθετήσουμε κάθε πρόσωπο.", "Δοκιμάστε την οριζόντια αναστροφή. Από το μενού «Διάταξη» μπορείτε να επιστρέψετε στην «Τυπική»."],
+    wildwood: ["Wildwood", "Όταν γνωρίζουμε το έτος γέννησης, το χρησιμοποιούμε για να τοποθετήσουμε κάθε πρόσωπο.", "Δοκιμάστε την οριζόντια αναστροφή. Από το μενού «Διάταξη» μπορείτε να επιστρέψετε στην «Τυπική»."],
     pedigree: ["Διαβάστε τα σύμβολα", "Τα τετράγωνα παριστάνουν άνδρες και οι κύκλοι γυναίκες. Ο ρόμβος δηλώνει άλλο ή άγνωστο φύλο. Έτσι χωρούν πολλές γενιές σε μία σελίδα.", "Επιλέξτε ένα σύμβολο για να ανοίξετε το προφίλ του προσώπου. Δοκιμάστε να απενεργοποιήσετε τους διαγώνιους κλάδους ή να βάλετε την παλαιότερη γενιά κάτω."],
     nephew: ["Συγκρίνετε δύο πρόσωπα", "Το πρώτο πρόσωπο είναι το σημείο αναφοράς. Ο Robert, αδελφός του JFK, είναι ο πατέρας του RFK Jr. Γι’ αυτό η απάντηση πάνω από το δέντρο είναι «ανιψιός».", "Επιλέξτε «Εναλλαγή προσώπων». Πώς αλλάζει η συγγένεια που αναγράφεται πάνω από το δέντρο;"],
     arnold: ["Πώς συνδέεται ο Arnold;", "Ο RFK Jr. και η Maria Shriver είναι πρώτα ξαδέλφια. Η Maria ήταν παντρεμένη με τον Arnold Schwarzenegger. Έτσι συνδέεται ο Arnold με τους Κένεντι.", "Ακολουθήστε τη γραμμή από τον RFK Jr. προς τον παππού και τη γιαγιά του και κατεβείτε στη Maria. Δοκιμάστε την «Εμφάνιση συντρόφων»."],
@@ -2922,7 +2926,7 @@ const kennedyLessons = {
     wider: ["Кто ещё в семье?", "Здесь к прямой линии Роберта добавлены ещё три степени родства. В меню можно выбрать и более дальних родственников.", "Снимите флажок «Показывать партнёров». Снова поставьте его и выберите «Прямая линия». Посмотрите, насколько уменьшится древо."],
     generations: ["Вернитесь в прошлое", "Вернёмся к Джону Кеннеди. Над ним расположены его родители, бабушки и дедушки. Вы сами решаете, сколько поколений показать.", "Передвиньте ползунок «Поколения». Затем нажмите «Потомки», чтобы увидеть детей Джона и их семьи."],
     compact: ["Раздвиньте ветви", "Посмотрим на одних и тех же людей в трёх разных макетах. В стандартном макете компактный вид сближает ветви.", "Отключите «Компактный вид» и включите его снова. Попробуйте раздвинуть ветви ползунком «Ширина древа»."],
-    wildwood: ["Почему Wildwood?", "Мы придумали название Wildwood, потому что ветви расходятся, как у деревьев в лесу. Если известны годы рождения, Genealib учитывает их при размещении карточек.", "Попробуйте отразить древо по горизонтали. В меню «Макет» можно вернуться к стандартному виду."],
+    wildwood: ["Wildwood", "Если известны годы рождения, Genealib учитывает их при размещении карточек.", "Попробуйте отразить древо по горизонтали. В меню «Макет» можно вернуться к стандартному виду."],
     pedigree: ["Как читать схему", "Квадраты обозначают мужчин, круги обозначают женщин. Ромб означает, что пол указан иначе или неизвестен. Так на странице умещается много поколений.", "Нажмите на символ, чтобы узнать, кто это. Попробуйте отключить диагональные ветви или расположить предков внизу."],
     nephew: ["Сравните двух людей", "Функция «Сравнить двух людей» показывает, кем второй человек приходится первому. Брат Джона Роберт был отцом Роберта-младшего. Значит, Роберт-младший приходится Джону племянником.", "Нажмите «Поменять местами». Как изменилась подпись над древом?"],
     arnold: ["А при чём тут Шварценеггер?", "Мария Шрайвер приходится Роберту Кеннеди-младшему двоюродной сестрой. Она была замужем за Арнольдом Шварценеггером. Вот как он связан с семьёй Кеннеди.", "От Роберта поднимитесь к его бабушке и дедушке, затем спуститесь к Марии. Включите «Показывать партнёров»."],
@@ -3053,6 +3057,13 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
       syncDegrees();
     } else {
       const node = groups[key] || get(key);
+      if (key === 'compare-scope') {
+        // The lesson names the common ancestors. Keep the option short
+        // enough to read in the guide, then restore its full wording.
+        const paths = node.querySelector('[value="all-paths"]');
+        paths.label = ui('All paths');
+        temporary.push(() => paths.removeAttribute('label'));
+      }
       move(node.matches('select,input') ? node.closest('label') : node,tools);
     }
   }
@@ -3189,6 +3200,7 @@ const spanishText = {
   'How to create your family tree file':'Cómo crear el archivo de tu árbol genealógico',
   'End tour':'Terminar la visita',
   'Next':'Siguiente',
+  'All paths':'Todas las vías',
   'Jump to a step':'Ir a un paso',
   'Tree':'Árbol',
   'Guide':'Guía',
@@ -3736,6 +3748,7 @@ const catalanText = {
   'How to create your family tree file':'Com crear el fitxer del teu arbre genealògic',
   'End tour':'Acaba la visita',
   'Next':'Següent',
+  'All paths':'Tots els camins',
   'Jump to a step':'Ves a un pas',
   'Tree':'Arbre',
   'Guide':'Guia',
@@ -4281,6 +4294,7 @@ const russianText = {
   'How to create your family tree file':'Как создать файл семейного древа',
   'End tour':'Завершить обзор',
   'Next':'Далее',
+  'All paths':'Все пути',
   'Jump to a step':'Перейти к шагу',
   'Tree':'Древо',
   'Guide':'Обзор',
@@ -4651,6 +4665,7 @@ const greekText = {
   'How to create your family tree file':'Πώς να φτιάξετε το αρχείο του δέντρου σας',
   'End tour':'Τέλος ξενάγησης',
   'Next':'Επόμενο',
+  'All paths':'Όλες οι διαδρομές',
   'Jump to a step':'Μετάβαση σε βήμα',
   'Tree':'Δέντρο',
   'Guide':'Οδηγός',
@@ -8213,7 +8228,7 @@ function compactTree(people, edges, cards, partners, familyCards, padding, optio
   const rank = comparisonRanks(people, edges, partners);
   // A single-root tree can use the contour and folding algorithms unchanged.
   // For a network, plan whole households and route the shared branches once.
-  if (edges.every(([a,b,n]) => (n === 0 || n === 1) && rank.get(b) === rank.get(a)+n)) {
+  if (!options.ancestry && edges.every(([a,b,n]) => (n === 0 || n === 1) && rank.get(b) === rank.get(a)+n)) {
     const tree = packSingleTree(edges, cards, rank, partners, familyCards, padding, options);
     if (tree) return tree;
   }
@@ -8910,7 +8925,7 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
   const initial = panel.rank ?? comparisonRanks(people,edges,partners);
   const {compact,wildwood} = options;
   const byYear = shared || wildwood;
-  const adjustable = Boolean((compact || wildwood) && people.size > 1);
+  const adjustable = Boolean((compact || wildwood || options.ancestry) && people.size > 1);
   const treeWidth = adjustable ? options.treeWidth ?? 100 : 100;
   const gap = compact ? 18 : 64;
   const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
@@ -8935,9 +8950,11 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
     const result = [];
     for (const [decade,band] of ordered) {
       const layers = [];
+      // Keep each ancestor generation intact. Descendants can still wrap.
+      const canWrap = !options.ancestry || decade > options.ancestry.level;
       let row;
       for (const [index,group] of band.entries()) {
-        const wrap = row && row.width + gap + group.width > limit &&
+        const wrap = canWrap && row && row.width + gap + group.width > limit &&
           !group.coparents.has(band[index-1]) && (!shared || group.year !== row.lastYear);
         if (!row || wrap || [...group.parents].some(p => row.groups.has(p))) {
           row = {decade,start:layers.length ? group.year : decade*10,groups:new Set(),width:-gap};
@@ -9079,7 +9096,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
   }
   const branches = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const routed = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets},
+    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry},
     branches, familyCards);
   for (const id of relays) position.delete(id);
   return {...routed,position,adjustable:columns.some(column => column.adjustable)};
@@ -10206,7 +10223,8 @@ function pedigreeLayout(panels, cards, partners, familyCards, options) {
   const families = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const tipSpacing = aligned.length ? {blocks:aligned,years:options.birthYears} : null;
   const drawing = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+padding*2,padding,min:0,max,compact:true,pedigree:true,diagonal:options.diagonal,tipSpacing},families,familyCards);
+    {width:width+padding*2,padding,min:0,max,compact:true,pedigree:true,diagonal:options.diagonal,tipSpacing,
+      ancestry:options.ancestry},families,familyCards);
   for (const id of relays) position.delete(id);
   return {...drawing,position,adjustable:position.size > 1};
 }
@@ -10771,10 +10789,145 @@ function layoutComparison(people, edges, cards, partners, familyCards = null, op
   return layout;
 }
 
+// Pack independent lines of ancestors starting at the oldest generation.
+// Each branch is measured relative to the child below it. The two parent
+// branches must clear each other at every depth, not just at their roots.
+function ancestorColumns(people, edges, cards, partners, familyCards, options) {
+  if (people.size < 4 || edges.some(([a,b,n]) => n > 1 || !cards.has(a) || !cards.has(b))) return;
+  const rank = comparisonRanks(people,edges,partners);
+  if (edges.some(([a,b,n]) => rank.get(b) !== rank.get(a)+n)) return;
+  const level = options.ancestorRoot ? rank.get(options.ancestorRoot) : Math.max(...rank.values());
+  if (level === undefined || level-Math.min(...rank.values()) < 2) return;
+  const families = comparisonFamilies(edges,cards,rank,false,options.parentGroups);
+  const incoming = new Map(), outgoing = new Map();
+  for (const route of families.routes) {
+    if (route.level >= level) continue;
+    for (const id of route.children) {
+      if (incoming.has(id)) return;
+      incoming.set(id,route);
+    }
+    for (const id of route.parents) {
+      if (outgoing.has(id)) return;
+      outgoing.set(id,route);
+    }
+  }
+  const base = options.ancestorRoot ? incoming.get(options.ancestorRoot)
+    : families.routes.find(route => route.level === level-1);
+  if (!base) return;
+  const {children} = base;
+  const upper = new Map(), queue = [base];
+  let split = false;
+  for (const route of queue) {
+    if (route !== base && route.children.length !== 1) return;
+    if (route.parents.length === 2 && (options.ancestorRoot || route.parents.every(id => incoming.has(id)))) split = true;
+    for (const id of route.parents) {
+      if (upper.has(id)) return; // A shared ancestor needs the network layout.
+      upper.set(id,0);
+      if (incoming.has(id)) queue.push(incoming.get(id));
+    }
+  }
+  if (!split) return;
+  // A partner with no other visible links can sit outside the pair. Keep
+  // more complex connections (e.g. partners shared across branches) in
+  // the network layout.
+  const mates = new Map(), extra = new Set();
+  for (const [a,b,n] of edges) {
+    if (n || rank.get(a) >= level) continue;
+    if (upper.has(a) && upper.has(b) && outgoing.get(a) === outgoing.get(b)) continue;
+    const [parent,mate] = upper.has(a) ? [a,b] : [b,a];
+    if (!upper.has(parent) || upper.has(mate) || incoming.has(mate) || outgoing.has(mate) || extra.has(mate)) return;
+    if (!mates.has(parent)) mates.set(parent,[]);
+    mates.get(parent).push(mate);
+    extra.add(mate);
+  }
+  if ([...rank].some(([id,row]) => row < level && !upper.has(id) && !extra.has(id))) return;
+  if (!options.ancestorRoot && upper.size+extra.size+children.length !== people.size) return;
+
+  const percent = options.treeWidth ?? 100;
+  const normal = options.pedigree ? 22 : options.compact ? 26 : 52;
+  const scale = Math.max(1,percent/100);
+  const gap = percent < 100 ? 10+(normal-10)*(percent-60)/40 : normal;
+  function pairSpace(a,b) {
+    const facts = familyCards?.get([a,b].sort().join(','));
+    return Math.max(gap, (facts?.width || 0)+8, facts?.gaps ? 96 : 16);
+  }
+  const profiles = new Map(), shifts = new Map();
+  for (let i=queue.length-1; i>=0; i--) {
+    const route = queue[i], [a,b] = route.parents;
+    const arms = route.parents.map((id,index) => {
+      // Above 100% scale the entire column pitch, including the space
+      // between two branches whose widest rows are several levels up.
+      const half = cards.get(id).width*scale/2;
+      let extent = half;
+      for (const mate of mates.get(id) || []) {
+        const width = cards.get(mate).width*scale;
+        extent += pairSpace(id,mate)*scale;
+        shifts.set(mate,(index ? 1 : -1)*(extent+width/2));
+        extent += width;
+      }
+      const spans = profiles.get(id) || [];
+      spans.unshift(index ? {left:-half,right:extent} : {left:-extent,right:half});
+      profiles.delete(id);
+      return spans;
+    });
+    let profile = arms[0];
+    shifts.set(a,0);
+    if (b) {
+      const pair = partners.get(a)?.has(b);
+      const wa = cards.get(a).width, wb = cards.get(b).width;
+      const span = options.pedigree ? Math.max(wa,wb) : (wa+wb)/2;
+      const separation = Math.max(compactSeparation(arms[0],arms[1],gap*scale),
+        (span + pairSpace(a,b))*scale);
+      // Aim at the middle of the gap between cards. Pedigree symbols
+      // have equal widths even when the names beneath them differ.
+      const offset = pair && !options.pedigree ? (wb-wa)/4 : 0;
+      shifts.set(a,offset-separation/2);
+      shifts.set(b,offset+separation/2);
+      profile = [];
+      mergeCompactProfile(profile,arms[0],shifts.get(a));
+      mergeCompactProfile(profile,arms[1],shifts.get(b));
+    }
+    profiles.set(route.children[0],profile);
+  }
+  for (const route of queue) {
+    const center = upper.get(route.children[0]) ?? 0;
+    for (const id of route.parents) {
+      upper.set(id,center+shifts.get(id));
+      for (const mate of mates.get(id) || []) upper.set(mate,upper.get(id)+shifts.get(mate));
+    }
+  }
+  return {upper,children,level,rank,families,gap:gap*scale};
+}
+
 function routeComparison(people, edges, cards, partners, familyCards, options = {}) {
   const {compact, wildwood} = options;
   const padding = compact ? 12 : 18;
   const panels = connectedPanels(people, edges);
+  if (!wildwood && panels.length === 1) {
+    const ancestry = ancestorColumns(people,edges,cards,partners,familyCards,options);
+    if (ancestry) {
+      // A plain ancestor tree needs no row ordering or wrapping pass.
+      if (ancestry.upper.size + ancestry.children.length === people.size) {
+        const {rank,children,upper} = ancestry;
+        const position = new Map();
+        let x = 0;
+        for (const id of children) {
+          const half = cards.get(id).width/2;
+          position.set(id,{x:x+half});
+          x += 2*half + ancestry.gap;
+        }
+        for (const id of upper.keys()) position.set(id,{});
+        const routed = routeComparisonLinks(edges,cards,position,rank,partners,{
+          padding,min:Math.min(...rank.values()),max:rank.get(children[0]),compact,
+          pedigree:options.pedigree,diagonal:options.diagonal,ancestry
+        },ancestry.families,familyCards);
+        return {...routed,position,adjustable:true};
+      }
+      // Direct line can also include partners and descendants. Let the
+      // normal layout position those rows before centering the ancestors.
+      options = {...options,ancestry};
+    }
+  }
   if (options.pedigree) return pedigreeLayout(panels,cards,partners,familyCards,options);
   if (panels.length > 1) {
     return packFamilyColumns(panels, cards, partners, familyCards, padding, options);
@@ -10820,9 +10973,10 @@ function routeComparison(people, edges, cards, partners, familyCards, options = 
     }
     for (const row of rows) row.sort((a,b) => a.x-b.x);
     centerFamilyRows(rows,families.routes,position,cards,familyCards,padding,width-padding,options);
-    const routed = routeComparisonLinks(orderedEdges, cards, position, rank, partners, {width, padding, min, max, compact}, families, familyCards);
+    const routed = routeComparisonLinks(orderedEdges, cards, position, rank, partners,
+      {width, padding, min, max, compact, ancestry:options.ancestry}, families, familyCards);
     const candidate = {...routed, position};
-    const crossings = people.size > 700 ? 0 : liftComparisonLeaves(candidate, cards, orderedEdges);
+    const crossings = people.size > 700 || options.ancestry ? 0 : liftComparisonLeaves(candidate, cards, orderedEdges);
     const length = candidate.wires.reduce((total, {x1, y1, x2, y2}) => total + Math.abs(x1 - x2) + Math.abs(y1 - y2), 0);
     if (crossings < bestCrossings || (crossings === bestCrossings && length < bestLength)) {
       best = candidate;
@@ -11316,7 +11470,7 @@ function centerParentJoins(routes, rows, order, position, rank, cards, partners,
   return right-left+2*padding;
 }
 
-function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing},
+function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing, ancestry},
   {routes, parentsByChild} = comparisonFamilies(edges, cards, rank), familyCards = null) {
   const tracks = new Map(), occupied = new Map();
   const connectionWidths = new Map(), railPorts = new Map(), cardPorts = new Map();
@@ -11370,6 +11524,19 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     return track;
   }
 
+  if (ancestry) {
+    const {upper,children} = ancestry;
+    const center = branchCenter(children.map(id => position.get(id).x));
+    for (const [id,dx] of upper) position.get(id).x = center + dx;
+    let left = Infinity, right = -Infinity;
+    for (const [id,point] of position) {
+      const half = cards.get(id).width/2;
+      left = Math.min(left,point.x-half);
+      right = Math.max(right,point.x+half);
+    }
+    for (const point of position.values()) point.x += padding-left;
+    width = right-left+2*padding;
+  }
   const rows = new Map();
   for (const id of position.keys()) {
     if (!cards.has(id)) continue;
@@ -11831,6 +11998,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     }
   }
   return {width: Math.max(width, ...bypasses.map(({side}) => side + padding)), height,
+    adjustable:Boolean(ancestry),
     wires: absorbed.size ? wires.filter(wire => !absorbed.has(wire)) : wires, joints, couples, connectionWidths};
 }
 
@@ -17474,7 +17642,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
       diagonal:diagonalBranches.checked, junctionDots:junctionDots.checked,
       inverted:oldestAtBottom.checked, mirrored:flipHorizontal.checked,
       pedigree, alignTips:alignTips.checked, wildwood:layoutPicker.value === 'wildwood',
-      treeWidth:widthSlider.valueAsNumber, birthYears, parentGroups:diagramView.parentGroups};
+      treeWidth:widthSlider.valueAsNumber, birthYears, parentGroups:diagramView.parentGroups,
+      ancestorRoot: !comparison && (scope === 'direct' || scope === 'ancestors')
+        ? branchRoot(branchOption,scope,recent.checked)?.value : null};
     const key = layout.compact ? view + '-compact' : view;
     const endpoints = comparison ? compareOptions.map(option => option.value) : [];
     if (!cardCache.has(key)) {

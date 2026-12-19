@@ -5,6 +5,7 @@ const russianText = {
   'How to create your family tree file':'Как создать файл семейного древа',
   'End tour':'Завершить обзор',
   'Next':'Далее',
+  'All paths':'Все пути',
   'Jump to a step':'Перейти к шагу',
   'Tree':'Древо',
   'Guide':'Обзор',

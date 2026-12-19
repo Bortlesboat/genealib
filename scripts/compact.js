@@ -102,7 +102,7 @@ function compactTree(people, edges, cards, partners, familyCards, padding, optio
   const rank = comparisonRanks(people, edges, partners);
   // A single-root tree can use the contour and folding algorithms unchanged.
   // For a network, plan whole households and route the shared branches once.
-  if (edges.every(([a,b,n]) => (n === 0 || n === 1) && rank.get(b) === rank.get(a)+n)) {
+  if (!options.ancestry && edges.every(([a,b,n]) => (n === 0 || n === 1) && rank.get(b) === rank.get(a)+n)) {
     const tree = packSingleTree(edges, cards, rank, partners, familyCards, padding, options);
     if (tree) return tree;
   }
@@ -799,7 +799,7 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
   const initial = panel.rank ?? comparisonRanks(people,edges,partners);
   const {compact,wildwood} = options;
   const byYear = shared || wildwood;
-  const adjustable = Boolean((compact || wildwood) && people.size > 1);
+  const adjustable = Boolean((compact || wildwood || options.ancestry) && people.size > 1);
   const treeWidth = adjustable ? options.treeWidth ?? 100 : 100;
   const gap = compact ? 18 : 64;
   const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
@@ -824,9 +824,11 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
     const result = [];
     for (const [decade,band] of ordered) {
       const layers = [];
+      // Keep each ancestor generation intact. Descendants can still wrap.
+      const canWrap = !options.ancestry || decade > options.ancestry.level;
       let row;
       for (const [index,group] of band.entries()) {
-        const wrap = row && row.width + gap + group.width > limit &&
+        const wrap = canWrap && row && row.width + gap + group.width > limit &&
           !group.coparents.has(band[index-1]) && (!shared || group.year !== row.lastYear);
         if (!row || wrap || [...group.parents].some(p => row.groups.has(p))) {
           row = {decade,start:layers.length ? group.year : decade*10,groups:new Set(),width:-gap};
@@ -968,7 +970,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
   }
   const branches = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const routed = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets},
+    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry},
     branches, familyCards);
   for (const id of relays) position.delete(id);
   return {...routed,position,adjustable:columns.some(column => column.adjustable)};

@@ -117,7 +117,7 @@ test('the bundled page has no preload or remote dependencies', () => {
   assert.match(layout, /value="wildwood"[^>]*>Wildwood tree</);
   assert.match(page, /id="align-tips"[^>]*> Align branch tips</);
   assert.match(page, /<label for="tree-width">Tree width<\/label>/);
-  assert.match(page, /type="range" id="tree-width" min="60" max="250" step="5" value="100"/);
+  assert.match(page, /type="range" id="tree-width" min="60" max="500" step="5" value="100"/);
   const fonts = page.match(/<select id="tree-font"[^>]*>([^]*?)<\/select>/)[1];
   assert.match(fonts, /value="" selected>Default</);
   for (const family of ['Arial', 'Georgia', 'Times New Roman', 'Verdana']) {
@@ -136,8 +136,10 @@ test('every Kennedy tour stop has live examples and instructions in all five lan
   const {steps,lessons} = vm.runInNewContext(script + '\n({steps:kennedySteps(byName),lessons:kennedyLessons})',{byName});
   const keys = Array.from(steps,s => s.key);
   assert.equal(keys.length,new Set(keys).size);
+  assert.equal(lessons.en.wildwood[1],'Birth years help position each person when dates are available.');
   for (const lang of ['en','es','ca','el','ru']) {
     assert.deepEqual(Object.keys(lessons[lang]),keys);
+    assert.equal(lessons[lang].wildwood[0],'Wildwood');
     for (const key of keys) {
       const copy = lessons[lang][key];
       assert.equal(copy.length,3);
@@ -2326,6 +2328,74 @@ test('pedigree uses ordered birth decades for spare space and falls back to equa
     assert.equal(y('short'),y('long'));
     assert.equal(y('middle'),natural('middle')+extra*fraction);
     assert.equal(y('end'),y('d'));
+  }
+});
+
+test('six generations of ancestors fit on six rows with a straight drop to every child', () => {
+  const people = new Set(Array.from({length:127},(_,i) => String(i+1)));
+  const edges = [];
+  for (let i=1; i<=63; i++) {
+    const [child,a,b] = [i,2*i,2*i+1].map(String);
+    edges.push([a,b,0],[a,child,1],[b,child,1]);
+  }
+  const {partners} = api.makeKinshipGraph(edges);
+  const facts = new Map([['64,65',{width:148,height:18}]]);
+  for (const mode of [{compact:true},{compact:false},{pedigree:true,compact:true}]) {
+    const cards = new Map([...people].map(id => [id,{
+      width:60+(Number(id)*37)%127, height:mode.pedigree ? 44 : 62, labelHeight:mode.pedigree ? 18 : 0
+    }]));
+    let previous = 0;
+    for (const treeWidth of [60,100,250,500]) {
+      const {width,position,wires,adjustable} = api.layoutComparison(people,edges,cards,partners,facts,
+        {...mode,treeWidth,ancestorRoot:'1',mirrored:treeWidth === 500});
+      assert.ok(adjustable && width > previous);
+      previous = width;
+      const rows = new Map();
+      for (const [id,{x,y}] of position) {
+        if (!rows.has(y)) rows.set(y,[]);
+        const half = cards.get(id).width/2;
+        assert.ok(x >= half && x+half <= width);
+        rows.get(y).push([x-half,x+half]);
+      }
+      const levels = [...rows.keys()].sort((a,b) => a-b);
+      assert.deepEqual(levels.map(y => rows.get(y).length),[64,32,16,8,4,2,1]);
+      assert.equal(position.get('1').y,levels.at(-1));
+      for (const row of rows.values()) {
+        row.sort(([a],[b]) => a-b);
+        for (let i=1; i<row.length; i++) assert.ok(row[i-1][1] < row[i][0]);
+      }
+      const drops = wires.filter(w => w.kind !== 'union');
+      assert.equal(drops.length,63);
+      for (const {x1,x2,route} of drops) {
+        const {parents:[a,b],children:[child]} = route;
+        const xa = position.get(a).x, xb = position.get(b).x;
+        const offset = mode.pedigree ? 0 : Math.sign(xb-xa)*(cards.get(a).width-cards.get(b).width)/4;
+        assert.equal(x1,x2);
+        assert.equal(x1,position.get(child).x);
+        assert.equal(x1,(xa+xb)/2+offset);
+      }
+    }
+  }
+});
+
+test('direct line keeps asymmetric ancestors centered with partners, siblings and descendants visible', () => {
+  const edges = [['a','b',0],['a','focus',1],['b','focus',1],['a','sib',1],['b','sib',1],
+    ['c','d',0],['c','a',1],['d','a',1],['e','d',1],['mate','d',0],
+    ['focus','spouse',0],['focus','child',1],['spouse','child',1]];
+  const people = new Set(edges.flatMap(([a,b]) => [a,b]));
+  const {partners} = api.makeKinshipGraph(edges);
+  const cards = new Map([...people].map(id => [id,{width:100,height:44}]));
+  for (const mode of [{compact:true},{compact:false},{pedigree:true,compact:true}]) {
+    const {position,adjustable} = api.layoutComparison(people,edges,cards,partners,null,
+      {...mode,treeWidth:500,ancestorRoot:'focus'});
+    assert.ok(adjustable);
+    assert.equal(position.size,people.size);
+    const x = id => position.get(id).x;
+    assert.equal(x('a'),(x('c')+x('d'))/2);
+    assert.equal(x('d'),x('e'));
+    assert.ok(Math.abs(x('focus')+x('sib')-x('a')-x('b')) < 1e-6);
+    assert.ok(x('mate') > x('d') && x('d') > x('c'));
+    assert.ok(position.get('child').y > position.get('focus').y);
   }
 });
 

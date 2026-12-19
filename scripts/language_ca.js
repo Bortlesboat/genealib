@@ -5,6 +5,7 @@ const catalanText = {
   'How to create your family tree file':'Com crear el fitxer del teu arbre genealògic',
   'End tour':'Acaba la visita',
   'Next':'Següent',
+  'All paths':'Tots els camins',
   'Jump to a step':'Ves a un pas',
   'Tree':'Arbre',
   'Guide':'Guia',

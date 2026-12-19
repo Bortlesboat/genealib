@@ -829,7 +829,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
       diagonal:diagonalBranches.checked, junctionDots:junctionDots.checked,
       inverted:oldestAtBottom.checked, mirrored:flipHorizontal.checked,
       pedigree, alignTips:alignTips.checked, wildwood:layoutPicker.value === 'wildwood',
-      treeWidth:widthSlider.valueAsNumber, birthYears, parentGroups:diagramView.parentGroups};
+      treeWidth:widthSlider.valueAsNumber, birthYears, parentGroups:diagramView.parentGroups,
+      ancestorRoot: !comparison && (scope === 'direct' || scope === 'ancestors')
+        ? branchRoot(branchOption,scope,recent.checked)?.value : null};
     const key = layout.compact ? view + '-compact' : view;
     const endpoints = comparison ? compareOptions.map(option => option.value) : [];
     if (!cardCache.has(key)) {

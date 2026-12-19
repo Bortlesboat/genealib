@@ -790,7 +790,10 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-hint{border:1px solid #e3d6ae;border-radius:6px;padding:.7rem .8rem;background:#faf3de;margin-bottom:1.2rem}
 #tour-guide :is(button,select){min-height:var(--control-height);border-radius:6px}
 #tour-guide button:enabled:hover:not(#tour-next,[aria-pressed=true]),#tour-canvas .zoom button:hover{background:#e7efe7}
-#tour-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+/* Tour controls move out of the main grid. Stack them independently of
+   their normal row and column assignments at every breakpoint. */
+#tour-tools{display:flex;flex-direction:column;gap:.8rem}
+#tour-tools>*{min-width:0}
 #tour-tools .save-options{position:static;width:100%;max-width:none;margin-top:5px}
 #tour-tools .person-suggestions{position:static}
 #tour-tools .person-search-field button{border-radius:0 6px 6px 0}
@@ -800,11 +803,13 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-tools label:has(>select)::after{top:calc(100% - var(--control-height)/2)}
 #tour-tools label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.6rem;min-height:2.5rem;cursor:pointer}
 #tour-tools input{accent-color:#315b46}
-#tour-tools input[type=checkbox]{width:1.15rem;height:1.15rem;margin:0}
+#tour-tools input[type=checkbox]{flex:none;width:1.15rem;height:1.15rem;margin:0}
 #tour-tools input[type=range]{flex:1;min-width:5rem;cursor:pointer;height:2rem;margin:0}
-#tour-tools #tree-width-control{flex-wrap:wrap}
+#tour-tools :is(#tree-width-control,#generation-control){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+#tour-tools :is(#tree-width-control,#generation-control) :is(label,button,span){grid-column:1/-1}
+#tour-tools :is(#tree-width,#generations){width:100%;min-width:0}
 #tour-tools .lineage-actions,#tour-tools .branch-filters,.tour-degrees{display:flex;flex-wrap:wrap;gap:5px}
-#tour-tools :is(.lineage-actions,.branch-filters,.tour-degrees) button{flex:auto;padding-inline:.45rem;margin:0}
+#tour-tools :is(.lineage-actions,.branch-filters,.tour-degrees) button{flex:auto;min-width:min-content;padding-inline:.45rem;margin:0}
 #tour-tools button[aria-pressed=true],#tour-next{background:#315b46;border-color:#315b46;color:white;opacity:1}
 .tour-buttons{border-top:1px solid #dae2d7;padding-block:.85rem}
 .tour-buttons button{padding-inline:1.1rem;font-weight:600}
@@ -831,9 +836,8 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
 #tour-tools .map-save .save-picker{flex:auto}
 @media(max-width:50rem),(max-height:48rem){
   main.touring{--inset:1rem}
-  .tour-head{display:grid;grid-template-columns:1fr minmax(0,1.5fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}
-  .tour-head .tour-row{display:contents}
-  #tour-exit{justify-self:end}
+  .tour-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:.4rem .8rem;padding-block:.4rem .75rem}
+  .tour-head .tour-row{grid-column:1/-1}
   .tour-progress{margin:0}
   .tour-lesson p{margin:.65rem 0}
   #tour-hint{margin-bottom:.85rem}
@@ -855,6 +859,6 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
   #tour-zoom{order:1;width:100%}
   #tour-zoom .zoom{justify-content:space-between}
   .tour-buttons{order:2;position:sticky;bottom:0;background:#fffefa;z-index:3;padding:.65rem;gap:.4rem}
-  .tour-buttons button{padding-inline:.6rem}
-  #tour-switch{display:block;white-space:nowrap}
+  .tour-buttons button{min-width:min-content;padding-inline:clamp(.35rem,2vw,.6rem)}
+  #tour-switch{display:block}
 }
