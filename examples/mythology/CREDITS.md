@@ -1,6 +1,8 @@
 # Greek Mythology
 
-Open the tree in [English](https://genealib.com/en/?demo=mythology) or [Greek](https://genealib.com/el/?demo=mythology). You can also download the [GEDCOM](mythology.ged) and its [portraits](portraits). The names have English, Greek, Spanish, Catalan and Russian forms. The stories and family notes are original retellings in English and Greek.
+[Open the tree](https://genealib.com/?demo=mythology) or download the [GEDCOM](mythology.ged) and its [portraits](portraits).
+
+Names are available in English, Greek, Spanish, Catalan and Russian. The stories and family notes are original retellings in English and Greek.
 
 ## Reading the tree
 
