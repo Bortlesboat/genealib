@@ -213,6 +213,7 @@ function startImporter() {
         }
       }
       const full = tree.privateEdition;
+      get('word-examples').hidden = !(full && examples?.[0]?.source === 'sample');
       for (const item of document.querySelectorAll('[data-full]')) item.hidden = !full;
       const edition = tree.anonymized ? 'Living people hidden' :
         examples?.map(example => example.label) || (full ? 'Local tree' : 'Filtered tree');

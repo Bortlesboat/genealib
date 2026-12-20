@@ -192,9 +192,13 @@ function treeSearchResult(person, query, onSelect, inView, relationship) {
   article.append(heading);
   const meta = document.createElement('div');
   meta.className = 'result-meta';
+  const facts = person.facts.filter(field => matches(field) || /^[✳†].*, /u.test(field.text));
   if (person.dates) {
     const {BIRT, DEAT} = person.dates;
-    const years = [BIRT && '✳ ' + BIRT, DEAT && '† ' + DEAT].filter(Boolean).join('   ');
+    // A matching fact or a date with a place already gives the date below.
+    const years = [BIRT && '✳ ' + BIRT, DEAT && '† ' + DEAT]
+      .filter(date => date && !facts.some(({text}) => text === date || text.startsWith(date + ', ')))
+      .join('   ');
     if (years) meta.append(years);
   }
   if (relationship) {
@@ -207,8 +211,7 @@ function treeSearchResult(person, query, onSelect, inView, relationship) {
     meta.append(compare);
   }
   if (meta.childNodes.length) article.append(meta);
-  for (const field of person.facts) {
-    if (!matches(field) && !/^[✳†].*, /u.test(field.text)) continue;
+  for (const field of facts) {
     const fact = markedTreeField(field, query);
     fact.className = 'word-facts';
     article.append(fact);
@@ -261,6 +264,7 @@ function treeSearchMatches(person, query, termsFor) {
 
 function wireTreeSearch(options, originalCards, viewport, focusPerson, showAll, openPerson, archive, relative, termsFor) {
   const input = document.getElementById('word-search');
+  const examples = document.getElementById('word-examples');
   const visibleOnly = document.getElementById('word-visible');
   const status = document.getElementById('word-status');
   const jump = document.getElementById('word-jump');
@@ -312,7 +316,13 @@ function wireTreeSearch(options, originalCards, viewport, focusPerson, showAll, 
     for (const [id, copies] of cards) {
       for (const card of copies) card.toggleAttribute('data-word-match', matching.has(id));
     }
-    status.parentElement.hidden = !query;
+    status.parentElement.hidden = !query && examples.hidden;
+    status.hidden = !query;
+    if (!examples.hidden) {
+      for (const button of examples.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(query === foldTreeText(button.textContent)));
+      }
+    }
     status.classList.toggle('has-matches', results.length > 0);
     const totalLabel = countLabel(results.length, 'person');
     status.textContent = !query ? '' : !results.length ? ui('No matches')

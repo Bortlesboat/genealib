@@ -6,7 +6,7 @@
 
 **El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. No cal que baixis ni instal·lis res. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
 
-Amb Genealib pots explorar un arbre genealògic, trobar parents, situar llocs al mapa i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Per canviar d’idioma, fes clic a la bola del món de dalt a la dreta.
+Amb Genealib pots [buscar un cognom o una paraula clau a tot l’arbre](#busca-un-cognom-o-una-paraula-a-tot-larbre), [seguir les línies paterna i materna](#segueix-el-cromosoma-y-i-ladn-mitocondrial), [recórrer la història de la teva família al mapa](#mapa-de-la-monarquia-espanyola) i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Per canviar d’idioma, fes clic a la bola del món de dalt a la dreta.
 
 **Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python)
 
@@ -81,6 +81,8 @@ Baixa el fitxer `family.ged` del xat. Obre [genealib.com](https://genealib.com/c
 
 Si vols que se n’encarregui el teu assistent d’IA, amb [la CLI i la biblioteca de Python de Genealib](#com-configurar-la-cli-i-la-biblioteca-de-python) és molt més còmode i ràpid anar provant canvis. L’assistent pot editar `family.ged`, comprovar els parentius i exportar un PDF nou després de cada canvi. Ni tan sols cal fer servir eines de navegador.
 
+<!-- family-research -->
+
 ## On puc trobar més parents?
 
 Saps més o menys quan i on es van casar els teus avis? Prova de buscar la seva acta de matrimoni. Amb una mica de sort, hi trobaràs els noms de quatre dels teus besavis d’una sola vegada.
@@ -99,7 +101,9 @@ Busca on vivia el teu parent en aquella època, encara que després es trasllad�
 | País o regió | Per on començar | Què hi pots trobar |
 | --- | --- | --- |
 | Alemanya i Àustria | [Matricula Online](https://data.matricula-online.eu/en/) | Llibres parroquials per població i any |
+| Andalusia | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Prova amb el municipi i *protocolos notariales* per localitzar testaments o capítols matrimonials |
 | Anglaterra i Gal·les | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Índexs de naixements, matrimonis i defuncions des del 1837 i anuncis a la premsa local |
+| Aragó | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Busca el cens electoral del municipi. Les dones hi apareixen a partir de 1932 |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Passatgers que van arribar en vaixell al port de Buenos Aires entre el 1882 i el 1937 |
 | Austràlia | [Trove](https://trove.nla.gov.au/) | Anuncis de naixements, casaments i defuncions a la premsa local |
 | Bèlgica i Països Baixos | [Open Archives](https://www.openarchieven.nl/) | Prova amb els cognoms de tots dos cònjuges per trobar el matrimoni |
@@ -107,21 +111,27 @@ Busca on vivia el teu parent en aquella època, encara que després es trasllad�
 | Canadà | [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index) | Censos del 1825 al 1931. Fixa’t en qui més vivia a la mateixa casa |
 | Catalunya | [Arxius en línia](https://arxiusenlinia.cultura.gencat.cat/) | Busca el municipi i *padró d’habitants* per veure qui hi vivia |
 | Colòmbia | [FamilySearch](https://www.familysearch.org/search/collection/1726975) | Baptismes, matrimonis i expedients matrimonials de les parròquies |
+| Comunitat de Madrid | [Archivos de la Comunidad de Madrid](https://www.comunidad.madrid/archivos/index.php/es/servicios/buscador-de-documentos-y-archivos) | Busca el carrer on vivia la teva família en fotografies i plànols antics |
 | Escòcia | [Scotland’s People](https://www.scotlandspeople.gov.uk/search-records) | Censos i [actes de matrimoni des del 1855](https://www.scotlandspeople.gov.uk/help-and-support/guides/statutory-register-marriages), on poden constar els pares de tots dos cònjuges |
 | Espanya | [FamilySearch](https://www.familysearch.org/search/collection/1784529), [Geneanet](https://es.geneanet.org/pais/busquedas-Espa%C3%B1a-ESP), [MyHeritage](https://www.myheritage.com/research/collection-30056/spain-baptisms-1502-1940) | Llibres parroquials, arbres de famílies del mateix poble i índexs de baptismes |
 | Estats Units | [National Archives](https://1950census.archives.gov/), [Ellis Island](https://www.statueofliberty.org/arrival-search) | Llars al cens del 1950 i arribades de passatgers a Nova York |
 | Filipines | [FamilySearch](https://www.familysearch.org/en/search/collection/1410394) | Actes de matrimoni i de defunció dels registres civils locals |
 | França | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Registres civils de tot França i actes digitalitzades de París des del 1860 |
+| Galícia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Busca *padrón de habitantes* i filtra per lloc i període per veure qui hi vivia |
+| Illes Canàries | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Busca un cognom i *esquela* a la premsa local per trobar els noms d’altres familiars |
 | Índia | [FamilySearch](https://www.familysearch.org/en/search/collection/1584960) | Índex de naixements i baptismes de diverses poblacions |
 | Irlanda | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Registres civils i parroquials per nom i comtat |
 | Itàlia | [Portale Antenati](https://antenati.cultura.gov.it/) | Naixements, matrimonis i defuncions per municipi (*comune*) i any |
 | Japó | [FamilySearch](https://www.familysearch.org/en/search/collection/1398719) | Busca registres locals per prefectura i després per ciutat o poble |
 | Mèxic | [FamilySearch](https://www.familysearch.org/search/collection/1473011) | Índex de baptismes de diverses parròquies catòliques |
+| Navarra | [Archivo Abierto de Navarra](https://agn.navarra.es/es/consulta) | Busca per cognom i població a les fitxes de combatents i les sentències de la Guerra Civil |
 | Noruega | [Digitalarkivet](https://www.digitalarkivet.no/en/search/persons/advanced) | Persones als censos i als llibres parroquials |
 | Nova Zelanda | [Papers Past](https://paperspast.natlib.govt.nz/newspapers/) | Busca un cognom i les paraules *family notices* en diaris antics |
+| País Basc | [Archivo Histórico de Euskadi](https://www.artxibo.euskadi.eus/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=es) | Busca un baptisme per cognom i municipi i comprova els noms dels pares |
 | Polònia | [Geneteka](https://geneteka.genealodzy.pl/index.php?lang=eng) | Busca un cognom als índexs d’una parròquia concreta |
 | Portugal | [Digitarq](https://digitarq.arquivos.pt/) | Baptismes i matrimonis per parròquia (*freguesia*) |
 | Puerto Rico | [FamilySearch](https://www.familysearch.org/search/collection/1682798) | Naixements, matrimonis i defuncions per municipi |
+| Regió de Múrcia | [Archivo General de la Región de Murcia](https://archivogeneral.carm.es/archivoGeneral/arg.contenido?idsec=1010) | Busca els homes de la teva família de més de 25 anys al cens electoral de 1893 |
 | Rússia | [Arxius de Yandex](https://yandex.ru/archive) | Busca el cognom en ciríl·lic en llibres parroquials i censos de llars |
 | Sud-àfrica | [FamilySearch](https://www.familysearch.org/en/search/collection/2517051) | Expedients d’herències de la província del Cap, que poden incloure els noms dels hereus |
 | Ucraïna | [Portal d’arxius d’Ucraïna](https://searcharchives.net.ua/) | Busca la població als expedients digitalitzats i filtra per arxiu |
@@ -139,13 +149,24 @@ Imagina’t que no trobes la teva besàvia en un cens. Prova de buscar el seu ge
 <details>
 <summary><strong>Un prompt que pots copiar per buscar en un arxiu</strong></summary>
 
-> Qui eren els pares de [nom i cognoms]? Vivia a [població] cap al [any] i tenia un germà que es deia [nom del germà]. Busca’ls tots dos a [enllaç a l’arxiu o document adjunt]. Prova diferents maneres d’escriure els noms i els cognoms. Si no pots cercar dins del text, mira si hi ha un índex alfabètic al principi o al final del llibre.
->
-> Revisa la pàgina original, incloses les notes al marge. Què hi diu exactament sobre el parentiu entre aquestes persones? Copia les línies rellevants, marca el que no puguis llegir i dona’m l’enllaç, el volum i el número de pàgina o d’imatge. Anota a part les possibles coincidències i digues-me què caldria comprovar després.
+```text
+Qui eren els pares de [nom i cognoms]?
+Vivia a [població] cap al [any] i tenia un germà que es deia [nom del germà].
+Busca’ls tots dos a [enllaç a l’arxiu o document adjunt].
+Prova diferents maneres d’escriure els noms i els cognoms.
+Si no pots cercar dins del text, mira si hi ha un índex alfabètic al principi o al final del llibre.
+
+Revisa la pàgina original, incloses les notes al marge.
+Què hi diu exactament sobre el parentiu entre aquestes persones?
+Copia les línies rellevants, marca el que no puguis llegir i dona’m l’enllaç, el volum i el número de pàgina o d’imatge.
+Anota a part les possibles coincidències i digues-me què caldria comprovar després.
+```
 
 </details>
 
 Compartir domicili és una pista. Una partida de naixement, un testament o fins i tot una esquela poden indicar el parentiu de manera explícita. Guardo les pistes en una llista a part i, quan puc verificar una dada, l’afegeixo a `family.ged` amb la font corresponent.
+
+<!-- /family-research -->
 
 ## Només hi vols fer un cop d’ull? / Vols veure primer uns quants exemples i com funciona?
 
@@ -158,13 +179,29 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 | [Dinastia Romànov](https://genealib.com/ca/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara Nicolau II amb Jordi V per veure com les seves mares enllacen les famílies reials russa i britànica. |
 | [Família Kennedy](https://genealib.com/ca/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara Caroline Kennedy i Robert F. Kennedy Jr. per veure que són cosins germans perquè els seus pares, John i Robert, eren germans. |
 | [Mitologia grega](https://genealib.com/ca/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara Zeus i Hera, germans i esposos. |
-| [Família Bellmere (fictícia)](https://genealib.com/ca/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. |
+| [Família Bellmere (fictícia)](https://genealib.com/ca/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | [Cerca `Mercer` i després `militar`](#busca-un-cognom-o-una-paraula-a-tot-larbre). Per què surt la Ruth en totes dues cerques? |
 
 Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i copia l’adreça del navegador. L’enllaç obre l’exemple amb la vista predeterminada.
 
 Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 724 imatges.
 
 Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
+
+### Busca un cognom o una paraula a tot l’arbre
+
+<!-- search-examples -->
+
+Obre l’[arbre dels Bellmere](https://genealib.com/ca/?demo=sample) i escriu `Mercer` a **Cerca per paraula clau**. També pots prémer **Mercer**. Es ressalten tres persones en groc. Per què hi surt la Nora Bellmere? A la seva fitxa també hi consta el cognom de casada, Mercer.
+
+![L’arbre dels Bellmere amb la Nora, en Francis i la Ruth ressaltats en cercar Mercer](screenshots/bellmere-surname.ca.webp)
+
+Ara prova amb `militar`. Què hi té a veure la Ruth, que era bibliotecària? Prem **Ves als resultats ↓**. A la fitxa d’en Leo, «militar» surt a la professió. A la biografia de la Ruth s’explica que li enviava un llibre cada mes mentre ell feia el servei militar.
+
+![La paraula «militar» ressaltada a la professió d’en Leo i a la biografia de la Ruth](screenshots/bellmere-keyword.ca.webp)
+
+Cerca `llibre de comptes blau` per veure com feien servir la mateixa llibreta l’Arthur, l’Edith, en Leo i la Ruth. Prova amb qualsevol altra paraula, com ara un ofici o el nom d’un poble. Prem **Mostra a l’arbre ↑** al costat d’un resultat per localitzar aquella persona.
+
+<!-- /search-examples -->
 
 ### Explora la mitologia grega
 

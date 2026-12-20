@@ -186,6 +186,7 @@ const spanishText = {
   'Direct line…':'Línea directa…',
   'Direct line':'Línea directa',
   'Search by keyword':'Buscar por palabra clave',
+  'Try searching for':'Prueba a buscar', 'Mercer':'Mercer', 'military':'militar',
   'Current view only':'Solo en la vista actual',
   'Name, place, occupation, note…':'Nombre, lugar, profesión, nota…',
   'Name or relationship, e.g. cousin…':'Nombre o parentesco, p. ej., prima…',

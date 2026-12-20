@@ -8,6 +8,8 @@ orphan: true
 
 ¿Ya tienes un árbol en otra web o en un programa? [Descarga una copia](download.md) y ábrela en Genealib.
 
+¿Te falta algún nombre o fecha? [Consulta las fuentes por país o región](#dónde-puedo-encontrar-a-más-familiares) o [prueba este prompt para buscar en archivos con IA](#cómo-utilizar-la-ia-para-buscar-en-archivos).
+
 ## 1. Anota lo que sabes
 
 Empieza con dos o tres personas y explica qué parentesco tienen. Por ejemplo, «Mi madre se llama Ana Ruiz. Sus padres eran Rosa Gil y Luis Ruiz». Añade las fechas y los lugares que conozcas. Puedes completar los datos que falten más adelante.
@@ -27,3 +29,19 @@ Puedes adjuntar un certificado de nacimiento escaneado o notas manuscritas. El s
 Descarga `family.ged` del chat. Abre [Genealib](https://genealib.com/es/), pulsa **Elegir archivos** y selecciona `family.ged`. También puedes arrastrar el archivo a la página.
 
 Compara los nombres y los parentescos con tus notas. Si ves algún error, pide que te corrijan el archivo y ábrelo de nuevo. Puedes probar distintas distribuciones y exportar el árbol en PDF o SVG. Genealib hace todo esto en tu navegador, de forma local.
+
+<details>
+<summary><strong>Prueba a buscar en el árbol de una familia ficticia</strong></summary>
+
+```{include} ../../README.es.md
+:start-after: <!-- search-examples -->
+:end-before: <!-- /search-examples -->
+:relative-images:
+```
+
+</details>
+
+```{include} ../../README.es.md
+:start-after: <!-- family-research -->
+:end-before: <!-- /family-research -->
+```

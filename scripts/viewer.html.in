@@ -273,6 +273,11 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
              aria-controls="tree word-results" aria-describedby="word-status">
     </label>
     <div class="word-actions" hidden>
+      <div id="word-examples" hidden>
+        <span>Try searching for</span>
+        <button type="button" aria-controls="word-search tree word-results">Mercer</button>
+        <button type="button" aria-controls="word-search tree word-results">military</button>
+      </div>
       <span id="word-status" role="status"></span>
       <label hidden><input id="word-visible" type="checkbox" autocomplete="off" aria-controls="word-results"> Current view only</label>
       <button type="button" id="word-jump" aria-controls="word-results">See results ↓</button>

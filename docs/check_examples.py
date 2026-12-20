@@ -65,6 +65,14 @@ def check_family_guides():
                     assert f'href="../{other}/{name}.html"' in page, path
             if name == "start":
                 assert "family.ged" in page and 'href="download.html"' in page, path
+                assert f'href="https://genealib.com/{language}/?demo=sample"' in page, path
+                for example in ("surname", "keyword"):
+                    image = f"bellmere-{example}.{language}.webp"
+                    assert image in page and (HTML / "_images" / image).is_file(), (path, image)
+                sections = re.findall(r"<details>(.*?)</details>", page, re.S)
+                assert "findagrave.com" in page and any("<pre>" in part for part in sections), path
+                for source in ("arxiusenlinia.cultura.gencat.cat", "arquivosdegalicia.xunta.gal", "dara.aragon.es"):
+                    assert any("<table" in part and source in part for part in sections), (path, source)
             else:
                 assert 'href="start.html"' in page and ".ged" in page, path
                 for service in ("Ancestry", "MyHeritage", "FamilySearch", "Geneanet", "Findmypast", "Gramps"):

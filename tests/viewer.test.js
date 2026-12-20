@@ -172,8 +172,14 @@ test('the offline Bellmere demo is text-only and its three generations are searc
     assert.ok(record.notes.length);
     return record.notes[0];
   });
+  const keywords = {en:'military',es:'militar',ca:'militar',ru:'армии',el:'στρατό'};
   for (const [language,query] of Object.entries({en:'blue ledger',es:'libro de cuentas azul',ca:'llibre de comptes blau',ru:'счетов',el:'μπλε κατάστιχο'})) {
     const localized = readGedcom(ged,{language});
+    const keyword = keywords[language];
+    const jobs = localized.people.filter(p => p.facts.some(f => f.toLowerCase().includes(keyword)));
+    const stories = localized.people.filter(p => p.notes.some(n => n.text.includes(keyword)));
+    assert.deepEqual(jobs.map(p => p.id), [leo.id]);
+    assert.deepEqual(stories.map(p => p.id), [ruth.id]);
     const hits = localized.people.filter(p => p.notes.some(n => n.text.includes(query)));
     assert.deepEqual(hits.map(p => p.id),[find('Arthur Bellmere'),find('Edith Harrow'),leo,ruth].map(p => p.id));
     if (language !== 'en') {

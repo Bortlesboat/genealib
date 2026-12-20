@@ -6,7 +6,7 @@
 
 **Your family tree stays private on your device.** Everything runs in your browser, with nothing to download or install. Genealib never uploads your files or keeps a copy.
 
-Genealib lets you explore a family tree, find relatives, see places on a map and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
+With Genealib you can [search your tree by surname or keyword](#search-the-whole-tree-for-a-surname-or-keyword), [trace paternal and maternal lines](#trace-the-y-chromosome-and-mitochondrial-dna), [map family events](#map-the-spanish-monarchy) and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
 
 **Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library)
 
@@ -81,6 +81,8 @@ Download `family.ged` from the chat. Open [genealib.com](https://genealib.com/en
 
 If you want your AI assistant to take care of it, the [Genealib CLI and Python library](#install-the-cli-and-python-library) are way more convenient and faster to iterate with. Your assistant can edit `family.ged`, check the relationships and export a fresh PDF after each change. You don’t even need to use browser tools.
 
+<!-- family-research -->
+
 ## Where can I find more relatives?
 
 Do you know roughly when and where your grandparents got married? Try looking up their marriage record. You might find the names of four great-grandparents in one go.
@@ -98,29 +100,37 @@ Look where your relative lived at the time, even if the family later moved. If y
 
 | Country or region | Where to start | What to look for |
 | --- | --- | --- |
+| Andalusia | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Try the town name and *protocolos notariales* to find wills or marriage contracts |
+| Aragon | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Look up the town’s electoral rolls. Women appear from 1932 onwards |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Passengers who arrived by sea at the port of Buenos Aires between 1882 and 1937 |
 | Australia | [Trove](https://trove.nla.gov.au/) | Birth, marriage and death notices in local newspapers |
 | Austria and Germany | [Matricula Online](https://data.matricula-online.eu/en/) | Browse parish registers by place and year |
+| Basque Country | [Archivo Histórico de Euskadi](https://www.artxibo.euskadi.eus/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=es) | Search for a baptism by surname and town, then check the parents’ names |
 | Belgium and the Netherlands | [Open Archives](https://www.openarchieven.nl/) | Try both spouses’ surnames together to find their marriage |
 | Brazil | [Museu da Imigração](https://museudaimigracao.org.br/acervo/registro-de-matricula) | Search by surname for families who stayed at São Paulo’s immigrant hostel |
 | Canada | [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index) | Census records from 1825 to 1931. Check who else lived in the household |
+| Canary Islands | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Search local newspapers for a surname and *esquela* to find relatives named in death notices |
 | Catalonia | [Arxius en línia](https://arxiusenlinia.cultura.gencat.cat/) | Search for the town name and *padró d’habitants* to see who lived there |
 | Chile | [FamilySearch](https://www.familysearch.org/search/collection/1630787) | Civil registers of births, marriages and deaths |
 | China | [FamilySearch](https://www.familysearch.org/en/chinese/cms/jiapusearch) | Look for family history books (*jiapu*) by surname and ancestral village |
 | Colombia | [FamilySearch](https://www.familysearch.org/en/search/collection/1726975) | Parish baptisms, marriages and documents filed before a wedding |
+| Community of Madrid | [Archivos de la Comunidad de Madrid](https://www.comunidad.madrid/archivos/index.php/es/servicios/buscador-de-documentos-y-archivos) | Search for the street where your family lived in old photos and maps |
 | England and Wales | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Birth, marriage and death indexes from 1837, plus local newspaper notices |
 | France | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Civil records across France and scans of Paris registers from 1860 |
+| Galicia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Search for *padrón de habitantes* and narrow the results by place and date to see who lived there |
 | India | [FamilySearch](https://www.familysearch.org/en/search/collection/1584960) | An index of births and baptisms from selected localities |
 | Ireland | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Civil and church records by name and county |
 | Italy | [Portale Antenati](https://antenati.cultura.gov.it/) | Births, marriages and deaths by municipality (*comune*) and year |
 | Japan | [FamilySearch](https://www.familysearch.org/en/search/collection/1398719) | Browse village records by prefecture, then by town or village |
 | Mexico | [FamilySearch](https://www.familysearch.org/en/search/collection/1473011) | An index of baptisms from selected Catholic parishes |
+| Navarre | [Archivo Abierto de Navarra](https://agn.navarra.es/es/consulta) | Try a surname and town in Spanish Civil War service records and court judgments |
 | New Zealand | [Papers Past](https://paperspast.natlib.govt.nz/newspapers/) | Search old newspapers for a surname and the words *family notices* |
 | Norway | [Digitalarkivet](https://www.digitalarkivet.no/en/search/persons/advanced) | Search for a person in censuses and parish registers |
 | Philippines | [FamilySearch](https://www.familysearch.org/en/search/collection/1410394) | Local marriage and death certificates |
 | Poland | [Geneteka](https://geneteka.genealodzy.pl/index.php?lang=eng) | Look up a surname in the indexes for a particular parish |
 | Portugal | [Digitarq](https://digitarq.arquivos.pt/) | Baptisms and marriages by parish (*freguesia*) |
 | Puerto Rico | [FamilySearch](https://www.familysearch.org/en/search/collection/1682798) | Births, marriages and deaths by municipality |
+| Region of Murcia | [Archivo General de la Región de Murcia](https://archivogeneral.carm.es/archivoGeneral/arg.contenido?idsec=1010) | Look for male relatives over 25 in the 1893 electoral roll |
 | Russia | [Yandex Archive Search](https://yandex.ru/archive) | Try a surname in Cyrillic in parish registers and household lists |
 | Scotland | [Scotland’s People](https://www.scotlandspeople.gov.uk/search-records) | Censuses and [marriage records from 1855](https://www.scotlandspeople.gov.uk/help-and-support/guides/statutory-register-marriages) that can name both spouses’ parents |
 | South Africa | [FamilySearch](https://www.familysearch.org/en/search/collection/2517051) | Cape Province probate files, which may name heirs |
@@ -139,13 +149,24 @@ Say you can’t find your great-grandmother in a census. Try looking for her bro
 <details>
 <summary><strong>A prompt you can copy to search an archive</strong></summary>
 
-> Who were the parents of [full name]? She lived in [town] around [year] and had a brother called [brother’s name]. Search [archive link or attached file] for both of them. Try different spellings of their names. If you can’t search the text, check for an alphabetical index at the front or back of the book.
->
-> Check the original page, including any notes in the margins. What does it actually say about how these people are related? Copy the relevant lines, mark anything you can’t read and give me the link, volume and page or image number. Keep possible matches separate and tell me what to check next.
+```text
+Who were the parents of [full name]?
+She lived in [town] around [year] and had a brother called [brother’s name].
+Search [archive link or attached file] for both of them.
+Try different spellings of their names.
+If you can’t search the text, check for an alphabetical index at the front or back of the book.
+
+Check the original page, including any notes in the margins.
+What does it actually say about how these people are related?
+Copy the relevant lines, mark anything you can’t read and give me the link, volume and page or image number.
+Keep possible matches separate and tell me what to check next.
+```
 
 </details>
 
 Sharing an address is a clue. A birth record, a will or even a newspaper death notice might spell out the relationship. I keep a separate list of leads. Once I can verify a fact, I add it to `family.ged` along with its source.
+
+<!-- /family-research -->
 
 ## Just looking / wanna see some examples and how it works first
 
@@ -158,13 +179,29 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 | [Romanov dynasty](https://genealib.com/en/?demo=romanov) · [GEDCOM](examples/royals/romanov.ged) | 292 | 118 | Compare Nicholas II with George V to see how their mothers connect the Russian and British royal families. |
 | [Kennedy family](https://genealib.com/en/?demo=kennedy) · [GEDCOM](examples/kennedy/kennedy.ged) | 166 | 63 | Compare Caroline Kennedy and Robert F. Kennedy Jr. to see how their fathers, John and Robert, make them first cousins. |
 | [Greek Mythology](https://genealib.com/en/?demo=mythology) · [GEDCOM](examples/mythology/mythology.ged) | 109 | 50 | Compare Zeus and Hera to see how they are both siblings and spouses. |
-| [Fictional Bellmere family](https://genealib.com/en/?demo=sample) · [GEDCOM](examples/demo.ged) | 8 | 3 | Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. |
+| [Fictional Bellmere family](https://genealib.com/en/?demo=sample) · [GEDCOM](examples/demo.ged) | 8 | 3 | [Search for `Mercer`, then `military`](#search-the-whole-tree-for-a-surname-or-keyword). Why does Ruth appear in both searches? |
 
 To share a sample tree, open it on genealib.com, choose the language and copy the browser address. The link opens that example with its default view.
 
 Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 724 images.
 
 Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
+
+### Search the whole tree for a surname or keyword
+
+<!-- search-examples -->
+
+Open the [Bellmere family tree](https://genealib.com/en/?demo=sample) and type `Mercer` in **Search by keyword**, or click **Mercer**. Three cards turn yellow. Why is Nora Bellmere one of them? Her card also lists her married name, Nora Mercer.
+
+![Nora, Francis and Ruth highlighted in yellow after a search for Mercer](docs/screenshots/bellmere-surname.en.webp)
+
+Now try `military`. Why does Ruth, a librarian, come up? Click **See results ↓**. Leo’s occupation is military radio technician. Ruth’s biography mentions the books she sent him during his military service.
+
+![The word “military” highlighted in Leo’s occupation and in Ruth’s biography](docs/screenshots/bellmere-keyword.en.webp)
+
+Search for `blue ledger` to see how Arthur, Edith, Leo and Ruth used the same notebook. Try another word, such as a trade or a town. Click **Show in tree ↑** next to a result to locate that person.
+
+<!-- /search-examples -->
 
 ### Explore Greek Mythology
 

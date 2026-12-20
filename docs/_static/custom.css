@@ -15,15 +15,39 @@ article .sig { border-radius: .4rem; padding: .55rem .75rem; line-height: 1.7; }
 article .sig .sig-name, article .sig .sig-prename { color: var(--color-brand-content); }
 article img { border-radius: .5rem; }
 
+#explore-the-examples table { table-layout: fixed; }
+#explore-the-examples :is(th, td) { vertical-align: middle; text-wrap: balance; }
+
+.family-guide details > summary {
+  cursor: pointer;
+  padding: .65rem .85rem;
+  border-radius: .45rem;
+  background: var(--color-background-secondary);
+  color: var(--color-brand-content);
+}
+.family-guide .table-wrapper { box-sizing: border-box; }
+
 /* Keep the whole prompt visible beside its copy button. */
 .family-guide .highlight pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding-right: 2.7rem;
 }
+.family-guide button.copybtn { opacity: 1; }
+.family-guide button.copybtn:focus-visible { outline: 2px solid var(--color-brand-content); }
 
 /* Pair each flag and keyword, with the explanation below on narrow screens. */
 @media (max-width: 40rem) {
+  /* Pair each example link with its preview on the same row. */
+  #explore-the-examples table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense;
+  }
+  #explore-the-examples :is(thead, tbody, tr) { display: contents; }
+  #explore-the-examples th { grid-column: 1; align-content: center; }
+  #explore-the-examples td { grid-column: 2; }
+
   /* Put the service link above its instructions on phones. */
   .family-guide table thead { display: none; }
   .family-guide table :is(tbody, tr, td) { display: block; }

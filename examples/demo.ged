@@ -332,14 +332,14 @@
 3 PAGE 17
 1 ASSO @NORA@
 2 ROLE GODP
-1 OCCU Radio technician
-2 _TRAN Τεχνικός ραδιοφώνων
+1 OCCU Military radio technician
+2 _TRAN Τεχνικός ασυρμάτων στον στρατό
 3 LANG el
-2 _TRAN Técnico de radio
+2 _TRAN Técnico de radio militar
 3 LANG es
-2 _TRAN Tècnic de ràdio
+2 _TRAN Tècnic de ràdio militar
 3 LANG ca
-2 _TRAN Радиотехник
+2 _TRAN Радиотехник в армии
 3 LANG ru
 1 NOTE At twelve, Leo rigged a bell between the kitchen and his grandfather’s shed. He drew the wiring diagram in the middle of the blue ledger, where the pages were still blank.
 2 TRAN Στα δώδεκά του ο Λίο συνέδεσε την κουζίνα με το υπόστεγο του παππού του με ένα κουδούνι. Σχεδίασε την καλωδίωση στο μπλε κατάστιχο, στις μεσαίες σελίδες που ήταν ακόμη λευκές.
@@ -401,6 +401,15 @@
 3 LANG ru
 2 SOUR @LEDGER@
 3 PAGE 79
+1 NOTE During Leo’s military service, Ruth sent him a book every month. He returned each one with a bookmark he had drawn for her.
+2 TRAN Όσο ο Λίο υπηρετούσε στον στρατό, η Ρουθ τού έστελνε ένα βιβλίο κάθε μήνα. Εκείνος της το επέστρεφε με έναν σελιδοδείκτη που είχε ζωγραφίσει για εκείνη.
+3 LANG el
+2 TRAN Mientras Leo hacía el servicio militar, Ruth le enviaba un libro cada mes. Él se lo devolvía con un marcapáginas que había dibujado para ella.
+3 LANG es
+2 TRAN Mentre en Leo feia el servei militar, la Ruth li enviava un llibre cada mes. Ell l’hi tornava amb un punt de llibre que havia dibuixat per a ella.
+3 LANG ca
+2 TRAN Пока Лео служил в армии, Рут каждый месяц посылала ему книгу. Он возвращал её с закладкой, которую сам нарисовал для Рут.
+3 LANG ru
 1 FAMC @F3@
 0 @F1@ FAM
 1 HUSB @ARTHUR@

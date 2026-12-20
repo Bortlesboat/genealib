@@ -6,7 +6,7 @@
 
 **Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. No hace falta descargar ni instalar nada. Genealib no envía tus archivos a ningún servidor ni guarda copias.
 
-Con Genealib puedes explorar un árbol genealógico, encontrar familiares, ver lugares en el mapa y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Para cambiar de idioma, haz clic en el globo terráqueo de arriba a la derecha.
+Con Genealib puedes [buscar un apellido o una palabra clave en todo el árbol](#busca-un-apellido-o-una-palabra-en-todo-el-árbol), [seguir las líneas paterna y materna](#sigue-el-cromosoma-y-y-el-adn-mitocondrial), [recorrer la historia de tu familia en el mapa](#mapa-de-la-monarquía-española) y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Para cambiar de idioma, haz clic en el globo terráqueo de arriba a la derecha.
 
 **Python y línea de comandos** · `pip install genealib` · [Instalación y ejemplos de la CLI](#instala-la-cli-y-la-biblioteca-de-python)
 
@@ -81,6 +81,8 @@ Descarga el archivo `family.ged` del chat. Abre [genealib.com](https://genealib.
 
 Si quieres que se encargue tu asistente de IA, con [la CLI y la biblioteca de Python de Genealib](#instala-la-cli-y-la-biblioteca-de-python) es mucho más cómodo y rápido ir probando cambios. Tu asistente puede editar `family.ged`, comprobar los parentescos y exportar un PDF nuevo después de cada cambio. Ni siquiera necesitas usar herramientas de navegador.
 
+<!-- family-research -->
+
 ## ¿Dónde puedo encontrar a más familiares?
 
 ¿Sabes más o menos cuándo y dónde se casaron tus abuelos? Prueba a buscar su acta de matrimonio. Con un poco de suerte, encontrarás los nombres de cuatro de tus bisabuelos de una sola vez.
@@ -99,31 +101,39 @@ Busca donde vivía tu familiar en aquella época, aunque después se mudara. Si 
 | País o región | Por dónde empezar | Qué buscar |
 | --- | --- | --- |
 | Alemania y Austria | [Matricula Online](https://data.matricula-online.eu/en/) | Libros parroquiales por localidad y año |
+| Andalucía | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Prueba con el municipio y *protocolos notariales* para localizar testamentos o capitulaciones matrimoniales |
+| Aragón | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Busca el censo electoral del municipio. Las mujeres aparecen a partir de 1932 |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Pasajeros que llegaron en barco al puerto de Buenos Aires entre 1882 y 1937 |
 | Australia | [Trove](https://trove.nla.gov.au/) | Anuncios de nacimientos, bodas y defunciones en la prensa local |
 | Bélgica y Países Bajos | [Open Archives](https://www.openarchieven.nl/) | Prueba con los apellidos de ambos cónyuges para encontrar su matrimonio |
 | Brasil | [Museu da Imigração](https://museudaimigracao.org.br/acervo/registro-de-matricula) | Busca por apellido a las familias que pasaron por la hospedería de inmigrantes de São Paulo |
 | Canadá | [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index) | Censos de 1825 a 1931. Fíjate en quién más vivía en la misma casa |
+| Canarias | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Busca un apellido y *esquela* en la prensa local para encontrar los nombres de otros familiares |
 | Cataluña | [Arxius en línia](https://arxiusenlinia.cultura.gencat.cat/) | Busca el municipio y *padró d’habitants* para ver quién vivía allí |
 | Chile | [FamilySearch](https://www.familysearch.org/es/search/collection/1630787) | Registros civiles de nacimientos, matrimonios y defunciones |
 | China | [FamilySearch](https://www.familysearch.org/en/chinese/cms/jiapusearch) | Libros genealógicos familiares (*jiapu*) por apellido y pueblo de origen |
 | Colombia | [FamilySearch](https://www.familysearch.org/es/search/collection/1726975) | Bautismos, matrimonios y expedientes matrimoniales de las parroquias |
+| Comunidad de Madrid | [Archivos de la Comunidad de Madrid](https://www.comunidad.madrid/archivos/index.php/es/servicios/buscador-de-documentos-y-archivos) | Busca la calle donde vivía tu familia en fotografías y planos antiguos |
 | Escocia | [Scotland’s People](https://www.scotlandspeople.gov.uk/search-records) | Censos y [actas de matrimonio desde 1855](https://www.scotlandspeople.gov.uk/help-and-support/guides/statutory-register-marriages), donde pueden figurar los padres de ambos cónyuges |
 | España | [FamilySearch](https://www.familysearch.org/es/search/collection/1784529), [Geneanet](https://es.geneanet.org/pais/busquedas-Espa%C3%B1a-ESP), [MyHeritage](https://www.myheritage.com/research/collection-30056/spain-baptisms-1502-1940) | Libros parroquiales, árboles de familias del mismo pueblo e índices de bautismos |
 | Estados Unidos | [National Archives](https://1950census.archives.gov/), [Ellis Island](https://www.statueofliberty.org/arrival-search) | Hogares en el censo de 1950 y llegadas de pasajeros a Nueva York |
 | Filipinas | [FamilySearch](https://www.familysearch.org/es/search/collection/1410394) | Actas de matrimonio y defunción de los registros civiles locales |
 | Francia | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Registros civiles de toda Francia y actas digitalizadas de París desde 1860 |
+| Galicia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Busca *padrón de habitantes* y filtra por lugar y período para ver quién vivía allí |
 | India | [FamilySearch](https://www.familysearch.org/es/search/collection/1584960) | Índice de nacimientos y bautismos de distintas localidades |
 | Inglaterra y Gales | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Índices de nacimientos, matrimonios y defunciones desde 1837 y anuncios en la prensa local |
 | Irlanda | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Registros civiles y parroquiales por nombre y condado |
 | Italia | [Portale Antenati](https://antenati.cultura.gov.it/) | Nacimientos, matrimonios y defunciones por municipio (*comune*) y año |
 | Japón | [FamilySearch](https://www.familysearch.org/en/search/collection/1398719) | Busca registros locales por prefectura y luego por ciudad o pueblo |
 | México | [FamilySearch](https://www.familysearch.org/es/search/collection/1473011) | Índice de bautismos de distintas parroquias católicas |
+| Navarra | [Archivo Abierto de Navarra](https://agn.navarra.es/es/consulta) | Busca por apellido y localidad en las fichas de combatientes y las sentencias de la Guerra Civil |
 | Noruega | [Digitalarkivet](https://www.digitalarkivet.no/en/search/persons/advanced) | Personas en censos y libros parroquiales |
 | Nueva Zelanda | [Papers Past](https://paperspast.natlib.govt.nz/newspapers/) | Busca un apellido y las palabras *family notices* en periódicos antiguos |
+| País Vasco | [Archivo Histórico de Euskadi](https://www.artxibo.euskadi.eus/ad53aArchivoHistoricoWar/sacramentales/maintSimple?locale=es) | Busca un bautismo por apellido y municipio y comprueba los nombres de los padres |
 | Polonia | [Geneteka](https://geneteka.genealodzy.pl/index.php?lang=eng) | Busca un apellido en los índices de una parroquia concreta |
 | Portugal | [Digitarq](https://digitarq.arquivos.pt/) | Bautismos y matrimonios por parroquia (*freguesia*) |
 | Puerto Rico | [FamilySearch](https://www.familysearch.org/es/search/collection/1682798) | Nacimientos, matrimonios y defunciones por municipio |
+| Región de Murcia | [Archivo General de la Región de Murcia](https://archivogeneral.carm.es/archivoGeneral/arg.contenido?idsec=1010) | Busca a los hombres de tu familia mayores de 25 años en el censo electoral de 1893 |
 | Rusia | [Archivos de Yandex](https://yandex.ru/archive) | Busca el apellido en cirílico en libros parroquiales y censos de hogares |
 | Sudáfrica | [FamilySearch](https://www.familysearch.org/es/search/collection/2517051) | Expedientes de herencias de la provincia del Cabo, que pueden incluir los nombres de los herederos |
 | Ucrania | [Portal de archivos de Ucrania](https://searcharchives.net.ua/) | Busca la localidad en los expedientes digitalizados y filtra por archivo |
@@ -139,13 +149,24 @@ Imagina que no encuentras a tu bisabuela en un censo. Prueba a buscar a su herma
 <details>
 <summary><strong>Un prompt que puedes copiar para buscar en un archivo</strong></summary>
 
-> ¿Quiénes eran los padres de [nombre y apellidos]? Vivía en [localidad] hacia [año] y tenía un hermano llamado [nombre del hermano]. Busca a los dos en [enlace al archivo o documento adjunto]. Prueba distintas formas de escribir los nombres y apellidos. Si no puedes buscar en el texto, mira si hay un índice alfabético al principio o al final del libro.
->
-> Revisa la página original, incluidas las notas al margen. ¿Qué dice exactamente sobre el parentesco entre estas personas? Copia las líneas relevantes, marca lo que no puedas leer y dame el enlace, el tomo y el número de página o de imagen. Anota por separado las posibles coincidencias y dime qué habría que comprobar después.
+```text
+¿Quiénes eran los padres de [nombre y apellidos]?
+Vivía en [localidad] hacia [año] y tenía un hermano llamado [nombre del hermano].
+Busca a los dos en [enlace al archivo o documento adjunto].
+Prueba distintas formas de escribir los nombres y apellidos.
+Si no puedes buscar en el texto, mira si hay un índice alfabético al principio o al final del libro.
+
+Revisa la página original, incluidas las notas al margen.
+¿Qué dice exactamente sobre el parentesco entre estas personas?
+Copia las líneas relevantes, marca lo que no puedas leer y dame el enlace, el tomo y el número de página o de imagen.
+Anota por separado las posibles coincidencias y dime qué habría que comprobar después.
+```
 
 </details>
 
 Compartir domicilio es una pista. Una partida de nacimiento, un testamento o incluso una esquela pueden indicar el parentesco de forma explícita. Guardo las pistas en una lista aparte y, cuando puedo verificar un dato, lo añado a `family.ged` junto con su fuente.
+
+<!-- /family-research -->
 
 ## ¿Solo vienes a curiosear? / ¿Quieres ver primero unos ejemplos y cómo funciona?
 
@@ -158,13 +179,29 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 | [Dinastía Románov](https://genealib.com/es/?demo=romanov) · [GEDCOM](../examples/royals/romanov.ged) | 292 | 118 | Compara a Nicolás II con Jorge V para ver cómo sus madres unen a las familias reales rusa y británica. |
 | [Familia Kennedy](https://genealib.com/es/?demo=kennedy) · [GEDCOM](../examples/kennedy/kennedy.ged) | 166 | 63 | Compara a Caroline Kennedy y Robert F. Kennedy Jr. para ver cómo sus padres, los hermanos John y Robert, hacen que sean primos hermanos. |
 | [Mitología griega](https://genealib.com/es/?demo=mythology) · [GEDCOM](../examples/mythology/mythology.ged) | 109 | 50 | Compara a Zeus y Hera, hermanos y esposos. |
-| [Familia Bellmere (ficticia)](https://genealib.com/es/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. |
+| [Familia Bellmere (ficticia)](https://genealib.com/es/?demo=sample) · [GEDCOM](../examples/demo.ged) | 8 | 3 | [Busca `Mercer` y después `militar`](#busca-un-apellido-o-una-palabra-en-todo-el-árbol). ¿Por qué aparece Ruth en las dos búsquedas? |
 
 Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y copia la dirección del navegador. El enlace abre el ejemplo con su vista predeterminada.
 
 Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 724 imágenes.
 
 Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
+
+### Busca un apellido o una palabra en todo el árbol
+
+<!-- search-examples -->
+
+Abre el [árbol de los Bellmere](https://genealib.com/es/?demo=sample) y escribe `Mercer` en **Buscar por palabra clave**. También puedes pulsar **Mercer**. Se resaltan tres personas en amarillo. ¿Por qué aparece Nora Bellmere? En su ficha figura también su apellido de casada, Mercer.
+
+![El árbol de los Bellmere con Nora, Francis y Ruth resaltados al buscar Mercer](screenshots/bellmere-surname.es.webp)
+
+Ahora prueba con `militar`. ¿Qué tiene que ver Ruth, que era bibliotecaria, con esa palabra? Pulsa **Ver resultados ↓**. En la ficha de Leo, «militar» aparece en su profesión. En la biografía de Ruth se cuenta que le enviaba un libro cada mes mientras él hacía el servicio militar.
+
+![La palabra «militar» resaltada en la profesión de Leo y en la biografía de Ruth](screenshots/bellmere-keyword.es.webp)
+
+Busca `libro de cuentas azul` para ver cómo usaban el mismo cuaderno Arthur, Edith, Leo y Ruth. Prueba con cualquier otra palabra, como un oficio o el nombre de un pueblo. Pulsa **Ver en el árbol ↑** junto a un resultado para localizar a esa persona.
+
+<!-- /search-examples -->
 
 ### Explora la mitología griega
 

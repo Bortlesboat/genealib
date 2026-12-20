@@ -4,6 +4,8 @@
 
 Already have a tree on another site or in a program? [Download a copy](download.md) and open it in Genealib.
 
+Missing a name or date? [Find records by country or region](#where-can-i-find-more-relatives) or [try an AI prompt for searching archives](#how-to-use-ai-to-search-archives).
+
 ## 1. Write down what you know
 
 Start with two or three people and how they’re related. For example, “My mother is Ana Ruiz. Her parents were Rosa Gil and Luis Ruiz.” Add dates and places if you know them. You can fill in the gaps later.
@@ -23,3 +25,19 @@ You can attach a scan of a birth certificate or handwritten notes. Anything you 
 Download `family.ged` from the chat. Open [Genealib](https://genealib.com/en/), click **Choose files** and select `family.ged`. You can also drag the file onto the page.
 
 Check the names and relationships against your notes. If you spot a mistake, ask for a corrected file and open it again. You can try different layouts and export a PDF or SVG. Genealib does this locally in your browser.
+
+<details>
+<summary><strong>Try a search in a fictional family tree</strong></summary>
+
+```{include} ../../../README.md
+:start-after: <!-- search-examples -->
+:end-before: <!-- /search-examples -->
+:relative-images:
+```
+
+</details>
+
+```{include} ../../../README.md
+:start-after: <!-- family-research -->
+:end-before: <!-- /family-research -->
+```

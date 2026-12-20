@@ -58,6 +58,8 @@ border:1px solid #9cac9f;border-radius:6px;box-shadow:0 4px 12px #253b3226}
 .word-search{align-items:end;column-gap:14px}
 .word-search>label{flex:1 1 11rem;max-width:22rem}
 .word-actions{min-height:var(--control-height)}
+#word-examples{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-right:8px;font-size:.875rem}
+#tree-controls #word-examples button{border-radius:1.2rem;height:2rem}
 .word-heading button{font-weight:600}
 #word-status{font-weight:600}
 #word-status.has-matches::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;

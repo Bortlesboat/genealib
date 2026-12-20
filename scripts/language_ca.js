@@ -185,6 +185,7 @@ const catalanText = {
   'Direct line…':'Línia directa…',
   'Direct line':'Línia directa',
   'Search by keyword':'Cerca per paraula clau',
+  'Try searching for':'Prova de cercar', 'Mercer':'Mercer', 'military':'militar',
   'Current view only':'Només a la vista actual',
   'Name, place, occupation, note…':'Nom, lloc, professió, nota…',
   'Name or relationship, e.g. cousin…':'Nom o parentiu, p. ex., cosina…',

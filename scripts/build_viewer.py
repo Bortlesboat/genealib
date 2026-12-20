@@ -34,7 +34,7 @@ MODULES = (
     "tree_search", "tree_history", "tree_selection", "reproduce", "map_places", "map_atlas", "map_core", "map_export", "map", "cards", "viewer", "open",
 )
 # A replaced example must never silently become part of the distributable page.
-EXAMPLE_SHA256 = "22d209497ec7000a70700531b23e023b87fce1dc5861ba896d08a411385fb67e"
+EXAMPLE_SHA256 = "a16ed6e04c06e724e1b896633af4f5582ed85bf553ce820ad37b110a0ab673af"
 EXAMPLES = ROOT / "examples"
 DEMO_SHA256 = {
     "royals/britain.ged": "3abf92f6f986e660d0b55145f9df945a88205ab76f67ce05b045a383c9421881",

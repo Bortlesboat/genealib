@@ -1,6 +1,37 @@
 # Names and keyword search
 
-There are three different questions you can ask about a person.
+Use **Find a person** to go straight to one card. Use **Search by keyword** to highlight everyone whose record mentions a surname, place, occupation or phrase.
+
+## Try a surname or keyword in the viewer
+
+Open the [fictional Bellmere tree](https://genealib.com/en/?demo=sample) and click **Mercer** under **Try searching for**. Three cards turn yellow. Look at Nora Bellmere’s card. Her married name, Nora Mercer, explains why she appears alongside Francis and Ruth.
+
+![The Bellmere tree with Nora, Francis and Ruth highlighted by a search for Mercer](../screenshots/bellmere-surname.en.webp)
+
+Now click **military**, then **See results ↓**. Why does the search find a librarian? Leo was a military radio technician. Ruth’s biography says she sent him a book every month during his military service.
+
+![The word “military” highlighted in Leo’s occupation and in Ruth’s biography, with both cards above the results](../screenshots/bellmere-keyword.en.webp)
+
+Try typing a place or a phrase of your own in **Search by keyword**. Click **Show in tree ↑** beside a result to locate that person.
+
+## Repeat the searches from the command line or Python
+
+These commands save two interactive copies of the same tree. Open either HTML file in your browser to see the matching cards highlighted.
+
+```sh
+genealib tree examples/demo.ged --search Mercer -o local/mercer.html
+genealib tree examples/demo.ged --search military -o local/military.html
+```
+
+In Python, you can also list the people who matched each search.
+
+```python
+import genealib
+
+for word in ("Mercer", "military"):
+    people = genealib.tree_data("examples/demo.ged", search=word)["people"]
+    print(word, [person["name"] for person in people])
+```
 
 | Question | CLI | Python |
 | --- | --- | --- |

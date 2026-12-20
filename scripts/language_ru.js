@@ -170,6 +170,7 @@ const russianText = {
   'Include up to five more degrees of kinship':'Добавить до пяти степеней родства',
   'Direct line…':'Прямая линия…', 'Direct line':'Прямая линия',
   'Search by keyword':'Поиск по ключевому слову',
+  'Try searching for':'Попробуйте найти', 'Mercer':'Мерсер', 'military':'армии',
   'Current view only':'Только в текущем виде',
   'Name, place, occupation, note…':'Имя, место, профессия, заметка…',
   'Name or relationship, e.g. cousin…':'Имя или родство, например тётя…', 'Name or part of a name…':'Имя или часть имени…',

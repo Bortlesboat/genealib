@@ -160,6 +160,36 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(set(payload(page, "portraits")), expected | {s.replace("documents/", "portraits/") for s in expected})
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_bellmere_search_examples_highlight_cards_and_explain_matches(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            get('language-options').querySelector('[lang=es]').click();
+            await get('demo').onclick();
+            const [surname, keyword] = get('word-examples').querySelectorAll('button');
+            const names = () => Array.from(get('tree').querySelectorAll('.person[data-word-match]'),
+                card => card.getAttribute('aria-label')).sort();
+            const visible = surname.offsetWidth > 0 && keyword.offsetWidth > 0;
+            surname.click();
+            const family = names();
+            keyword.click();
+            const hits = names();
+            const marks = selector => Array.from(get('word-list').querySelectorAll(selector), m => m.textContent);
+            const facts = marks('.word-facts mark'), notes = marks('.description mark');
+            const dates = get('word-list').innerText.match(/1936/g).length;
+            keyword.click();
+            const cleared = !names().length && !get('word-search').value && get('word-results').hidden;
+            await get('tree-back').onclick();
+            send({visible, family, hits, facts, notes, dates, cleared, restored:get('word-search').value});
+        """)
+        self.assertTrue(result["visible"] and result["cleared"])
+        self.assertEqual(result["family"], ["Francis (Frank) Mercer", "Nora Bellmere", "Ruth Mercer"])
+        self.assertEqual(result["hits"], ["Leo Bellmere", "Ruth Mercer"])
+        self.assertEqual(result["facts"], ["militar"])
+        self.assertEqual(result["notes"], ["militar"])
+        self.assertEqual(result["dates"], 1)
+        self.assertEqual(result["restored"], "militar")
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_mythology_overview_and_interactive_connections(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
         result = run_viewer(page, """

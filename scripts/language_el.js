@@ -180,6 +180,7 @@ const greekText = {
   'Direct line…':'Ευθεία γραμμή…',
   'Direct line':'Ευθεία γραμμή',
   'Search by keyword':'Αναζήτηση με λέξη-κλειδί',
+  'Try searching for':'Δοκιμάστε να αναζητήσετε', 'Mercer':'Μέρσερ', 'military':'στρατό',
   'Current view only':'Μόνο στην τρέχουσα προβολή',
   'Name, place, occupation, note…':'Όνομα, τόπος, επάγγελμα, σημείωση…',
   'Name or relationship, e.g. cousin…':'Όνομα ή συγγένεια, π.χ. ξάδελφος…',

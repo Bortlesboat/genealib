@@ -8,6 +8,8 @@ orphan: true
 
 Ja tens un arbre en un altre web o en un programa? [Baixa’n una còpia](download.md) i obre-la amb Genealib.
 
+Et falta algun nom o alguna data? [Consulta les fonts per país o regió](#on-puc-trobar-més-parents) o [prova aquest prompt per buscar als arxius amb IA](#com-fer-servir-la-ia-per-buscar-als-arxius).
+
 ## 1. Anota el que saps
 
 Comença amb dues o tres persones i explica quin parentiu tenen. Per exemple, «La meva mare es diu Ana Ruiz. Els seus pares eren Rosa Gil i Luis Ruiz». Afegeix-hi les dates i els llocs que coneguis. Pots completar les dades que faltin més endavant.
@@ -27,3 +29,19 @@ Pots adjuntar un certificat de naixement escanejat o notes manuscrites. El serve
 Baixa `family.ged` del xat. Obre [Genealib](https://genealib.com/ca/), fes clic a **Tria fitxers** i selecciona `family.ged`. També pots arrossegar el fitxer a la pàgina.
 
 Compara els noms i els parentius amb les teves notes. Si hi veus cap error, demana que et corregeixin el fitxer i torna’l a obrir. Pots provar diferents distribucions i exportar l’arbre en PDF o SVG. Genealib fa tot això localment al navegador.
+
+<details>
+<summary><strong>Prova de cercar a l’arbre d’una família fictícia</strong></summary>
+
+```{include} ../../README.ca.md
+:start-after: <!-- search-examples -->
+:end-before: <!-- /search-examples -->
+:relative-images:
+```
+
+</details>
+
+```{include} ../../README.ca.md
+:start-after: <!-- family-research -->
+:end-before: <!-- /family-research -->
+```

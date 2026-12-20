@@ -1668,6 +1668,13 @@ async function mountViewer(model, edition, source, template, guided = false) {
     return changeScope(option, option.value, 'branch');
   }, archive, showRelative, id => branchOption ? labelsFor(branchOption.value, id).map(label => label.term) : []);
   wordInput.addEventListener('input', () => { navigation.remember(); navigation.save(true); });
+  for (const button of document.querySelectorAll('#word-examples button')) {
+    button.onclick = () => {
+      wordInput.value = button.getAttribute('aria-pressed') === 'true' ? '' : button.textContent;
+      wordInput.dispatchEvent(new Event('input', {bubbles:true}));
+      navigation.finishTyping();
+    };
+  }
   wordVisible.addEventListener('change', () => { navigation.remember(); navigation.save(); });
   wordInput.addEventListener('blur', navigation.finishTyping);
   wordInput.addEventListener('keydown', e => {

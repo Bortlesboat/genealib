@@ -4,6 +4,12 @@
 
 <!-- guide-index -->
 
+## Explore the examples
+
+| [Search by surname or keyword](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [Trace Y and mitochondrial lines](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [Map family events](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
+| :---: | :---: | :---: |
+| [![Three relatives highlighted by a search for Mercer](screenshots/bellmere-surname.en.webp)](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [![Bobby Shriver’s paternal and maternal lines](screenshots/shriver-lineages.webp)](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [![Births and deaths in the Spanish royal family](screenshots/spanish-monarchy-map.svg)](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
+
 ## Install and run Genealib
 
 Install the command-line interface (CLI) and Python library together in a Python 3.9+ virtual environment.
