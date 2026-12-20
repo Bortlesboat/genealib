@@ -127,14 +127,14 @@ Genealib cropped selected details to bring the subject into view, then resized a
 
 ## Spanish royal arms
 
-These are public-domain drawings released by their creators on Wikimedia Commons. The shared arms belong to the couple's family record. Felipe's shield dates to his time as Prince of Asturias. We trimmed the transparent margins of the three SVG renderings and kept the full PNG for the joint arms. We downsampled all four to 100 pixels high and encoded lossy WebP thumbnails with transparency and no metadata. PDF and SVG exports convert the thumbnails to PNG.
+The artists released the source drawings into the public domain on Wikimedia Commons. The shared arms belong to the couple's family record. For Felipe VI's [royal arms since 2014](https://www.boe.es/buscar/doc.php?id=BOE-A-2014-6525), we removed the blue label from the arms of the Prince of Asturias and replaced the princely crown with the royal crown from the drawing of Juan Carlos I’s arms. We trimmed transparent margins from the SVG renderings and kept the full PNG for the joint arms. We downsampled all four to 100 pixels high and encoded lossy WebP thumbnails with transparency and no metadata. PDF and SVG exports convert the thumbnails to PNG.
 
 | Arms | Artists and contributors | Commons source | Terms |
 | --- | --- | --- | --- |
 | [Joint arms of Isabella and Ferdinand from 1492](portraits/2105147.webp) | Ignacio Gavira | [File 2105147](https://commons.wikimedia.org/?curid=2105147) | Public domain |
 | [Coat of arms of Philip II with the arms of Portugal](portraits/3858797.webp) | Xinese-v | [File 3858797](https://commons.wikimedia.org/?curid=3858797) | Public domain |
 | [Coat of arms of Juan Carlos I](portraits/5676634.webp) | Miguillen, Host09 | [File 5676634](https://commons.wikimedia.org/?curid=5676634) | Public domain |
-| [Arms of Felipe as Prince of Asturias, 2001–2014](portraits/3955930.webp) | Miguillen, Xinese-v, HansenBCN, Host09, Heralder | [File 3955930](https://commons.wikimedia.org/?curid=3955930) | Public domain |
+| [Royal arms of Felipe VI since 2014](portraits/3955930.webp) | Miguillen, Xinese-v, HansenBCN, Host09, Heralder. Royal crown by Miguillen and Host09. | [Shield and collar 3955930](https://commons.wikimedia.org/?curid=3955930) and [crown 5676634](https://commons.wikimedia.org/?curid=5676634) | Public domain |
 
 ## Archival documents
 

@@ -8,7 +8,7 @@ Choose what the recipient should be able to explore before choosing an output fo
 | --- | --- |
 | Regular tree HTML, including `view` | Entire imported edition. A branch, keyword or comparison sets the initial view. |
 | Tree HTML with `--selection-only` | People in the selected diagram and associated records. The initial keyword is cleared. A selection of the full tree still contains the full tree. |
-| Tree PDF or SVG | The rendered selection, with the requested content and any appendix. Check pictures, credits and metadata too. |
+| Tree PDF or SVG | The diagram includes visible portraits and shields by default. Choose **Tree only** (`--content tree`) to omit images. Review any appendix, credits and metadata too. |
 | Tree JSON | Matching records, relationships, facts, notes, citations and other [report fields](../reports.md). Keyword searches can reach outside a branch. Match suggestions can involve people beyond the results. |
 | Map HTML | Full imported tree with the initial map settings. Map bounds and filters only set the view. |
 | Map PDF or SVG | Rendered locations and counts. The title and points can disclose private information. |

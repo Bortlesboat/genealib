@@ -4331,7 +4331,8 @@ test('family notes follow the selected relationships even without a clickable co
 
 test('PDF and SVG share the opt-in biography appendix for detailed trees', () => {
   const page = read('index.html');
-  assert.ok(page.includes('<option value="tree" selected>Tree only</option>'));
+  assert.ok(page.includes('<option value="shown" selected>As shown</option>'));
+  assert.ok(page.includes('<option value="tree">Tree only</option>'));
   assert.doesNotMatch(page.match(/<input[^>]*id="export-appendix"[^>]*>/)[0], /checked/);
   for (const format of ['PDF','SVG']) {
     const plain = api.treeExportOptions(format,'tree','detailed');
@@ -4346,6 +4347,8 @@ test('PDF and SVG share the opt-in biography appendix for detailed trees', () =>
     assert.equal(profiles.inCards,true);
     assert.equal(profiles.appendix,false);
     assert.equal(api.treeExportOptions(format,'tree','detailed',true).appendix,true);
+    assert.equal(api.treeExportOptions(format,'shown','detailed',true).appendix,true);
+    assert.equal(api.treeExportOptions(format,'shown','basic',true).appendix,false);
     assert.equal(api.treeExportOptions(format,'tree','dates-places',true).appendix,false);
     assert.equal(api.treeExportOptions(format,'tree','basic',true).appendix,false);
   }

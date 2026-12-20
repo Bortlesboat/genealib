@@ -172,7 +172,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
                 language="en", layout="standard", view="detailed", width=100, font="default",
                 compact=True, rounded=False, diagonal=False, junction_dots=False, align_tips=False,
                 oldest_at_bottom=False, mirror=False, white_background=False, kinship_colors=True,
-                all_relationships=False, content="tree", portraits=None, arms=True, appendix=False, media=None, print_mode=None,
+                all_relationships=False, content=None, portraits=None, arms=True, appendix=False, media=None, print_mode=None,
                 paper="a4", years=False, search="", search_scope="all",
                 generations=None, expand=(), selection_only=False):
     """Save a standalone .html, a vector .svg or a .pdf of a selected tree.
@@ -186,8 +186,10 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
     Selected records can contain notes or photos mentioning other people.
     Use ``media`` to load referenced files from a local directory. Coats of
     arms appear on cards by default. Portraits follow the detailed view
-    unless you set ``portraits`` explicitly. Use ``content="shown"`` to apply
-    these image settings to PDF and SVG. Print layouts require PDF.
+    unless you set ``portraits`` explicitly. PDF and SVG use the displayed
+    card images by default. Set ``content="tree"`` to omit them. Privacy
+    editions, pedigree diagrams and grouped sheets default to tree only.
+    Print layouts require PDF.
     Only tree PDF and SVG require a local renderer.
 
     Raises:
@@ -203,14 +205,17 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
     check_output(output, paths)
     if selection_only and fmt != "HTML":
         raise ValueError("Use selection_only for interactive HTML trees.")
+    if content is None:
+        tree_only = filtered or anonymize or layout == "pedigree" or print_mode == "groups"
+        content = "tree" if tree_only else "shown"
     if layout not in LAYOUTS or view not in VIEWS or font not in FONTS or content not in CONTENTS:
         raise ValueError("Unsupported layout, view, font or export content.")
     if type(width) is not int or width not in range(60, 501, 5):
         raise ValueError("Use a tree width from 60 to 500 in steps of 5.")
     if print_mode and (fmt != "PDF" or print_mode not in PRINT_MODES or paper not in ("a3", "a4")):
         raise ValueError("Print layouts require a PDF and A3 or A4 paper.")
-    if appendix and (print_mode or view != "detailed" or content != "tree" or layout == "pedigree"):
-        raise ValueError("Append biographies to a detailed tree-only export.")
+    if appendix and (print_mode or view != "detailed" or content not in ("tree", "shown") or layout == "pedigree"):
+        raise ValueError("Append biographies to a detailed diagram with content set to shown or tree.")
     if (filtered or anonymize) and (content != "tree" or media or appendix or years):
         raise ValueError("Media, biographies and dates require the full edition.")
     if print_mode == "families" and content == "profiles":

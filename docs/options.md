@@ -86,10 +86,10 @@ Use these with `tree -o`, `view`, `export_tree` and `view()`. They do not change
 | `--white-background` | `white_background` | False. Remove the dotted background. |
 | `--all-relationships` | `all_relationships` | False. Show every relationship on cards. |
 | `--media DIR` | `media` | No external media directory by default. Resolve referenced files under this root. |
-| `--content` | `content` | `tree` (default) omits images. `shown` uses the selected view and image switches. `portraits` shows detailed cards with ordinary images. `profiles` includes both image types and biographies. |
+| `--content` | `content` | Defaults to `shown` for ordinary exports, preserving the view and visible card images. `tree` omits images and is the default for privacy editions, pedigree diagrams and grouped sheets. `portraits` uses detailed cards with ordinary images. `profiles` includes both image types and biographies. |
 | `--portraits`, `--no-portraits` | `portraits` | Default `None` shows ordinary card images in Detailed only. Override in any card view. |
-| `--arms`, `--no-arms` | `arms` | `True` by default. Show [tagged coats of arms](user_guide/trees.md#coats-of-arms) on person and partner cards. Use `--content shown` for both switches to apply to PDF and SVG. |
-| `--appendix` | `appendix` | False. Append biographies to a detailed tree-only export outside Pedigree and print mode. |
+| `--arms`, `--no-arms` | `arms` | `True` by default. Show [tagged coats of arms](user_guide/trees.md#coats-of-arms) on person and partner cards. |
+| `--appendix` | `appendix` | False. Append biographies to a detailed diagram with `shown` or `tree` outside Pedigree and print mode. |
 
 ### Print layouts
 

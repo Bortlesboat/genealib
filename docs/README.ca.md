@@ -63,10 +63,10 @@ Baixa el visor si el vols obrir més endavant sense connexió a internet. Els fi
 
 ## Explora els exemples
 
-| [![La reina Victòria i la seva família a l’arbre de les tres cases reials](screenshots/combined-royals.webp) **Explora un arbre de 1216 persones**](#combina-tres-cases-reials) | [![Felip VI amb els pares i els avis](screenshots/felipe-ancestors.webp) **Centra’t en una sola branca**](#mostra-només-els-pares-i-els-avis) | [![Cinc camins des de la reina Victòria fins a Felip VI i Carles III](screenshots/victoria-paths.webp) **Descobreix què uneix dos parents**](#segueix-cinc-camins-des-de-la-reina-victòria) |
+| [![La reina Victòria i la seva família a l’arbre de les tres cases reials](screenshots/combined-royals.ca.webp) **Explora un arbre de 1216 persones**](#combina-tres-cases-reials) | [![Felip VI amb els pares i els avis](screenshots/felipe-ancestors.ca.webp) **Centra’t en una sola branca**](#mostra-només-els-pares-i-els-avis) | [![Cinc camins des de la reina Victòria fins a Felip VI i Carles III](screenshots/victoria-paths.ca.webp) **Descobreix què uneix dos parents**](#segueix-cinc-camins-des-de-la-reina-victòria) |
 | :---: | :---: | :---: |
-| [![Tres parents ressaltats en cercar Mercer](screenshots/bellmere-surname.ca.webp) **Busca un cognom o una paraula clau**](#busca-un-cognom-o-una-paraula-a-tot-larbre) | [![Les línies paterna i materna de Bobby Shriver](screenshots/shriver-branches.webp) **Segueix el cromosoma Y i l’ADN mitocondrial**](#segueix-el-cromosoma-y-i-ladn-mitocondrial) | [![Naixements i defuncions de la família reial espanyola al segle XVIII](screenshots/spanish-monarchy-map.webp) **Recorre la història familiar al mapa**](#mapa-de-la-monarquia-espanyola) |
-| [![Biografia de Joan sense Terra amb la Carta Magna i el gran segell reial](screenshots/john-biography.ca.webp) **Explora biografies i documents**](#explora-documents-en-biografies-i-matrimonis) | [![Leo Bellmere i la família al diagrama de pedigrí](screenshots/bellmere-pedigree.webp) **Mira el mateix arbre de tres maneres**](#mira-el-mateix-arbre-de-tres-maneres) | [![Previsualització de 27 persones agrupades per famílies](screenshots/kennedy-print.ca.webp) **Exporta una branca en PDF**](#imprimeix-en-a4-o-a3) |
+| [![Tres parents ressaltats en cercar Mercer](screenshots/bellmere-surname.ca.webp) **Busca un cognom o una paraula clau**](#busca-un-cognom-o-una-paraula-a-tot-larbre) | [![Les línies paterna i materna de Bobby Shriver](screenshots/shriver-branches.ca.webp) **Segueix el cromosoma Y i l’ADN mitocondrial**](#segueix-el-cromosoma-y-i-ladn-mitocondrial) | [![Naixements i defuncions de la família reial espanyola al segle XVIII](screenshots/spanish-monarchy-map.ca.webp) **Recorre la història familiar al mapa**](#mapa-de-la-monarquia-espanyola) |
+| [![Biografia de Joan sense Terra amb la Carta Magna i el gran segell reial](screenshots/john-biography.ca.webp) **Explora biografies i documents**](#explora-documents-en-biografies-i-matrimonis) | [![Leo Bellmere i la família al diagrama de pedigrí](screenshots/bellmere-pedigree.ca.webp) **Mira el mateix arbre de tres maneres**](#mira-el-mateix-arbre-de-tres-maneres) | [![Previsualització de 27 persones agrupades per famílies](screenshots/kennedy-print.ca.webp) **Exporta una branca en PDF**](#imprimeix-en-a4-o-a3) |
 
 ## Comença el teu arbre genealògic
 
@@ -98,7 +98,7 @@ Saps més o menys quan i on es van casar els teus avis? Prova de buscar la seva 
 
 Si trobes algú en un altre arbre, comprova les dates, els llocs i els parentius als documents originals abans d’afegir-lo a `family.ged`. En un mateix poble hi pot haver dues persones que es diguin igual.
 
-<details>
+<details open>
 <summary><strong>On buscar per país o regió</strong></summary>
 
 Busca on vivia el teu parent en aquella època, encara que després es traslladés a un altre lloc. Si no el veus a la taula, [cerca per lloc a FamilySearch](https://www.familysearch.org/search/location/list). Els registres disponibles varien segons el municipi i l’any.
@@ -108,7 +108,7 @@ Busca on vivia el teu parent en aquella època, encara que després es trasllad�
 | Alemanya i Àustria | [Matricula Online](https://data.matricula-online.eu/en/) | Llibres parroquials per població i any |
 | Andalusia | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Prova amb el municipi i *protocolos notariales* per localitzar testaments o capítols matrimonials |
 | Anglaterra i Gal·les | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Índexs de naixements, matrimonis i defuncions des del 1837 i anuncis a la premsa local |
-| Aragó | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Busca el cens electoral del municipi. Les dones hi apareixen a partir de 1932 |
+| Aragó | [DARA](https://www.sipca.es/dara/censos/index.jsp) | Busca el cens electoral del municipi. Les dones hi apareixen a partir de 1932 |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Passatgers que van arribar en vaixell al port de Buenos Aires entre el 1882 i el 1937 |
 | Austràlia | [Trove](https://trove.nla.gov.au/) | Anuncis de naixements, casaments i defuncions a la premsa local |
 | Bèlgica i Països Baixos | [Open Archives](https://www.openarchieven.nl/) | Prova amb els cognoms de tots dos cònjuges per trobar el matrimoni |
@@ -122,8 +122,8 @@ Busca on vivia el teu parent en aquella època, encara que després es trasllad�
 | Estats Units | [National Archives](https://1950census.archives.gov/), [Ellis Island](https://www.statueofliberty.org/arrival-search) | Llars al cens del 1950 i arribades de passatgers a Nova York |
 | Filipines | [FamilySearch](https://www.familysearch.org/en/search/collection/1410394) | Actes de matrimoni i de defunció dels registres civils locals |
 | França | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Registres civils de tot França i actes digitalitzades de París des del 1860 |
-| Galícia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Busca *padrón de habitantes* i filtra per lloc i període per veure qui hi vivia |
-| Illes Canàries | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Busca un cognom i *esquela* a la premsa local per trobar els noms d’altres familiars |
+| Galícia | [Galiciana (Xunta de Galicia)](https://arquivo.galiciana.gal/arpadweb/gl/inicio/inicio.do), [A Coruña (FamilySearch)](https://www.familysearch.org/es/search/collection/2015359) | Busca *padrón de habitantes* i filtra per lloc i període per veure qui hi vivia |
+| Illes Canàries | [Jable (ULPGC)](https://jable.ulpgc.es/), [Biblioteca Virtual de Prensa Histórica](https://prensahistorica.mcu.es/es/consulta/busqueda.do) | Busca un cognom i *esquela* a la premsa local per trobar els noms d’altres familiars |
 | Índia | [FamilySearch](https://www.familysearch.org/en/search/collection/1584960) | Índex de naixements i baptismes de diverses poblacions |
 | Irlanda | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Registres civils i parroquials per nom i comtat |
 | Itàlia | [Portale Antenati](https://antenati.cultura.gov.it/) | Naixements, matrimonis i defuncions per municipi (*comune*) i any |
@@ -173,20 +173,20 @@ Compartir domicili és una pista. Una partida de naixement, un testament o fins 
 
 ### Lectura paleogràfica amb IA
 
-De quin rei deia que descendia aquesta família? La resposta és a l’oval que hi ha a l’esquerra dels escuts. Mira de llegir-ne les quatre últimes línies.
+De quin rei deia que descendia aquesta família? Mira de llegir les quatre últimes línies del manuscrit.
 
 A finals del 2026, els models d’IA més avançats que poden veure imatges ja són sorprenentment bons a l’hora de desxifrar algunes d’aquestes lletres. Demana al teu agent una **lectura paleogràfica**. Et pot posar el manuscrit a una banda i, a l’altra, el que aconsegueix llegir de cada línia.
 
-Vam demanar a un agent d’IA que llegís l’oval de la portada de *Fuentes de información genealógica*, de l’Arxiu Històric Provincial de Cadis. Això és el que va aconseguir desxifrar.
+Vam demanar a un agent d’IA que llegís l’oval de la portada de [*Fuentes de información genealógica*](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1), de l’Arxiu Històric Provincial de Cadis. Això és el que va aconseguir desxifrar.
 
-| On has de mirar a la portada | Lectura en castellà |
+| Manuscrit | Lectura en castellà |
 | --- | --- |
-| [Obre el PDF de Cadis · pàg. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![El cercle vermell marca l’oval manuscrit a l’esquerra de l’arbre](screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+| ![Tretze línies manuscrites dins l’oval de l’arbre genealògic de Cadis](screenshots/cadiz-oval.webp) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
 
 **«Rey Roberto, llamado el devoto».** Just a sota hi diu «que vivió en 996». És l’any que l’autor associa al rei. Per comprovar si la família en descendia caldria documentar cada generació. La primera lletra del cognom de la quarta línia és dubtosa.
 
 <details>
-<summary><strong>Prova-ho també amb una partida de baptisme del 1795 sense descarregar cap fitxer</strong></summary>
+<summary><strong>Prova-ho també amb una partida de baptisme del 1795</strong></summary>
 
 Com es deia la mare d’en Juan Ramón? Mira de desxifrar la cinquena línia abans de llegir la transcripció.
 
@@ -237,7 +237,7 @@ Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i c
 
 ### Combina tres cases reials
 
-Obre **Combina arbres d’exemple**, tria les monarquies britànica i espanyola i la dinastia Romànov i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 672 imatges. [Veure la captura](screenshots/combined-royals.webp).
+Obre **Combina arbres d’exemple**, tria les monarquies britànica i espanyola i la dinastia Romànov i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 672 imatges. [Veure la captura](screenshots/combined-royals.ca.webp).
 
 Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 728 imatges.
 
@@ -245,17 +245,17 @@ Si combines almenys dos arbres de cases reials, la vista se centra en la reina V
 
 ### Mostra només els pares i els avis
 
-Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i selecciona **Felip VI d’Espanya**. Tria **Avantpassats**, posa **2** a **Generacions** i tria la vista **Detallada** per veure els retrats. De les 745 persones de l’arbre, només en veuràs set. [Veure la captura](screenshots/felipe-ancestors.webp).
+Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i selecciona **Felip VI d’Espanya**. Tria **Avantpassats**, posa **2** a **Generacions** i tria la vista **Detallada** per veure els retrats. De les 745 persones de l’arbre, només en veuràs set. [Veure la captura](screenshots/felipe-ancestors.ca.webp).
 
 ### Escuts d’armes
 
-Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i busca **Felip VI**. Tria **Avantpassats**, una generació i la vista **Bàsica**. Activa **Mostra les parelles** i **Mostra els escuts d’armes** i prova d’activar i desactivar **Mostra els retrats**. Prem l’escut de Felip per veure les armes que va fer servir com a príncep d’Astúries entre el 2001 i el 2014. Busca **Joana I de Castella** per veure l’escut conjunt dels Reis Catòlics damunt la línia que uneix els seus pares.
+Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i busca **Felip VI**. Tria **Avantpassats**, una generació i la vista **Bàsica**. Activa **Mostra les parelles** i **Mostra els escuts d’armes** i prova d’activar i desactivar **Mostra els retrats**. Prem l’escut de Felip VI per veure les armes que fa servir com a rei d’Espanya des del 2014. Busca **Joana I de Castella** per veure l’escut conjunt dels Reis Catòlics damunt la línia que uneix els seus pares.
 
 | Només escuts | Escuts i retrats |
 | --- | --- |
 | ![Felip i el seu pare amb els seus escuts d’armes](screenshots/shields.ca.webp) | ![Els retrats al costat dels mateixos escuts](screenshots/shields-portraits.ca.webp) |
 
-Per desar aquesta combinació en PDF o SVG, tria **Vista actual**. Al GEDCOM, afegeix `1 _GENEALIB_ROLE ARMS` al registre multimèdia `OBJE` de l’escut. Enllaça’l des de la persona (`INDI`) o la parella (`FAM`) a qui correspongui. Genealib només mostra l’escut allà on l’hagis enllaçat.
+Amb **Vista actual**, l’opció predeterminada per a PDF i SVG, es desen els retrats i els escuts que veus a les fitxes. Al GEDCOM, afegeix `1 _GENEALIB_ROLE ARMS` al registre multimèdia `OBJE` de l’escut. Enllaça’l des de la persona (`INDI`) o la parella (`FAM`) a qui correspongui. Genealib només mostra l’escut allà on l’hagis enllaçat.
 
 ### Busca un cognom o una paraula a tot l’arbre
 
@@ -285,7 +285,7 @@ Els noms són en els cinc idiomes. Els relats són en anglès i grec i inclouen 
 
 ### Explora la família Kennedy
 
-![John F. Kennedy i Robert F. Kennedy amb els pares i les seves esposes a la vista detallada](screenshots/kennedy-family.webp)
+![John F. Kennedy i Robert F. Kennedy amb els pares i les seves esposes a la vista detallada](screenshots/kennedy-family.ca.webp)
 
 A l’exemple **Família Kennedy**, tria **Compara dues persones** i selecciona **John F. Kennedy** i **Robert F. Kennedy**. Deixa activada l’opció **Mostra les parelles** per incloure-hi Jacqueline i Ethel. Per veure l’arbre com a la imatge, desactiva **Vista compacta**.
 
@@ -315,7 +315,7 @@ Fes clic en una miniatura per obrir la imatge ampliada. Al visor, tria **100%** 
 
 A **Família Kennedy**, cerca **Bobby Shriver** i selecciona **chrY & chrMT**. Tria **Estàndard** i **Bàsica** i desactiva **Vista compacta** perquè l’arbre tingui forma de V. La branca esquerra recorre set generacions de pares fins a Andreas Schreiber. La dreta recorre cinc generacions de mares fins a Mary Linnehan.
 
-![Bobby Shriver al vèrtex d’una V amb la línia paterna a l’esquerra i la materna a la dreta](screenshots/shriver-lineages.webp)
+![Bobby Shriver al vèrtex d’una V amb la línia paterna a l’esquerra i la materna a la dreta](screenshots/shriver-branches.ca.webp)
 
 Per veure els retrats, combina **Monarquia britànica** i **Dinastia Romànov**. Cerca **Tsarévitx Aleksei Nikolàievitx** i fes servir els mateixos ajustos amb la vista **Detallada** i **Fons blanc**. Segueix la branca dreta fins a la reina Victòria i la seva mare.
 
@@ -341,7 +341,7 @@ Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, 
 
 1. A l’arbre britànic, compara **Carles III del Regne Unit** amb **Victòria del Regne Unit**. A l’espanyol, compara **Felip VI d’Espanya** amb **Victòria del Regne Unit**. Tria Victòria a **Abast** per veure dos camins al fitxer britànic i tres a l’espanyol.
 2. Combina només els arbres britànic i espanyol. L’importador identifica 430 persones i 258 famílies comunes als dos fitxers. L’arbre combinat té 1074 persones i 571 famílies, amb una sola fitxa per a Victòria.
-3. Selecciona **Cinc camins des de la reina Victòria**. El visor compara **Felip VI d’Espanya** i **Carles III del Regne Unit** en un diagrama de 22 persones. Per crear aquesta vista, tria **Compara dues persones**, introdueix els noms dels dos monarques, selecciona **Victòria del Regne Unit** a **Abast** i desactiva **Mostra les parelles**. Tria la vista **Detallada** i desactiva **Vista compacta** per veure els retrats en branques separades. [Veure la captura](screenshots/victoria-paths.webp).
+3. Selecciona **Cinc camins des de la reina Victòria**. El visor compara **Felip VI d’Espanya** i **Carles III del Regne Unit** en un diagrama de 22 persones. Per crear aquesta vista, tria **Compara dues persones**, introdueix els noms dels dos monarques, selecciona **Victòria del Regne Unit** a **Abast** i desactiva **Mostra les parelles**. Tria la vista **Detallada** i desactiva **Vista compacta** per veure els retrats en branques separades. [Veure la captura](screenshots/victoria-paths.ca.webp).
 4. Mantén seleccionats tots dos monarques. A **Abast**, prova amb **Albert de Saxònia-Coburg i Gotha** per seguir els mateixos cinc camins des de l’altre avantpassat comú. Canvia a **Jordi I de Grècia** per seguir els germans Constantí i Andreu, o a **Alexandre de Hessen** per seguir els germans Enric i Lluís de Battenberg.
 
 Per veure un exemple medieval, compara **Eduard I d’Anglaterra** amb **Elionor de Castella** a través d’**Enric II d’Anglaterra**. Dues branques de la família d’Enric es tornen a unir en el matrimoni de 1254.
@@ -422,7 +422,7 @@ La germana del teu avi o de la teva àvia és la teva `bestia` (no confondre amb
 
 ### Fes servir una foto de grup en diverses fitxes
 
-Obre la [monarquia espanyola](../examples/royals/spain.ged) a la vista **Detallada**. Fes clic al segon retrat de la fitxa de Felip VI o al retrat de la fitxa de Letícia. Tots dos obren la [mateixa fotografia](../examples/royals/portraits/193515841.webp). A la [monarquia britànica](../examples/royals/britain.ged), prova-ho amb Carles i Camil·la o amb Guillem i Caterina.
+Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) a la vista **Detallada**. Fes clic al segon retrat de la fitxa de Felip VI o al retrat de la fitxa de Letícia. Tots dos obren la [mateixa fotografia](../examples/royals/portraits/193515841.webp). A la [monarquia britànica](https://genealib.com/ca/?demo=britain), prova-ho amb Carles i Camil·la o amb Guillem i Caterina.
 
 Defineix la foto una sola vegada en un registre `OBJE`. Enllaça cada persona amb aquest registre i afegeix `CROP` sota l’enllaç de cadascú. Aquest exemple fa servir la foto de la monarquia espanyola amb identificadors més curts.
 
@@ -550,7 +550,7 @@ A la [família Bellmere](https://genealib.com/ca/?demo=sample), selecciona **Leo
 
 | Estàndard | Diagrama de pedigrí | Arbre Wildwood |
 | :---: | :---: | :---: |
-| ![Estàndard](screenshots/bellmere-standard.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.webp) | ![Arbre Wildwood](screenshots/bellmere-wildwood.webp) |
+| ![Estàndard](screenshots/bellmere-standard.ca.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.ca.webp) | ![Arbre Wildwood](screenshots/bellmere-wildwood.ca.webp) |
 
 A **Distribució**, tria **Estàndard**, **Diagrama de pedigrí** o **Arbre Wildwood**. En tots tres casos, **Avantpassats a baix** situa les generacions anteriors sota els descendents perquè les branques creixin cap amunt.
 
@@ -679,9 +679,9 @@ A **Tipus de lletra**, al costat d’**Amplada de l’arbre**, tria Arial, Georg
 
 El text de l’SVG continua sent editable. Pots cercar i seleccionar text al PDF amb qualsevol tipus de lletra. Si en tries un de personalitzat, Genealib combina la imatge d’alta resolució de cada etiqueta amb una capa de text que permet fer cerques. El tipus de lletra també s’aplica a **Arbre per famílies (una pàgina)**. Les opcions **Una pàgina per família** i **Llibre de biografies** mantenen la tipografia pròpia.
 
-**Només arbre** és l’opció per defecte en PDF i SVG. **Arbre amb retrats** hi afegeix fotos. Totes dues ometen les biografies per defecte, encara que tinguis els detalls oberts a la pantalla. Tria **Retrats i biografies** per incloure les biografies dins de les fitxes.
+En exportar a PDF o SVG, **Vista actual** inclou per defecte els retrats i els escuts visibles a les fitxes. Tria **Només arbre** per ometre les imatges, **Arbre amb retrats** per desar només els retrats o **Retrats i biografies** per incloure els retrats, els escuts i les biografies.
 
-Obre **Desa com a** i tria **PDF**, **SVG** o **HTML**. A la vista **Detallada**, amb **Només arbre** seleccionat, pots marcar **Afegeix biografies** abans de triar **PDF** o **SVG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en totes dues exportacions. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
+Obre **Desa com a** i tria **PDF**, **SVG** o **HTML**. A la vista **Detallada**, amb **Vista actual** o **Només arbre**, pots marcar **Afegeix biografies** abans de triar **PDF** o **SVG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en totes dues exportacions. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
 
 ### Explora el mapa sense connexió
 

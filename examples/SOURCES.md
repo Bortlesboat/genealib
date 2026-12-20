@@ -115,7 +115,7 @@ The Boston and Vatican photographs are official U.S. Department of State works i
 
 ### Spanish royal arms
 
-The [royal arms credits](royals/CREDITS.md#spanish-royal-arms) identify the creators, edits and Commons files. The artists released each drawing worldwide into the public domain. The illustrative uses here identify specific people and a couple. The [2001 decree](https://www.boe.es/boe/dias/2001/03/17/pdfs/A09936-09937.pdf) and [2014 decree](https://www.boe.es/buscar/doc.php?id=BOE-A-2014-6525) are references for Felipe's change of arms on accession. No artwork was taken from the decrees.
+The [royal arms credits](royals/CREDITS.md#spanish-royal-arms) identify the contributors and the public-domain releases for all four source drawings. Felipe VI’s shield uses the field and collar from [3955930](https://commons.wikimedia.org/?curid=3955930) with the blue label removed and the royal crown from [5676634](https://commons.wikimedia.org/?curid=5676634). The [2014 decree](https://www.boe.es/buscar/doc.php?id=BOE-A-2014-6525) describes these two changes to his [2001 arms](https://www.boe.es/boe/dias/2001/03/17/pdfs/A09936-09937.pdf). Both decrees are references for the design. All source artwork comes from the public-domain drawings.
 
 ### Archival documents
 
@@ -126,7 +126,7 @@ The [royal document images](royals/CREDITS.md#archival-documents) are available 
 
 ### Reading a handwritten family tree
 
-The [June 2017 guide from the Archivo Histórico Provincial de Cádiz](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1) is a reference only. The [Junta de Andalucía terms](https://www.juntadeandalucia.es/informacion/legal.html) do not establish public-domain or CC0 status for the scan. Genealib distributes an original locator diagram and an independent reading of the historical inscription. The interactive guide can display the oval from a reader's local copy of the PDF. No archive image is bundled or fetched by Genealib.
+[Handwritten oval](../docs/screenshots/cadiz-oval.webp) from the cover of [*Fuentes de información genealógica*](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1), Archivo Histórico Provincial de Cádiz, June 2017. Información obtenida del Portal de la Junta de Andalucía. The reading guide reproduces the 312 × 320 pixel detail at its original resolution, cropped and encoded as lossless WebP. The [portal terms](https://www.juntadeandalucia.es/informacion/legal.html) address reuse of text. Public-domain or CC0 status for the scan is unconfirmed. The crop is confined to the documentation and excluded from the sample trees and their exports.
 
 The reading follows the thirteen lines of the oval and adds accents and punctuation. The surname is uncertain. The document claims descent from a king. That claim would need independent genealogical evidence.
 

@@ -151,8 +151,15 @@ test('all README galleries link the nine manual examples to local walkthroughs',
     const gallery = cards(text);
     const headings = new Set(Array.from(text.matchAll(/^##+ (.+)$/gm),
       ([, heading]) => '#' + heading.toLowerCase().replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replaceAll(' ', '-')));
-    assert.deepEqual(gallery.map(([, image]) => path.basename(image)),
-      examples.map(([, image]) => path.basename(image).replace('.en.', '.' + language + '.')), file);
+    const localized = examples.map(([, image]) => {
+      const original = path.basename(image);
+      return language === 'en' ? original : original.replace(/(?:\.en)?\.webp$/, '.' + language + '.webp');
+    });
+    assert.deepEqual(gallery.map(([, image]) => path.basename(image)), localized, file);
+    const photos = text.split('\n').find(line => line.includes('193515841.webp)'));
+    for (const demo of ['spain', 'britain']) {
+      assert.ok(photos?.includes('https://genealib.com/' + language + '/?demo=' + demo), file);
+    }
     for (const [, image, target] of gallery) {
       assert.ok(fs.existsSync(path.resolve(__dirname, '..', path.dirname(file), image)), image);
       assert.ok(headings.has(target), file + target);

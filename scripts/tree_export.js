@@ -1,5 +1,5 @@
 function canAppendProfiles(content, view) {
-  return content === 'tree' && view === 'detailed';
+  return (content === 'tree' || content === 'shown') && view === 'detailed';
 }
 
 function treeExportOptions(format, content, view, append = false) {

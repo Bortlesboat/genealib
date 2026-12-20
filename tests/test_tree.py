@@ -151,12 +151,13 @@ class TreeTests(unittest.TestCase):
         report = genealib.tree_data(ROYALS[1], **opts)
         arms = [m for p in report["people"] for m in p["media"] if m.get("role") == "arms"]
         self.assertEqual(len(arms), 2)
-        self.assertIn("Prince of Asturias", str(arms))
+        self.assertIn("King of Spain since 2014", str(arms))
         target = genealib.export_tree(ROYALS[1], self.folder / "arms.html", **opts,
-                                      selection_only=True, content="shown", portraits=False)
+                                      selection_only=True, portraits=False)
         page = target.read_text(encoding="utf-8")
         data = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
         self.assertTrue(data["preset"]["arms"])
+        self.assertEqual(data["preset"]["content"], "shown")
         self.assertFalse(data["preset"]["portraits"])
         self.assertIn("3955930.webp", page)
         self.assertNotIn("2105147.webp", page)
@@ -164,7 +165,7 @@ class TreeTests(unittest.TestCase):
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_shields_and_portraits_are_independent_in_vector_exports(self):
         for content, arms, portraits, total, shields in (
-                ("shown", True, False, 2, 2), ("shown", False, True, 4, 0),
+                (None, True, False, 2, 2), (None, False, True, 4, 0),
                 ("shown", True, True, 6, 2), ("tree", True, True, 0, 0),
                 ("portraits", True, False, 4, 0)):
             with self.subTest(content=content, arms=arms, portraits=portraits):
@@ -208,7 +209,7 @@ class TreeTests(unittest.TestCase):
             with self.subTest(arms=arms, portraits=portraits):
                 path = genealib.export_tree(source, self.folder / "family.pdf", view="basic",
                                             media=ROYALS[1].parent / "portraits", print_mode="families",
-                                            content="shown", arms=arms, portraits=portraits)
+                                            arms=arms, portraits=portraits)
                 listing = subprocess.check_output(["pdfimages", "-list", str(path)], encoding="utf-8")
                 images = re.findall(r"^\s*\d+\s+\d+\s+image\s", listing, re.MULTILINE)
                 self.assertEqual(len(images), int(arms) + int(portraits))

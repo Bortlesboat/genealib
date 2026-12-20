@@ -145,7 +145,7 @@ function selectionFlags(preset, name) {
 function treeFlags(model, preset, name, print) {
   const flags = selectionFlags(preset,name);
   if (!model.privateEdition) flags[model.anonymized ? 'anonymize' : 'filtered'] = true;
-  const defaults = {layout:'standard',view:'detailed',content:'tree',portraits:null,arms:true,width:100,compact:true,
+  const defaults = {layout:'standard',view:'detailed',content:'shown',portraits:null,arms:true,width:100,compact:true,
     kinship_colors:true,rounded:false,diagonal:false,align_tips:false,oldest_at_bottom:false,
     mirror:false,white_background:false,junction_dots:false,all_relationships:false,appendix:false,
     search:'',search_scope:'all'};

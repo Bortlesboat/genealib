@@ -67,9 +67,9 @@ Open the [British monarchy](https://genealib.com/en/?demo=britain) in **Detailed
 
 ![John’s biography with Magna Carta and his Great Seal](../screenshots/john-biography.en.webp)
 
-Use `content="tree"` for the diagram alone, `"shown"` for the images selected on screen, `"portraits"` for ordinary images, or `"profiles"` for images and biographies in the cards.
+The default, `content="shown"`, preserves the view and visible card images. Use `"tree"` for the diagram alone, `"portraits"` for ordinary images, or `"profiles"` for images and biographies in the cards.
 
-To put biographies and family notes below the diagram, use `appendix=True` with `view="detailed"` and `content="tree"` in Standard or Wildwood. In the viewer, choose **Detailed** and **Tree only**, open **Save as**, check **Append biographies** and select **PDF** or **SVG**. The full tree includes all family notes, even for a family with one recorded parent. A filtered tree includes notes for the selected relationships.
+To put biographies and family notes below the diagram, use `appendix=True` with `view="detailed"` and either `content="shown"` or `content="tree"` in Standard or Wildwood. In the viewer, choose **Detailed** and either **As shown** or **Tree only**, open **Save as**, check **Append biographies** and select **PDF** or **SVG**. The full tree includes all family notes, even for a family with one recorded parent. A filtered tree includes notes for the selected relationships.
 
 ```sh
 genealib tree examples/kennedy/kennedy.ged \
@@ -108,7 +108,7 @@ For multiple inputs under a common media root, Genealib looks relative to each G
 
 ## Coats of arms
 
-Open the [Spanish monarchy](https://genealib.com/en/?demo=spain). Select **Felipe VI**, choose **Ancestors** and set **Generations** to **1**. In **Basic**, enable **Show partners** and **Show coats of arms**. Try **Show portraits** off and then on. Select a shield to read its title and source. Felipe's arms here date to his time as Prince of Asturias. Search for **Joanna I of Castile** to see a shared shield over the marriage of Isabella and Ferdinand.
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain). Select **Felipe VI**, choose **Ancestors** and set **Generations** to **1**. In **Basic**, enable **Show partners** and **Show coats of arms**. Try **Show portraits** off and then on. Select a shield to read its title and source. Felipe’s shield shows his arms as King of Spain since 2014. Search for **Joanna I of Castile** to see a shared shield over the marriage of Isabella and Ferdinand.
 
 | Shields only | Shields and portraits |
 | --- | --- |
@@ -129,14 +129,14 @@ To add your own shield, link a multimedia record from a person (`INDI`), a coupl
 
 In a GEDCOM 7 header, declare `2 TAG _GENEALIB_ROLE https://genealib.com/gedcom/role` under `1 SCHMA`. Open the folder containing the GEDCOM and its images. The first available shield gets a separate slot alongside up to three ordinary images. Pedigree symbols have no image slots.
 
-Choose **As shown** for PDF or SVG to use the current card images. **Tree only** omits both kinds, **Tree with portraits** omits shields, and **Portraits and biographies** includes both. Hiding images on cards leaves the attachments in the interactive HTML and galleries.
+PDF and SVG default to **As shown**, which keeps the current card images. **Tree only** omits both kinds, **Tree with portraits** omits shields, and **Portraits and biographies** includes both. Hiding images on cards leaves the attachments in the interactive HTML and galleries.
 
 ```python
 import genealib
 
 genealib.export_tree("examples/royals/spain.ged", "local/arms.svg",
                       focus="Felipe VI of Spain", scope="ancestors", generations=1,
-                      view="basic", content="shown", arms=True, portraits=False)
+                      view="basic", portraits=False)
 ```
 
 ## Print a collection

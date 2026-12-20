@@ -98,7 +98,7 @@ Do you know roughly when and where your grandparents got married? Try looking up
 
 If you find someone in another tree, check the dates, places and relatives against the original records before adding them to `family.ged`. Two people from the same town can have the same name.
 
-<details>
+<details open>
 <summary><strong>Where to search by country or region</strong></summary>
 
 Look where your relative lived at the time, even if the family later moved. If you don’t see it below, [browse FamilySearch by place](https://www.familysearch.org/en/search/location/list). Coverage varies by town and year.
@@ -106,7 +106,7 @@ Look where your relative lived at the time, even if the family later moved. If y
 | Country or region | Where to start | What to look for |
 | --- | --- | --- |
 | Andalusia | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Try the town name and *protocolos notariales* to find wills or marriage contracts |
-| Aragon | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Look up the town’s electoral rolls. Women appear from 1932 onwards |
+| Aragon | [DARA](https://www.sipca.es/dara/censos/index.jsp) | Look up the town’s electoral rolls. Women appear from 1932 onwards |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Passengers who arrived by sea at the port of Buenos Aires between 1882 and 1937 |
 | Australia | [Trove](https://trove.nla.gov.au/) | Birth, marriage and death notices in local newspapers |
 | Austria and Germany | [Matricula Online](https://data.matricula-online.eu/en/) | Browse parish registers by place and year |
@@ -114,7 +114,7 @@ Look where your relative lived at the time, even if the family later moved. If y
 | Belgium and the Netherlands | [Open Archives](https://www.openarchieven.nl/) | Try both spouses’ surnames together to find their marriage |
 | Brazil | [Museu da Imigração](https://museudaimigracao.org.br/acervo/registro-de-matricula) | Search by surname for families who stayed at São Paulo’s immigrant hostel |
 | Canada | [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index) | Census records from 1825 to 1931. Check who else lived in the household |
-| Canary Islands | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Search local newspapers for a surname and *esquela* to find relatives named in death notices |
+| Canary Islands | [Jable (ULPGC)](https://jable.ulpgc.es/), [Biblioteca Virtual de Prensa Histórica](https://prensahistorica.mcu.es/es/consulta/busqueda.do) | Search local newspapers for a surname and *esquela* to find relatives named in death notices |
 | Catalonia | [Arxius en línia](https://arxiusenlinia.cultura.gencat.cat/) | Search for the town name and *padró d’habitants* to see who lived there |
 | Chile | [FamilySearch](https://www.familysearch.org/search/collection/1630787) | Civil registers of births, marriages and deaths |
 | China | [FamilySearch](https://www.familysearch.org/en/chinese/cms/jiapusearch) | Look for family history books (*jiapu*) by surname and ancestral village |
@@ -122,7 +122,7 @@ Look where your relative lived at the time, even if the family later moved. If y
 | Community of Madrid | [Archivos de la Comunidad de Madrid](https://www.comunidad.madrid/archivos/index.php/es/servicios/buscador-de-documentos-y-archivos) | Search for the street where your family lived in old photos and maps |
 | England and Wales | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Birth, marriage and death indexes from 1837, plus local newspaper notices |
 | France | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Civil records across France and scans of Paris registers from 1860 |
-| Galicia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Search for *padrón de habitantes* and narrow the results by place and date to see who lived there |
+| Galicia | [Galiciana (Xunta de Galicia)](https://arquivo.galiciana.gal/arpadweb/gl/inicio/inicio.do), [A Coruña (FamilySearch)](https://www.familysearch.org/es/search/collection/2015359) | Search for *padrón de habitantes* and narrow the results by place and date to see who lived there |
 | India | [FamilySearch](https://www.familysearch.org/en/search/collection/1584960) | An index of births and baptisms from selected localities |
 | Ireland | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Civil and church records by name and county |
 | Italy | [Portale Antenati](https://antenati.cultura.gov.it/) | Births, marriages and deaths by municipality (*comune*) and year |
@@ -173,20 +173,20 @@ Sharing an address is a clue. A birth record, a will or even a newspaper death n
 
 ### Read old handwriting with AI
 
-Which king did this family claim as an ancestor? Find the oval to the left of the shields and try reading the last four lines.
+Which king did this family claim as an ancestor? Try reading the last four lines of the manuscript.
 
 As of late 2026, leading AI models with vision can do surprisingly well with centuries-old handwriting. Ask your agent for a **paleographic transcription** with the manuscript on the left and everything it can read on the right, line by line.
 
-We asked an AI agent to read the oval on the cover of *Fuentes de información genealógica* from the Provincial Historical Archive of Cádiz. Here is what it could decipher.
+We asked an AI agent to read the oval on the cover of [*Fuentes de información genealógica*](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1) from the Provincial Historical Archive of Cádiz. Here is what it could decipher.
 
-| Where to look on the cover | Spanish transcription |
+| Manuscript | Spanish transcription |
 | --- | --- |
-| [Open the Cádiz PDF · p. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![The red circle marks the handwritten oval to the left of the tree](docs/screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+| ![Thirteen handwritten lines inside an oval on the Cádiz family tree](docs/screenshots/cadiz-oval.webp) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
 
 **“Rey Roberto, llamado el devoto”** means “King Robert, called the Devout”. The next line says he lived in 996. Verifying the family’s claim would take evidence for each generation. The first letter of the surname in line four is uncertain.
 
 <details>
-<summary><strong>Try a baptismal entry from 1795 without downloading a file</strong></summary>
+<summary><strong>Try a baptismal entry from 1795</strong></summary>
 
 What was the name of Juan Ramón’s mother? Try reading the fifth line before you look at the transcription.
 
@@ -247,13 +247,13 @@ Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and select **Fe
 
 ### Coats of arms
 
-Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and find **Felipe VI**. Choose **Ancestors**, one generation and the **Basic** view. Turn on **Show partners** and **Show coats of arms** and try switching **Show portraits** on and off. Select Felipe’s shield to see the arms he used as Prince of Asturias from 2001 to 2014. Look up **Joanna I of Castile** to see the Catholic Monarchs’ joint arms above the line joining her parents.
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and find **Felipe VI**. Choose **Ancestors**, one generation and the **Basic** view. Turn on **Show partners** and **Show coats of arms** and try switching **Show portraits** on and off. Select Felipe’s shield to see his arms as King of Spain since 2014. Look up **Joanna I of Castile** to see the Catholic Monarchs’ joint arms above the line joining her parents.
 
 | Shields only | Shields and portraits |
 | --- | --- |
 | ![Felipe and his father with their coats of arms](docs/screenshots/shields.en.webp) | ![Portraits beside the same shields](docs/screenshots/shields-portraits.en.webp) |
 
-To keep that combination in PDF or SVG, choose **As shown**. In your GEDCOM, add `1 _GENEALIB_ROLE ARMS` to the shield’s multimedia record (`OBJE`). Link it to the person (`INDI`) or couple (`FAM`) whose arms they are. Genealib only shows shields where you link them.
+**As shown** is the default for PDF and SVG and keeps the portraits and shields visible on the cards. In your GEDCOM, add `1 _GENEALIB_ROLE ARMS` to the shield’s multimedia record (`OBJE`). Link it to the person (`INDI`) or couple (`FAM`) whose arms they are. Genealib only shows shields where you link them.
 
 ### Search the whole tree for a surname or keyword
 
@@ -418,7 +418,7 @@ Leo’s father and Ruth’s mother are siblings, so Leo and Ruth are first cousi
 
 ### Use one group photo on several cards
 
-Open the [Spanish monarchy](examples/royals/spain.ged) in **Detailed** view. Click the second portrait on Felipe VI’s card or the portrait on Letizia’s card. Both open the [same photograph](examples/royals/portraits/193515841.webp). In the [British monarchy](examples/royals/britain.ged), try Charles and Camilla or William and Catherine.
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) in **Detailed** view. Click the second portrait on Felipe VI’s card or the portrait on Letizia’s card. Both open the [same photograph](examples/royals/portraits/193515841.webp). In the [British monarchy](https://genealib.com/en/?demo=britain), try Charles and Camilla or William and Catherine.
 
 Define the photo once as an `OBJE` record. Link each person to it and put `CROP` under that person’s link. This example uses the Spanish photo with shorter record IDs.
 
@@ -675,9 +675,9 @@ Use **Font** beside **Tree width** to choose Arial, Georgia, Times New Roman or 
 
 SVG keeps text editable. You can search and select PDF text with any font. For custom fonts, Genealib pairs each high-resolution label image with a searchable text layer. The font choice also applies to **Tree by family (one page)**. **One page per family** and **Book of biographies** keep their own typography.
 
-**Tree only** is the default for PDF and SVG. **Tree with portraits** adds photos. Both omit biographies by default, even when details are open on screen. Choose **Portraits and biographies** to put biographies inside the cards.
+PDF and SVG default to **As shown**. They include the portraits and shields visible on the cards. Choose **Tree only** to omit images, **Tree with portraits** for portraits without shields, or **Portraits and biographies** to include both kinds of images and the biographies.
 
-Open **Save as** and choose **PDF**, **SVG** or **HTML**. In **Detailed** view with **Tree only** selected, you can check **Append biographies** before choosing **PDF** or **SVG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in both exports. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
+Open **Save as** and choose **PDF**, **SVG** or **HTML**. In **Detailed** view with **As shown** or **Tree only** selected, you can check **Append biographies** before choosing **PDF** or **SVG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in both exports. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
 
 ### Explore the offline map
 

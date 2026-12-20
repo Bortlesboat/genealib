@@ -84,36 +84,14 @@ article img { border-radius: .5rem; }
 .family-guide button.copybtn { opacity: 1; }
 .family-guide button.copybtn:focus-visible { outline: 2px solid var(--color-brand-content); }
 
-table.cadiz { table-layout: fixed; }
-.cadiz tbody td:first-child { text-align: center; vertical-align: middle; }
-.cadiz tbody img { max-width: 100%; }
-.cadiz:not(.reading) td p { line-height: 1.8; font-weight: normal; }
-.cadiz .open-manuscript {
-  display: block;
-  margin: .6rem auto;
-  border: 0;
-  border-radius: .4rem;
-  padding: .65rem 1rem;
-  font: inherit;
-  color: white;
-  background: #245b45;
-  cursor: pointer;
-}
-.cadiz .open-manuscript:hover { background: #164531; }
-.cadiz:not(.reading) td p[role="status"] {
-  color: var(--color-foreground-secondary);
-  font-size: .9rem;
-  line-height: 1.45;
-}
 .cadiz.reading {
   --band: 6.5%;
-  --inset: 6% 8%;
-  --zoom-width: 111%;
-  --zoom-left: -5.5%;
+  --inset: 4%;
+  --zoom-width: 105%;
+  --zoom-left: -2.5%;
 }
 .cadiz .reading-zoom > span { min-width: 23rem; aspect-ratio: 11; }
 .cadiz.reading .reading-zoom img { filter: contrast(1.12); }
-.cadiz tbody .manuscript { margin-top: .5rem; }
 .cadiz tbody .manuscript img { height: auto; }
 
 /* Leave the marginal note and the page heading outside the magnified line. */

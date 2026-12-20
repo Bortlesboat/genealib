@@ -63,10 +63,10 @@ Descarga el visor si quieres abrirlo más tarde sin conexión a internet. Tus ar
 
 ## Explora los ejemplos
 
-| [![La reina Victoria y su familia en el árbol de las tres casas reales](screenshots/combined-royals.webp) **Explora un árbol de 1216 personas**](#combina-tres-casas-reales) | [![Felipe VI con sus padres y sus abuelos](screenshots/felipe-ancestors.webp) **Céntrate en una sola rama**](#muestra-solo-a-los-padres-y-abuelos) | [![Cinco caminos desde la reina Victoria hasta Felipe VI y Carlos III](screenshots/victoria-paths.webp) **Descubre qué une a dos familiares**](#sigue-cinco-vías-desde-la-reina-victoria) |
+| [![La reina Victoria y su familia en el árbol de las tres casas reales](screenshots/combined-royals.es.webp) **Explora un árbol de 1216 personas**](#combina-tres-casas-reales) | [![Felipe VI con sus padres y sus abuelos](screenshots/felipe-ancestors.es.webp) **Céntrate en una sola rama**](#muestra-solo-a-los-padres-y-abuelos) | [![Cinco caminos desde la reina Victoria hasta Felipe VI y Carlos III](screenshots/victoria-paths.es.webp) **Descubre qué une a dos familiares**](#sigue-cinco-vías-desde-la-reina-victoria) |
 | :---: | :---: | :---: |
-| [![Tres familiares resaltados al buscar Mercer](screenshots/bellmere-surname.es.webp) **Busca un apellido o una palabra clave**](#busca-un-apellido-o-una-palabra-en-todo-el-árbol) | [![Las líneas paterna y materna de Bobby Shriver](screenshots/shriver-branches.webp) **Sigue el cromosoma Y y el ADN mitocondrial**](#sigue-el-cromosoma-y-y-el-adn-mitocondrial) | [![Nacimientos y defunciones de la familia real española en el siglo XVIII](screenshots/spanish-monarchy-map.webp) **Recorre tu historia familiar en el mapa**](#mapa-de-la-monarquía-española) |
-| [![Biografía de Juan sin Tierra con la Carta Magna y el gran sello real](screenshots/john-biography.es.webp) **Explora biografías y documentos**](#explora-documentos-en-biografías-y-matrimonios) | [![Leo Bellmere y su familia en el diagrama de pedigrí](screenshots/bellmere-pedigree.webp) **Mira el mismo árbol de tres formas**](#mira-el-mismo-árbol-de-tres-formas) | [![Vista previa de 27 personas agrupadas por familias](screenshots/kennedy-print.es.webp) **Exporta una rama en PDF**](#imprime-en-a4-o-a3) |
+| [![Tres familiares resaltados al buscar Mercer](screenshots/bellmere-surname.es.webp) **Busca un apellido o una palabra clave**](#busca-un-apellido-o-una-palabra-en-todo-el-árbol) | [![Las líneas paterna y materna de Bobby Shriver](screenshots/shriver-branches.es.webp) **Sigue el cromosoma Y y el ADN mitocondrial**](#sigue-el-cromosoma-y-y-el-adn-mitocondrial) | [![Nacimientos y defunciones de la familia real española en el siglo XVIII](screenshots/spanish-monarchy-map.es.webp) **Recorre tu historia familiar en el mapa**](#mapa-de-la-monarquía-española) |
+| [![Biografía de Juan sin Tierra con la Carta Magna y el gran sello real](screenshots/john-biography.es.webp) **Explora biografías y documentos**](#explora-documentos-en-biografías-y-matrimonios) | [![Leo Bellmere y su familia en el diagrama de pedigrí](screenshots/bellmere-pedigree.es.webp) **Mira el mismo árbol de tres formas**](#mira-el-mismo-árbol-de-tres-formas) | [![Vista previa de 27 personas agrupadas por familias](screenshots/kennedy-print.es.webp) **Exporta una rama en PDF**](#imprime-en-a4-o-a3) |
 
 ## Empieza tu árbol genealógico
 
@@ -98,7 +98,7 @@ Si quieres que se encargue tu asistente de IA, con [la CLI y la biblioteca de Py
 
 Si encuentras a alguien en otro árbol, comprueba las fechas, los lugares y los parentescos en los documentos originales antes de añadirlo a `family.ged`. En un mismo pueblo puede haber dos personas que se llamen igual.
 
-<details>
+<details open>
 <summary><strong>Dónde buscar por país o región</strong></summary>
 
 Busca donde vivía tu familiar en aquella época, aunque después se mudara. Si no lo ves en la tabla, [busca por lugar en FamilySearch](https://www.familysearch.org/es/search/location/list). Los registros disponibles varían según el municipio y el año.
@@ -107,13 +107,13 @@ Busca donde vivía tu familiar en aquella época, aunque después se mudara. Si 
 | --- | --- | --- |
 | Alemania y Austria | [Matricula Online](https://data.matricula-online.eu/en/) | Libros parroquiales por localidad y año |
 | Andalucía | [@rchivAWeb](https://ws096.juntadeandalucia.es/archivaWeb/searchSimple) | Prueba con el municipio y *protocolos notariales* para localizar testamentos o capitulaciones matrimoniales |
-| Aragón | [DARA](https://dara.aragon.es/dara/blog/censos-electorales/) | Busca el censo electoral del municipio. Las mujeres aparecen a partir de 1932 |
+| Aragón | [DARA](https://www.sipca.es/dara/censos/index.jsp) | Busca el censo electoral del municipio. Las mujeres aparecen a partir de 1932 |
 | Argentina | [Archivo General de la Nación](https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion/consulta-de-antecedentes-migratorios) | Pasajeros que llegaron en barco al puerto de Buenos Aires entre 1882 y 1937 |
 | Australia | [Trove](https://trove.nla.gov.au/) | Anuncios de nacimientos, bodas y defunciones en la prensa local |
 | Bélgica y Países Bajos | [Open Archives](https://www.openarchieven.nl/) | Prueba con los apellidos de ambos cónyuges para encontrar su matrimonio |
 | Brasil | [Museu da Imigração](https://museudaimigracao.org.br/acervo/registro-de-matricula) | Busca por apellido a las familias que pasaron por la hospedería de inmigrantes de São Paulo |
 | Canadá | [Library and Archives Canada](https://recherche-collection-search.bac-lac.gc.ca/eng/census/index) | Censos de 1825 a 1931. Fíjate en quién más vivía en la misma casa |
-| Canarias | [Jable (ULPGC)](https://biblioteca.ulpgc.es/blogs/electra/2015/10/01/jable-archivo-de-prensa-digital-de-canarias) | Busca un apellido y *esquela* en la prensa local para encontrar los nombres de otros familiares |
+| Canarias | [Jable (ULPGC)](https://jable.ulpgc.es/), [Biblioteca Virtual de Prensa Histórica](https://prensahistorica.mcu.es/es/consulta/busqueda.do) | Busca un apellido y *esquela* en la prensa local para encontrar los nombres de otros familiares |
 | Cataluña | [Arxius en línia](https://arxiusenlinia.cultura.gencat.cat/) | Busca el municipio y *padró d’habitants* para ver quién vivía allí |
 | Chile | [FamilySearch](https://www.familysearch.org/es/search/collection/1630787) | Registros civiles de nacimientos, matrimonios y defunciones |
 | China | [FamilySearch](https://www.familysearch.org/en/chinese/cms/jiapusearch) | Libros genealógicos familiares (*jiapu*) por apellido y pueblo de origen |
@@ -124,7 +124,7 @@ Busca donde vivía tu familiar en aquella época, aunque después se mudara. Si 
 | Estados Unidos | [National Archives](https://1950census.archives.gov/), [Ellis Island](https://www.statueofliberty.org/arrival-search) | Hogares en el censo de 1950 y llegadas de pasajeros a Nueva York |
 | Filipinas | [FamilySearch](https://www.familysearch.org/es/search/collection/1410394) | Actas de matrimonio y defunción de los registros civiles locales |
 | Francia | [Filae](https://www.filae.com/), [Archives de Paris](https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/actes-detat-civil) | Registros civiles de toda Francia y actas digitalizadas de París desde 1860 |
-| Galicia | [Galiciana (Xunta de Galicia)](https://arquivosdegalicia.xunta.gal/es/arquivo-reino-galicia/fondos_documentais) | Busca *padrón de habitantes* y filtra por lugar y período para ver quién vivía allí |
+| Galicia | [Galiciana (Xunta de Galicia)](https://arquivo.galiciana.gal/arpadweb/gl/inicio/inicio.do), [A Coruña (FamilySearch)](https://www.familysearch.org/es/search/collection/2015359) | Busca *padrón de habitantes* y filtra por lugar y período para ver quién vivía allí |
 | India | [FamilySearch](https://www.familysearch.org/es/search/collection/1584960) | Índice de nacimientos y bautismos de distintas localidades |
 | Inglaterra y Gales | [FreeBMD](https://www.freebmd.org.uk/), [Findmypast](https://www.findmypast.co.uk/newspapers) | Índices de nacimientos, matrimonios y defunciones desde 1837 y anuncios en la prensa local |
 | Irlanda | [IrishGenealogy](https://www.irishgenealogy.ie/search/) | Registros civiles y parroquiales por nombre y condado |
@@ -173,20 +173,20 @@ Compartir domicilio es una pista. Una partida de nacimiento, un testamento o inc
 
 ### Lectura paleográfica con IA
 
-¿De qué rey decía descender esta familia? La respuesta está en el óvalo de la izquierda, entre los escudos del árbol. Intenta leer los últimos cuatro renglones.
+¿De qué rey decía descender esta familia? Intenta leer los últimos cuatro renglones del manuscrito.
 
 A finales de 2026 ya sorprende lo bien que los modelos de IA más avanzados con visión pueden descifrar manuscritos de hace siglos. Pídele a tu agente una **lectura paleográfica** con el documento a la izquierda y, a la derecha, todo lo que consiga leer, renglón por renglón.
 
-Le pedimos a un agente de IA que leyera el óvalo de la portada de *Fuentes de información genealógica*, del Archivo Histórico Provincial de Cádiz. Esto es lo que consiguió descifrar.
+Le pedimos a un agente de IA que leyera el óvalo de la portada de [*Fuentes de información genealógica*](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1), del Archivo Histórico Provincial de Cádiz. Esto es lo que consiguió descifrar.
 
-| Dónde mirar en la portada | Lectura en castellano |
+| Manuscrito | Lectura en castellano |
 | --- | --- |
-| [Abrir el PDF de Cádiz · pág. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![El círculo rojo señala el óvalo manuscrito a la izquierda del árbol](screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+| ![Trece renglones manuscritos en el óvalo del árbol genealógico de Cádiz](screenshots/cadiz-oval.webp) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
 
 **«Rey Roberto, llamado el devoto».** Justo debajo se lee «que vivió en 996». Es el año que el autor asocia al rey. Para comprobar si la familia descendía de él, habría que documentar cada generación. La primera letra del apellido en el cuarto renglón es dudosa.
 
 <details>
-<summary><strong>Prueba también con una partida de bautismo de 1795, sin descargar nada</strong></summary>
+<summary><strong>Prueba también con una partida de bautismo de 1795</strong></summary>
 
 ¿Cómo se llamaba la madre de Juan Ramón? Prueba a descifrar el quinto renglón antes de mirar la transcripción.
 
@@ -237,7 +237,7 @@ Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y 
 
 ### Combina tres casas reales
 
-Abre **Combinar árboles de ejemplo**, elige las monarquías británica y española y la dinastía Románov y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 672 imágenes. [Ver captura](screenshots/combined-royals.webp).
+Abre **Combinar árboles de ejemplo**, elige las monarquías británica y española y la dinastía Románov y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 672 imágenes. [Ver captura](screenshots/combined-royals.es.webp).
 
 Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 728 imágenes.
 
@@ -245,17 +245,17 @@ Si combinas al menos dos árboles reales, la vista se centra en la reina Victori
 
 ### Muestra solo a los padres y abuelos
 
-Abre la [monarquía española](https://genealib.com/es/?demo=spain) y selecciona a **Felipe VI**. Elige **Antepasados**, pon **2** en **Generaciones** y cambia a la vista **Detallada** para ver los retratos. De las 745 personas del árbol, solo verás a siete. [Ver captura](screenshots/felipe-ancestors.webp).
+Abre la [monarquía española](https://genealib.com/es/?demo=spain) y selecciona a **Felipe VI**. Elige **Antepasados**, pon **2** en **Generaciones** y cambia a la vista **Detallada** para ver los retratos. De las 745 personas del árbol, solo verás a siete. [Ver captura](screenshots/felipe-ancestors.es.webp).
 
 ### Escudos de armas
 
-Abre la [monarquía española](https://genealib.com/es/?demo=spain) y busca **Felipe VI**. Elige **Antepasados**, una generación y la vista **Básica**. Activa **Mostrar parejas** y **Mostrar escudos de armas** y prueba a activar y desactivar **Mostrar retratos**. Pulsa el escudo de Felipe para ver las armas que usó como príncipe de Asturias entre 2001 y 2014. Si buscas a **Juana I de Castilla**, verás el escudo conjunto de los Reyes Católicos sobre la línea que une a sus padres.
+Abre la [monarquía española](https://genealib.com/es/?demo=spain) y busca **Felipe VI**. Elige **Antepasados**, una generación y la vista **Básica**. Activa **Mostrar parejas** y **Mostrar escudos de armas** y prueba a activar y desactivar **Mostrar retratos**. Pulsa el escudo de Felipe VI para ver las armas que usa como rey de España desde 2014. Si buscas a **Juana I de Castilla**, verás el escudo conjunto de los Reyes Católicos sobre la línea que une a sus padres.
 
 | Solo escudos | Escudos y retratos |
 | --- | --- |
 | ![Felipe y su padre con sus escudos de armas](screenshots/shields.es.webp) | ![Los retratos junto a los mismos escudos](screenshots/shields-portraits.es.webp) |
 
-Para guardar esa combinación en PDF o SVG, elige **Vista actual**. En tu GEDCOM, añade `1 _GENEALIB_ROLE ARMS` al registro multimedia `OBJE` del escudo. Enlázalo desde la persona (`INDI`) o la pareja (`FAM`) a la que corresponda. Genealib solo muestra el escudo donde lo hayas enlazado.
+Con **Vista actual**, la opción predeterminada para PDF y SVG, se guardan los retratos y escudos que ves en las fichas. En tu GEDCOM, añade `1 _GENEALIB_ROLE ARMS` al registro multimedia `OBJE` del escudo. Enlázalo desde la persona (`INDI`) o la pareja (`FAM`) a la que corresponda. Genealib solo muestra el escudo donde lo hayas enlazado.
 
 ### Busca un apellido o una palabra en todo el árbol
 
@@ -285,7 +285,7 @@ Los nombres están en los cinco idiomas. Los relatos están en inglés y griego 
 
 ### Explora la familia Kennedy
 
-![John F. Kennedy y Robert F. Kennedy con sus padres y sus esposas en la vista detallada](screenshots/kennedy-family.webp)
+![John F. Kennedy y Robert F. Kennedy con sus padres y sus esposas en la vista detallada](screenshots/kennedy-family.es.webp)
 
 En el ejemplo **Familia Kennedy**, elige **Comparar dos personas** y selecciona a **John F. Kennedy** y **Robert F. Kennedy**. Deja activada la opción **Mostrar parejas** para incluir a Jacqueline y Ethel. Para ver el árbol como en la imagen, desactiva **Vista compacta**.
 
@@ -315,7 +315,7 @@ Pulsa una miniatura para abrir la imagen ampliada. En el visor, elige **100%** p
 
 En **Familia Kennedy**, busca a **Bobby Shriver** y selecciona **chrY & chrMT**. Elige **Estándar** y **Básica** y desactiva **Vista compacta** para que el árbol tenga forma de V. La rama izquierda recorre siete generaciones de padres hasta Andreas Schreiber. La derecha recorre cinco generaciones de madres hasta Mary Linnehan.
 
-![Bobby Shriver en el vértice de una V con la línea paterna a la izquierda y la materna a la derecha](screenshots/shriver-lineages.webp)
+![Bobby Shriver en el vértice de una V con la línea paterna a la izquierda y la materna a la derecha](screenshots/shriver-branches.es.webp)
 
 Para ver los retratos, combina **Monarquía británica** y **Dinastía Románov**. Busca **Zarévich Alekséi Nikoláyevich** y usa los mismos ajustes con la vista **Detallada** y **Fondo blanco**. Sigue la rama derecha hasta la reina Victoria y su madre.
 
@@ -341,7 +341,7 @@ Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**
 
 1. En el árbol británico, compara a **Carlos III del Reino Unido** con **Victoria del Reino Unido**. En el español, compara a **Felipe VI** con **Victoria del Reino Unido**. Elige a Victoria en **Alcance** para ver dos vías en el archivo británico y tres en el español.
 2. Combina solo los árboles británico y español. El importador identifica 430 personas y 258 familias comunes a ambos archivos. El árbol combinado contiene 1074 personas y 571 familias, con una sola ficha para Victoria.
-3. Selecciona **Cinco vías desde la reina Victoria**. El visor compara a **Felipe VI** y **Carlos III del Reino Unido** en un diagrama de 22 personas. Para crear tú mismo esa vista, elige **Comparar dos personas**, introduce los nombres de los monarcas, selecciona a **Victoria del Reino Unido** en **Alcance** y desactiva **Mostrar parejas**. Elige la vista **Detallada** y desactiva **Vista compacta** para ver los retratos en ramas separadas. [Ver captura](screenshots/victoria-paths.webp).
+3. Selecciona **Cinco vías desde la reina Victoria**. El visor compara a **Felipe VI** y **Carlos III del Reino Unido** en un diagrama de 22 personas. Para crear tú mismo esa vista, elige **Comparar dos personas**, introduce los nombres de los monarcas, selecciona a **Victoria del Reino Unido** en **Alcance** y desactiva **Mostrar parejas**. Elige la vista **Detallada** y desactiva **Vista compacta** para ver los retratos en ramas separadas. [Ver captura](screenshots/victoria-paths.es.webp).
 4. Mantén seleccionados a los dos monarcas. En **Alcance**, prueba con **Alberto de Sajonia-Coburgo-Gotha** para seguir las mismas cinco vías desde su otro antepasado común. Cambia a **Jorge I de Grecia** para seguir a los hermanos Constantino y Andrés, o a **Alejandro de Hesse** para seguir a los hermanos Enrique y Luis de Battenberg.
 
 Para ver un ejemplo medieval, compara a **Eduardo I de Inglaterra** con **Leonor de Castilla** a través de **Enrique II de Inglaterra**. Dos ramas de la familia de Enrique vuelven a unirse en el matrimonio de 1254.
@@ -420,7 +420,7 @@ El padre de Leo y la madre de Ruth son hermanos, así que Leo y Ruth son primos 
 
 ### Usa una foto de grupo en varias fichas
 
-Abre la [monarquía española](../examples/royals/spain.ged) en la vista **Detallada**. Pulsa el segundo retrato de la ficha de Felipe VI o el retrato de la ficha de Letizia. Ambos abren la [misma fotografía](../examples/royals/portraits/193515841.webp). En la [monarquía británica](../examples/royals/britain.ged), prueba con Carlos y Camila o con Guillermo y Catalina.
+Abre la [monarquía española](https://genealib.com/es/?demo=spain) en la vista **Detallada**. Pulsa el segundo retrato de la ficha de Felipe VI o el retrato de la ficha de Letizia. Ambos abren la [misma fotografía](../examples/royals/portraits/193515841.webp). En la [monarquía británica](https://genealib.com/es/?demo=britain), prueba con Carlos y Camila o con Guillermo y Catalina.
 
 Define la foto una sola vez en un registro `OBJE`. Enlaza a cada persona con ese registro y añade `CROP` bajo el enlace de cada una. Este ejemplo usa la foto de la monarquía española con identificadores más cortos.
 
@@ -548,7 +548,7 @@ En la [familia Bellmere](https://genealib.com/es/?demo=sample), selecciona a **L
 
 | Estándar | Diagrama de pedigrí | Árbol Wildwood |
 | :---: | :---: | :---: |
-| ![Estándar](screenshots/bellmere-standard.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.webp) | ![Árbol Wildwood](screenshots/bellmere-wildwood.webp) |
+| ![Estándar](screenshots/bellmere-standard.es.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.es.webp) | ![Árbol Wildwood](screenshots/bellmere-wildwood.es.webp) |
 
 En **Distribución**, elige **Estándar**, **Diagrama de pedigrí** o **Árbol Wildwood**. En los tres casos, **Antepasados abajo** sitúa las generaciones anteriores debajo de sus descendientes y las ramas crecen hacia arriba.
 
@@ -677,9 +677,9 @@ En **Fuente**, junto a **Ancho del árbol**, elige Arial, Georgia, Times New Rom
 
 En SVG, el texto sigue siendo editable. Puedes buscar y seleccionar texto en el PDF con cualquier fuente. Si eliges una fuente personalizada, Genealib combina la imagen de alta resolución de cada etiqueta con una capa de texto que permite hacer búsquedas. La fuente elegida también se aplica a **Árbol por familias (una página)**. Las opciones **Una página por familia** y **Libro de biografías** conservan su propia tipografía.
 
-**Solo árbol** es la opción predeterminada para PDF y SVG. **Árbol con retratos** añade fotos. Ambas omiten las biografías de forma predeterminada, aunque tengas abiertos los detalles en pantalla. Elige **Retratos y biografías** para incluir las biografías dentro de las fichas.
+Al exportar a PDF o SVG, **Vista actual** incluye por defecto los retratos y escudos visibles en las fichas. Elige **Solo árbol** para omitir las imágenes, **Árbol con retratos** para guardar solo los retratos o **Retratos y biografías** para incluir los retratos, los escudos y las biografías.
 
-Abre **Guardar como** y elige **PDF**, **SVG** o **HTML**. En la vista **Detallada**, con **Solo árbol** seleccionado, puedes marcar **Añadir biografías** antes de elegir **PDF** o **SVG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en ambas exportaciones. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
+Abre **Guardar como** y elige **PDF**, **SVG** o **HTML**. En la vista **Detallada**, con **Vista actual** o **Solo árbol**, puedes marcar **Añadir biografías** antes de elegir **PDF** o **SVG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en ambas exportaciones. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
 
 ### Explora el mapa sin conexión
 

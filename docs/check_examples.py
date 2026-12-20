@@ -71,8 +71,8 @@ def check_family_guides():
                     image = f"bellmere-{example}.{language}.webp"
                     assert image in page and (HTML / "_images" / image).is_file(), (path, image)
                 assert "paleography.js" in page, path
-                assert "DM0617.pdf#page=1" in page and (HTML / "_images/cadiz-location.svg").is_file(), path
-                note = re.search(r'cadiz-location\.svg"[^>]*>.*?<td>\s*<p>(.*?)</p>', page, re.S)
+                assert "DM0617.pdf#page=1" in page and (HTML / "_images/cadiz-oval.webp").is_file(), path
+                note = re.search(r'<img [^>]*src="[^"]*/cadiz-oval\.webp"[^>]*>.*?<td>\s*<p>(.*?)</p>', page, re.S)
                 assert note and note[1].count("<br>") == 12, path
                 assert "[?]" in note[1] and "Rey Roberto, llamado el devoto,<br>que vivió en 996" in note[1], path
                 cadiz.add(note[1])
@@ -87,8 +87,11 @@ def check_family_guides():
                 readings.add(reading[1])
                 sections = re.findall(r"<details>(.*?)</details>", page, re.S)
                 assert "findagrave.com" in page and any("<pre>" in part for part in sections), path
-                for source in ("arxiusenlinia.cultura.gencat.cat", "arquivosdegalicia.xunta.gal", "dara.aragon.es"):
-                    assert any("<table" in part and source in part for part in sections), (path, source)
+                archives = re.search(r"<details open[^>]*>(.*?)</details>", page, re.S)
+                assert archives and "<table" in archives[1], path
+                for source in ("arxiusenlinia.cultura.gencat.cat", "arquivo.galiciana.gal/arpadweb/",
+                               "www.sipca.es/dara/censos/index.jsp", "https://jable.ulpgc.es/"):
+                    assert source in archives[1], (path, source)
             else:
                 assert 'href="start.html"' in page and ".ged" in page, path
                 for service in ("Ancestry", "MyHeritage", "FamilySearch", "Geneanet", "Findmypast", "Gramps"):
