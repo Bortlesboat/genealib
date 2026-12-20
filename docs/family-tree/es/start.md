@@ -10,6 +10,8 @@ orphan: true
 
 ¿Te falta algún nombre o fecha? [Consulta las fuentes por país o región](#dónde-puedo-encontrar-a-más-familiares) o [prueba este prompt para buscar en archivos con IA](#cómo-utilizar-la-ia-para-buscar-en-archivos).
 
+¿Ya has encontrado la partida, pero no entiendes la letra? [Prueba a leer una de 1795 con IA](#lectura-paleográfica-con-ia).
+
 ## 1. Anota lo que sabes
 
 Empieza con dos o tres personas y explica qué parentesco tienen. Por ejemplo, «Mi madre se llama Ana Ruiz. Sus padres eran Rosa Gil y Luis Ruiz». Añade las fechas y los lugares que conozcas. Puedes completar los datos que falten más adelante.
@@ -44,4 +46,5 @@ Compara los nombres y los parentescos con tus notas. Si ves algún error, pide q
 ```{include} ../../README.es.md
 :start-after: <!-- family-research -->
 :end-before: <!-- /family-research -->
+:relative-images:
 ```

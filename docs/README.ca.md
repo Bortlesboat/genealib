@@ -84,6 +84,8 @@ Baixa el fitxer `family.ged` del xat. Obre [genealib.com](https://genealib.com/c
 
 Si vols que se n’encarregui el teu assistent d’IA, amb [la CLI i la biblioteca de Python de Genealib](#com-configurar-la-cli-i-la-biblioteca-de-python) és molt més còmode i ràpid anar provant canvis. L’assistent pot editar `family.ged`, comprovar els parentius i exportar un PDF nou després de cada canvi. Ni tan sols cal fer servir eines de navegador.
 
+No entens la lletra d’una partida antiga? [Prova la lectura interactiva d’un baptisme del 1795](https://genealib.com/docs/family-tree/ca/start.html#lectura-paleogràfica-amb-ia).
+
 <!-- family-research -->
 
 ## On puc trobar més parents?
@@ -168,6 +170,38 @@ Anota a part les possibles coincidències i digues-me què caldria comprovar des
 </details>
 
 Compartir domicili és una pista. Una partida de naixement, un testament o fins i tot una esquela poden indicar el parentiu de manera explícita. Guardo les pistes en una llista a part i, quan puc verificar una dada, l’afegeixo a `family.ged` amb la font corresponent.
+
+### Lectura paleogràfica amb IA
+
+Com es deia la mare d’en Juan Ramón? Mira de desxifrar la cinquena línia abans de llegir la transcripció.
+
+A finals del 2026, els models d’IA més avançats que poden veure imatges ja són sorprenentment bons a l’hora de desxifrar algunes d’aquestes lletres. Demana al teu agent una **lectura paleogràfica**. Et pot posar el manuscrit a una banda i, a l’altra, el que aconsegueix llegir de cada línia.
+
+Vam passar a un agent d’IA dues imatges del llibre de baptismes de **Portoviejo, a l’Equador**. Això és el que hi va llegir.
+
+| Llibre de baptismes | Lectura en castellà |
+| --- | --- |
+| [PDF · 161](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=161)<br>![Vuit línies al peu de la pàgina i el nom de Juan Ramón Zambrano al marge](screenshots/72849897-161.webp)<br>*«Juan Ramón Zambrano / blanco / h. l.»*<br>[PDF · 162](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=162)<br>![Continuació de la partida sota l’encapçalament del mes d’abril i signatura de Ramón Coello](screenshots/72849897-162.webp)<br>*«Abril = Año de 1796»* | En esta Ciuᵈ de Sⁿ Gregorio Magno de Puertoviejo a veinte y siete de<br>abril de mil y setecientos y noventa y cinco años. El Pᵉ Pdo fr. Joseph Toledo,<br>Comʳ de este Convᵗᵒ de la Merced, con licencia mía bautizó solemnemᵗᵉ a un niño<br>de ocho días de nacido, a quien puso los nombres de Juan Ramón, hijo legᵐᵒ<br>de Dⁿ Juan Zambrano y María Jesús Palma, blancos, feligreses de esta<br>Parroquia Matriz. Fueron sus padrinos Dⁿ Manuel Gabriel Ponce<br>y Dª Juana Evangelista Bravo, a quienes advirtió el parentesco es-<br>piritual y obligaciones, siendo testigos Dⁿ Do-<br>mingo Pereyra y Dⁿ Marcos Antonio Zambrano, como lo cer-<br>tifico para que conste. Dʳ Ramón Coello. |
+
+**María Jesús Palma**. A la línia anterior hi surt el nen, en Juan Ramón. Si continues llegint, veuràs que el pare també es deia Juan. I l’altre Zambrano de la pàgina següent? En Marcos Antonio hi figura com a testimoni.
+
+Fixa’t en el «Do-» que queda al final de la primera pàgina. En girar el full, «mingo Pereyra» completa el nom del primer testimoni.
+
+**1795 o 1796?** A l’encapçalament de la segona pàgina sembla que hi digui 1796. Torna a la segona línia de la partida. Hi diu «mil y setecientos y noventa y cinco». Van batejar en Juan Ramón el **27 d’abril de 1795**, quan tenia vuit dies.
+
+<details>
+<summary><strong>Demana al teu agent que llegeixi el teu document</strong></summary>
+
+```text
+Fes una lectura paleogràfica només a partir de les imatges que adjunto. Si una paraula queda tallada al final d’una pàgina, indica on continua a la següent.
+Posa el manuscrit a l’esquerra i la transcripció a la dreta, línia per línia. Inclou l’encapçalament, les notes al marge i la signatura.
+Conserva la grafia original. Marca amb ( ) les lletres que afegeixis en desenvolupar abreviatures, amb [?] les lectures dubtoses i amb [il·legible] els buits. No els omplis a partir del context.
+Després explica-m’ho en català actual. Cita les paraules que justifiquen cada nom, parentiu i data. Què va passar aquell dia? Quines dades hi falten?
+```
+
+</details>
+
+Genealib no envia el document a cap IA. Si l’adjuntes en un altre servei, aquest servei el rep. Amaga les dades privades i comprova la lectura abans d’afegir dades a l’arbre.
 
 <!-- /family-research -->
 

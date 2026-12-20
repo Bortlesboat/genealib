@@ -119,3 +119,11 @@ The [royal document images](royals/CREDITS.md#archival-documents) are available 
 
 - The British Library released [Magna Carta](https://commons.wikimedia.org/?curid=31452785) and [John’s Great Seal](https://commons.wikimedia.org/?curid=31451944) in its [March 2014 collection](https://commons.wikimedia.org/wiki/Category:Images_released_by_British_Library_Images_Online,_March_2014). The seal belonged to the Articles of the Barons.
 - Rigsarkivet, the Danish National Archives, photographed the [1589 marriage contract](https://commons.wikimedia.org/?curid=109919710) and [its seals](https://commons.wikimedia.org/?curid=109918516). The archive publishes both the [full view](https://www.flickr.com/photos/statensarkiver/39858039242/) and the [detail](https://www.flickr.com/photos/statensarkiver/26017313718/).
+
+### Reading a baptismal entry in Spanish
+
+The family research guides use the [Portoviejo baptismal register, 1789–1800](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf) from the Arzobispado de Portoviejo, Ecuador. Ramón Coello signed the entry for Juan Ramón Zambrano, baptized on 27 April 1795. The eighteenth-century manuscript is in the public domain. Wikimedia Commons identifies the scan (file 72849897, uploaded by Jojagal) with the [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/). No separate photographer is named.
+
+We cropped the bottom of [PDF page 161](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=161) and the top of [page 162](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=162) and encoded the two excerpts as [WebP 161](../docs/screenshots/72849897-161.webp) and [WebP 162](../docs/screenshots/72849897-162.webp) without metadata. The interactive guide increases contrast in the magnified view. An AI agent transcribed the ten lines directly from the scans. The reading preserves the page break within *Domingo* and adds accents and punctuation for clarity.
+
+The guide’s advice on AI draws on [tests of handwriting recognition on historical documents](https://aclanthology.org/2025.emnlp-main.1763/) and [a study of transcription errors in English manuscripts](https://generativehistory.substack.com/p/when-models-disagree-transcription).

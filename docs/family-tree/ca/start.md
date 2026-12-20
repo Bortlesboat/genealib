@@ -10,6 +10,8 @@ Ja tens un arbre en un altre web o en un programa? [Baixa’n una còpia](downlo
 
 Et falta algun nom o alguna data? [Consulta les fonts per país o regió](#on-puc-trobar-més-parents) o [prova aquest prompt per buscar als arxius amb IA](#com-fer-servir-la-ia-per-buscar-als-arxius).
 
+Ja has trobat la partida, però no n’entens la lletra? [Prova de llegir-ne una del 1795 amb IA](#lectura-paleogràfica-amb-ia).
+
 ## 1. Anota el que saps
 
 Comença amb dues o tres persones i explica quin parentiu tenen. Per exemple, «La meva mare es diu Ana Ruiz. Els seus pares eren Rosa Gil i Luis Ruiz». Afegeix-hi les dates i els llocs que coneguis. Pots completar les dades que faltin més endavant.
@@ -44,4 +46,5 @@ Compara els noms i els parentius amb les teves notes. Si hi veus cap error, dema
 ```{include} ../../README.ca.md
 :start-after: <!-- family-research -->
 :end-before: <!-- /family-research -->
+:relative-images:
 ```

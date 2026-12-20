@@ -84,6 +84,8 @@ Descarga el archivo `family.ged` del chat. Abre [genealib.com](https://genealib.
 
 Si quieres que se encargue tu asistente de IA, con [la CLI y la biblioteca de Python de Genealib](#instala-la-cli-y-la-biblioteca-de-python) es mucho más cómodo y rápido ir probando cambios. Tu asistente puede editar `family.ged`, comprobar los parentescos y exportar un PDF nuevo después de cada cambio. Ni siquiera necesitas usar herramientas de navegador.
 
+¿No entiendes la letra de una partida antigua? [Prueba la lectura interactiva de un bautismo de 1795](https://genealib.com/docs/family-tree/es/start.html#lectura-paleográfica-con-ia).
+
 <!-- family-research -->
 
 ## ¿Dónde puedo encontrar a más familiares?
@@ -168,6 +170,38 @@ Anota por separado las posibles coincidencias y dime qué habría que comprobar 
 </details>
 
 Compartir domicilio es una pista. Una partida de nacimiento, un testamento o incluso una esquela pueden indicar el parentesco de forma explícita. Guardo las pistas en una lista aparte y, cuando puedo verificar un dato, lo añado a `family.ged` junto con su fuente.
+
+### Lectura paleográfica con IA
+
+¿Cómo se llamaba la madre de Juan Ramón? Prueba a descifrar el quinto renglón antes de mirar la transcripción.
+
+A finales de 2026 ya sorprende lo bien que los modelos de IA más avanzados con visión pueden descifrar manuscritos de hace siglos. Pídele a tu agente una **lectura paleográfica** con el documento a la izquierda y, a la derecha, todo lo que consiga leer, renglón por renglón.
+
+Le pasamos a un agente de IA dos imágenes del libro de bautismos de **Portoviejo, Ecuador**. Esto es lo que leyó.
+
+| Libro de bautismos | Lectura en castellano |
+| --- | --- |
+| [PDF · 161](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=161)<br>![Ocho renglones al pie de la página y el nombre de Juan Ramón Zambrano al margen](screenshots/72849897-161.webp)<br>*«Juan Ramón Zambrano / blanco / h. l.»*<br>[PDF · 162](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=162)<br>![Continuación de la partida bajo el encabezamiento de abril y firma de Ramón Coello](screenshots/72849897-162.webp)<br>*«Abril = Año de 1796»* | En esta Ciuᵈ de Sⁿ Gregorio Magno de Puertoviejo a veinte y siete de<br>abril de mil y setecientos y noventa y cinco años. El Pᵉ Pdo fr. Joseph Toledo,<br>Comʳ de este Convᵗᵒ de la Merced, con licencia mía bautizó solemnemᵗᵉ a un niño<br>de ocho días de nacido, a quien puso los nombres de Juan Ramón, hijo legᵐᵒ<br>de Dⁿ Juan Zambrano y María Jesús Palma, blancos, feligreses de esta<br>Parroquia Matriz. Fueron sus padrinos Dⁿ Manuel Gabriel Ponce<br>y Dª Juana Evangelista Bravo, a quienes advirtió el parentesco es-<br>piritual y obligaciones, siendo testigos Dⁿ Do-<br>mingo Pereyra y Dⁿ Marcos Antonio Zambrano, como lo cer-<br>tifico para que conste. Dʳ Ramón Coello. |
+
+**María Jesús Palma**. Un renglón antes aparece el niño, Juan Ramón. Si sigues leyendo, verás que su padre también se llamaba Juan. ¿Y el otro Zambrano de la página siguiente? A Marcos Antonio lo nombran como testigo.
+
+Fíjate en el «Do-» que queda al final de la primera página. Al pasar la hoja, el nombre del primer testigo se completa con «mingo Pereyra».
+
+**¿1795 o 1796?** El encabezamiento de la segunda página parece decir 1796. Vuelve al segundo renglón de la partida. Ahí se lee «mil y setecientos y noventa y cinco». A Juan Ramón lo bautizaron el **27 de abril de 1795**, cuando tenía ocho días.
+
+<details>
+<summary><strong>Pídele a tu agente que lea tu documento</strong></summary>
+
+```text
+Haz una lectura paleográfica utilizando solo las imágenes que adjunto. Si una palabra queda cortada al final de una página, indica dónde continúa en la siguiente.
+Pon el manuscrito a la izquierda y la transcripción a la derecha, renglón por renglón. Incluye el encabezamiento, los márgenes y la firma.
+Conserva la grafía original. Marca las letras que añadas al desarrollar abreviaturas con ( ), las lecturas dudosas con [?] y los huecos con [ilegible]. No los rellenes por contexto.
+Después, explícamelo en castellano actual. Cita las palabras exactas que justifican cada nombre, parentesco y fecha. ¿Qué ocurrió ese día? ¿Qué datos faltan?
+```
+
+</details>
+
+Genealib no envía tu documento a ninguna IA. Si lo adjuntas en otro servicio, ese servicio lo recibe. Oculta los datos privados y comprueba la lectura antes de añadirla al árbol.
 
 <!-- /family-research -->
 

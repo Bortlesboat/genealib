@@ -84,6 +84,8 @@ Download `family.ged` from the chat. Open [genealib.com](https://genealib.com/en
 
 If you want your AI assistant to take care of it, the [Genealib CLI and Python library](#install-the-cli-and-python-library) are way more convenient and faster to iterate with. Your assistant can edit `family.ged`, check the relationships and export a fresh PDF after each change. You don’t even need to use browser tools.
 
+Can’t read an old record? [Try the interactive 1795 baptismal entry](https://genealib.com/docs/family-tree/en/start.html#read-old-handwriting-with-ai).
+
 <!-- family-research -->
 
 ## Where can I find more relatives?
@@ -168,6 +170,36 @@ Keep possible matches separate and tell me what to check next.
 </details>
 
 Sharing an address is a clue. A birth record, a will or even a newspaper death notice might spell out the relationship. I keep a separate list of leads. Once I can verify a fact, I add it to `family.ged` along with its source.
+
+### Read old handwriting with AI
+
+What was the name of Juan Ramón’s mother? Try reading the fifth line before you look at the transcription.
+
+As of late 2026, leading AI models with vision can do surprisingly well with centuries-old handwriting. Ask your agent for a **paleographic transcription** with the manuscript on the left and everything it can read on the right, line by line.
+
+An AI agent read this entry directly from two images of the baptismal register of **Portoviejo, Ecuador**.
+
+| Baptismal register | Spanish transcription |
+| --- | --- |
+| [PDF · 161](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=161)<br>![Eight lines at the foot of the page with Juan Ramón Zambrano’s name in the margin](docs/screenshots/72849897-161.webp)<br>*«Juan Ramón Zambrano / blanco / h. l.»*<br>[PDF · 162](https://commons.wikimedia.org/wiki/File:Libro_Bautismos_Portoviejo_1789-1800.pdf?page=162)<br>![Continuation beneath the April heading and Ramón Coello’s signature](docs/screenshots/72849897-162.webp)<br>*«Abril = Año de 1796»* | En esta Ciuᵈ de Sⁿ Gregorio Magno de Puertoviejo a veinte y siete de<br>abril de mil y setecientos y noventa y cinco años. El Pᵉ Pdo fr. Joseph Toledo,<br>Comʳ de este Convᵗᵒ de la Merced, con licencia mía bautizó solemnemᵗᵉ a un niño<br>de ocho días de nacido, a quien puso los nombres de Juan Ramón, hijo legᵐᵒ<br>de Dⁿ Juan Zambrano y María Jesús Palma, blancos, feligreses de esta<br>Parroquia Matriz. Fueron sus padrinos Dⁿ Manuel Gabriel Ponce<br>y Dª Juana Evangelista Bravo, a quienes advirtió el parentesco es-<br>piritual y obligaciones, siendo testigos Dⁿ Do-<br>mingo Pereyra y Dⁿ Marcos Antonio Zambrano, como lo cer-<br>tifico para que conste. Dʳ Ramón Coello. |
+
+**María Jesús Palma**. The line above names the child, Juan Ramón. Keep reading and you’ll see that his father was also named Juan. And the other Zambrano on the next page? The entry lists Marcos Antonio as a witness.
+
+Look at the “Do-” at the very end of the first page. Turn the page and “mingo Pereyra” completes the first witness’s name.
+
+**1795 or 1796?** The heading on the second page looks like 1796. The second line of the entry spells out the year, *noventa y cinco* (ninety-five). Juan Ramón was eight days old when he was baptized on **27 April 1795**.
+
+<details>
+<summary><strong>Ask your agent to read your own document</strong></summary>
+
+```text
+Make a paleographic transcription using only the images I’ve attached. If a word breaks across two pages, show where it continues.
+Put the manuscript on the left and the transcription on the right, line by line. Include the heading, marginal notes and signature.
+Keep the original spelling. Put letters supplied when expanding abbreviations in ( ), mark doubtful readings with [?] and use [illegible] for gaps. Don’t fill gaps from context.
+Quote the words supporting each name, relationship and date. What happened on that date? What information is missing?
+```
+
+</details>
 
 <!-- /family-research -->
 

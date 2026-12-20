@@ -55,6 +55,7 @@ def check_reference():
 
 def check_family_guides():
     languages = ("en", "es", "ca", "el", "ru")
+    readings = set()
     for language in languages:
         for name in ("start", "download"):
             path = HTML / "family-tree" / language / f"{name}.html"
@@ -69,6 +70,16 @@ def check_family_guides():
                 for example in ("surname", "keyword"):
                     image = f"bellmere-{example}.{language}.webp"
                     assert image in page and (HTML / "_images" / image).is_file(), (path, image)
+                assert "paleography.js" in page, path
+                for image in ("72849897-161.webp", "72849897-162.webp"):
+                    assert image in page and (HTML / "_images" / image).is_file(), (path, image)
+                # The overlay follows eight lines on page 161 and two on page 162.
+                reading = re.search(r'72849897-162\.webp"[^>]*>.*?<td>\s*<p>(.*?)</p>', page, re.S)
+                assert reading and reading[1].count("<br>") == 9, path
+                lines = reading[1].split("<br>")
+                assert "María Jesús Palma" in lines[4] and lines[7].endswith("Do-"), path
+                assert lines[8].startswith("mingo Pereyra"), path
+                readings.add(reading[1])
                 sections = re.findall(r"<details>(.*?)</details>", page, re.S)
                 assert "findagrave.com" in page and any("<pre>" in part for part in sections), path
                 for source in ("arxiusenlinia.cultura.gencat.cat", "arquivosdegalicia.xunta.gal", "dara.aragon.es"):
@@ -77,6 +88,7 @@ def check_family_guides():
                 assert 'href="start.html"' in page and ".ged" in page, path
                 for service in ("Ancestry", "MyHeritage", "FamilySearch", "Geneanet", "Findmypast", "Gramps"):
                     assert f">{service}</a>" in page, (path, service)
+    assert len(readings) == 1, "The Spanish transcription should match in every guide."
 
 
 def pages():

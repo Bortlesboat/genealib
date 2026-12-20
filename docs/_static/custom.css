@@ -84,6 +84,103 @@ article img { border-radius: .5rem; }
 .family-guide button.copybtn { opacity: 1; }
 .family-guide button.copybtn:focus-visible { outline: 2px solid var(--color-brand-content); }
 
+/* Leave the marginal note and the page heading outside the magnified line. */
+table.reading {
+  table-layout: fixed;
+  --band: 11%;
+  --inset: 16.8% 2%;
+  --zoom-width: 121%;
+  --zoom-left: -19.5%;
+}
+.reading.continuation {
+  --band: 21%;
+  --inset: 12% 5%;
+  --zoom-width: 120%;
+  --zoom-left: -14%;
+}
+.reading tbody td:first-child { vertical-align: middle; text-align: center; }
+.reading tbody td:first-child br { display: none; }
+.reading tbody td:first-child a:not(.manuscript) {
+  display: inline-block;
+  margin: .8rem 0 .35rem;
+  font-size: .85rem;
+}
+.reading tbody td:first-child em {
+  display: block;
+  margin: .35rem 0 .7rem;
+  font: .9rem/1.4 var(--font-stack);
+}
+.reading tbody p + p {
+  color: var(--color-foreground-secondary);
+  font-size: .9rem;
+  line-height: 1.4;
+  margin: .75rem auto 0;
+  text-wrap: balance;
+}
+.reading .manuscript {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: .5rem;
+  cursor: zoom-in;
+}
+.reading img { display: block; width: 100%; }
+.reading .manuscript.active::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--inset);
+  top: var(--line);
+  height: var(--band);
+  transform: translateY(-50%) rotate(var(--slope));
+  border: 1.5px solid #264c3b;
+  border-radius: .2rem;
+  box-shadow: 0 0 0 30rem rgb(40 31 12 / 20%);
+}
+.reading button {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: .3rem .4rem .3rem 2rem;
+  border: 0;
+  border-radius: .2rem;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: .9375rem/1.4 var(--font-stack);
+  cursor: pointer;
+}
+.reading button[data-line]::before {
+  content: attr(data-line);
+  position: absolute;
+  left: .55rem;
+  color: var(--color-brand-content);
+  font: .8rem/1.3125rem var(--font-stack);
+}
+.reading button:hover { background: var(--color-background-secondary); }
+.reading button[aria-pressed="true"] {
+  color: var(--color-brand-content);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.reading-zoom { display: block; overflow-x: auto; }
+.reading-zoom > span {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  min-width: 39rem;
+  aspect-ratio: 15;
+  border-radius: .4rem;
+}
+.reading .reading-zoom img {
+  position: absolute;
+  top: 50%;
+  width: var(--zoom-width);
+  max-width: none;
+  left: var(--zoom-left);
+  filter: grayscale(.45) brightness(1.25) contrast(1.45);
+  transform-origin: 50% var(--line);
+  transform: translateY(calc(-1 * var(--line))) rotate(calc(-1 * var(--slope)));
+}
+
 /* Pair each flag and keyword, with the explanation below on narrow screens. */
 @media (max-width: 40rem) {
   #explore-the-examples table { grid-template-columns: minmax(0, 1fr); }
@@ -93,6 +190,10 @@ article img { border-radius: .5rem; }
   .family-guide table :is(tbody, tr, td) { display: block; }
   .family-guide table td:first-child { font-weight: 650; padding-bottom: 0; }
   .family-guide table td + td { border-top: 0; padding-top: .2rem; }
+  .family-guide .reading tfoot { display: none; }
+  .family-guide .reading .reading-zoom { margin: .25rem 0; }
+  .family-guide .reading td:first-child { font-weight: normal; }
+  .family-guide .reading button { min-height: 2.75rem; }
 
   #cli-flags-and-python-keywords table :is(thead, tbody) { display: block; }
   #cli-flags-and-python-keywords table tr {

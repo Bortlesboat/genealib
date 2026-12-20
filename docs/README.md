@@ -37,6 +37,7 @@ For a worked example, try the [Kennedy quickstart](quickstart.md). The [CLI refe
 | I want to… | Read |
 | --- | --- |
 | Get the package working in a terminal or notebook | [Installation](installation.md) and [quickstart](quickstart.md) |
+| Read a handwritten baptismal entry from 1795 | [Compare a baptismal register from Ecuador with an AI agent’s transcription](family-tree/en/start.md#read-old-handwriting-with-ai) |
 | Find someone by an alias or a phrase in a record | [Names and keyword search](user_guide/search.md) |
 | Trace ancestors, chromosome lines or several paths between relatives | [Branches and comparisons](user_guide/relationships.md) |
 | Connect two family files without losing track of identities | [Matching across files](user_guide/matching.md) |

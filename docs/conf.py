@@ -71,6 +71,8 @@ def family_guide_language(app, pagename, templatename, context, doctree):
     if pagename.startswith("family-tree/"):
         language = pagename.split("/")[1]
         context["body"] = f'<div class="family-guide" lang="{language}">{context["body"]}</div>'
+        if pagename.endswith("/start"):
+            app.add_js_file("paleography.js", defer="defer")
 
 
 def setup(app):
