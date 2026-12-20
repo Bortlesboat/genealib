@@ -146,7 +146,7 @@ function startImporter() {
   const message = get('message'), drop = get('drop');
   const preload = JSON.parse(get('preload').textContent);
   if (preload?.selectionOnly) {
-    for (const item of welcome.querySelectorAll('.intro p:not(.brand),.intro-actions,.demo-trees,#demo,#combine')) item.hidden = true;
+    for (const item of welcome.querySelectorAll('.intro p,.intro-actions,[data-gedcom-help],.demo-trees,#demo,#combine')) item.hidden = true;
   }
   let busy = false, refreshViewer, errorMessage = '', errorFile = '';
   function showError() {

@@ -47,6 +47,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
 <body>
 <section id="welcome" aria-labelledby="brand" aria-busy="true">
   <div class="welcome-tools">
+    <p class="brand" id="brand">Genealib</p>
     <a href="https://github.com/davidbonet/genealib" target="_blank" rel="noopener noreferrer" aria-label="Genealib on GitHub">
       GitHub
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -60,12 +61,39 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
       </svg>
     </a>
   </div>
-  <div class="intro">
-    <p class="brand" id="brand">Genealib</p>
-    <h1>Your family tree. <span>A thousand ways to explore it.</span></h1>
-    <p>Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.</p>
-    <p>Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.</p>
-    <p>And much more. Who knew it could be so easy to make sense of such a large, complex family tree?</p>
+  <div class="welcome-start">
+    <div class="intro">
+      <h1>Your family tree. <span>A thousand ways to explore it.</span></h1>
+      <p>Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.</p>
+      <p>Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.</p>
+      <p>And much more. Who knew it could be so easy to make sense of such a large, complex family tree?</p>
+    </div>
+    <div id="drop">
+      <svg width="116" height="65" viewBox="0 0 116 65" fill="#e0eee4" stroke="#427259" stroke-width="1.8" aria-hidden="true">
+        <path d="M42 12H74M58 12V34M18 44V34H98V44M58 34V44" fill="none"/>
+        <rect x="14" y="2" width="28" height="20" rx="5"/><rect x="74" y="2" width="28" height="20" rx="5"/>
+        <rect x="4" y="43" width="28" height="20" rx="5"/><rect x="44" y="43" width="28" height="20" rx="5" fill="#f6dfae"/>
+        <rect x="84" y="43" width="28" height="20" rx="5"/><circle cx="58" cy="12" r="2.5" fill="#427259"/>
+      </svg>
+      <h2>Drop one or more .ged files here</h2>
+      <p>You can include linked photos and PDFs in the same selection.</p>
+      <input id="files" type="file" multiple hidden>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+      <div class="file-actions">
+        <button id="choose" type="button" aria-describedby="file-privacy">Choose files</button>
+        <button id="choose-folder" type="button" aria-describedby="file-privacy">Open folder</button>
+      </div>
+      <p><a id="download-guide" target="_blank" rel="noopener noreferrer">How do I download my family tree?</a></p>
+      <fieldset class="privacy-options">
+        <legend>Privacy</legend>
+        <label><input type="radio" name="privacy" value="full" autocomplete="off" checked> Full tree, including living people</label>
+        <label><input type="radio" name="privacy" value="filtered" id="filtered" autocomplete="off"> Limit the view to names of deceased people</label>
+        <label><input type="radio" name="privacy" value="anonymize" id="anonymize" autocomplete="off"> Keep the tree and replace living people with numbered placeholders</label>
+        <p hidden id="privacy-note">Only confirmed deceased people are named. Family connections remain visible. Dates, notes and photos are omitted.</p>
+      </fieldset>
+      <label><input type="checkbox" id="always-review" autocomplete="off"> Review matches even when none are suggested</label>
+      <p id="message" role="status"></p>
+    </div>
     <div class="intro-actions">
       <button type="button" id="start-tour" aria-labelledby="tour-label" aria-describedby="tour-description">
         <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
@@ -81,11 +109,8 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <span><strong>No file yet?</strong><small>How to create your family tree file</small></span>
       </a>
     </div>
-    <p>
-      <strong>Your files stay on your device.</strong><br>
-      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
-    </p>
   </div>
+  <p data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</p>
   <div class="demo-trees">
     <button type="button" id="demo-britain">
       <span class="demo-faces" aria-hidden="true">
@@ -144,32 +169,6 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
       Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.
     </p>
     <p>To open the same viewer without an internet connection, <a href="https://github.com/davidbonet/genealib/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">download Genealib (ZIP)</a>, unzip it and open <code translate="no">index.html</code>.</p>
-  </div>
-  <div id="drop">
-    <svg width="116" height="65" viewBox="0 0 116 65" fill="#e0eee4" stroke="#427259" stroke-width="1.8" aria-hidden="true">
-      <path d="M42 12H74M58 12V34M18 44V34H98V44M58 34V44" fill="none"/>
-      <rect x="14" y="2" width="28" height="20" rx="5"/><rect x="74" y="2" width="28" height="20" rx="5"/>
-      <rect x="4" y="43" width="28" height="20" rx="5"/><rect x="44" y="43" width="28" height="20" rx="5" fill="#f6dfae"/>
-      <rect x="84" y="43" width="28" height="20" rx="5"/><circle cx="58" cy="12" r="2.5" fill="#427259"/>
-    </svg>
-    <h2>Drop one or more .ged files here</h2>
-    <p>You can include linked photos and PDFs in the same selection.</p>
-    <input id="files" type="file" multiple hidden>
-    <input id="folder" type="file" webkitdirectory multiple hidden>
-    <fieldset class="privacy-options">
-      <legend>Privacy</legend>
-      <label><input type="radio" name="privacy" value="full" autocomplete="off" checked> Full tree, including living people</label>
-      <label><input type="radio" name="privacy" value="filtered" id="filtered" autocomplete="off"> Limit the view to names of deceased people</label>
-      <label><input type="radio" name="privacy" value="anonymize" id="anonymize" autocomplete="off"> Keep the tree and replace living people with numbered placeholders</label>
-      <p hidden id="privacy-note">Only confirmed deceased people are named. Family connections remain visible. Dates, notes and photos are omitted.</p>
-    </fieldset>
-    <div class="file-actions">
-      <button id="choose" type="button" aria-describedby="file-privacy">Choose files</button>
-      <button id="choose-folder" type="button" aria-describedby="file-privacy">Open folder</button>
-    </div>
-    <p><a id="download-guide" target="_blank" rel="noopener noreferrer">How do I download my family tree?</a></p>
-    <label><input type="checkbox" id="always-review" autocomplete="off"> Review matches even when none are suggested</label>
-    <p id="message" role="status"></p>
   </div>
   <details id="license">
     <summary>Genealib license (AGPLv3)</summary>

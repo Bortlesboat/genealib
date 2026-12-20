@@ -101,7 +101,6 @@ const russianText = {
   'Choose files':'Выбрать файлы', 'Open folder':'Открыть папку',
   'How do I download my family tree?':'Как скачать своё семейное древо?',
   'Limit the view to names of deceased people':'Показать только имена умерших',
-  'Your files stay on your device.':'Ваши файлы остаются на вашем устройстве.',
   'Your tree stays private on genealib.com and offline.':'Данные древа конфиденциальны и на genealib.com, и в скачанной версии.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
     'Genealib открывает файлы в этой вкладке. Программа не отправляет их на сервер, не сохраняет копии и не отслеживает ваши действия.',

@@ -102,7 +102,6 @@ const greekText = {
   'Open folder':'Άνοιγμα φακέλου',
   'How do I download my family tree?':'Πώς μπορώ να κατεβάσω το γενεαλογικό μου δέντρο;',
   'Limit the view to names of deceased people':'Εμφάνιση μόνο των ονομάτων όσων έχουν αποβιώσει',
-  'Your files stay on your device.':'Τα αρχεία σας παραμένουν στη συσκευή σας.',
   'Your tree stays private on genealib.com and offline.':'Το δέντρο σας παραμένει ιδιωτικό στο genealib.com και εκτός σύνδεσης.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':'Το Genealib ανοίγει τα αρχεία σας σε αυτή την καρτέλα. Δεν τα ανεβάζει στο διαδίκτυο, δεν κρατά αντίγραφο και δεν παρακολουθεί τη δραστηριότητά σας.',
   'To open the same viewer without an internet connection,':'Για να χρησιμοποιήσετε το ίδιο πρόγραμμα χωρίς σύνδεση στο διαδίκτυο,',

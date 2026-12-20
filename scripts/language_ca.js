@@ -103,7 +103,6 @@ const catalanText = {
   'Open folder':'Obre una carpeta',
   'How do I download my family tree?':'Com baixo el meu arbre genealògic?',
   'Limit the view to names of deceased people':'Mostra només els noms de les persones difuntes',
-  'Your files stay on your device.':'Els teus fitxers es queden al teu dispositiu.',
   'Your tree stays private on genealib.com and offline.':'El teu arbre és privat tant a genealib.com com sense connexió.',
   'Genealib opens your files in this tab. It never uploads them, keeps a copy or tracks your activity.':
     'Genealib obre els teus fitxers en aquesta pestanya. No els envia a cap servidor, no en desa cap còpia ni fa cap seguiment de la teva activitat.',
