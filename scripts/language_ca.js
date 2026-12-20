@@ -62,7 +62,14 @@ const catalanText = {
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib a GitHub',
   'Documentation':'Documentació',
-  'Explore a family tree':'Explora un arbre genealògic',
+  'Your family tree.':'El teu arbre genealògic,',
+  'A thousand ways to explore it.':'però mil maneres d’explorar-lo.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Aplega fins a milers de persones en un sol arbre i canvia de vista en un instant. Tu decideixes en cada moment què vols veure i com ho vols veure.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Explora els avantpassats de qualsevol persona, descobreix tots els camins que uneixen dos familiars, ressegueix la història de la teva família al mapa o centra’t en una sola branca. Exporta l’arbre exactament com vulguis.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'I molt més. Qui t’havia de dir que visualitzar i entendre un arbre tan gran i complicat podia ser tan fàcil?',
   'Choose one or more sample trees or open your own GEDCOM files.':'Tria un o més arbres d’exemple o obre els teus fitxers GEDCOM.',
   'British monarchy':'Monarquia britànica',
   'Spanish monarchy':'Monarquia espanyola',

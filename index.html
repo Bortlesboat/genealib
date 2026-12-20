@@ -727,10 +727,14 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 #license summary{width:fit-content;margin:auto;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 #license pre{max-height:45vh;overflow:auto;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;
   background:#fffdf6;border:1px solid #bcc9bc;border-radius:.5rem;padding:1rem;line-height:1.5}
-#welcome .intro{margin-bottom:1.35rem;text-wrap:balance}
+#welcome .intro{text-wrap:balance}
+#welcome .intro p:not(.brand){max-width:43rem;margin:.75rem auto}
+#welcome .intro h1+p{font-size:1.0625rem;color:#315b46;font-weight:500}
+#welcome .intro-actions{margin-top:1.35rem}
 #welcome .brand{margin:0;font-weight:600;color:#315b46;font-size:1.05rem}
 #welcome h1,#drop h2,#tour-title{font-weight:550;line-height:1.15;margin:.5em 0;text-wrap:balance}
-#welcome h1{max-width:27rem;margin-inline:auto;font-size:clamp(min(2rem,9vw),6vw,2.625rem)}
+#welcome h1{font-size:clamp(min(2rem,9vw),6vw,2.625rem)}
+#welcome h1 span{display:block}
 .file-notice{max-width:42rem;margin:0 auto .8rem;padding:.85rem 1rem;background:#e4eee6;border-radius:10px;text-wrap:balance}
 #welcome .file-notice p{margin:0;color:#2c4939;font-size:.9rem}
 #welcome .file-notice p+p{margin-top:.4rem}
@@ -971,11 +975,10 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
   </div>
   <div class="intro">
     <p class="brand" id="brand">Genealib</p>
-    <h1>Explore a family tree</h1>
-    <p>
-      <strong>Your files stay on your device.</strong><br>
-      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
-    </p>
+    <h1>Your family tree. <span>A thousand ways to explore it.</span></h1>
+    <p>Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.</p>
+    <p>Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.</p>
+    <p>And much more. Who knew it could be so easy to make sense of such a large, complex family tree?</p>
     <div class="intro-actions">
       <button type="button" id="start-tour" aria-labelledby="tour-label" aria-describedby="tour-description">
         <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
@@ -991,6 +994,10 @@ main.touring{--control-height:2.75rem;--inset:clamp(.85rem,1.6vw,1.5rem);display
         <span><strong>No file yet?</strong><small>How to create your family tree file</small></span>
       </a>
     </div>
+    <p>
+      <strong>Your files stay on your device.</strong><br>
+      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
+    </p>
   </div>
   <div class="demo-trees">
     <button type="button" id="demo-britain">
@@ -3257,7 +3264,14 @@ const spanishText = {
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib en GitHub',
   'Documentation':'Documentación',
-  'Explore a family tree':'Explora un árbol genealógico',
+  'Your family tree.':'Tu árbol genealógico,',
+  'A thousand ways to explore it.':'pero mil formas de explorarlo.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Reúne hasta miles de personas en un mismo árbol y cambia de vista en un instante. Tú decides en cada momento qué quieres ver y cómo quieres verlo.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Explora los antepasados de cualquier persona, descubre todos los caminos que unen a dos familiares, recorre la historia de tu familia en el mapa o céntrate en una sola rama. Expórtalo exactamente como tú quieras.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'Y mucho más. ¿Quién te iba a decir que visualizar y entender un árbol tan grande y complicado podía ser tan fácil?',
   'Choose one or more sample trees or open your own GEDCOM files.':'Elige uno o más árboles de ejemplo o abre tus propios archivos GEDCOM.',
   'British monarchy':'Monarquía británica',
   'Spanish monarchy':'Monarquía española',
@@ -3805,7 +3819,14 @@ const catalanText = {
   'Language':'Idioma',
   'Genealib on GitHub':'Genealib a GitHub',
   'Documentation':'Documentació',
-  'Explore a family tree':'Explora un arbre genealògic',
+  'Your family tree.':'El teu arbre genealògic,',
+  'A thousand ways to explore it.':'però mil maneres d’explorar-lo.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Aplega fins a milers de persones en un sol arbre i canvia de vista en un instant. Tu decideixes en cada moment què vols veure i com ho vols veure.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Explora els avantpassats de qualsevol persona, descobreix tots els camins que uneixen dos familiars, ressegueix la història de la teva família al mapa o centra’t en una sola branca. Exporta l’arbre exactament com vulguis.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'I molt més. Qui t’havia de dir que visualitzar i entendre un arbre tan gran i complicat podia ser tan fàcil?',
   'Choose one or more sample trees or open your own GEDCOM files.':'Tria un o més arbres d’exemple o obre els teus fitxers GEDCOM.',
   'British monarchy':'Monarquia britànica',
   'Spanish monarchy':'Monarquia espanyola',
@@ -4351,7 +4372,14 @@ const russianText = {
   'Language':'Язык',
   'Genealib on GitHub':'Genealib на GitHub',
   'Documentation':'Документация',
-  'Explore a family tree':'Семейное древо',
+  'Your family tree.':'Ваше семейное древо.',
+  'A thousand ways to explore it.':'Тысяча способов его изучить.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Объедините тысячи людей в одном древе и мгновенно переключайтесь между видами. Вы сами решаете, что и как показать в любой момент.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Проследите родословную любого человека, найдите все пути, которые связывают двух родственников, изучите историю семьи на карте или сосредоточьтесь на одной ветви. Экспортируйте древо именно так, как вам хочется.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'И это ещё не всё. Кто бы мог подумать, что рассмотреть такое большое и сложное древо и разобраться в нём так просто?',
   'Choose one or more sample trees or open your own GEDCOM files.':'Выберите одно или несколько деревьев из примеров или откройте свои файлы GEDCOM.',
   'British monarchy':'Британская монархия',
   'Spanish monarchy':'Испанская монархия',
@@ -4722,7 +4750,14 @@ const greekText = {
   'Language':'Γλώσσα',
   'Genealib on GitHub':'Το Genealib στο GitHub',
   'Documentation':'Τεκμηρίωση',
-  'Explore a family tree':'Εξερευνήστε ένα γενεαλογικό δέντρο',
+  'Your family tree.':'Το γενεαλογικό σας δέντρο.',
+  'A thousand ways to explore it.':'Χίλιοι τρόποι να το εξερευνήσετε.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Συγκεντρώστε χιλιάδες άτομα σε ένα δέντρο και αλλάξτε προβολή στη στιγμή. Εσείς επιλέγετε κάθε φορά τι θέλετε να δείτε και πώς.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Ανακαλύψτε τους προγόνους οποιουδήποτε προσώπου, βρείτε όλες τις διαδρομές που συνδέουν δύο συγγενείς, ακολουθήστε την ιστορία της οικογένειάς σας στον χάρτη ή εστιάστε σε έναν μόνο κλάδο. Εξαγάγετε το δέντρο σας ακριβώς όπως το θέλετε.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'Και πολλά ακόμη. Ποιος θα φανταζόταν ότι είναι τόσο εύκολο να δείτε και να κατανοήσετε ένα τόσο μεγάλο και πολύπλοκο δέντρο;',
   'Choose one or more sample trees or open your own GEDCOM files.':'Επιλέξτε ένα ή περισσότερα παραδείγματα ή ανοίξτε τα δικά σας αρχεία GEDCOM.',
   'British monarchy':'Βρετανική μοναρχία',
   'Spanish monarchy':'Ισπανική μοναρχία',

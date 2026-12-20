@@ -62,7 +62,14 @@ const russianText = {
   'Language':'Язык',
   'Genealib on GitHub':'Genealib на GitHub',
   'Documentation':'Документация',
-  'Explore a family tree':'Семейное древо',
+  'Your family tree.':'Ваше семейное древо.',
+  'A thousand ways to explore it.':'Тысяча способов его изучить.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Объедините тысячи людей в одном древе и мгновенно переключайтесь между видами. Вы сами решаете, что и как показать в любой момент.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Проследите родословную любого человека, найдите все пути, которые связывают двух родственников, изучите историю семьи на карте или сосредоточьтесь на одной ветви. Экспортируйте древо именно так, как вам хочется.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'И это ещё не всё. Кто бы мог подумать, что рассмотреть такое большое и сложное древо и разобраться в нём так просто?',
   'Choose one or more sample trees or open your own GEDCOM files.':'Выберите одно или несколько деревьев из примеров или откройте свои файлы GEDCOM.',
   'British monarchy':'Британская монархия',
   'Spanish monarchy':'Испанская монархия',

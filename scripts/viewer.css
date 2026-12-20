@@ -639,10 +639,14 @@ margin-top:.55rem;color:#526659;font-size:.84rem}
 #license summary{width:fit-content;margin:auto;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 #license pre{max-height:45vh;overflow:auto;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;
   background:#fffdf6;border:1px solid #bcc9bc;border-radius:.5rem;padding:1rem;line-height:1.5}
-#welcome .intro{margin-bottom:1.35rem;text-wrap:balance}
+#welcome .intro{text-wrap:balance}
+#welcome .intro p:not(.brand){max-width:43rem;margin:.75rem auto}
+#welcome .intro h1+p{font-size:1.0625rem;color:#315b46;font-weight:500}
+#welcome .intro-actions{margin-top:1.35rem}
 #welcome .brand{margin:0;font-weight:600;color:#315b46;font-size:1.05rem}
 #welcome h1,#drop h2,#tour-title{font-weight:550;line-height:1.15;margin:.5em 0;text-wrap:balance}
-#welcome h1{max-width:27rem;margin-inline:auto;font-size:clamp(min(2rem,9vw),6vw,2.625rem)}
+#welcome h1{font-size:clamp(min(2rem,9vw),6vw,2.625rem)}
+#welcome h1 span{display:block}
 .file-notice{max-width:42rem;margin:0 auto .8rem;padding:.85rem 1rem;background:#e4eee6;border-radius:10px;text-wrap:balance}
 #welcome .file-notice p{margin:0;color:#2c4939;font-size:.9rem}
 #welcome .file-notice p+p{margin-top:.4rem}

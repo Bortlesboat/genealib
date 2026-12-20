@@ -62,7 +62,14 @@ const greekText = {
   'Language':'Γλώσσα',
   'Genealib on GitHub':'Το Genealib στο GitHub',
   'Documentation':'Τεκμηρίωση',
-  'Explore a family tree':'Εξερευνήστε ένα γενεαλογικό δέντρο',
+  'Your family tree.':'Το γενεαλογικό σας δέντρο.',
+  'A thousand ways to explore it.':'Χίλιοι τρόποι να το εξερευνήσετε.',
+  'Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.':
+    'Συγκεντρώστε χιλιάδες άτομα σε ένα δέντρο και αλλάξτε προβολή στη στιγμή. Εσείς επιλέγετε κάθε φορά τι θέλετε να δείτε και πώς.',
+  'Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.':
+    'Ανακαλύψτε τους προγόνους οποιουδήποτε προσώπου, βρείτε όλες τις διαδρομές που συνδέουν δύο συγγενείς, ακολουθήστε την ιστορία της οικογένειάς σας στον χάρτη ή εστιάστε σε έναν μόνο κλάδο. Εξαγάγετε το δέντρο σας ακριβώς όπως το θέλετε.',
+  'And much more. Who knew it could be so easy to make sense of such a large, complex family tree?':
+    'Και πολλά ακόμη. Ποιος θα φανταζόταν ότι είναι τόσο εύκολο να δείτε και να κατανοήσετε ένα τόσο μεγάλο και πολύπλοκο δέντρο;',
   'Choose one or more sample trees or open your own GEDCOM files.':'Επιλέξτε ένα ή περισσότερα παραδείγματα ή ανοίξτε τα δικά σας αρχεία GEDCOM.',
   'British monarchy':'Βρετανική μοναρχία',
   'Spanish monarchy':'Ισπανική μοναρχία',

@@ -62,11 +62,10 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   </div>
   <div class="intro">
     <p class="brand" id="brand">Genealib</p>
-    <h1>Explore a family tree</h1>
-    <p>
-      <strong>Your files stay on your device.</strong><br>
-      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
-    </p>
+    <h1>Your family tree. <span>A thousand ways to explore it.</span></h1>
+    <p>Bring thousands of people together in one tree and switch views in an instant. You decide what to see and how to see it.</p>
+    <p>Trace anyone’s ancestors, follow every path connecting two relatives, explore your family’s history on a map or focus on a single branch. Export your tree just the way you want it.</p>
+    <p>And much more. Who knew it could be so easy to make sense of such a large, complex family tree?</p>
     <div class="intro-actions">
       <button type="button" id="start-tour" aria-labelledby="tour-label" aria-describedby="tour-description">
         <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
@@ -82,6 +81,10 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         <span><strong>No file yet?</strong><small>How to create your family tree file</small></span>
       </a>
     </div>
+    <p>
+      <strong>Your files stay on your device.</strong><br>
+      <span data-gedcom-help>Choose one or more sample trees or open your own GEDCOM files.</span>
+    </p>
   </div>
   <div class="demo-trees">
     <button type="button" id="demo-britain">

@@ -359,7 +359,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["fonts"], ["loaded"] * 5)
         self.assertTrue(result["labelStyle"])
         self.assertEqual(result["lang"], "ca")
-        self.assertEqual(result["heading"], "Explora un arbre genealògic")
+        self.assertEqual(result["heading"], "El teu arbre genealògic, però mil maneres d’explorar-lo.")
         self.assertEqual(result["title"], "Genealib | Arbre genealògic")
         self.assertEqual(result["changedTitle"], "Genealib | Árbol genealógico")
         self.assertEqual(result["visible"], "visible")
@@ -373,7 +373,7 @@ class SelectionTests(unittest.TestCase):
             ])
         self.assertIsNone(result["detected"])
         self.assertEqual(result["confirmed"], "ca")
-        self.assertEqual(result["changed"], ["es", "es", "Explora un árbol genealógico"])
+        self.assertEqual(result["changed"], ["es", "es", "Tu árbol genealógico, pero mil formas de explorarlo."])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_kennedy_tour_uses_live_controls_and_restores_the_viewer(self):
