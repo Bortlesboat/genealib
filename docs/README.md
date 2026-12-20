@@ -6,9 +6,10 @@
 
 ## Explore the examples
 
-| [Search by surname or keyword](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [Trace Y and mitochondrial lines](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [Map family events](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
+| [![Queen Victoria and her family in three combined royal trees](screenshots/combined-royals.webp) **Explore a tree of 1,216 people**](user_guide/matching.md#combine-three-royal-trees) | [![Felipe VI with his parents and grandparents](screenshots/felipe-ancestors.webp) **Focus on one branch**](user_guide/relationships.md#choose-a-branch) | [![Five paths from Queen Victoria to Felipe VI and Charles III](screenshots/victoria-paths.webp) **See how two people are related**](user_guide/relationships.md#count-independent-routes) |
 | :---: | :---: | :---: |
-| [![Three relatives highlighted by a search for Mercer](screenshots/bellmere-surname.en.webp)](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [![Bobby Shriver’s paternal and maternal lines](screenshots/shriver-lineages.webp)](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [![Births and deaths in the Spanish royal family](screenshots/spanish-monarchy-map.svg)](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
+| [![Three relatives highlighted by a search for Mercer](screenshots/bellmere-surname.en.webp) **Search by surname or keyword**](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [![Bobby Shriver’s paternal and maternal lines](screenshots/shriver-branches.webp) **Trace Y and mitochondrial lines**](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [![Births and deaths in the Spanish royal family in the 18th century](screenshots/spanish-monarchy-map.webp) **Map your family history**](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
+| [![John’s biography with Magna Carta and his Great Seal](screenshots/john-biography.en.webp) **Explore biographies and documents**](user_guide/trees.md#include-portraits-and-documents) | [![Leo Bellmere and his relatives as pedigree symbols](screenshots/bellmere-pedigree.webp) **See one tree in three layouts**](user_guide/trees.md#reproduce-a-viewer-setup) | [![A print preview of 27 people grouped by family](screenshots/kennedy-print.en.webp) **Export a branch to PDF**](user_guide/trees.md#print-a-collection) |
 
 ## Install and run Genealib
 

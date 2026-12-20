@@ -61,9 +61,12 @@ Baixa el visor si el vols obrir més endavant sense connexió a internet. Els fi
 
 </details>
 
-![John F. Kennedy i Robert F. Kennedy amb els pares i les seves esposes a la vista detallada](screenshots/kennedy-family.webp)
+## Explora els exemples
 
-A l’exemple **Família Kennedy**, tria **Compara dues persones** i selecciona **John F. Kennedy** i **Robert F. Kennedy**. Deixa activada l’opció **Mostra les parelles** per incloure-hi Jacqueline i Ethel. Per veure l’arbre com a la imatge, desactiva **Vista compacta**.
+| [![La reina Victòria i la seva família a l’arbre de les tres cases reials](screenshots/combined-royals.webp) **Explora un arbre de 1216 persones**](#combina-tres-cases-reials) | [![Felip VI amb els pares i els avis](screenshots/felipe-ancestors.webp) **Centra’t en una sola branca**](#mostra-només-els-pares-i-els-avis) | [![Cinc camins des de la reina Victòria fins a Felip VI i Carles III](screenshots/victoria-paths.webp) **Descobreix què uneix dos parents**](#segueix-cinc-camins-des-de-la-reina-victòria) |
+| :---: | :---: | :---: |
+| [![Tres parents ressaltats en cercar Mercer](screenshots/bellmere-surname.ca.webp) **Busca un cognom o una paraula clau**](#busca-un-cognom-o-una-paraula-a-tot-larbre) | [![Les línies paterna i materna de Bobby Shriver](screenshots/shriver-branches.webp) **Segueix el cromosoma Y i l’ADN mitocondrial**](#segueix-el-cromosoma-y-i-ladn-mitocondrial) | [![Naixements i defuncions de la família reial espanyola al segle XVIII](screenshots/spanish-monarchy-map.webp) **Recorre la història familiar al mapa**](#mapa-de-la-monarquia-espanyola) |
+| [![Biografia de Joan sense Terra amb la Carta Magna i el gran segell reial](screenshots/john-biography.ca.webp) **Explora biografies i documents**](#explora-documents-en-biografies-i-matrimonis) | [![Leo Bellmere i la família al diagrama de pedigrí](screenshots/bellmere-pedigree.webp) **Mira el mateix arbre de tres maneres**](#mira-el-mateix-arbre-de-tres-maneres) | [![Previsualització de 27 persones agrupades per famílies](screenshots/kennedy-print.ca.webp) **Exporta una branca en PDF**](#imprimeix-en-a4-o-a3) |
 
 ## Comença el teu arbre genealògic
 
@@ -183,9 +186,17 @@ Tria un exemple a la pantalla d’inici. Tots sis funcionen sense connexió. Pre
 
 Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i copia l’adreça del navegador. L’enllaç obre l’exemple amb la vista predeterminada.
 
-Obre **Combina arbres d’exemple**, tria dos arbres o més i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 668 imatges. Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 724 imatges.
+### Combina tres cases reials
+
+Obre **Combina arbres d’exemple**, tria les monarquies britànica i espanyola i la dinastia Romànov i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 668 imatges. [Veure la captura](screenshots/combined-royals.webp).
+
+Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 724 imatges.
 
 Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
+
+### Mostra només els pares i els avis
+
+Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i selecciona **Felip VI d’Espanya**. Tria **Avantpassats**, posa **2** a **Generacions** i tria la vista **Detallada** per veure els retrats. De les 745 persones de l’arbre, només en veuràs set. [Veure la captura](screenshots/felipe-ancestors.webp).
 
 ### Busca un cognom o una paraula a tot l’arbre
 
@@ -214,6 +225,10 @@ Per veure la família del Minotaure, escriu `Pasífae` a **Cerca una persona** i
 Els noms són en els cinc idiomes. Els relats són en anglès i grec i inclouen episodis de violència i incest. El diagrama segueix una versió de cada genealogia. Les notes en recullen d’altres, marcades amb `STAT CHALLENGED` al fitxer per excloure-les del càlcul del parentiu. [Fonts i crèdits de les imatges](../examples/mythology/CREDITS.md)
 
 ### Explora la família Kennedy
+
+![John F. Kennedy i Robert F. Kennedy amb els pares i les seves esposes a la vista detallada](screenshots/kennedy-family.webp)
+
+A l’exemple **Família Kennedy**, tria **Compara dues persones** i selecciona **John F. Kennedy** i **Robert F. Kennedy**. Deixa activada l’opció **Mostra les parelles** per incloure-hi Jacqueline i Ethel. Per veure l’arbre com a la imatge, desactiva **Vista compacta**.
 
 Cerca **JFK**, **RFK Jr.**, **Ted Kennedy** o **Edward Moore Kennedy**. L’arbre abasta vuit generacions de les branques Fitzgerald i Kennedy i nou de la línia Shriver. Hi consten els nou fills de Joseph P. Kennedy Sr. i Rose Fitzgerald Kennedy, els onze fills de Robert i Ethel i els dos matrimonis de Ted.
 
@@ -267,7 +282,7 @@ Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, 
 
 1. A l’arbre britànic, compara **Carles III del Regne Unit** amb **Victòria del Regne Unit**. A l’espanyol, compara **Felip VI d’Espanya** amb **Victòria del Regne Unit**. Tria Victòria a **Abast** per veure dos camins al fitxer britànic i tres a l’espanyol.
 2. Combina només els arbres britànic i espanyol. L’importador identifica 430 persones i 258 famílies comunes als dos fitxers. L’arbre combinat té 1074 persones i 571 famílies, amb una sola fitxa per a Victòria.
-3. Selecciona **Cinc camins des de la reina Victòria**. El visor compara **Felip VI d’Espanya** i **Carles III del Regne Unit** en un diagrama de 22 persones. Per crear aquesta vista, tria **Compara dues persones**, introdueix els noms dels dos monarques, selecciona **Victòria del Regne Unit** a **Abast** i desactiva **Mostra les parelles**.
+3. Selecciona **Cinc camins des de la reina Victòria**. El visor compara **Felip VI d’Espanya** i **Carles III del Regne Unit** en un diagrama de 22 persones. Per crear aquesta vista, tria **Compara dues persones**, introdueix els noms dels dos monarques, selecciona **Victòria del Regne Unit** a **Abast** i desactiva **Mostra les parelles**. Tria la vista **Detallada** i desactiva **Vista compacta** per veure els retrats en branques separades. [Veure la captura](screenshots/victoria-paths.webp).
 4. Mantén seleccionats tots dos monarques. A **Abast**, prova amb **Albert de Saxònia-Coburg i Gotha** per seguir els mateixos cinc camins des de l’altre avantpassat comú. Canvia a **Jordi I de Grècia** per seguir els germans Constantí i Andreu, o a **Alexandre de Hessen** per seguir els germans Enric i Lluís de Battenberg.
 
 Per veure un exemple medieval, compara **Eduard I d’Anglaterra** amb **Elionor de Castella** a través d’**Enric II d’Anglaterra**. Dues branques de la família d’Enric es tornen a unir en el matrimoni de 1254.
@@ -470,6 +485,14 @@ Si per a un mateix progenitor i un mateix fill consten explícitament tant el na
 
 Fes clic en una fitxa o en un símbol del pedigrí per ressaltar els pares, les parelles i els fills visibles de la persona i les línies que els uneixen. La resta de l’arbre queda atenuada. Fes clic en un espai buit o prem **Esc** per treure el ressaltat. Funciona en les tres distribucions.
 
+### Mira el mateix arbre de tres maneres
+
+A la [família Bellmere](https://genealib.com/ca/?demo=sample), selecciona **Leo Bellmere** i prem **Mostra la branca**. Tria la vista **Bàsica** i fixa’t en on apareixen en Leo i la seva cosina Ruth quan canvies de distribució.
+
+| Estàndard | Diagrama de pedigrí | Arbre Wildwood |
+| :---: | :---: | :---: |
+| ![Estàndard](screenshots/bellmere-standard.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.webp) | ![Arbre Wildwood](screenshots/bellmere-wildwood.webp) |
+
 A **Distribució**, tria **Estàndard**, **Diagrama de pedigrí** o **Arbre Wildwood**. En tots tres casos, **Avantpassats a baix** situa les generacions anteriors sota els descendents perquè les branques creixin cap amunt.
 
 Fes servir **Capgira horitzontalment** per intercanviar els costats esquerre i dret de tot l’arbre sense invertir el text ni les fotos. Pots combinar aquesta opció amb **Avantpassats a baix**. Els diagrames SVG i PDF conserven l’orientació triada.
@@ -622,6 +645,8 @@ Les marques importades es mantenen fins que tanques l’arbre o les esborres. De
 Per obtenir un altre GEDCOM amb les coordenades incorporades, **Arbre complet (GEDCOM)** ofereix unes instruccions diferents per fer servir amb el teu fitxer. Abans de compartir-lo, revisa tot el fitxer per si conté informació privada. Comprova la còpia que rebis i obre-la com un arbre nou.
 
 ### Imprimeix en A4 o A3
+
+A la [família Kennedy](https://genealib.com/ca/?demo=kennedy), selecciona **John F. Kennedy** i tria **Avantpassats**. Posa **4** a **Generacions**. A **Imprimeix en PDF**, tria **Arbre per famílies (una pàgina)**, selecciona **A4** i inclou els anys de naixement i defunció. La previsualització mostra les 27 persones en un sol full. [Veure la captura](screenshots/kennedy-print.ca.webp).
 
 Quan obres **Imprimeix en PDF**, l’opció seleccionada és **Diagrama actual**. En les tres distribucions, el diagrama actual cap en un sol full.
 

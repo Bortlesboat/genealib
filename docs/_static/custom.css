@@ -15,8 +15,56 @@ article .sig { border-radius: .4rem; padding: .55rem .75rem; line-height: 1.7; }
 article .sig .sig-name, article .sig .sig-prename { color: var(--color-brand-content); }
 article img { border-radius: .5rem; }
 
-#explore-the-examples table { table-layout: fixed; }
-#explore-the-examples :is(th, td) { vertical-align: middle; text-wrap: balance; }
+/* The same Markdown table serves as a linked gallery on GitHub. */
+#explore-the-examples table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  border: none;
+}
+#explore-the-examples :is(thead, tbody, tr) { display: contents; }
+#explore-the-examples :is(th, td) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-wrap: balance;
+}
+#explore-the-examples p { margin: 0; height: 100%; }
+#explore-the-examples table a {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  border: 1px solid var(--color-background-border);
+  border-radius: .6rem;
+  font-size: .95rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+#explore-the-examples table a > span {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+#explore-the-examples img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: white;
+  border-radius: .55rem .55rem 0 0;
+}
+#explore-the-examples strong {
+  margin: auto;
+  padding: .65rem .45rem;
+  font-weight: 650;
+}
+#explore-the-examples table a:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  text-decoration: underline;
+}
+@media (max-width: 62rem) {
+  #explore-the-examples table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .family-guide details > summary {
   cursor: pointer;
@@ -38,15 +86,7 @@ article img { border-radius: .5rem; }
 
 /* Pair each flag and keyword, with the explanation below on narrow screens. */
 @media (max-width: 40rem) {
-  /* Pair each example link with its preview on the same row. */
-  #explore-the-examples table {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-auto-flow: dense;
-  }
-  #explore-the-examples :is(thead, tbody, tr) { display: contents; }
-  #explore-the-examples th { grid-column: 1; align-content: center; }
-  #explore-the-examples td { grid-column: 2; }
+  #explore-the-examples table { grid-template-columns: minmax(0, 1fr); }
 
   /* Put the service link above its instructions on phones. */
   .family-guide table thead { display: none; }

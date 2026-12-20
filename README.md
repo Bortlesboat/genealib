@@ -61,9 +61,12 @@ Download the viewer if you want to open it later without internet access. Your f
 
 </details>
 
-![John F. Kennedy and Robert F. Kennedy with their parents and spouses in the detailed view](docs/screenshots/kennedy-family.webp)
+## Explore the examples
 
-To get the view above, open **Kennedy family**, choose **Compare two people** and select **John F. Kennedy** and **Robert F. Kennedy**. Leave **Show partners** on to include Jacqueline and Ethel. Turn off **Compact layout**.
+| [![Queen Victoria and her family in three combined royal trees](docs/screenshots/combined-royals.webp) **Explore a tree of 1,216 people**](#combine-three-royal-trees) | [![Felipe VI with his parents and grandparents](docs/screenshots/felipe-ancestors.webp) **Focus on one branch**](#show-just-the-parents-and-grandparents) | [![Five paths from Queen Victoria to Felipe VI and Charles III](docs/screenshots/victoria-paths.webp) **See how two people are related**](#follow-five-paths-from-queen-victoria) |
+| :---: | :---: | :---: |
+| [![Three relatives highlighted by a search for Mercer](docs/screenshots/bellmere-surname.en.webp) **Search by surname or keyword**](#search-the-whole-tree-for-a-surname-or-keyword) | [![Bobby Shriver’s paternal and maternal lines](docs/screenshots/shriver-branches.webp) **Trace Y and mitochondrial lines**](#trace-the-y-chromosome-and-mitochondrial-dna) | [![Births and deaths in the Spanish royal family in the 18th century](docs/screenshots/spanish-monarchy-map.webp) **Map your family history**](#map-the-spanish-monarchy) |
+| [![John’s biography with Magna Carta and his Great Seal](docs/screenshots/john-biography.en.webp) **Explore biographies and documents**](#explore-documents-in-biographies-and-marriages) | [![Leo Bellmere and his relatives as pedigree symbols](docs/screenshots/bellmere-pedigree.webp) **See one tree in three layouts**](#see-one-tree-in-three-layouts) | [![A print preview of 27 people grouped by family](docs/screenshots/kennedy-print.en.webp) **Export a branch to PDF**](#print-on-a4-or-a3) |
 
 ## Start your family tree
 
@@ -183,9 +186,17 @@ Choose a sample tree on the opening screen. All six work offline. Select **Fit t
 
 To share a sample tree, open it on genealib.com, choose the language and copy the browser address. The link opens that example with its default view.
 
-Open **Combine sample trees**, choose two or more trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 668 images. The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 724 images.
+### Combine three royal trees
+
+Open **Combine sample trees**, choose the British, Spanish and Romanov trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 668 images. [View screenshot](docs/screenshots/combined-royals.webp).
+
+The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 724 images.
 
 Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
+
+### Show just the parents and grandparents
+
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and select **Felipe VI of Spain**. Choose **Ancestors**, set **Generations** to **2** and switch to **Detailed** for portraits. You’ll see just seven of the 745 people in the tree. [View screenshot](docs/screenshots/felipe-ancestors.webp).
 
 ### Search the whole tree for a surname or keyword
 
@@ -214,6 +225,10 @@ To see the family at the heart of the Labyrinth story, type `Pasiphae` in **Find
 Names are available in all five languages. The stories are in English and Greek and include violence and incest. The diagram follows one version of each lineage. The notes describe alternatives, marked with `STAT CHALLENGED` in the file so they do not count toward kinship. [Sources and image credits](examples/mythology/CREDITS.md)
 
 ### Explore the Kennedy family
+
+![John F. Kennedy and Robert F. Kennedy with their parents and spouses in the detailed view](docs/screenshots/kennedy-family.webp)
+
+To get the view above, open **Kennedy family**, choose **Compare two people** and select **John F. Kennedy** and **Robert F. Kennedy**. Leave **Show partners** on to include Jacqueline and Ethel. Turn off **Compact layout**.
 
 Search for **JFK**, **RFK Jr.**, **Ted Kennedy** or **Edward Moore Kennedy**. The tree covers eight generations across the Fitzgerald and Kennedy branches and nine along the Shriver line. It includes the nine children of Joseph P. Kennedy Sr. and Rose Fitzgerald Kennedy, all eleven children of Robert and Ethel, and both of Ted’s marriages.
 
@@ -267,7 +282,7 @@ Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18
 
 1. In the British tree, compare **Charles III** with **Queen Victoria**. In the Spanish tree, compare **Felipe VI of Spain** with **Queen Victoria**. Choose Victoria under **Scope** to see two paths in the British file and three in the Spanish file.
 2. Combine just the British and Spanish trees. The importer matches 430 people and 258 families across the files. The combined tree has 1,074 people and 571 families, with one record for Victoria.
-3. Select **Five paths from Queen Victoria**. The viewer compares **Felipe VI of Spain** and **Charles III** in a diagram of 22 people. To build that view yourself, choose **Compare two people**, enter the two monarchs, select **Queen Victoria** under **Scope** and turn off **Show partners**.
+3. Select **Five paths from Queen Victoria**. The viewer compares **Felipe VI of Spain** and **Charles III** in a diagram of 22 people. To build that view yourself, choose **Compare two people**, enter the two monarchs, select **Queen Victoria** under **Scope** and turn off **Show partners**. Switch to **Detailed** and turn off **Compact layout** to see the portraits on separate branches. [View screenshot](docs/screenshots/victoria-paths.webp).
 4. Keep the two monarchs selected. In **Scope**, try **Prince Albert** to trace the same five paths from their other shared ancestor. Switch to **George I of Greece** to follow the brothers Constantine and Andrew, or **Prince Alexander of Hesse** to follow the brothers Henry and Louis of Battenberg.
 
 For a medieval example, compare **Edward I** with **Eleanor of Castile** through **Henry II**. Two branches of Henry’s family rejoin in the marriage of 1254.
@@ -468,6 +483,14 @@ An explicit birth and an explicit adoption for the same parent and child trigger
 
 Click a card or a pedigree symbol to highlight the person’s visible parents, partners, children and connecting lines. The rest of the tree fades. Click empty space or press **Esc** to clear the highlight. This works in all three layouts, even with **Kinship colors** off.
 
+### See one tree in three layouts
+
+In the [Bellmere family](https://genealib.com/en/?demo=sample), select **Leo Bellmere** and click **Show branch**. Choose **Basic** and follow Leo and his cousin Ruth as you switch layouts.
+
+| Standard | Pedigree | Wildwood tree |
+| :---: | :---: | :---: |
+| ![Standard](docs/screenshots/bellmere-standard.webp) | ![Pedigree](docs/screenshots/bellmere-pedigree.webp) | ![Wildwood tree](docs/screenshots/bellmere-wildwood.webp) |
+
 Choose **Standard**, **Pedigree** or **Wildwood tree** under **Layout**. In all three layouts, **Oldest at bottom** puts earlier generations below their descendants, so branches grow upward.
 
 Use **Flip horizontally** to swap the left and right sides of the whole tree while keeping text and photos upright. You can combine it with **Oldest at bottom**. SVG and PDF diagrams use the same orientation.
@@ -620,6 +643,8 @@ The imported pins last until you close the tree or clear them. Keep the complete
 For a separate GEDCOM with coordinates included, **Full tree (GEDCOM)** offers a different prompt to use with your own file. Check the entire file for private information before sharing it. Review the returned copy and open it as a new tree.
 
 ### Print on A4 or A3
+
+In the [Kennedy family](https://genealib.com/en/?demo=kennedy), select **John F. Kennedy** and choose **Ancestors**. Set **Generations** to **4**. In **Print PDF**, choose **Tree by family (one page)**, select **A4** and include birth and death years. The preview shows all 27 people on one sheet. [View screenshot](docs/screenshots/kennedy-print.en.webp).
 
 **Print PDF** opens with **Current diagram** selected. The current diagram fits on one sheet in all three layouts.
 

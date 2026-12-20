@@ -61,9 +61,12 @@ Descarga el visor si quieres abrirlo más tarde sin conexión a internet. Tus ar
 
 </details>
 
-![John F. Kennedy y Robert F. Kennedy con sus padres y sus esposas en la vista detallada](screenshots/kennedy-family.webp)
+## Explora los ejemplos
 
-En el ejemplo **Familia Kennedy**, elige **Comparar dos personas** y selecciona a **John F. Kennedy** y **Robert F. Kennedy**. Deja activada la opción **Mostrar parejas** para incluir a Jacqueline y Ethel. Para ver el árbol como en la imagen, desactiva **Vista compacta**.
+| [![La reina Victoria y su familia en el árbol de las tres casas reales](screenshots/combined-royals.webp) **Explora un árbol de 1216 personas**](#combina-tres-casas-reales) | [![Felipe VI con sus padres y sus abuelos](screenshots/felipe-ancestors.webp) **Céntrate en una sola rama**](#muestra-solo-a-los-padres-y-abuelos) | [![Cinco caminos desde la reina Victoria hasta Felipe VI y Carlos III](screenshots/victoria-paths.webp) **Descubre qué une a dos familiares**](#sigue-cinco-vías-desde-la-reina-victoria) |
+| :---: | :---: | :---: |
+| [![Tres familiares resaltados al buscar Mercer](screenshots/bellmere-surname.es.webp) **Busca un apellido o una palabra clave**](#busca-un-apellido-o-una-palabra-en-todo-el-árbol) | [![Las líneas paterna y materna de Bobby Shriver](screenshots/shriver-branches.webp) **Sigue el cromosoma Y y el ADN mitocondrial**](#sigue-el-cromosoma-y-y-el-adn-mitocondrial) | [![Nacimientos y defunciones de la familia real española en el siglo XVIII](screenshots/spanish-monarchy-map.webp) **Recorre tu historia familiar en el mapa**](#mapa-de-la-monarquía-española) |
+| [![Biografía de Juan sin Tierra con la Carta Magna y el gran sello real](screenshots/john-biography.es.webp) **Explora biografías y documentos**](#explora-documentos-en-biografías-y-matrimonios) | [![Leo Bellmere y su familia en el diagrama de pedigrí](screenshots/bellmere-pedigree.webp) **Mira el mismo árbol de tres formas**](#mira-el-mismo-árbol-de-tres-formas) | [![Vista previa de 27 personas agrupadas por familias](screenshots/kennedy-print.es.webp) **Exporta una rama en PDF**](#imprime-en-a4-o-a3) |
 
 ## Empieza tu árbol genealógico
 
@@ -183,9 +186,17 @@ Elige un ejemplo en la pantalla de inicio. Los seis funcionan sin conexión. Pul
 
 Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y copia la dirección del navegador. El enlace abre el ejemplo con su vista predeterminada.
 
-Abre **Combinar árboles de ejemplo**, elige dos o más árboles y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 668 imágenes. Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 724 imágenes.
+### Combina tres casas reales
+
+Abre **Combinar árboles de ejemplo**, elige las monarquías británica y española y la dinastía Románov y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 668 imágenes. [Ver captura](screenshots/combined-royals.webp).
+
+Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 724 imágenes.
 
 Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
+
+### Muestra solo a los padres y abuelos
+
+Abre la [monarquía española](https://genealib.com/es/?demo=spain) y selecciona a **Felipe VI**. Elige **Antepasados**, pon **2** en **Generaciones** y cambia a la vista **Detallada** para ver los retratos. De las 745 personas del árbol, solo verás a siete. [Ver captura](screenshots/felipe-ancestors.webp).
 
 ### Busca un apellido o una palabra en todo el árbol
 
@@ -214,6 +225,10 @@ Para ver la familia del Minotauro, escribe `Pasífae` en **Buscar persona** y se
 Los nombres están en los cinco idiomas. Los relatos están en inglés y griego e incluyen episodios de violencia e incesto. El diagrama sigue una versión de cada genealogía. Las notas recogen otras versiones, marcadas con `STAT CHALLENGED` en el archivo para excluirlas del cálculo del parentesco. [Fuentes y créditos de las imágenes](../examples/mythology/CREDITS.md)
 
 ### Explora la familia Kennedy
+
+![John F. Kennedy y Robert F. Kennedy con sus padres y sus esposas en la vista detallada](screenshots/kennedy-family.webp)
+
+En el ejemplo **Familia Kennedy**, elige **Comparar dos personas** y selecciona a **John F. Kennedy** y **Robert F. Kennedy**. Deja activada la opción **Mostrar parejas** para incluir a Jacqueline y Ethel. Para ver el árbol como en la imagen, desactiva **Vista compacta**.
 
 Busca **JFK**, **RFK Jr.**, **Ted Kennedy** o **Edward Moore Kennedy**. El árbol abarca ocho generaciones de las ramas Fitzgerald y Kennedy y nueve de la línea Shriver. Incluye a los nueve hijos de Joseph P. Kennedy Sr. y Rose Fitzgerald Kennedy, a los once hijos de Robert y Ethel y los dos matrimonios de Ted.
 
@@ -267,7 +282,7 @@ Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**
 
 1. En el árbol británico, compara a **Carlos III del Reino Unido** con **Victoria del Reino Unido**. En el español, compara a **Felipe VI** con **Victoria del Reino Unido**. Elige a Victoria en **Alcance** para ver dos vías en el archivo británico y tres en el español.
 2. Combina solo los árboles británico y español. El importador identifica 430 personas y 258 familias comunes a ambos archivos. El árbol combinado contiene 1074 personas y 571 familias, con una sola ficha para Victoria.
-3. Selecciona **Cinco vías desde la reina Victoria**. El visor compara a **Felipe VI** y **Carlos III del Reino Unido** en un diagrama de 22 personas. Para crear tú mismo esa vista, elige **Comparar dos personas**, introduce los nombres de los monarcas, selecciona a **Victoria del Reino Unido** en **Alcance** y desactiva **Mostrar parejas**.
+3. Selecciona **Cinco vías desde la reina Victoria**. El visor compara a **Felipe VI** y **Carlos III del Reino Unido** en un diagrama de 22 personas. Para crear tú mismo esa vista, elige **Comparar dos personas**, introduce los nombres de los monarcas, selecciona a **Victoria del Reino Unido** en **Alcance** y desactiva **Mostrar parejas**. Elige la vista **Detallada** y desactiva **Vista compacta** para ver los retratos en ramas separadas. [Ver captura](screenshots/victoria-paths.webp).
 4. Mantén seleccionados a los dos monarcas. En **Alcance**, prueba con **Alberto de Sajonia-Coburgo-Gotha** para seguir las mismas cinco vías desde su otro antepasado común. Cambia a **Jorge I de Grecia** para seguir a los hermanos Constantino y Andrés, o a **Alejandro de Hesse** para seguir a los hermanos Enrique y Luis de Battenberg.
 
 Para ver un ejemplo medieval, compara a **Eduardo I de Inglaterra** con **Leonor de Castilla** a través de **Enrique II de Inglaterra**. Dos ramas de la familia de Enrique vuelven a unirse en el matrimonio de 1254.
@@ -468,6 +483,14 @@ Si para el mismo progenitor y el mismo hijo constan de forma explícita tanto el
 
 Haz clic en una ficha o en un símbolo del pedigrí para resaltar los padres, las parejas y los hijos visibles de esa persona y las líneas que los unen. El resto del árbol se atenúa. Haz clic en un espacio vacío o pulsa **Esc** para quitar el resaltado. Funciona en las tres distribuciones.
 
+### Mira el mismo árbol de tres formas
+
+En la [familia Bellmere](https://genealib.com/es/?demo=sample), selecciona a **Leo Bellmere** y pulsa **Mostrar rama**. Elige la vista **Básica** y fíjate en dónde aparecen Leo y su prima Ruth al cambiar de distribución.
+
+| Estándar | Diagrama de pedigrí | Árbol Wildwood |
+| :---: | :---: | :---: |
+| ![Estándar](screenshots/bellmere-standard.webp) | ![Diagrama de pedigrí](screenshots/bellmere-pedigree.webp) | ![Árbol Wildwood](screenshots/bellmere-wildwood.webp) |
+
 En **Distribución**, elige **Estándar**, **Diagrama de pedigrí** o **Árbol Wildwood**. En los tres casos, **Antepasados abajo** sitúa las generaciones anteriores debajo de sus descendientes y las ramas crecen hacia arriba.
 
 Usa **Voltear horizontalmente** para intercambiar los lados izquierdo y derecho de todo el árbol sin invertir el texto ni las fotos. Puedes combinarlo con **Antepasados abajo**. Los diagramas SVG y PDF mantienen la orientación elegida.
@@ -620,6 +643,8 @@ Las marcas importadas se mantienen hasta que cierras el árbol o las borras. Gua
 Para obtener otro GEDCOM con las coordenadas incorporadas, **Árbol completo (GEDCOM)** ofrece instrucciones distintas para usar con tu propio archivo. Antes de compartirlo, revisa el archivo entero en busca de información privada. Comprueba la copia que recibas y ábrela como un árbol nuevo.
 
 ### Imprime en A4 o A3
+
+En la [familia Kennedy](https://genealib.com/es/?demo=kennedy), selecciona a **John F. Kennedy** y elige **Antepasados**. Pon **4** en **Generaciones**. En **Imprimir en PDF**, elige **Árbol por familias (una página)**, selecciona **A4** e incluye los años de nacimiento y defunción. En la vista previa verás a las 27 personas en una sola hoja. [Ver captura](screenshots/kennedy-print.es.webp).
 
 Al abrir **Imprimir en PDF** está seleccionada la opción **Diagrama actual**. En las tres distribuciones, el diagrama actual cabe en una hoja.
 

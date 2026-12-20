@@ -141,7 +141,7 @@ def main():
     with TemporaryDirectory() as directory:
         work = Path(directory)
         for name in ("demo.ged", "kennedy/kennedy.ged", "mythology/mythology.ged",
-                     "royals/britain.ged", "royals/spain.ged"):
+                     "royals/britain.ged", "royals/spain.ged", "royals/romanov.ged"):
             source = DOCS.parent / "examples" / name
             target = work / "examples" / name
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,12 @@ Use `view` to launch a saved HTML page. For an unattended run, use `export_tree`
 
 ## Reproduce a viewer setup
 
+Open the [fictional Bellmere family](https://genealib.com/en/?demo=sample), select **Leo Bellmere** and click **Show branch**. Choose **Basic** and switch **Layout** between the three options below. Follow Leo and his cousin Ruth to see how each layout places the same eight people.
+
+| Standard | Pedigree | Wildwood tree |
+| :---: | :---: | :---: |
+| ![Leo and Ruth in the bottom row of cards](../screenshots/bellmere-standard.webp) | ![Leo and Ruth shown as a square and a circle](../screenshots/bellmere-pedigree.webp) | ![The cousins at the ends of two staggered branches](../screenshots/bellmere-wildwood.webp) |
+
 This example chooses **Pedigree**, turns on **Diagonal branches** and **Align branch tips**, sets **Tree width** to 65% and saves the diagram as a PDF.
 
 ```sh
@@ -57,6 +63,10 @@ genealib tree examples/demo.ged --layout wildwood --width 145 \
 
 ## Include portraits and documents
 
+Open the [British monarchy](https://genealib.com/en/?demo=britain) in **Detailed** view and search for `Magna Carta` by keyword. Open **Details** on John’s card, then **Photos and documents**. Click either thumbnail in the biography to inspect the charter or John’s Great Seal. The seal shown here belonged to the earlier Articles of the Barons.
+
+![John’s biography with Magna Carta and his Great Seal](../screenshots/john-biography.en.webp)
+
 Use `content="tree"` for the diagram alone, `"portraits"` to include pictures, and `"profiles"` for portraits and biographies in the cards.
 
 To put biographies and family notes below the diagram, use `appendix=True` with `view="detailed"` and `content="tree"` in Standard or Wildwood. In the viewer, choose **Detailed** and **Tree only**, open **Save as**, check **Append biographies** and select **PDF** or **SVG**. The full tree includes all family notes, even for a family with one recorded parent. A filtered tree includes notes for the selected relationships.
@@ -97,6 +107,16 @@ genealib.export_tree("examples/royals/spain.ged", "local/photos.html",
 For multiple inputs under a common media root, Genealib looks relative to each GEDCOM's folder inside that root. Use relative paths without `..`. Supported attachments include JPEG, PNG, GIF, WebP and PDF. Check the page for missing files and inspect original pictures and scans before [sharing](sharing.md).
 
 ## Print a collection
+
+Open the [Kennedy family](https://genealib.com/en/?demo=kennedy), select **John F. Kennedy** and choose **Ancestors**. Set **Generations** to **4**. In **Print PDF**, choose **Tree by family (one page)**, select **A4** and include birth and death years. Check the preview of the 27 people before clicking **Save PDF**.
+
+![The A4 preview groups Kennedy’s ancestors into numbered families](../screenshots/kennedy-print.en.webp)
+
+```sh
+genealib tree examples/kennedy/kennedy.ged --focus "John F. Kennedy" \
+  --scope ancestors --generations 4 --no-partners --print-mode groups \
+  --years --paper a4 -o local/kennedy-ancestors.pdf
+```
 
 Choose a PDF destination and `paper="a4"` or `"a3"`. A regular PDF export without `print_mode` gives the diagram its own page size. Use the following modes for paper layouts.
 

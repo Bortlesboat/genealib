@@ -141,6 +141,25 @@ test('the home page and all READMEs link to the manual and each README opens its
   }
 });
 
+test('all README galleries link the nine manual examples to local walkthroughs', () => {
+  const cards = text => Array.from(text.matchAll(/\[!\[[^\]]+\]\(([^)]+\.webp)\) \*\*[^*]+\*\*\]\(([^)]+)\)/g));
+  const examples = cards(read('../docs/README.md'));
+  assert.equal(examples.length, 9);
+  for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {
+    const file = language === 'en' ? 'README.md' : `docs/README.${language}.md`;
+    const text = read('../' + file);
+    const gallery = cards(text);
+    const headings = new Set(Array.from(text.matchAll(/^##+ (.+)$/gm),
+      ([, heading]) => '#' + heading.toLowerCase().replace(/[^\p{L}\p{M}\p{N} _-]/gu, '').replaceAll(' ', '-')));
+    assert.deepEqual(gallery.map(([, image]) => path.basename(image)),
+      examples.map(([, image]) => path.basename(image).replace('.en.', '.' + language + '.')), file);
+    for (const [, image, target] of gallery) {
+      assert.ok(fs.existsSync(path.resolve(__dirname, '..', path.dirname(file), image)), image);
+      assert.ok(headings.has(target), file + target);
+    }
+  }
+});
+
 test('each language has matching family tree guides in Docs and its README', () => {
   const label = read('viewer.html.in').match(/<a id="download-guide"[^>]*>([^<]+)<\/a>/)[1];
   for (const language of ['en', ...Object.keys(vm.runInContext('translations', ru))]) {

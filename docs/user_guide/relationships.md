@@ -4,6 +4,15 @@ Start from one person for a branch, or two for a comparison. With neither select
 
 ## Choose a branch
 
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain), select **Felipe VI of Spain** and choose **Ancestors**. Set **Generations** to **2** and switch to **Detailed** for portraits. Of the 745 people in the tree, you’ll see only Felipe, his parents and his four grandparents.
+
+![Felipe VI below his parents and grandparents](../screenshots/felipe-ancestors.webp)
+
+```sh
+genealib tree examples/royals/spain.ged --focus "Felipe VI of Spain" \
+  --scope ancestors --generations 2 --no-partners -o local/felipe.html
+```
+
 | Goal | Use with `focus` |
 | --- | --- |
 | Include connected households and in-laws | `branch`, the default for a focus |
@@ -77,7 +86,11 @@ Look for the aunt and cousin relationships. `all-relationships` changes what fit
 
 ### Count independent routes
 
-The Spanish and British royal files share identifiers. Import them together and follow both lines to Queen Victoria.
+On [Genealib](https://genealib.com/en/), combine the British and Spanish monarchies and choose **Five paths from Queen Victoria**. Switch to **Detailed** and turn off **Compact layout** to see all 22 people on separate branches. Follow the three lines down to Felipe VI and the two down to Charles III.
+
+![Queen Victoria at the top of the five lines of descent to Felipe VI and Charles III](../screenshots/victoria-paths.webp)
+
+The Spanish and British royal files share identifiers. Import them together to count the paths to Victoria.
 
 ```python
 import genealib
@@ -94,7 +107,8 @@ print(comparison["description"])
 ```sh
 genealib tree examples/royals/britain.ged examples/royals/spain.ged \
   --compare "Felipe VI of Spain" "Charles III" --through "Queen Victoria" \
-  --no-partners --no-compact --selection-only -o local/victoria.html
+  --no-partners --no-compact --diagonal --white-background \
+  --selection-only -o local/victoria.html
 ```
 
 Felipe has three routes to Victoria and Charles has two in these files. Several routes can carry the same relationship term. The two counts refer to the selected ancestor. Use the route counts directly and keep them separate from kinship estimates.

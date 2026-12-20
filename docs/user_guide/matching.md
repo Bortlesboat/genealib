@@ -2,6 +2,19 @@
 
 To see how two families connect, pass both GEDCOMs to the same command or function. Genealib creates a combined view in memory. The files on disk stay separate. Unconnected families can appear side by side.
 
+## Combine three royal trees
+
+On [Genealib](https://genealib.com/en/), open **Combine sample trees** and select **British monarchy**, **Spanish monarchy** and **Romanov dynasty**. Click **Open combined tree**. The three families share relatives, so you can move between them in one tree of 1,216 people. Start at Queen Victoria, then click **Fit tree** to see all 613 families.
+
+![A close-up of Queen Victoria and her family in the combined tree](../screenshots/combined-royals.webp)
+
+To explore the same three files offline, open the HTML file produced by this command.
+
+```sh
+genealib tree examples/royals/britain.ged examples/royals/spain.ged \
+  examples/royals/romanov.ged --white-background -o local/royals.html
+```
+
 ## Look for shared identifiers
 
 ```sh
