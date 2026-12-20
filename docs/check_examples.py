@@ -55,7 +55,7 @@ def check_reference():
 
 def check_family_guides():
     languages = ("en", "es", "ca", "el", "ru")
-    readings = set()
+    readings, cadiz = set(), set()
     for language in languages:
         for name in ("start", "download"):
             path = HTML / "family-tree" / language / f"{name}.html"
@@ -71,6 +71,11 @@ def check_family_guides():
                     image = f"bellmere-{example}.{language}.webp"
                     assert image in page and (HTML / "_images" / image).is_file(), (path, image)
                 assert "paleography.js" in page, path
+                assert "DM0617.pdf#page=1" in page and (HTML / "_images/cadiz-location.svg").is_file(), path
+                note = re.search(r'cadiz-location\.svg"[^>]*>.*?<td>\s*<p>(.*?)</p>', page, re.S)
+                assert note and note[1].count("<br>") == 12, path
+                assert "[?]" in note[1] and "Rey Roberto, llamado el devoto,<br>que vivió en 996" in note[1], path
+                cadiz.add(note[1])
                 for image in ("72849897-161.webp", "72849897-162.webp"):
                     assert image in page and (HTML / "_images" / image).is_file(), (path, image)
                 # The overlay follows eight lines on page 161 and two on page 162.
@@ -88,7 +93,7 @@ def check_family_guides():
                 assert 'href="start.html"' in page and ".ged" in page, path
                 for service in ("Ancestry", "MyHeritage", "FamilySearch", "Geneanet", "Findmypast", "Gramps"):
                     assert f">{service}</a>" in page, (path, service)
-    assert len(readings) == 1, "The Spanish transcription should match in every guide."
+    assert len(readings) == len(cadiz) == 1, "The Spanish readings should match in every guide."
 
 
 def pages():

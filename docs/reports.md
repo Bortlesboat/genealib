@@ -30,7 +30,7 @@ for a, b, steps in tree["edges"]:
 ### People and families
 
 - Both have a string `id`, for example `person-6` or `family-0`. Use these as join keys within an import. File order, matching and privacy settings can change their meaning. File-local GEDCOM pointers and [match keys](user_guide/matching.md) are different identifiers.
-- `facts` contains formatted strings. Use event tags and dates for analysis. `notes` contains objects with `text`, `refs` and optionally `media`. Each media entry has `title`, `refs` and an optional `caption`. The record can also have its own `media` array. References are strings. The report holds descriptions without image bytes.
+- `facts` contains formatted strings. Use event tags and dates for analysis. `notes` contains objects with `text`, `refs` and optionally `media`. Each media entry has `title`, `refs` and an optional `caption`. Tagged coats of arms also have `role` set to `"arms"`. The record can also have its own `media` array. References are strings. The report holds descriptions without image bytes.
 - A person has `name` and `relationships`. Each relationship has `term` and may have `description`. Labels use the selected language and describe that person relative to the reference person. The array can be empty or contain several entries.
 - `in_view` is a boolean on keyword matches. For a normal selection or name lookup it is absent. `false` means the person matched outside the diagram. See [search scope](user_guide/search.md).
 

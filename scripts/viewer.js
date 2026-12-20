@@ -353,6 +353,20 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const kinshipNote = kinshipLegend.lastElementChild;
   let legendAnchor = null;
   const showPartners = document.querySelector('#show-partners');
+  const showPortraits = document.querySelector('#show-portraits');
+  const showArms = document.querySelector('#show-arms');
+  const imageTypes = new Set();
+  for (const record of [...model.people,...model.families]) {
+    for (const item of record.media) {
+      if (item.url && !item.pdf) imageTypes.add(item.role === 'arms' ? 'arms' : 'portraits');
+    }
+  }
+  // Follow the view's default until the reader chooses a portrait setting.
+  let portraitPreference = null;
+  const visibleImages = view => ({
+    portraits: portraitPreference ?? view === 'detailed',
+    arms: showArms.checked
+  });
   const kinshipColors = document.querySelector('#kinship-colors');
   const whiteBackground = document.querySelector('#white-background');
   const allCardRelationships = document.querySelector('#all-card-relationships');
@@ -821,7 +835,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     }
     return relativeLabels.get(id);
   }
-  function relationshipDrawing(view) {
+  function relationshipDrawing(view, images = visibleImages(view)) {
     const pedigree = view === 'pedigree';
     const font = fontPicker.value;
     const detailed = view === 'detailed';
@@ -832,11 +846,12 @@ async function mountViewer(model, edition, source, template, guided = false) {
       treeWidth:widthSlider.valueAsNumber, birthYears, parentGroups:diagramView.parentGroups,
       ancestorRoot: !comparison && (scope === 'direct' || scope === 'ancestors')
         ? branchRoot(branchOption,scope,recent.checked)?.value : null};
-    const key = layout.compact ? view + '-compact' : view;
+    const key = view + (layout.compact ? '-compact' : '') +
+      (images.portraits ? '' : '-no-portraits') + (images.arms ? '' : '-no-arms');
     const endpoints = comparison ? compareOptions.map(option => option.value) : [];
     if (!cardCache.has(key)) {
       cardCache.set(key, model.cards(view, layout.compact, {
-        visible:visiblePeople, endpoints, showAll:allCardRelationships.checked, font,
+        visible:visiblePeople, endpoints, showAll:allCardRelationships.checked, font, images,
         labelsFor:branchOption && !pedigree ? id => labelsFor(branchOption.value, id, !allCardRelationships.checked) : undefined
       }));
       // Keep just the formatted previews between redraws. The shared
@@ -848,7 +863,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const activeGraph = displayGraph || (!lineage && computeBranch(null, 'branch', false));
     let drawing;
     if (activeGraph) {
-      const famCards = model.familyCards(activeGraph, view, layout.compact, font);
+      const famCards = model.familyCards(activeGraph, view, layout.compact, font, images);
       drawing = renderComparison(activeGraph, endpoints[0], endpoints[1], cards, sizes,
         branchStatus.hidden ? ui('Family tree') : branchStatus.textContent, diagramView.graph.partners, famCards, layout);
     } else {
@@ -899,6 +914,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
     }
     updateExportAppendix();
     const view = pedigree ? 'pedigree' : viewPicker.value;
+    showPortraits.parentElement.hidden = pedigree || !imageTypes.has('portraits');
+    showArms.parentElement.hidden = pedigree || !imageTypes.has('arms');
+    showPortraits.checked = visibleImages(view).portraits;
     const simplified = view !== 'detailed';
     const drawing = simplified ? relationshipDrawing(view) : (branchDrawing ??= relationshipDrawing('detailed'));
     main.querySelector('.branch-collection')?.classList.remove('branch-collection');
@@ -1311,7 +1329,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   };
   async function changeLayout() {
     navigation.remember();
-    const remeasure = this === allCardRelationships || this === fontPicker;
+    const remeasure = this === allCardRelationships || this === fontPicker || this === showPortraits || this === showArms;
     if (remeasure) cardCache.clear();
     const sliding = this === widthSlider;
     const anchor = (sliding || remeasure) && !overview && nearestCard(viewport.getBoundingClientRect());
@@ -1349,8 +1367,12 @@ async function mountViewer(model, edition, source, template, guided = false) {
   layoutPicker.onchange = changeLayout;
   fontPicker.value = '';
   fontPicker.onchange = changeLayout;
+  showPortraits.onchange = function () {
+    portraitPreference = this.checked;
+    return changeLayout.call(this);
+  };
   for (const control of [roundedBranches, diagonalBranches, junctionDots, compactLayout, alignTips, oldestAtBottom,
-    flipHorizontal, allCardRelationships]) {
+    flipHorizontal, allCardRelationships, showArms]) {
     control.checked = control.defaultChecked;
     control.onchange = changeLayout;
   }
@@ -1384,7 +1406,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       degree: directionalScope(scope) ? generationLimit : directDegree,
       partners: showPartners.checked && !showPartners.disabled,
       recent: recent.checked,
-      view: content === 'tree' ? (isPedigree() ? 'pedigree' : viewPicker.value) : 'detailed',
+      view: content === 'tree' || content === 'shown' ? (isPedigree() ? 'pedigree' : viewPicker.value) : 'detailed',
       edition: privateEdition ? '' : 'filtered',
       monochrome: !kinshipColors.checked,
       content, appendix
@@ -1413,12 +1435,19 @@ async function mountViewer(model, edition, source, template, guided = false) {
       note: kinshipNote.hidden ? '' : kinshipNote.textContent
     };
   }
-  function vectorDrawingForExport() {
-    if (isPedigree() || !privateEdition || viewPicker.value !== 'detailed') return svg;
-    return relationshipDrawing('svg');
-  }
-  function portraitDrawingForExport() {
-    return !isPedigree() && viewPicker.value === 'detailed' ? svg : relationshipDrawing('detailed');
+  function drawingForExport(content) {
+    if (content === 'shown') return svg;
+    if (content === 'tree') {
+      if (isPedigree() || !privateEdition) return svg;
+      const view = viewPicker.value === 'detailed' ? 'svg' : viewPicker.value;
+      if (view !== 'svg' && !svg.querySelector('image')) return svg;
+      return relationshipDrawing(view, {portraits:false, arms:false});
+    }
+    // Explicit portrait and biography exports work even with portraits hidden on screen.
+    const arms = content === 'profiles';
+    if (!isPedigree() && viewPicker.value === 'detailed' && showPortraits.checked &&
+        (!imageTypes.has('arms') || showArms.checked === arms)) return svg;
+    return relationshipDrawing('detailed', {portraits:true, arms});
   }
   async function saveTree(format, button, status, print = null, deliver = downloadTree) {
     const isPdf = format === 'PDF';
@@ -1445,7 +1474,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
         else await pdf.svg(sheet);
         return deliver(pdf.output('blob'),filename);
       }
-      const drawing = portraitMode ? portraitDrawingForExport() : vectorDrawingForExport();
+      const drawing = drawingForExport(content);
       if (print && print.mode !== 'diagram') {
         const cards = new Map(Array.from(drawing.querySelectorAll('.person[id]'), card => [card.id,card]));
         const ids = options.map(option => option.value).filter(id => cards.has(id));
@@ -1453,10 +1482,10 @@ async function mountViewer(model, edition, source, template, guided = false) {
         const data = {...print, title, cards, images, ids, name:personName, archive,
           dates:archive?.years || {}, families:model.families, photos:model.photos};
         const file = print.mode === 'book' ? await printBook(data)
-          : await printBranches({...data, groups:printFamilies(ids, diagramView.families)});
+          : await printBranches({...data, drawing, groups:printFamilies(ids, diagramView.families)});
         return deliver(file,filename);
       }
-      // Both image modes start at the original card sizes. Only profiles expand the copy.
+      // Only profiles expand the copy.
       const copy = portraitMode ? (layouts.get(drawing)?.copyCollapsed() ?? drawing.cloneNode(true)) : drawing;
       const source = exportWithDisplayOptions(copy);
       const legend = exportKinshipLegend();
@@ -1607,6 +1636,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     layout: layoutPicker.value, font:fontPicker.value, alignTips:alignTips.checked, junctionDots:junctionDots.checked,
     treeWidth: widthSlider.value, inverted: oldestAtBottom.checked, mirrored: flipHorizontal.checked,
     allCardRelationships: allCardRelationships.checked,
+    portraits:portraitPreference, arms:showArms.checked,
     recent: recent.checked, partners: showPartners.checked, compare: comparison && compareOptions.map(o => o.value),
     compareScope: comparison && compareScope.value
   });
@@ -1625,6 +1655,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
     oldestAtBottom.checked = state.inverted;
     flipHorizontal.checked = state.mirrored;
     allCardRelationships.checked = state.allCardRelationships;
+    portraitPreference = state.portraits;
+    showArms.checked = state.arms;
     viewPicker.value = state.view;
     wordInput.value = state.query;
     wordVisible.checked = state.searchVisible;
@@ -1686,6 +1718,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       scope:comparison ? compareScope.value : expandedDirect ? 'direct-'+directDegree : branchOption ? scope : 'full',
       ...(directionalScope(scope) && {generations:generationLimit,expand:expandedLines}),
       recent:recent.checked, partners:showPartners.checked, layout:layoutPicker.value, view:viewPicker.value,
+      portraits:portraitPreference, arms:showArms.checked,
       font:fontPicker.value, width:widthSlider.valueAsNumber, compact:compactLayout.checked,
       rounded:roundedBranches.checked, diagonal:diagonalBranches.checked, junction_dots:junctionDots.checked,
       align_tips:alignTips.checked, oldest_at_bottom:oldestAtBottom.checked, mirror:flipHorizontal.checked,
@@ -1724,6 +1757,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
     ]) control.checked = value;
     layoutPicker.value = preset.layout;
     viewPicker.value = preset.view;
+    portraitPreference = preset.portraits ?? null;
+    showArms.checked = preset.arms ?? true;
     exportContent.value = preset.content;
     fontPicker.value = preset.font;
     appliedWidth = widthSlider.value = String(preset.width);

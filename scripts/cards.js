@@ -26,7 +26,7 @@ function demoCredit(ref) {
 
 function photoFigure(item, original = false, inline = false) {
   const figure = htmlElement('figure'), caption = htmlElement('figcaption');
-  const title = item.title || (item.pdf ? ui('Document') : ui('Photograph'));
+  const title = item.title || ui(item.pdf ? 'Document' : item.role === 'arms' ? 'Coat of arms' : 'Photograph');
   if (item.url && !item.pdf) {
     const image = htmlElement('img');
     image.alt = title;
@@ -209,7 +209,17 @@ function pedigreeCard(person, context, font) {
   return {node,width,height:pedigreeSize};
 }
 
-function cardFactory(incoming, font) {
+// A shield has its own slot. Attaching arms never displaces a third photograph.
+function cardImages(record, portraits, arms) {
+  if (!portraits && !arms) return [];
+  const available = record.media.filter(item => item.url && !item.pdf);
+  const photos = portraits ? available.filter(item => item.role !== 'arms').slice(0,3) : [];
+  const shield = arms && available.find(item => item.role === 'arms');
+  if (shield) photos.push(shield);
+  return photos;
+}
+
+function cardFactory(incoming, font, images) {
   const context = document.createElement('canvas').getContext('2d');
   const factFont = '12px ' + (font || 'Inter, sans-serif');
   function lines(text, name, limit) {
@@ -249,7 +259,7 @@ function cardFactory(incoming, font) {
     const factLimit = terms.length || endpoint ? Math.max(limit, ...rows.map(row => row.width)) : limit;
     rows.push(...terms);
     for (const fact of facts) rows.push(...lines(fact, false, factLimit));
-    const photos = detailed ? record.media.filter(item => item.url && !item.pdf).slice(0,3) : [];
+    const photos = view === 'pedigree' ? [] : cardImages(record, images?.portraits ?? detailed, images?.arms ?? detailed);
     const photoHeight = photos.length ? 76 : 0;
     const info = detailed && person && (record.notes.length || record.media.length);
     const minimum = compact ? (person ? 82 : 32) : (person ? 152 : 70);
@@ -288,9 +298,10 @@ function cardFactory(incoming, font) {
     if (photos.length) {
       const cell = (width-10)/photos.length;
       for (const [index, photo] of photos.entries()) {
-        const title = photo.title || record.name || ui('Photograph');
+        const title = photo.title || (photo.role === 'arms' ? ui('Coat of arms') : record.name || ui('Photograph'));
         const image = treeSvgElement('image',{href:photo.preview || photo.url,x:-width/2+7+index*cell,
           y,width:cell-4,height:70,'data-photo':photo.id,role:'button',tabindex:0,'aria-label':title});
+        if (photo.role === 'arms') image.setAttribute('data-arms','');
         image.append(treeSvgElement('title',{},title));
         content.append(image);
       }
@@ -339,8 +350,8 @@ function viewerModel(tree) {
   refreshLanguage();
   const incoming = new Set(tree.families.flatMap(f => f.children));
   for (const [,child,steps] of tree.links) if (steps) incoming.add(child);
-  function cards(view, compact, {visible, labelsFor, endpoints = [], showAll = false, font} = {}) {
-    const makeCard = cardFactory(incoming,font);
+  function cards(view, compact, {visible, labelsFor, endpoints = [], showAll = false, font, images} = {}) {
+    const makeCard = cardFactory(incoming,font,images);
     const result = new Map();
     for (const person of tree.people) {
       if (visible && !visible.has(person.id)) continue;
@@ -349,8 +360,8 @@ function viewerModel(tree) {
     }
     return result;
   }
-  function familyCards(graph, view, compact, font) {
-    const makeCard = cardFactory(incoming,font);
+  function familyCards(graph, view, compact, font, images) {
+    const makeCard = cardFactory(incoming,font,images);
     const result = new Map();
     for (const [index, family] of tree.families.entries()) {
       if (family.partners.length !== 2 || (graph.unions && !graph.unions.has(index))) continue;

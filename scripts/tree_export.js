@@ -6,7 +6,7 @@ function treeExportOptions(format, content, view, append = false) {
   const inCards = content === 'profiles';
   return {
     inCards,
-    portraitMode: content === 'portraits' || inCards,
+    portraitMode: content === 'portraits' || content === 'shown' || inCards,
     appendix: append && (format === 'PDF' || format === 'SVG') && canAppendProfiles(content, view)
   };
 }
@@ -27,7 +27,7 @@ function treeExportFilename({people, scope, through, degree, partners, recent, v
   const range = people.length ? [scope, degree, recent && 'recent'].filter(Boolean).join('-')
     : recent ? 'recent' : 'full';
   const vectorPdf = format === 'pdf-vector';
-  const contents = {portraits: 'portraits', profiles: 'profiles'};
+  const contents = {shown: 'shown', portraits: 'portraits', profiles: 'profiles'};
   const parts = ['family-tree', names.join('_and_'), range, partners && 'partners', view, contents[content], appendix && 'notes', edition,
     monochrome && 'mono', vectorPdf && 'vector'];
   return parts.filter(Boolean).join('_') + '.' + (vectorPdf ? 'pdf' : format);
@@ -108,6 +108,7 @@ function treeImageData(image, url, demo, scan = false) {
 
 async function prepareTreeImages(drawing, includeDescriptions, credits, documents) {
   const urls = new Set(Array.from(drawing.querySelectorAll('image'), image => image.getAttribute('href')));
+  const arms = new Set(Array.from(drawing.querySelectorAll('image[data-arms]'), image => image.getAttribute('href')));
   if (includeDescriptions) {
     for (const image of drawing.querySelectorAll('.card-info img')) urls.add(image.getAttribute('src'));
   }
@@ -123,8 +124,10 @@ async function prepareTreeImages(drawing, includeDescriptions, credits, document
       image.onerror = () => reject(new Error('Could not load tree image'));
       image.src = scan || url;
     });
-    const credit = credits?.get(url)?.replace(/WebP (thumbnail|document)$/, '$& to JPEG');
-    const data = treeImageData(image, url, Boolean(credit), Boolean(scan));
+    // Heraldry needs transparency around the shield in both PDF and SVG.
+    const format = arms.has(url) ? 'PNG' : 'JPEG';
+    const credit = credits?.get(url)?.replace(/WebP (thumbnail|document)$/, '$& to ' + format);
+    const data = treeImageData(image, url, Boolean(credit) && !arms.has(url), Boolean(scan));
     images.set(url, {data, credit, width: image.naturalWidth, height: image.naturalHeight});
   }
   return images;

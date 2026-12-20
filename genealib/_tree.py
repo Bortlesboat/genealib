@@ -13,7 +13,7 @@ from ._viewer import check_output, _source_options, read_tree, standalone_page, 
 
 LAYOUTS = ("standard", "pedigree", "wildwood")
 VIEWS = ("basic", "dates-places", "detailed")
-CONTENTS = ("tree", "portraits", "profiles")
+CONTENTS = ("tree", "shown", "portraits", "profiles")
 PRINT_MODES = ("diagram", "groups", "families", "book")
 SEARCH_SCOPES = ("all", "visible")
 FONTS = {"default": "", "Arial": "Arial, sans-serif", "Georgia": "Georgia, serif",
@@ -172,7 +172,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
                 language="en", layout="standard", view="detailed", width=100, font="default",
                 compact=True, rounded=False, diagonal=False, junction_dots=False, align_tips=False,
                 oldest_at_bottom=False, mirror=False, white_background=False, kinship_colors=True,
-                all_relationships=False, content="tree", appendix=False, media=None, print_mode=None,
+                all_relationships=False, content="tree", portraits=None, arms=True, appendix=False, media=None, print_mode=None,
                 paper="a4", years=False, search="", search_scope="all",
                 generations=None, expand=(), selection_only=False):
     """Save a standalone .html, a vector .svg or a .pdf of a selected tree.
@@ -184,8 +184,11 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
 
     HTML includes the whole privacy edition unless ``selection_only=True``.
     Selected records can contain notes or photos mentioning other people.
-    Use ``media`` to load referenced files from a local directory. Print
-    layouts require PDF. Only tree PDF and SVG require a local renderer.
+    Use ``media`` to load referenced files from a local directory. Coats of
+    arms appear on cards by default. Portraits follow the detailed view
+    unless you set ``portraits`` explicitly. Use ``content="shown"`` to apply
+    these image settings to PDF and SVG. Print layouts require PDF.
+    Only tree PDF and SVG require a local renderer.
 
     Raises:
         ValueError: Invalid selection, format, display options or destination.
@@ -211,7 +214,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
     if (filtered or anonymize) and (content != "tree" or media or appendix or years):
         raise ValueError("Media, biographies and dates require the full edition.")
     if print_mode == "families" and content == "profiles":
-        raise ValueError("Family pages support tree or portraits.")
+        raise ValueError("Family pages support tree, shown or portraits.")
     options = _selection(language, matches, focus, compare, through, scope, partners, recent,
                          filtered, anonymize, generations, expand)
     options["selection_only"] = selection_only
@@ -225,6 +228,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
                   rounded=rounded, diagonal=diagonal, junction_dots=junction_dots, align_tips=align_tips,
                   oldest_at_bottom=oldest_at_bottom, mirror=mirror, white_background=white_background,
                   kinship_colors=kinship_colors, all_relationships=all_relationships, content=content,
+                  portraits=portraits, arms=arms,
                   appendix=appendix, print_mode=print_mode, paper=paper, years=years, **search_options)
     source_info = _source_options(paths, inputs, options["matches"], private=tree["privateEdition"], media=media)
     if tree["privateEdition"]:

@@ -173,7 +173,7 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             expected = viewer.public_demos()
-            self.assertEqual(len(json.loads(expected["portraits"])), 728)
+            self.assertEqual(len(json.loads(expected["portraits"])), 732)
             for group in viewer.PORTRAITS_SHA256:
                 (root / group / "portraits").mkdir(parents=True)
                 (root / group / "portraits/123456.webp").write_bytes(b"unrelated")

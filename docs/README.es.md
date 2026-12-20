@@ -84,7 +84,7 @@ Descarga el archivo `family.ged` del chat. Abre [genealib.com](https://genealib.
 
 Si quieres que se encargue tu asistente de IA, con [la CLI y la biblioteca de Python de Genealib](#instala-la-cli-y-la-biblioteca-de-python) es mucho más cómodo y rápido ir probando cambios. Tu asistente puede editar `family.ged`, comprobar los parentescos y exportar un PDF nuevo después de cada cambio. Ni siquiera necesitas usar herramientas de navegador.
 
-¿No entiendes la letra de una partida antigua? [Prueba la lectura interactiva de un bautismo de 1795](https://genealib.com/docs/family-tree/es/start.html#lectura-paleográfica-con-ia).
+¿No entiendes la letra? [Prueba a leer con IA un árbol manuscrito del archivo de Cádiz](https://genealib.com/docs/family-tree/es/start.html#lectura-paleográfica-con-ia).
 
 <!-- family-research -->
 
@@ -173,9 +173,22 @@ Compartir domicilio es una pista. Una partida de nacimiento, un testamento o inc
 
 ### Lectura paleográfica con IA
 
-¿Cómo se llamaba la madre de Juan Ramón? Prueba a descifrar el quinto renglón antes de mirar la transcripción.
+¿De qué rey decía descender esta familia? La respuesta está en el óvalo de la izquierda, entre los escudos del árbol. Intenta leer los últimos cuatro renglones.
 
 A finales de 2026 ya sorprende lo bien que los modelos de IA más avanzados con visión pueden descifrar manuscritos de hace siglos. Pídele a tu agente una **lectura paleográfica** con el documento a la izquierda y, a la derecha, todo lo que consiga leer, renglón por renglón.
+
+Le pedimos a un agente de IA que leyera el óvalo de la portada de *Fuentes de información genealógica*, del Archivo Histórico Provincial de Cádiz. Esto es lo que consiguió descifrar.
+
+| Dónde mirar en la portada | Lectura en castellano |
+| --- | --- |
+| [Abrir el PDF de Cádiz · pág. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![El círculo rojo señala el óvalo manuscrito a la izquierda del árbol](screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+
+**«Rey Roberto, llamado el devoto».** Justo debajo se lee «que vivió en 996». Es el año que el autor asocia al rey. Para comprobar si la familia descendía de él, habría que documentar cada generación. La primera letra del apellido en el cuarto renglón es dudosa.
+
+<details>
+<summary><strong>Prueba también con una partida de bautismo de 1795, sin descargar nada</strong></summary>
+
+¿Cómo se llamaba la madre de Juan Ramón? Prueba a descifrar el quinto renglón antes de mirar la transcripción.
 
 Le pasamos a un agente de IA dos imágenes del libro de bautismos de **Portoviejo, Ecuador**. Esto es lo que leyó.
 
@@ -188,6 +201,8 @@ Le pasamos a un agente de IA dos imágenes del libro de bautismos de **Portoviej
 Fíjate en el «Do-» que queda al final de la primera página. Al pasar la hoja, el nombre del primer testigo se completa con «mingo Pereyra».
 
 **¿1795 o 1796?** El encabezamiento de la segunda página parece decir 1796. Vuelve al segundo renglón de la partida. Ahí se lee «mil y setecientos y noventa y cinco». A Juan Ramón lo bautizaron el **27 de abril de 1795**, cuando tenía ocho días.
+
+</details>
 
 <details>
 <summary><strong>Pídele a tu agente que lea tu documento</strong></summary>
@@ -222,15 +237,25 @@ Para compartir un árbol de ejemplo, ábrelo en genealib.com, elige el idioma y 
 
 ### Combina tres casas reales
 
-Abre **Combinar árboles de ejemplo**, elige las monarquías británica y española y la dinastía Románov y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 668 imágenes. [Ver captura](screenshots/combined-royals.webp).
+Abre **Combinar árboles de ejemplo**, elige las monarquías británica y española y la dinastía Románov y pulsa **Abrir el árbol combinado**. Las tres casas reales comparten parientes y juntas suman 1216 personas, 613 familias y 672 imágenes. [Ver captura](screenshots/combined-royals.webp).
 
-Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 724 imágenes.
+Los Kennedy y la mitología griega forman grupos separados. Los cinco árboles suman 1491 personas, 726 grupos familiares y 728 imágenes.
 
 Si combinas al menos dos árboles reales, la vista se centra en la reina Victoria. En las demás combinaciones que incluyen la mitología griega, la vista se centra en Zeus. Si abres el de los Kennedy solo o con una casa real, se centra en John F. Kennedy. Combina **Dinastía Románov** y **Familia Kennedy** para ver a John F. Kennedy y Tijon Kulikovski, ambos nacidos en 1917, a la misma altura.
 
 ### Muestra solo a los padres y abuelos
 
 Abre la [monarquía española](https://genealib.com/es/?demo=spain) y selecciona a **Felipe VI**. Elige **Antepasados**, pon **2** en **Generaciones** y cambia a la vista **Detallada** para ver los retratos. De las 745 personas del árbol, solo verás a siete. [Ver captura](screenshots/felipe-ancestors.webp).
+
+### Escudos de armas
+
+Abre la [monarquía española](https://genealib.com/es/?demo=spain) y busca **Felipe VI**. Elige **Antepasados**, una generación y la vista **Básica**. Activa **Mostrar parejas** y **Mostrar escudos de armas** y prueba a activar y desactivar **Mostrar retratos**. Pulsa el escudo de Felipe para ver las armas que usó como príncipe de Asturias entre 2001 y 2014. Si buscas a **Juana I de Castilla**, verás el escudo conjunto de los Reyes Católicos sobre la línea que une a sus padres.
+
+| Solo escudos | Escudos y retratos |
+| --- | --- |
+| ![Felipe y su padre con sus escudos de armas](screenshots/shields.es.webp) | ![Los retratos junto a los mismos escudos](screenshots/shields-portraits.es.webp) |
+
+Para guardar esa combinación en PDF o SVG, elige **Vista actual**. En tu GEDCOM, añade `1 _GENEALIB_ROLE ARMS` al registro multimedia `OBJE` del escudo. Enlázalo desde la persona (`INDI`) o la pareja (`FAM`) a la que corresponda. Genealib solo muestra el escudo donde lo hayas enlazado.
 
 ### Busca un apellido o una palabra en todo el árbol
 

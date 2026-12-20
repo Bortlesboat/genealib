@@ -10,7 +10,7 @@ Ja tens un arbre en un altre web o en un programa? [Baixa’n una còpia](downlo
 
 Et falta algun nom o alguna data? [Consulta les fonts per país o regió](#on-puc-trobar-més-parents) o [prova aquest prompt per buscar als arxius amb IA](#com-fer-servir-la-ia-per-buscar-als-arxius).
 
-Ja has trobat la partida, però no n’entens la lletra? [Prova de llegir-ne una del 1795 amb IA](#lectura-paleogràfica-amb-ia).
+Et costa de desxifrar la lletra d’un document antic? [Prova-ho amb un arbre manuscrit de Cadis](#lectura-paleogràfica-amb-ia).
 
 ## 1. Anota el que saps
 

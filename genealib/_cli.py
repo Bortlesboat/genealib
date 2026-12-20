@@ -79,7 +79,7 @@ def _tree(args):
         if not args.output:
             return
     options.update(layout=args.layout, view=args.view, width=args.width, font=args.font, selection_only=args.selection_only,
-                   content=args.content, media=args.media, appendix=args.appendix,
+                   content=args.content, media=args.media, appendix=args.appendix, portraits=args.portraits, arms=args.arms,
                    compact=args.compact, rounded=args.rounded, diagonal=args.diagonal,
                    junction_dots=args.junction_dots, align_tips=args.align_tips,
                    oldest_at_bottom=args.oldest_at_bottom, mirror=args.mirror,
@@ -140,6 +140,10 @@ def _display(command):
     group.add_argument("--font", choices=FONTS, default="default")
     group.add_argument("--width", type=int, default=100, help="Tree width in percent, 60 to 500 in steps of 5.")
     group.add_argument("--content", choices=CONTENTS, default="tree")
+    group.add_argument("--portraits", action=argparse.BooleanOptionalAction,
+                       help="Show portrait images on cards. By default only Detailed shows portraits.")
+    group.add_argument("--arms", action=argparse.BooleanOptionalAction, default=True,
+                       help="Show tagged coats of arms on cards. Use --content shown for PDF or SVG.")
     group.add_argument("--appendix", action="store_true", help="Append biographies to a detailed tree export.")
     for flag in ("compact", "kinship-colors"):
         group.add_argument("--" + flag, action=argparse.BooleanOptionalAction, default=True)

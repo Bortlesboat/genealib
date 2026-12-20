@@ -10,7 +10,7 @@ orphan: true
 
 ¿Te falta algún nombre o fecha? [Consulta las fuentes por país o región](#dónde-puedo-encontrar-a-más-familiares) o [prueba este prompt para buscar en archivos con IA](#cómo-utilizar-la-ia-para-buscar-en-archivos).
 
-¿Ya has encontrado la partida, pero no entiendes la letra? [Prueba a leer una de 1795 con IA](#lectura-paleográfica-con-ia).
+¿Te cuesta descifrar la letra de un documento antiguo? [Prueba con un árbol manuscrito de Cádiz](#lectura-paleográfica-con-ia).
 
 ## 1. Anota lo que sabes
 

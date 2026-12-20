@@ -104,7 +104,7 @@ function batchTree(inputs,config,report) {
     }
   }
   const events = tree.archive?.events || [];
-  const describeMedia = ({title,caption,refs}) => ({title,refs,...(caption && {caption})});
+  const describeMedia = ({title,caption,refs,role}) => ({title,refs,...(caption && {caption}),...(role && {role})});
   const info = record => ({
     id:record.id,facts:record.facts,notes:record.notes?.map(n => ({
       text:n.text,refs:n.refs,...(n.media.length && {media:n.media.map(describeMedia)})

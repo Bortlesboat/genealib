@@ -380,6 +380,8 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   <div class="display-options">
     <label id="recent-control" data-full><input type="checkbox" id="recent-only" aria-controls="tree"> Recent only</label>
     <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
+    <label hidden><input type="checkbox" id="show-portraits" aria-controls="tree" checked> Show portraits</label>
+    <label hidden><input type="checkbox" id="show-arms" aria-controls="tree" checked> Show coats of arms</label>
     <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
     <label hidden><input type="checkbox" id="all-card-relationships" aria-controls="tree"> All relationships on cards</label>
     <label><input type="checkbox" id="rounded-branches" aria-controls="tree"> Rounded branches</label>
@@ -434,6 +436,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
       <label class="view-choice" data-full>Export
         <select id="export-content" aria-label="Export content">
           <option value="tree" selected>Tree only</option>
+          <option value="shown">As shown</option>
           <option value="portraits">Tree with portraits</option>
           <option value="profiles">Portraits and biographies</option>
         </select>

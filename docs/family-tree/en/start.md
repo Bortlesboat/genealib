@@ -6,7 +6,7 @@ Already have a tree on another site or in a program? [Download a copy](download.
 
 Missing a name or date? [Find records by country or region](#where-can-i-find-more-relatives) or [try an AI prompt for searching archives](#how-to-use-ai-to-search-archives).
 
-Found the record but can’t read the handwriting? [Try a 1795 baptism from Ecuador](#read-old-handwriting-with-ai).
+Struggling with old handwriting? [Try reading a family tree from Cádiz with AI](#read-old-handwriting-with-ai).
 
 ## 1. Write down what you know
 

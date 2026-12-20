@@ -63,7 +63,7 @@ Choose at most one matching policy. The same choices work for tree and map impor
 | `--anonymize` | `anonymize=True` | Off. Use numbered placeholders for people without confirmed deaths and retain eligible family structure. |
 | `--selection-only` | `selection_only=True` | Off. Embed only the diagram selection in tree HTML and discard the initial keyword query. |
 
-Choose one privacy mode at most. Both exclude manual matches, `--match-all`, recent filtering, chromosome views, media, portrait/profile content, the biography appendix and printed years. See [what each export contains](user_guide/sharing.md).
+Choose one privacy mode at most. Both exclude manual matches, `--match-all`, recent filtering, chromosome views, media, all content modes except `tree`, the biography appendix and printed years. See [what each export contains](user_guide/sharing.md).
 
 ## Tree appearance and export
 
@@ -86,7 +86,9 @@ Use these with `tree -o`, `view`, `export_tree` and `view()`. They do not change
 | `--white-background` | `white_background` | False. Remove the dotted background. |
 | `--all-relationships` | `all_relationships` | False. Show every relationship on cards. |
 | `--media DIR` | `media` | No external media directory by default. Resolve referenced files under this root. |
-| `--content` | `content` | `tree` by default. `portraits` adds images and `profiles` includes biographies. |
+| `--content` | `content` | `tree` (default) omits images. `shown` uses the selected view and image switches. `portraits` shows detailed cards with ordinary images. `profiles` includes both image types and biographies. |
+| `--portraits`, `--no-portraits` | `portraits` | Default `None` shows ordinary card images in Detailed only. Override in any card view. |
+| `--arms`, `--no-arms` | `arms` | `True` by default. Show [tagged coats of arms](user_guide/trees.md#coats-of-arms) on person and partner cards. Use `--content shown` for both switches to apply to PDF and SVG. |
 | `--appendix` | `appendix` | False. Append biographies to a detailed tree-only export outside Pedigree and print mode. |
 
 ### Print layouts

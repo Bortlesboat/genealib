@@ -84,7 +84,7 @@ Download `family.ged` from the chat. Open [genealib.com](https://genealib.com/en
 
 If you want your AI assistant to take care of it, the [Genealib CLI and Python library](#install-the-cli-and-python-library) are way more convenient and faster to iterate with. Your assistant can edit `family.ged`, check the relationships and export a fresh PDF after each change. You don’t even need to use browser tools.
 
-Can’t read an old record? [Try the interactive 1795 baptismal entry](https://genealib.com/docs/family-tree/en/start.html#read-old-handwriting-with-ai).
+Can’t read the handwriting? [Try a handwritten family tree from the Cádiz archive](https://genealib.com/docs/family-tree/en/start.html#read-old-handwriting-with-ai).
 
 <!-- family-research -->
 
@@ -173,9 +173,22 @@ Sharing an address is a clue. A birth record, a will or even a newspaper death n
 
 ### Read old handwriting with AI
 
-What was the name of Juan Ramón’s mother? Try reading the fifth line before you look at the transcription.
+Which king did this family claim as an ancestor? Find the oval to the left of the shields and try reading the last four lines.
 
 As of late 2026, leading AI models with vision can do surprisingly well with centuries-old handwriting. Ask your agent for a **paleographic transcription** with the manuscript on the left and everything it can read on the right, line by line.
+
+We asked an AI agent to read the oval on the cover of *Fuentes de información genealógica* from the Provincial Historical Archive of Cádiz. Here is what it could decipher.
+
+| Where to look on the cover | Spanish transcription |
+| --- | --- |
+| [Open the Cádiz PDF · p. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![The red circle marks the handwritten oval to the left of the tree](docs/screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+
+**“Rey Roberto, llamado el devoto”** means “King Robert, called the Devout”. The next line says he lived in 996. Verifying the family’s claim would take evidence for each generation. The first letter of the surname in line four is uncertain.
+
+<details>
+<summary><strong>Try a baptismal entry from 1795 without downloading a file</strong></summary>
+
+What was the name of Juan Ramón’s mother? Try reading the fifth line before you look at the transcription.
 
 An AI agent read this entry directly from two images of the baptismal register of **Portoviejo, Ecuador**.
 
@@ -188,6 +201,8 @@ An AI agent read this entry directly from two images of the baptismal register o
 Look at the “Do-” at the very end of the first page. Turn the page and “mingo Pereyra” completes the first witness’s name.
 
 **1795 or 1796?** The heading on the second page looks like 1796. The second line of the entry spells out the year, *noventa y cinco* (ninety-five). Juan Ramón was eight days old when he was baptized on **27 April 1795**.
+
+</details>
 
 <details>
 <summary><strong>Ask your agent to read your own document</strong></summary>
@@ -220,15 +235,25 @@ To share a sample tree, open it on genealib.com, choose the language and copy th
 
 ### Combine three royal trees
 
-Open **Combine sample trees**, choose the British, Spanish and Romanov trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 668 images. [View screenshot](docs/screenshots/combined-royals.webp).
+Open **Combine sample trees**, choose the British, Spanish and Romanov trees and select **Open combined tree**. The three royal trees share relatives and together contain 1,216 people, 613 families and 672 images. [View screenshot](docs/screenshots/combined-royals.webp).
 
-The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 724 images.
+The Kennedys and Greek Mythology form separate groups. All five trees together contain 1,491 people, 726 family groups and 728 images.
 
 Combinations with at least two royal trees open on Queen Victoria. Other combinations that include Greek Mythology open on Zeus. The Kennedys alone or with one royal tree open on John F. Kennedy. Combine **Romanov dynasty** and **Kennedy family** to see John F. Kennedy and Tikhon Kulikovsky, both born in 1917, at the same height.
 
 ### Show just the parents and grandparents
 
 Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and select **Felipe VI of Spain**. Choose **Ancestors**, set **Generations** to **2** and switch to **Detailed** for portraits. You’ll see just seven of the 745 people in the tree. [View screenshot](docs/screenshots/felipe-ancestors.webp).
+
+### Coats of arms
+
+Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and find **Felipe VI**. Choose **Ancestors**, one generation and the **Basic** view. Turn on **Show partners** and **Show coats of arms** and try switching **Show portraits** on and off. Select Felipe’s shield to see the arms he used as Prince of Asturias from 2001 to 2014. Look up **Joanna I of Castile** to see the Catholic Monarchs’ joint arms above the line joining her parents.
+
+| Shields only | Shields and portraits |
+| --- | --- |
+| ![Felipe and his father with their coats of arms](docs/screenshots/shields.en.webp) | ![Portraits beside the same shields](docs/screenshots/shields-portraits.en.webp) |
+
+To keep that combination in PDF or SVG, choose **As shown**. In your GEDCOM, add `1 _GENEALIB_ROLE ARMS` to the shield’s multimedia record (`OBJE`). Link it to the person (`INDI`) or couple (`FAM`) whose arms they are. Genealib only shows shields where you link them.
 
 ### Search the whole tree for a surname or keyword
 

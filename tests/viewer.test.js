@@ -535,8 +535,8 @@ test('public demos use the shared importer, local portraits and traceable source
   }
   const thumbnails = [...referenced].filter(path => path.startsWith('portraits/'));
   const size = thumbnails.reduce((sum,path) => sum + Buffer.byteLength(portraits[path],'base64'),0);
-  assert.equal(thumbnails.length,668);
-  assert.equal(referenced.size,672);
+  assert.equal(thumbnails.length,672);
+  assert.equal(referenced.size,676);
   assert.ok(size < 750000);
   assert.ok(size / thumbnails.length < 1075,'average size per royal portrait');
 
@@ -1720,6 +1720,55 @@ test('royal cards fit each relationship on one row and can show the count or the
   assert.equal(alfonso.count, '');
 });
 
+test('a coat of arms has its own slot and belongs only to its explicit links', () => {
+  const {cardImages} = vm.runInNewContext(read('scripts/cards.js') + '\n;({cardImages})');
+  const ged = `0 HEAD
+1 GEDC
+2 VERS 7.0
+0 @A@ INDI
+1 NAME Ana /Vega/
+1 FAMS @F@
+1 OBJE @A1@
+1 OBJE @P1@
+1 OBJE @P2@
+1 OBJE @P3@
+1 OBJE @P4@
+0 @B@ INDI
+1 NAME Alex /Vega/
+1 FAMS @F@
+1 OBJE @P1@
+0 @F@ FAM
+1 WIFE @A@
+1 HUSB @B@
+1 MARR
+2 OBJE @P1@
+3 _GENEALIB_ROLE ARMS
+0 @A1@ OBJE
+1 FILE shield.png
+1 _GENEALIB_ROLE ARMS
+0 @P1@ OBJE
+1 FILE group.png
+2 TITL Coat of arms
+0 @P2@ OBJE
+1 FILE two.png
+0 @P3@ OBJE
+1 FILE three.png
+0 @P4@ OBJE
+1 FILE four.png
+0 TRLR`;
+  const {people:[a,b],families:[couple]} = readGedcom(ged,{strict:true});
+  for (const record of [a,b,couple]) for (const item of record.media) item.url = item.path;
+  const pictures = (...args) => Array.from(cardImages(...args),m=>m.url);
+  assert.deepEqual(pictures(a,true,true),['group.png','two.png','three.png','shield.png']);
+  assert.deepEqual(pictures(a,false,true),['shield.png']);
+  assert.deepEqual(pictures(a,true,false),['group.png','two.png','three.png']);
+  assert.deepEqual(pictures(a,false,false),[]);
+  assert.deepEqual(pictures(b,false,true),[]);
+  assert.deepEqual(pictures(couple,false,true),['group.png']);
+  assert.deepEqual(pictures(couple,true,false),[]);
+  assert.equal(api.treeExportOptions('SVG','shown','basic').portraitMode,true);
+});
+
 test('a font change remeasures names, relationships, facts, family labels and pedigree codes', () => {
   const fonts = new Set();
   const context = {measureText(text) {
@@ -1852,7 +1901,7 @@ test('PDF preserves portrait and document credits when combining the four histor
   for (const record of [...tree.people,...tree.families]) {
     for (const item of [...record.media,...record.notes.flatMap(note => note.media)]) {
       const credit = item.title + ' | ' + item.refs.join(' – ');
-      images.set(item.path, {credit:credit.replace(/WebP (thumbnail|document)$/, '$& to JPEG')});
+      images.set(item.path, {credit:credit + (item.role === 'arms' ? ' to PNG' : ' to JPEG')});
     }
   }
   const renderer = vm.createContext({jspdf:require('../scripts/vendor/jspdf.umd.min.js'), treeImageCredits:api.treeImageCredits});
@@ -1862,7 +1911,8 @@ test('PDF preserves portrait and document credits when combining the four histor
   const output = Buffer.from(pdf.output('arraybuffer')).toString('latin1');
   const subject = output.match(/\/Subject \(([\s\S]*?)\)\n\//)[1].replace(/\\([()\\])/g,'$1');
   const credits = api.treeImageCredits(images);
-  assert.equal(images.size,710);
+  assert.equal(images.size,714);
+  assert.ok(credits.includes('curid=3955930 / Public domain / Cropped WebP thumbnail to PNG'));
   assert.ok(credits.includes('Magna Carta, 1215 | British Library'));
   assert.ok(credits.includes('Marriage contract of Anne and James, 1589 | Rigsarkivet'));
   assert.ok(credits.includes('Robert F. Kennedy Jr. | '));

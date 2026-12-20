@@ -84,7 +84,7 @@ Baixa el fitxer `family.ged` del xat. Obre [genealib.com](https://genealib.com/c
 
 Si vols que se n’encarregui el teu assistent d’IA, amb [la CLI i la biblioteca de Python de Genealib](#com-configurar-la-cli-i-la-biblioteca-de-python) és molt més còmode i ràpid anar provant canvis. L’assistent pot editar `family.ged`, comprovar els parentius i exportar un PDF nou després de cada canvi. Ni tan sols cal fer servir eines de navegador.
 
-No entens la lletra d’una partida antiga? [Prova la lectura interactiva d’un baptisme del 1795](https://genealib.com/docs/family-tree/ca/start.html#lectura-paleogràfica-amb-ia).
+No entens la lletra? [Prova de llegir un arbre manuscrit de l’arxiu de Cadis](https://genealib.com/docs/family-tree/ca/start.html#lectura-paleogràfica-amb-ia).
 
 <!-- family-research -->
 
@@ -173,9 +173,22 @@ Compartir domicili és una pista. Una partida de naixement, un testament o fins 
 
 ### Lectura paleogràfica amb IA
 
-Com es deia la mare d’en Juan Ramón? Mira de desxifrar la cinquena línia abans de llegir la transcripció.
+De quin rei deia que descendia aquesta família? La resposta és a l’oval que hi ha a l’esquerra dels escuts. Mira de llegir-ne les quatre últimes línies.
 
 A finals del 2026, els models d’IA més avançats que poden veure imatges ja són sorprenentment bons a l’hora de desxifrar algunes d’aquestes lletres. Demana al teu agent una **lectura paleogràfica**. Et pot posar el manuscrit a una banda i, a l’altra, el que aconsegueix llegir de cada línia.
+
+Vam demanar a un agent d’IA que llegís l’oval de la portada de *Fuentes de información genealógica*, de l’Arxiu Històric Provincial de Cadis. Això és el que va aconseguir desxifrar.
+
+| On has de mirar a la portada | Lectura en castellà |
+| --- | --- |
+| [Obre el PDF de Cadis · pàg. 1](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1)<br>![El cercle vermell marca l’oval manuscrit a l’esquerra de l’arbre](screenshots/cadiz-location.svg) | Árbol<br>Genealógico, de la<br>Yllustre, y muy antigua casa<br>de Sartane[?], oriunda del lugar, y<br>Parroquia de Lees, en el valle de<br>Aspe, Principado de Bearne, Obispado<br>de Oleron, que comprehende, las prin-<br>cipales alianzas de esta familia,<br>la qual, trayendo su origen del<br>Rey Roberto, llamado el devoto,<br>que vivió en 996, tiene más<br>de setecientos años de<br>antigüedad. |
+
+**«Rey Roberto, llamado el devoto».** Just a sota hi diu «que vivió en 996». És l’any que l’autor associa al rei. Per comprovar si la família en descendia caldria documentar cada generació. La primera lletra del cognom de la quarta línia és dubtosa.
+
+<details>
+<summary><strong>Prova-ho també amb una partida de baptisme del 1795 sense descarregar cap fitxer</strong></summary>
+
+Com es deia la mare d’en Juan Ramón? Mira de desxifrar la cinquena línia abans de llegir la transcripció.
 
 Vam passar a un agent d’IA dues imatges del llibre de baptismes de **Portoviejo, a l’Equador**. Això és el que hi va llegir.
 
@@ -188,6 +201,8 @@ Vam passar a un agent d’IA dues imatges del llibre de baptismes de **Portoviej
 Fixa’t en el «Do-» que queda al final de la primera pàgina. En girar el full, «mingo Pereyra» completa el nom del primer testimoni.
 
 **1795 o 1796?** A l’encapçalament de la segona pàgina sembla que hi digui 1796. Torna a la segona línia de la partida. Hi diu «mil y setecientos y noventa y cinco». Van batejar en Juan Ramón el **27 d’abril de 1795**, quan tenia vuit dies.
+
+</details>
 
 <details>
 <summary><strong>Demana al teu agent que llegeixi el teu document</strong></summary>
@@ -222,15 +237,25 @@ Per compartir un arbre d’exemple, obre’l a genealib.com, tria l’idioma i c
 
 ### Combina tres cases reials
 
-Obre **Combina arbres d’exemple**, tria les monarquies britànica i espanyola i la dinastia Romànov i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 668 imatges. [Veure la captura](screenshots/combined-royals.webp).
+Obre **Combina arbres d’exemple**, tria les monarquies britànica i espanyola i la dinastia Romànov i prem **Obre l’arbre combinat**. Les tres cases reials tenen parents en comú i juntes sumen 1216 persones, 613 famílies i 672 imatges. [Veure la captura](screenshots/combined-royals.webp).
 
-Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 724 imatges.
+Els Kennedy i la mitologia grega formen grups separats. Els cinc arbres sumen 1491 persones, 726 grups familiars i 728 imatges.
 
 Si combines almenys dos arbres de cases reials, la vista se centra en la reina Victòria. En les altres combinacions que inclouen la mitologia grega, la vista se centra en Zeus. Si obres l’arbre dels Kennedy sol o amb el d’una casa reial, se centra en John F. Kennedy. Combina **Dinastia Romànov** i **Família Kennedy** per veure John F. Kennedy i Tíkhon Kulikovski, tots dos nascuts el 1917, a la mateixa altura.
 
 ### Mostra només els pares i els avis
 
 Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i selecciona **Felip VI d’Espanya**. Tria **Avantpassats**, posa **2** a **Generacions** i tria la vista **Detallada** per veure els retrats. De les 745 persones de l’arbre, només en veuràs set. [Veure la captura](screenshots/felipe-ancestors.webp).
+
+### Escuts d’armes
+
+Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i busca **Felip VI**. Tria **Avantpassats**, una generació i la vista **Bàsica**. Activa **Mostra les parelles** i **Mostra els escuts d’armes** i prova d’activar i desactivar **Mostra els retrats**. Prem l’escut de Felip per veure les armes que va fer servir com a príncep d’Astúries entre el 2001 i el 2014. Busca **Joana I de Castella** per veure l’escut conjunt dels Reis Catòlics damunt la línia que uneix els seus pares.
+
+| Només escuts | Escuts i retrats |
+| --- | --- |
+| ![Felip i el seu pare amb els seus escuts d’armes](screenshots/shields.ca.webp) | ![Els retrats al costat dels mateixos escuts](screenshots/shields-portraits.ca.webp) |
+
+Per desar aquesta combinació en PDF o SVG, tria **Vista actual**. Al GEDCOM, afegeix `1 _GENEALIB_ROLE ARMS` al registre multimèdia `OBJE` de l’escut. Enllaça’l des de la persona (`INDI`) o la parella (`FAM`) a qui correspongui. Genealib només mostra l’escut allà on l’hagis enllaçat.
 
 ### Busca un cognom o una paraula a tot l’arbre
 

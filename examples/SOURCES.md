@@ -113,12 +113,22 @@ For each couple below, the GEDCOM specifies two individual crops of a shared pho
 
 The Boston and Vatican photographs are official U.S. Department of State works in the public domain under the [department’s reuse terms](https://2021-2025.state.gov/copyright-information/).
 
+### Spanish royal arms
+
+The [royal arms credits](royals/CREDITS.md#spanish-royal-arms) identify the creators, edits and Commons files. The artists released each drawing worldwide into the public domain. The illustrative uses here identify specific people and a couple. The [2001 decree](https://www.boe.es/boe/dias/2001/03/17/pdfs/A09936-09937.pdf) and [2014 decree](https://www.boe.es/buscar/doc.php?id=BOE-A-2014-6525) are references for Felipe's change of arms on accession. No artwork was taken from the decrees.
+
 ### Archival documents
 
 The [royal document images](royals/CREDITS.md#archival-documents) are available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - The British Library released [Magna Carta](https://commons.wikimedia.org/?curid=31452785) and [John’s Great Seal](https://commons.wikimedia.org/?curid=31451944) in its [March 2014 collection](https://commons.wikimedia.org/wiki/Category:Images_released_by_British_Library_Images_Online,_March_2014). The seal belonged to the Articles of the Barons.
 - Rigsarkivet, the Danish National Archives, photographed the [1589 marriage contract](https://commons.wikimedia.org/?curid=109919710) and [its seals](https://commons.wikimedia.org/?curid=109918516). The archive publishes both the [full view](https://www.flickr.com/photos/statensarkiver/39858039242/) and the [detail](https://www.flickr.com/photos/statensarkiver/26017313718/).
+
+### Reading a handwritten family tree
+
+The [June 2017 guide from the Archivo Histórico Provincial de Cádiz](https://www.juntadeandalucia.es/cultura/archivos_html/sites/default/contenidos/archivos/ahpcadiz/documentos/DM0617.pdf#page=1) is a reference only. The [Junta de Andalucía terms](https://www.juntadeandalucia.es/informacion/legal.html) do not establish public-domain or CC0 status for the scan. Genealib distributes an original locator diagram and an independent reading of the historical inscription. The interactive guide can display the oval from a reader's local copy of the PDF. No archive image is bundled or fetched by Genealib.
+
+The reading follows the thirteen lines of the oval and adds accents and punctuation. The surname is uncertain. The document claims descent from a king. That claim would need independent genealogical evidence.
 
 ### Reading a baptismal entry in Spanish
 

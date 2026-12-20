@@ -43,18 +43,21 @@ function fitPdfLine(pdf, text, x, y, width, size, align='left') {
 }
 
 async function printBranches(print) {
-  const {paper,groups,name,dates,images,cards,families,progress} = print;
+  const {paper,groups,name,dates,images,cards,families,progress,drawing} = print;
+  // One file can be a portrait on one link and a shield on another.
+  const shields = new Set(Array.from(drawing.querySelectorAll('.family image[data-arms]'), image => image.dataset.photo));
   const pdf = await treePdfDocument(paper,'landscape',images);
   const w=pdf.internal.pageSize.getWidth(), h=pdf.internal.pageSize.getHeight();
   const ink='#284338', green='#426b57';
   function card(id, x, y, width, height, adult) {
-    const photo = cards.get(id).querySelector('image');
-    const picture = photo && images?.get(photo.getAttribute('href'));
+    const pictures = ['image:not([data-arms])','image[data-arms]'].map(selector =>
+      images?.get(cards.get(id).querySelector(selector)?.getAttribute('href'))).filter(Boolean);
     const radius = Math.min(5,width/4,height/4);
     pdf.setDrawColor('#95ad9b').setFillColor(adult?'#eaf2eb':'#fffdf6').roundedRect(x,y,width,height,radius,radius,'FD');
-    const pad = Math.min(9,width*.08,height*.12), photoWidth = picture ? Math.min(height-2*pad,width*.27) : 0;
-    if (picture) writePhoto(pdf,picture,x+pad,y+pad,photoWidth,height-2*pad);
-    const left = x+pad+(picture?photoWidth+pad:0), available = width-(left-x)-pad;
+    const pad = Math.min(9,width*.08,height*.12);
+    const photoWidth = Math.min(height-2*pad,width*(pictures.length > 1 ? .17 : .27));
+    pictures.forEach((picture,i) => writePhoto(pdf,picture,x+pad+i*photoWidth,y+pad,photoWidth,height-2*pad));
+    const left = x+pad+(pictures.length ? photoWidth*pictures.length+pad : 0), available = width-(left-x)-pad;
     const size = Math.min(16, height*.23);
     const {BIRT,DEAT} = dates[id] || {};
     const lines = [BIRT && '✳ '+BIRT,DEAT && '† '+DEAT].filter(Boolean);
@@ -75,6 +78,9 @@ async function printBranches(print) {
     const label = families[index]?.contribution ||
       (adults.length === 2 ? 'Partners' : adults.length ? (kids.length?'Parent':'Person') : 'Siblings');
     pdfText(pdf,'tree-serif',21,ink).text(ui(label),pad,66);
+    const shield = complete && families[index]?.media.find(item => shields.has(item.id));
+    const arms = shield && images?.get(shield.preview || shield.url);
+    if (arms) writePhoto(pdf,arms,w/2-32,14,64,64);
     let top = 84;
     if (adults.length) {
       const cw=(body-gap*(adults.length-1))/adults.length;
@@ -236,7 +242,7 @@ function wirePrintPanel(snapshot, content, save) {
     get('print-years-label').hidden=!grouped || !context.privateEdition;
     const pedigree = context.pedigree && layout.value==='diagram';
     get('print-content-label').hidden=grouped || book || pedigree || !context.privateEdition;
-    choice.options[2].disabled=branches;
+    choice.querySelector('[value="profiles"]').disabled=branches;
     if (branches && choice.value==='profiles') choice.value='portraits';
     const {view,people,families}=context;
     preview.hidden=!grouped;

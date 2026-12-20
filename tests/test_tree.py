@@ -146,6 +146,73 @@ class TreeTests(unittest.TestCase):
         tree = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
         self.assertEqual(list(tree["preset"]["files"]), ["shown.jpg"])
 
+    def test_heraldry_in_reports_and_interactive_selections(self):
+        opts = dict(focus="Felipe VI of Spain", scope="ancestors", generations=1)
+        report = genealib.tree_data(ROYALS[1], **opts)
+        arms = [m for p in report["people"] for m in p["media"] if m.get("role") == "arms"]
+        self.assertEqual(len(arms), 2)
+        self.assertIn("Prince of Asturias", str(arms))
+        target = genealib.export_tree(ROYALS[1], self.folder / "arms.html", **opts,
+                                      selection_only=True, content="shown", portraits=False)
+        page = target.read_text(encoding="utf-8")
+        data = json.loads(re.search(r'<script id="preload" type="application/json">(.*?)</script>', page)[1])
+        self.assertTrue(data["preset"]["arms"])
+        self.assertFalse(data["preset"]["portraits"])
+        self.assertIn("3955930.webp", page)
+        self.assertNotIn("2105147.webp", page)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_shields_and_portraits_are_independent_in_vector_exports(self):
+        for content, arms, portraits, total, shields in (
+                ("shown", True, False, 2, 2), ("shown", False, True, 4, 0),
+                ("shown", True, True, 6, 2), ("tree", True, True, 0, 0),
+                ("portraits", True, False, 4, 0)):
+            with self.subTest(content=content, arms=arms, portraits=portraits):
+                path = genealib.export_tree(ROYALS[1], self.folder / "arms.svg", view="basic",
+                                            focus="Felipe VI of Spain", scope="ancestors", generations=1,
+                                            content=content, portraits=portraits, arms=arms)
+                root = ET.parse(path).getroot()
+                self.assertEqual(len(root.findall(".//{*}image")), total)
+                credits = root.findtext("{*}metadata") or ""
+                self.assertEqual(credits.count("WebP thumbnail to PNG"), shields)
+                self.assertEqual("curid=3955930" in credits, bool(shields))
+                self.assertNotIn("curid=2105147", credits)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER") and shutil.which("pdfimages"),
+                         "Requires Chrome or Chromium and Poppler")
+    def test_family_print_respects_roles_on_links_to_one_picture(self):
+        source = self.folder / "links.ged"
+        source.write_text("""0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SCHMA
+2 TAG _GENEALIB_ROLE https://genealib.com/gedcom/role
+0 @I1@ INDI
+1 NAME Ana /Vega/
+1 FAMS @F1@
+1 OBJE @A@
+0 @I2@ INDI
+1 NAME Leo /Luna/
+1 FAMS @F1@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I1@
+1 OBJE @A@
+2 _GENEALIB_ROLE ARMS
+0 @A@ OBJE
+1 FILE 2105147.webp
+2 FORM image/webp
+0 TRLR
+""", encoding="utf-8")
+        for arms, portraits in ((True, True), (True, False), (False, True), (False, False)):
+            with self.subTest(arms=arms, portraits=portraits):
+                path = genealib.export_tree(source, self.folder / "family.pdf", view="basic",
+                                            media=ROYALS[1].parent / "portraits", print_mode="families",
+                                            content="shown", arms=arms, portraits=portraits)
+                listing = subprocess.check_output(["pdfimages", "-list", str(path)], encoding="utf-8")
+                images = re.findall(r"^\s*\d+\s+\d+\s+image\s", listing, re.MULTILINE)
+                self.assertEqual(len(images), int(arms) + int(portraits))
+
     def test_rejects_bad_combinations(self):
         for flags in (dict(scope="chrY"), dict(through="Someone"), dict(focus="Bellmere"), dict(search_scope="bad"),
                       dict(compare=("Leo Bellmere", "Ruth Mercer"), through="Ruth Mercer"),

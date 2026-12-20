@@ -463,12 +463,14 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
     }
     return links.flatMap(link => {
       const object = resolve(link), crop = first(link,'CROP');
+      const role = valueOfTag(link,'_GENEALIB_ROLE') || valueOfTag(object,'_GENEALIB_ROLE');
       return tagged(object,'FILE').map(file => {
         const title = first(link,'TITL') || first(file,'TITL') || first(object,'TITL');
         const note = first(link,'NOTE') || first(link,'SNOTE') || first(object,'NOTE') || first(object,'SNOTE');
         const caption = note && resolve(note);
         const item = {path:file.value, title:title?.value || '', caption:caption?.value || '', refs:citations(object),
           crop:crop && ['LEFT','TOP','WIDTH','HEIGHT'].map(tag => Number(valueOfTag(crop,tag)))};
+        if (role === 'ARMS') item.role = 'arms';
         if (file.fileIndex !== undefined) item.fileIndex = file.fileIndex;
         if (file.otherFiles) {
           if (link.reference) item.otherFiles = file.otherFiles;

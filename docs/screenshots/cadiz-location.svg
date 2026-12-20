@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="196" viewBox="0 0 270 196">
+  <!-- Page locator. The red circle marks the passage to read. -->
+  <rect x="36" y="5" width="198" height="185" rx="5" fill="#faf6ea" stroke="#cec5b1"/>
+  <g fill="none" stroke="#b6a681" stroke-width="2.5" stroke-linecap="round">
+    <path d="M56 26h45m-45 8h38m-38 8h45m-45 8h40m-40 8h45m68-32h42m-42 8h36m-36 8h42m-42 8h38m-38 8h42"/>
+    <path d="M135 61v18m-43 14V79h92v14m-49-14v14m-43 14v18m-26 14v-14h57v14m61-32v18m-26 14v-14h50v14"/>
+    <path d="M56 161h22m32 0h26m10 0h24m26 0h21"/>
+  </g>
+  <path fill="#897145" d="M119 24h32v18q0 12-16 20-16-8-16-20z"/>
+  <path fill="none" stroke="#faf6ea" stroke-width="4" d="M135 24v35m-16-20h32"/>
+  <g fill="#e1cf9f" stroke="#9e8d67" stroke-width="1.5">
+    <circle cx="92" cy="100" r="8"/><circle cx="135" cy="100" r="8"/><circle cx="184" cy="100" r="8"/>
+    <circle cx="66" cy="146" r="8"/><circle cx="123" cy="146" r="8"/><circle cx="158" cy="146" r="8"/><circle cx="208" cy="146" r="8"/>
+  </g>
+  <g stroke="#ae402c" fill="#fff4e6" stroke-linecap="round">
+    <circle cx="58" cy="89" r="16" stroke-width="2.5"/>
+    <path d="M53 82h10m-15 5h20m-19 5h18m-14 5h10M7 89h26m-8-7 8 7-8 7" fill="none" stroke-width="2"/>
+  </g>
+</svg>

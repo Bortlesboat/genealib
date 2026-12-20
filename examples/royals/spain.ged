@@ -5,6 +5,7 @@
 1 LANG es
 1 SCHMA
 2 TAG _TRAN urn:uuid:5297a156-ab68-5ca0-8d2c-e5a08bac0d99
+2 TAG _GENEALIB_ROLE https://genealib.com/gedcom/role
 1 NOTE Líneas escogidas de la monarquía española / https://www.galeriadelascoleccionesreales.es/monarcas
 2 CONT Casa de Borbón / https://www.rah.es/casa-de-borbon/
 2 CONT Wikidata (CC0) / https://www.wikidata.org/wiki/Wikidata:Licensing
@@ -9492,6 +9493,7 @@
 2 SOUR @PHILIPII@
 2 SOUR @MARY@
 1 OBJE @M5249539@
+1 OBJE @M3858797@
 1 FAMC @F64@
 1 FAMS @F36@
 1 FAMS @F37@
@@ -14856,6 +14858,7 @@
 3 LANG el
 2 SOUR @SQ19943@
 1 OBJE @M2200378@
+1 OBJE @M5676634@
 1 FAMC @F31@
 1 FAMS @F32@
 0 @Q17142@ INDI
@@ -15434,6 +15437,7 @@
 3 LEFT 49
 3 WIDTH 49
 3 HEIGHT 63
+1 OBJE @M3955930@
 1 FAMC @F32@
 1 FAMS @F33@
 0 @Q201589@ INDI
@@ -25615,6 +25619,7 @@
 0 @F53@ FAM
 1 HUSB @Q12860@
 1 WIFE @Q45859@
+1 OBJE @M2105147@
 1 MARR
 2 DATE 1469
 2 SOUR @SQ12860@
@@ -36868,4 +36873,76 @@
 2 TYPE https://commons.wikimedia.org/
 0 @C31451944@ SOUR
 1 TITL British Library, Add MS 4838, 1215 / https://commons.wikimedia.org/?curid=31451944 / Public domain (CC0) / https://creativecommons.org/publicdomain/zero/1.0/ / Cropped WebP document
+0 @M2105147@ OBJE
+1 FILE portraits/2105147.webp
+2 FORM image/webp
+2 TITL Armas conjuntas de los Reyes Católicos, desde 1492
+3 _TRAN Joint arms of Isabella and Ferdinand from 1492
+4 LANG en
+3 _TRAN Armes conjuntes dels Reis Catòlics, des del 1492
+4 LANG ca
+3 _TRAN Общий герб Изабеллы и Фердинанда с 1492 года
+4 LANG ru
+3 _TRAN Κοινό οικόσημο της Ισαβέλλας και του Φερδινάνδου από το 1492
+4 LANG el
+1 _GENEALIB_ROLE ARMS
+1 SOUR @C2105147@
+1 EXID 2105147
+2 TYPE https://commons.wikimedia.org/
+0 @C2105147@ SOUR
+1 TITL Ignacio Gavira / https://commons.wikimedia.org/?curid=2105147 / Public domain / WebP thumbnail
+0 @M3858797@ OBJE
+1 FILE portraits/3858797.webp
+2 FORM image/webp
+2 TITL Escudo de Felipe II con las armas de Portugal
+3 _TRAN Coat of arms of Philip II with the arms of Portugal
+4 LANG en
+3 _TRAN Escut de Felip II amb les armes de Portugal
+4 LANG ca
+3 _TRAN Герб Филиппа II с гербом Португалии
+4 LANG ru
+3 _TRAN Οικόσημο του Φιλίππου Β΄ με το έμβλημα της Πορτογαλίας
+4 LANG el
+1 _GENEALIB_ROLE ARMS
+1 SOUR @C3858797@
+1 EXID 3858797
+2 TYPE https://commons.wikimedia.org/
+0 @C3858797@ SOUR
+1 TITL Xinese-v / https://commons.wikimedia.org/?curid=3858797 / Public domain / Cropped WebP thumbnail
+0 @M5676634@ OBJE
+1 FILE portraits/5676634.webp
+2 FORM image/webp
+2 TITL Escudo de armas de Juan Carlos I
+3 _TRAN Coat of arms of Juan Carlos I
+4 LANG en
+3 _TRAN Escut d’armes de Joan Carles I
+4 LANG ca
+3 _TRAN Герб Хуана Карлоса I
+4 LANG ru
+3 _TRAN Οικόσημο του Χουάν Κάρλος Α΄
+4 LANG el
+1 _GENEALIB_ROLE ARMS
+1 SOUR @C5676634@
+1 EXID 5676634
+2 TYPE https://commons.wikimedia.org/
+0 @C5676634@ SOUR
+1 TITL Miguillen, Host09 / https://commons.wikimedia.org/?curid=5676634 / Public domain / Cropped WebP thumbnail
+0 @M3955930@ OBJE
+1 FILE portraits/3955930.webp
+2 FORM image/webp
+2 TITL Escudo de Felipe como príncipe de Asturias, 2001–2014
+3 _TRAN Arms of Felipe as Prince of Asturias, 2001–2014
+4 LANG en
+3 _TRAN Escut de Felip com a príncep d’Astúries, 2001–2014
+4 LANG ca
+3 _TRAN Герб Филиппа как принца Астурийского, 2001–2014
+4 LANG ru
+3 _TRAN Οικόσημο του Φιλίππου ως πρίγκιπα των Αστουριών, 2001–2014
+4 LANG el
+1 _GENEALIB_ROLE ARMS
+1 SOUR @C3955930@
+1 EXID 3955930
+2 TYPE https://commons.wikimedia.org/
+0 @C3955930@ SOUR
+1 TITL Miguillen, Xinese-v, HansenBCN, Host09, Heralder / https://commons.wikimedia.org/?curid=3955930 / Public domain / Cropped WebP thumbnail
 0 TRLR

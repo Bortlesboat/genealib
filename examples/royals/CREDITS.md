@@ -125,6 +125,17 @@ Many medieval figures are shown in later paintings, engravings or manuscript ill
 
 Genealib cropped selected details to bring the subject into view, then resized and compressed the Commons images as WebP thumbnails up to 132 by 164 pixels. Portrait exports convert those thumbnails to JPEG. The credits identify earlier crops and edits where recorded in the source title or author credit.
 
+## Spanish royal arms
+
+These are public-domain drawings released by their creators on Wikimedia Commons. The shared arms belong to the couple's family record. Felipe's shield dates to his time as Prince of Asturias. We trimmed the transparent margins of the three SVG renderings and kept the full PNG for the joint arms. We downsampled all four to 100 pixels high and encoded lossy WebP thumbnails with transparency and no metadata. PDF and SVG exports convert the thumbnails to PNG.
+
+| Arms | Artists and contributors | Commons source | Terms |
+| --- | --- | --- | --- |
+| [Joint arms of Isabella and Ferdinand from 1492](portraits/2105147.webp) | Ignacio Gavira | [File 2105147](https://commons.wikimedia.org/?curid=2105147) | Public domain |
+| [Coat of arms of Philip II with the arms of Portugal](portraits/3858797.webp) | Xinese-v | [File 3858797](https://commons.wikimedia.org/?curid=3858797) | Public domain |
+| [Coat of arms of Juan Carlos I](portraits/5676634.webp) | Miguillen, Host09 | [File 5676634](https://commons.wikimedia.org/?curid=5676634) | Public domain |
+| [Arms of Felipe as Prince of Asturias, 2001–2014](portraits/3955930.webp) | Miguillen, Xinese-v, HansenBCN, Host09, Heralder | [File 3955930](https://commons.wikimedia.org/?curid=3955930) | Public domain |
+
 ## Archival documents
 
 The manuscripts and seal are in the public domain. Each institution released its digital images under CC0. Each link opens a larger WebP for offline reading. The two manuscripts retain the original resolution of the writing. The viewer uses a small preview on cards and converts the larger copy to JPEG for PDF and SVG exports.

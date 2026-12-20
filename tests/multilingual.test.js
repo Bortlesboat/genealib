@@ -312,7 +312,10 @@ test('the opening controls keep all sample trees and combinations searchable', a
     assert.match(image.url,/^data:image\/webp;base64,UklGR/);
     const originalCredits = image.refs.join(' – ');
     const illustrations = [...model.people,...model.families].flatMap(r=>r.notes.flatMap(n=>n.media));
-    const contracts = model.families.flatMap(f=>f.media);
+    const contracts = model.families.flatMap(f=>f.media).filter(m=>m.role !== 'arms');
+    const arms = [...model.photos.values()].filter(m=>m.role === 'arms');
+    assert.equal(arms.length,keys.includes('spain') ? 4 : 0);
+    for (const item of arms) assert.match(model.portraitCredits.get(item.url),/Public domain/);
     assert.equal(illustrations.length,keys.includes('britain') ? 3 : keys.includes('spain') ? 2 : 0);
     assert.equal(contracts.length,keys.includes('britain') ? 1 : 0);
     for (const item of [...illustrations,...contracts]) {
@@ -403,8 +406,10 @@ test('all royal names, notes, events and portraits switch in place in any file o
     const facts = tree.archive.events.map(e => e.owner + '/' + e.tag);
     assert.equal(new Set(facts).size,facts.length,'a shared event must appear once');
     const media = [...tree.people,...tree.families].flatMap(p=>[...p.media,...p.notes.flatMap(n=>n.media)]);
-    assert.equal(media.length,671);
-    assert.equal(new Set(media.map(m => m.path)).size,668);
+    assert.equal(media.length,675);
+    assert.equal(new Set(media.map(m => m.path)).size,672);
+    assert.equal(tree.families.flatMap(f=>f.media).filter(m=>m.role === 'arms').length,1);
+    assert.equal(tree.people.flatMap(p=>p.media).filter(m=>m.role === 'arms').length,3);
     assert.equal(media.filter(m => m.crop).length,6);
     assert.ok(media.every(m => m.refs.length === 1));
     for (const person of tree.people) {
