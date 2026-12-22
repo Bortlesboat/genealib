@@ -235,6 +235,19 @@ test('date qualifiers, elision and month names are formatted from the original G
   }
 });
 
+test('dates typed in plain English are read like GEDCOM dates and other text is kept', () => {
+  const typed = {'14 May 1839':'14 MAY 1839', '14 july 1839':'14 JUL 1839', 'Sept. 1850':'SEP 1850',
+    'May 3, 1844':'3 MAY 1844', 'Abt. 1850':'ABT 1850', 'about June 1850':'ABT JUN 1850', 'ca.1860':'ABT 1860',
+    'Bef 1055':'BEF 1055', 'From 1861 to Jan 1865':'FROM 1861 TO JAN 1865',
+    'Between 1850 and 1 Mar 1852':'BET 1850 AND 1 MAR 1852'};
+  const kept = ['12.03.1950','10 Feb 1720/21','14 Mai 1839','14 May','1850 or 1851','Unknown'];
+  const dates = [...Object.keys(typed),...kept];
+  const tree = readGedcom(['0 HEAD','0 @person@ INDI',...dates.flatMap(d => ['1 EVEN','2 DATE '+d]),'0 TRLR'].join('\n'));
+  assert.deepEqual(tree.archive.events.map(e => e.rawDate),[...Object.values(typed),...kept]);
+  formatGedcomFacts(tree, es.ui);
+  assert.equal(tree.archive.events[0].date,'14 de mayo de 1839');
+});
+
 test('localized display facts survive preload serialization without translating source data', () => {
   const ged = `0 HEAD
 0 @1@ INDI

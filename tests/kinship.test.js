@@ -154,6 +154,9 @@ test('survivorship follows documented chronology and divorce takes precedence', 
   fixture({a,b},[['a','b',[],wedding]]).pair('a','b','widow','late husband');
   fixture({a,b},[['b','a',[],wedding]]).pair('b','a','late husband','widow');
   fixture({a:M+'\n1 DEAT\n2 DATE 2002',b},[['a','b',[],wedding]]).pair('a','b','late wife','widower');
+  // Ancestry exports dates as they were typed.
+  fixture({a:M+'\n1 DEAT\n2 DATE 1 Mar 2001',b:F+'\n1 DEAT\n2 DATE March 2, 2001'},[['a','b',[],wedding]])
+    .pair('a','b','widow','late husband');
   fixture({a,b},[['a','b',[],divorced]]).pair('a','b','former wife','former husband');
   for (const details of ['','\n1 DEAT Y','\n1 DEAT\n2 DATE 2001','\n1 DEAT\n2 DATE ABT 2005']) {
     fixture({a,b:F+details},[['a','b',[],wedding]]).pair('a','b','wife','husband');

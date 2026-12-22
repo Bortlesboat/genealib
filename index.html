@@ -5785,6 +5785,24 @@ const contributionLabels = new Map([
   ['SPERM_DONOR','sperm donor'], ['EGG_DONOR','egg donor'], ['SURROGATE','gestational carrier']
 ]);
 
+// Ancestry exports dates as people typed them. Read plain English ones such as
+// "14 May 1839" or "Abt. July 1850" like GEDCOM dates and leave other text alone.
+const dateWords = new Map([
+  ['ABOUT','ABT'], ['CA','ABT'], ['CIRCA','ABT'], ['BEFORE','BEF'], ['AFTER','AFT'], ['BETWEEN','BET'],
+  ['JANUARY','JAN'], ['FEBRUARY','FEB'], ['MARCH','MAR'], ['APRIL','APR'], ['JUNE','JUN'], ['JULY','JUL'],
+  ['AUGUST','AUG'], ['SEPT','SEP'], ['SEPTEMBER','SEP'], ['OCTOBER','OCT'], ['NOVEMBER','NOV'], ['DECEMBER','DEC']
+]);
+const plainDate = '(?:(?:\\d{1,2} )?(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) )?\\d{3,4}';
+const standardDate = new RegExp('^(?:(?:(?:ABT|CAL|EST|BEF|AFT|FROM|TO) )?' + plainDate
+  + '|FROM ' + plainDate + ' TO ' + plainDate + '|BET ' + plainDate + ' AND ' + plainDate + ')$');
+
+function readDate(text) {
+  const date = text.toUpperCase().replace(/[\s.,]+/g,' ').trim()
+    .replace(/[A-Z]+/g, word => dateWords.get(word) || word)
+    .replace(/\b([A-Z]{3}) (\d{1,2}) (?=\d{3,4}\b)/g, '$2 $1 ');
+  return standardDate.test(date) ? date : text;
+}
+
 function parseGedcom(text, strict = false) {
   const roots = [], stack = [], records = new Map(), pointers = [];
   const fail = (line, reason) => { throw new Error('Line ' + line + ' – ' + reason); };
@@ -5806,7 +5824,8 @@ function parseGedcom(text, strict = false) {
       parent.value += (tag === 'CONT' ? '\n' : '') + payload.replace(/@@/g, '@');
       continue;
     }
-    const value = payload.trim().replace(/@@/g, '@');
+    const plain = payload.trim().replace(/@@/g, '@');
+    const value = tag === 'DATE' ? readDate(plain) : plain;
     if (tag === '_GENEALIB_PARENT' && (depth !== 1 || parent.tag !== 'INDI')) {
       fail(line, 'Use _GENEALIB_PARENT with another person’s ID and one valid ROLE.');
     }
