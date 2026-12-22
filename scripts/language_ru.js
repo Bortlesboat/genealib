@@ -223,6 +223,7 @@ const russianText = {
   'Export':'Экспорт', 'Export content':'Содержимое экспорта', 'Tree only':'Только древо',
   'Tree with portraits':'Древо с портретами',
   'Append biographies':'Добавить биографии', 'Portraits and biographies':'Портреты и биографии',
+  'PNG (350 dpi)':'PNG (350 т/д)',
   'Save as':'Сохранить как',
   'Zoom':'Масштаб', 'Zoom out':'Уменьшить', 'Zoom in':'Увеличить', 'Fit tree':'Всё древо в окне',
   'Fit comparison':'Сравнение в окне', 'Fit lineages':'Обе линии в окне', 'Fit line':'Линия в окне', 'Fit branch':'Ветвь в окне',

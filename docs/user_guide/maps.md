@@ -4,6 +4,8 @@ A map starts from events with a recorded place. A pin also needs coordinates. Yo
 
 ## Recreate the Spanish monarchy map
 
+In the viewer, set the map area and period, then choose **Save as → PNG (350 dpi)** for a 4,375 × 2,975 pixel image.
+
 Choose the 18th century and turn detailed geography off. The bundled example has 63 events at 32 points in this period.
 
 ![Spanish monarchy events from 1701 through 1800](../screenshots/spanish-monarchy-map.svg)

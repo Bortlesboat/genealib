@@ -7,7 +7,7 @@ function treeExportOptions(format, content, view, append = false) {
   return {
     inCards,
     portraitMode: content === 'portraits' || content === 'shown' || inCards,
-    appendix: append && (format === 'PDF' || format === 'SVG') && canAppendProfiles(content, view)
+    appendix: append && ['PDF','SVG','PNG'].includes(format) && canAppendProfiles(content, view)
   };
 }
 

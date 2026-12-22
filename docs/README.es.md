@@ -6,7 +6,7 @@
 
 **Tu árbol genealógico es privado y se queda en tu dispositivo.** La web funciona íntegramente en tu navegador. No hace falta descargar ni instalar nada. Genealib no envía tus archivos a ningún servidor ni guarda copias.
 
-Con Genealib puedes [buscar un apellido o una palabra clave en todo el árbol](#busca-un-apellido-o-una-palabra-en-todo-el-árbol), [seguir las líneas paterna y materna](#sigue-el-cromosoma-y-y-el-adn-mitocondrial), [recorrer la historia de tu familia en el mapa](#mapa-de-la-monarquía-española) y guardar el árbol en PDF o SVG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Para cambiar de idioma, haz clic en el globo terráqueo de arriba a la derecha.
+Con Genealib puedes [buscar un apellido o una palabra clave en todo el árbol](#busca-un-apellido-o-una-palabra-en-todo-el-árbol), [seguir las líneas paterna y materna](#sigue-el-cromosoma-y-y-el-adn-mitocondrial), [recorrer la historia de tu familia en el mapa](#mapa-de-la-monarquía-española) y guardar el árbol en PDF, SVG o PNG. No hace falta que te crees una cuenta, que sepas programar ni que tengas tu propio árbol. Para cambiar de idioma, haz clic en el globo terráqueo de arriba a la derecha.
 
 **Python y línea de comandos** · `pip install genealib` · [Instalación y ejemplos de la CLI](#instala-la-cli-y-la-biblioteca-de-python)
 
@@ -72,7 +72,7 @@ Descarga el visor si quieres abrirlo más tarde sin conexión a internet. Tus ar
 
 Ya sé que quieres hacer tu árbol genealógico, pero estás muy liado, no sabes por dónde empezar o nunca has oído hablar de [GEDCOM](https://articles.familysearch.org/hc/es/articles/41700508794139--Qu%C3%A9-es-un-archivo-GEDCOM) (`.ged`), el formato de archivo que lee Genealib. O a lo mejor llevas todo este tiempo dejándolo para mañana.
 
-Igual que la IA te puede hacer un documento de Word, preparar unas diapositivas o escribir código, **también te puede crear el archivo de tu árbol genealógico** (`family.ged`). Luego solo tienes que arrastrar el archivo a Genealib para ver tu árbol, jugar con los distintos diseños y exportarlo en PDF o SVG.
+Igual que la IA te puede hacer un documento de Word, preparar unas diapositivas o escribir código, **también te puede crear el archivo de tu árbol genealógico** (`family.ged`). Luego solo tienes que arrastrar el archivo a Genealib para ver tu árbol, jugar con los distintos diseños y exportarlo en PDF, SVG o PNG.
 
 Enséñale a tu IA este repositorio y sus [árboles de ejemplo](../examples/). Cuéntale lo que sepas con tus propias palabras, aunque solo sea «Mi madre se llama Ana Ruiz. Sus padres eran Rosa Gil y Luis Ruiz». También puedes adjuntar documentos familiares, como partidas de nacimiento o notas escritas a mano. Si quieres, te prepara el `family.ged`.
 
@@ -255,7 +255,7 @@ Abre la [monarquía española](https://genealib.com/es/?demo=spain) y busca **Fe
 | --- | --- |
 | ![Felipe y su padre con sus escudos de armas](screenshots/shields.es.webp) | ![Los retratos junto a los mismos escudos](screenshots/shields-portraits.es.webp) |
 
-Con **Vista actual**, la opción predeterminada para PDF y SVG, se guardan los retratos y escudos que ves en las fichas. En tu GEDCOM, añade `1 _GENEALIB_ROLE ARMS` al registro multimedia `OBJE` del escudo. Enlázalo desde la persona (`INDI`) o la pareja (`FAM`) a la que corresponda. Genealib solo muestra el escudo donde lo hayas enlazado.
+Con **Vista actual**, la opción predeterminada para PDF, SVG y PNG, se guardan los retratos y escudos que ves en las fichas. En tu GEDCOM, añade `1 _GENEALIB_ROLE ARMS` al registro multimedia `OBJE` del escudo. Enlázalo desde la persona (`INDI`) o la pareja (`FAM`) a la que corresponda. Genealib solo muestra el escudo donde lo hayas enlazado.
 
 ### Busca un apellido o una palabra en todo el árbol
 
@@ -335,7 +335,7 @@ Este mapa se generó con la [**API de Python**](https://genealib.com/docs/api.ht
 
 **Visor interactivo**
 
-Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**, elige **Siglo XVIII** y pulsa **Ver todas las marcas**. Selecciona una marca para ver los eventos registrados allí. En **Opciones del mapa y exportación**, escribe `Monarquía española` en **Título del mapa**, desmarca **Geografía detallada** y elige **SVG** o **PDF** en el menú **Guardar como**. Elige el español para que las etiquetas se vean como en la imagen.
+Abre **Monarquía española** en el modo de árbol completo, selecciona **Mapa**, elige **Siglo XVIII** y pulsa **Ver todas las marcas**. Selecciona una marca para ver los eventos registrados allí. En **Opciones del mapa y exportación**, escribe `Monarquía española` en **Título del mapa**, desmarca **Geografía detallada** y elige **SVG**, **PDF** o **PNG (350 ppp)** en el menú **Guardar como**. Elige el español para que las etiquetas se vean como en la imagen.
 
 ### Sigue cinco vías desde la reina Victoria
 
@@ -370,7 +370,7 @@ Las ramas en el exilio incluyen a Vera Konstantínovna en Estados Unidos, la fam
 
 Los Bellmere son una familia ficticia de ocho personas y tres generaciones. Todos los lugares, hechos y documentos son inventados. Las coordenadas del mapa son ilustrativas. Abre **Detalles** en la ficha de Leo Bellmere para leer su inscripción de nacimiento. Selecciona el matrimonio de Arthur Bellmere y Edith Harrow para leer el acta de 1906. Las biografías y las notas familiares están disponibles en los cinco idiomas.
 
-Selecciona un retrato para ver su autor, su fuente y el aviso de dominio público o CC0. Los enlaces solo abren sitios externos cuando los sigues. Las listas de créditos de las [familias reales](../examples/royals/CREDITS.md), de los [Kennedy](../examples/kennedy/CREDITS.md) y de la [mitología griega](../examples/mythology/CREDITS.md) cubren todas las imágenes, incluidas las de la pantalla de inicio. Los metadatos del SVG y el campo de asunto del PDF conservan esta información.
+Selecciona un retrato para ver su autor, su fuente y el aviso de dominio público o CC0. Los enlaces solo abren sitios externos cuando los sigues. Las listas de créditos de las [familias reales](../examples/royals/CREDITS.md), de los [Kennedy](../examples/kennedy/CREDITS.md) y de la [mitología griega](../examples/mythology/CREDITS.md) cubren todas las imágenes, incluidas las de la pantalla de inicio. Los metadatos de los archivos SVG y PNG y el campo de asunto del PDF conservan esta información.
 
 ## Idioma
 
@@ -677,9 +677,9 @@ En **Fuente**, junto a **Ancho del árbol**, elige Arial, Georgia, Times New Rom
 
 En SVG, el texto sigue siendo editable. Puedes buscar y seleccionar texto en el PDF con cualquier fuente. Si eliges una fuente personalizada, Genealib combina la imagen de alta resolución de cada etiqueta con una capa de texto que permite hacer búsquedas. La fuente elegida también se aplica a **Árbol por familias (una página)**. Las opciones **Una página por familia** y **Libro de biografías** conservan su propia tipografía.
 
-Al exportar a PDF o SVG, **Vista actual** incluye por defecto los retratos y escudos visibles en las fichas. Elige **Solo árbol** para omitir las imágenes, **Árbol con retratos** para guardar solo los retratos o **Retratos y biografías** para incluir los retratos, los escudos y las biografías.
+Al exportar a PDF, SVG o PNG, **Vista actual** incluye por defecto los retratos y escudos visibles en las fichas. Elige **Solo árbol** para omitir las imágenes, **Árbol con retratos** para guardar solo los retratos o **Retratos y biografías** para incluir los retratos, los escudos y las biografías.
 
-Abre **Guardar como** y elige **PDF**, **SVG** o **HTML**. En la vista **Detallada**, con **Vista actual** o **Solo árbol**, puedes marcar **Añadir biografías** antes de elegir **PDF** o **SVG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en ambas exportaciones. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
+Abre **Guardar como** y elige **PDF**, **SVG**, **PNG (350 ppp)** o **HTML**. En la vista **Detallada**, con **Vista actual** o **Solo árbol**, puedes marcar **Añadir biografías** antes de elegir **PDF**, **SVG** o **PNG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en los tres formatos. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
 
 ### Explora el mapa sin conexión
 

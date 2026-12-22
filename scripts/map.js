@@ -241,7 +241,7 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
     copyMap({filters,people:[...people],reference:anchorChoice.value,current:scope.value === 'visible',imported});
   };
   const saveAs = get('map-save-as');
-  for (const format of ['svg','pdf','data']) {
+  for (const format of ['svg','pdf','png','data']) {
     get('map-'+format).onclick = async () => {
       const config = exportSettings();
       const {bounds} = config;
@@ -258,8 +258,10 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
       try {
         const atlas = await loadMapAtlas();
         const encoded = JSON.parse(get('tree-pdf-fonts').textContent);
-        const content = mapVector(pins,atlas,atob(encoded['tree-sans']),config,format);
-        downloadTree(new Blob([content],{type:format === 'svg' ? 'image/svg+xml' : 'application/pdf'}),'genealib-map.'+format);
+        const vector = format === 'pdf' ? 'pdf' : 'svg';
+        const content = mapVector(pins,atlas,atob(encoded['tree-sans']),config,vector);
+        const file = new Blob([content],{type:vector === 'svg' ? 'image/svg+xml' : 'application/pdf'});
+        downloadTree(format === 'png' ? await svgToPng(file) : file,'genealib-map.'+format);
       } catch (error) {
         status.textContent = ui('Could not export the map.');
         console.error(error);

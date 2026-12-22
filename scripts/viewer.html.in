@@ -448,6 +448,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
             <label class="export-appendix" hidden><input type="checkbox" id="export-appendix" autocomplete="off"> Append biographies</label>
             <button type="button" id="save-pdf">PDF</button>
             <button type="button" id="save-svg">SVG</button>
+            <button type="button" id="save-png">PNG (350 dpi)</button>
             <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
           </div>
         </div>
@@ -570,6 +571,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
             <div class="save-options" id="map-save-options" role="group" aria-labelledby="map-save-as" hidden>
               <button type="button" id="map-pdf">PDF</button>
               <button type="button" id="map-svg">SVG</button>
+              <button type="button" id="map-png">PNG (350 dpi)</button>
               <button type="button" id="map-data">Events with names (JSON)</button>
             </div>
           </div>

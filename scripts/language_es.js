@@ -268,6 +268,7 @@ const spanishText = {
   'Tree with portraits':'Árbol con retratos',
   'Append biographies':'Añadir biografías',
   'Portraits and biographies':'Retratos y biografías',
+  'PNG (350 dpi)':'PNG (350 ppp)',
   'Save as':'Guardar como',
   'Zoom':'Escala',
   'Zoom out':'Alejar',

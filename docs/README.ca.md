@@ -6,7 +6,7 @@
 
 **El teu arbre genealògic és privat i es queda al teu dispositiu.** El web funciona íntegrament al navegador. No cal que baixis ni instal·lis res. Genealib no envia els teus fitxers a cap servidor ni en desa còpies.
 
-Amb Genealib pots [buscar un cognom o una paraula clau a tot l’arbre](#busca-un-cognom-o-una-paraula-a-tot-larbre), [seguir les línies paterna i materna](#segueix-el-cromosoma-y-i-ladn-mitocondrial), [recórrer la història de la teva família al mapa](#mapa-de-la-monarquia-espanyola) i desar l’arbre en PDF o SVG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Per canviar d’idioma, fes clic a la bola del món de dalt a la dreta.
+Amb Genealib pots [buscar un cognom o una paraula clau a tot l’arbre](#busca-un-cognom-o-una-paraula-a-tot-larbre), [seguir les línies paterna i materna](#segueix-el-cromosoma-y-i-ladn-mitocondrial), [recórrer la història de la teva família al mapa](#mapa-de-la-monarquia-espanyola) i desar l’arbre en PDF, SVG o PNG. No cal que et creïs cap compte, que sàpigues programar ni que tinguis el teu arbre fet. Per canviar d’idioma, fes clic a la bola del món de dalt a la dreta.
 
 **Python i línia d’ordres** · `pip install genealib` · [Instal·lació i exemples de la CLI](#com-configurar-la-cli-i-la-biblioteca-de-python)
 
@@ -72,7 +72,7 @@ Baixa el visor si el vols obrir més endavant sense connexió a internet. Els fi
 
 Ja sé que vols fer el teu arbre genealògic, però estàs molt liat, no saps per on començar o no has sentit mai a parlar del [GEDCOM](https://ca.wikipedia.org/wiki/GEDCOM) (`.ged`), el format de fitxer que llegeix Genealib. O potser fa temps que ho vas deixant per a demà.
 
-De la mateixa manera que la IA et pot fer un document de Word, preparar unes diapositives o escriure codi, **també et pot crear el fitxer del teu arbre genealògic** (`family.ged`). Després només cal que arrosseguis el fitxer a Genealib per veure l’arbre, jugar amb les diferents maneres de presentar-lo i exportar-lo en PDF o SVG.
+De la mateixa manera que la IA et pot fer un document de Word, preparar unes diapositives o escriure codi, **també et pot crear el fitxer del teu arbre genealògic** (`family.ged`). Després només cal que arrosseguis el fitxer a Genealib per veure l’arbre, jugar amb les diferents maneres de presentar-lo i exportar-lo en PDF, SVG o PNG.
 
 Passa a la teva IA aquest repositori i els [arbres d’exemple](../examples/). Explica-li amb les teves paraules el que sàpigues, encara que només sigui «La meva mare es diu Ana Ruiz. Els seus pares eren Rosa Gil i Luis Ruiz». També hi pots adjuntar documents familiars, com ara partides de naixement o notes escrites a mà. Si vols, et farà el `family.ged`.
 
@@ -255,7 +255,7 @@ Obre la [monarquia espanyola](https://genealib.com/ca/?demo=spain) i busca **Fel
 | --- | --- |
 | ![Felip i el seu pare amb els seus escuts d’armes](screenshots/shields.ca.webp) | ![Els retrats al costat dels mateixos escuts](screenshots/shields-portraits.ca.webp) |
 
-Amb **Vista actual**, l’opció predeterminada per a PDF i SVG, es desen els retrats i els escuts que veus a les fitxes. Al GEDCOM, afegeix `1 _GENEALIB_ROLE ARMS` al registre multimèdia `OBJE` de l’escut. Enllaça’l des de la persona (`INDI`) o la parella (`FAM`) a qui correspongui. Genealib només mostra l’escut allà on l’hagis enllaçat.
+Amb **Vista actual**, l’opció predeterminada per a PDF, SVG i PNG, es desen els retrats i els escuts que veus a les fitxes. Al GEDCOM, afegeix `1 _GENEALIB_ROLE ARMS` al registre multimèdia `OBJE` de l’escut. Enllaça’l des de la persona (`INDI`) o la parella (`FAM`) a qui correspongui. Genealib només mostra l’escut allà on l’hagis enllaçat.
 
 ### Busca un cognom o una paraula a tot l’arbre
 
@@ -335,7 +335,7 @@ Aquest mapa s’ha generat amb l’[**API de Python**](https://genealib.com/docs
 
 **Visor interactiu**
 
-Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, tria **Segle XVIII** i prem **Mostra totes les marques**. Selecciona una marca per veure els esdeveniments registrats en aquell lloc. A **Opcions del mapa i exportació**, escriu `Monarquia espanyola` a **Títol del mapa**, desmarca **Geografia detallada** i tria **SVG** o **PDF** al menú **Desa com a**. Tria el català perquè les etiquetes es vegin com a la imatge.
+Obre **Monarquia espanyola** en el mode d’arbre complet, selecciona **Mapa**, tria **Segle XVIII** i prem **Mostra totes les marques**. Selecciona una marca per veure els esdeveniments registrats en aquell lloc. A **Opcions del mapa i exportació**, escriu `Monarquia espanyola` a **Títol del mapa**, desmarca **Geografia detallada** i tria **SVG**, **PDF** o **PNG (350 ppp)** al menú **Desa com a**. Tria el català perquè les etiquetes es vegin com a la imatge.
 
 ### Segueix cinc camins des de la reina Victòria
 
@@ -370,7 +370,7 @@ Les branques a l’exili inclouen Vera Konstantínovna als Estats Units, la fam�
 
 Els Bellmere són una família fictícia de vuit persones i tres generacions. Tots els llocs, fets i documents són inventats. Les coordenades del mapa són il·lustratives. Obre **Detalls** a la fitxa de Leo Bellmere per llegir la inscripció del seu naixement. Selecciona el matrimoni d’Arthur Bellmere i Edith Harrow per llegir l’acta de 1906. Les biografies i les notes familiars estan disponibles en els cinc idiomes.
 
-Selecciona un retrat per veure’n l’autor, la font i l’avís de domini públic o CC0. Els enllaços només obren llocs externs quan hi fas clic. Les llistes de crèdits de les [famílies reials](../examples/royals/CREDITS.md), dels [Kennedy](../examples/kennedy/CREDITS.md) i de la [mitologia grega](../examples/mythology/CREDITS.md) inclouen totes les imatges, també les de la pantalla d’inici. Les metadades de l’SVG i el camp de l’assumpte del PDF conserven aquesta informació.
+Selecciona un retrat per veure’n l’autor, la font i l’avís de domini públic o CC0. Els enllaços només obren llocs externs quan hi fas clic. Les llistes de crèdits de les [famílies reials](../examples/royals/CREDITS.md), dels [Kennedy](../examples/kennedy/CREDITS.md) i de la [mitologia grega](../examples/mythology/CREDITS.md) inclouen totes les imatges, també les de la pantalla d’inici. Les metadades dels fitxers SVG i PNG i el camp de l’assumpte del PDF conserven aquesta informació.
 
 ## Idioma
 
@@ -679,9 +679,9 @@ A **Tipus de lletra**, al costat d’**Amplada de l’arbre**, tria Arial, Georg
 
 El text de l’SVG continua sent editable. Pots cercar i seleccionar text al PDF amb qualsevol tipus de lletra. Si en tries un de personalitzat, Genealib combina la imatge d’alta resolució de cada etiqueta amb una capa de text que permet fer cerques. El tipus de lletra també s’aplica a **Arbre per famílies (una pàgina)**. Les opcions **Una pàgina per família** i **Llibre de biografies** mantenen la tipografia pròpia.
 
-En exportar a PDF o SVG, **Vista actual** inclou per defecte els retrats i els escuts visibles a les fitxes. Tria **Només arbre** per ometre les imatges, **Arbre amb retrats** per desar només els retrats o **Retrats i biografies** per incloure els retrats, els escuts i les biografies.
+En exportar a PDF, SVG o PNG, **Vista actual** inclou per defecte els retrats i els escuts visibles a les fitxes. Tria **Només arbre** per ometre les imatges, **Arbre amb retrats** per desar només els retrats o **Retrats i biografies** per incloure els retrats, els escuts i les biografies.
 
-Obre **Desa com a** i tria **PDF**, **SVG** o **HTML**. A la vista **Detallada**, amb **Vista actual** o **Només arbre**, pots marcar **Afegeix biografies** abans de triar **PDF** o **SVG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en totes dues exportacions. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
+Obre **Desa com a** i tria **PDF**, **SVG**, **PNG (350 ppp)** o **HTML**. A la vista **Detallada**, amb **Vista actual** o **Només arbre**, pots marcar **Afegeix biografies** abans de triar **PDF**, **SVG** o **PNG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en els tres formats. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
 
 ### Explora el mapa sense connexió
 

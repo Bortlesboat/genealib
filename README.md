@@ -6,7 +6,7 @@
 
 **Your family tree stays private on your device.** Everything runs in your browser, with nothing to download or install. Genealib never uploads your files or keeps a copy.
 
-With Genealib you can [search your tree by surname or keyword](#search-the-whole-tree-for-a-surname-or-keyword), [trace paternal and maternal lines](#trace-the-y-chromosome-and-mitochondrial-dna), [map family events](#map-the-spanish-monarchy) and save your tree as a PDF or SVG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
+With Genealib you can [search your tree by surname or keyword](#search-the-whole-tree-for-a-surname-or-keyword), [trace paternal and maternal lines](#trace-the-y-chromosome-and-mitochondrial-dna), [map family events](#map-the-spanish-monarchy) and save your tree as a PDF, SVG or PNG. You don’t need an account, any coding experience or a family tree of your own. Use the globe at the top right to change the language.
 
 **Python and command line** · `pip install genealib` · [CLI setup and examples](#install-the-cli-and-python-library)
 
@@ -72,7 +72,7 @@ Download the viewer if you want to open it later without internet access. Your f
 
 I know you want to build your family tree but you’re too busy, you’re not sure where to start, or you’ve never heard of [GEDCOM](https://articles.familysearch.org/hc/en-us/articles/41700508794139-What-is-a-GEDCOM-file) (`.ged`), the file format Genealib reads, or you've been procrastinating all this time.
 
-Just as AI can create a Word document, make slides or write code for you, **it can also create your family tree file** (`family.ged`). Then just drag the file into Genealib to see your tree, play around with different layouts and export it as a PDF or SVG.
+Just as AI can create a Word document, make slides or write code for you, **it can also create your family tree file** (`family.ged`). Then just drag the file into Genealib to see your tree, play around with different layouts and export it as a PDF, SVG or PNG.
 
 Point your AI to this repository and its [example trees](examples/). Tell it what you know in plain language, even if it’s just “My mom is Ana Ruiz. Her parents were Rosa Gil and Luis Ruiz.” You can also attach family documents, such as birth certificates or handwritten notes. It will build the `family.ged` for you, if you want.
 
@@ -253,7 +253,7 @@ Open the [Spanish monarchy](https://genealib.com/en/?demo=spain) and find **Feli
 | --- | --- |
 | ![Felipe and his father with their coats of arms](docs/screenshots/shields.en.webp) | ![Portraits beside the same shields](docs/screenshots/shields-portraits.en.webp) |
 
-**As shown** is the default for PDF and SVG and keeps the portraits and shields visible on the cards. In your GEDCOM, add `1 _GENEALIB_ROLE ARMS` to the shield’s multimedia record (`OBJE`). Link it to the person (`INDI`) or couple (`FAM`) whose arms they are. Genealib only shows shields where you link them.
+**As shown** is the default for PDF, SVG and PNG and keeps the portraits and shields visible on the cards. In your GEDCOM, add `1 _GENEALIB_ROLE ARMS` to the shield’s multimedia record (`OBJE`). Link it to the person (`INDI`) or couple (`FAM`) whose arms they are. Genealib only shows shields where you link them.
 
 ### Search the whole tree for a surname or keyword
 
@@ -333,7 +333,7 @@ This map was generated with the [**Python API**](https://genealib.com/docs/api.h
 
 **Interactive viewer**
 
-Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18** and click **Fit pins**. Select a pin to see the events recorded there. In **Map options and export**, set **Map title** to `Spanish monarchy`, clear **Detailed geography** and choose **SVG** or **PDF** from **Save as**. Use English for the labels shown here.
+Open **Spanish monarchy** in full tree mode, select **Map**, choose **Century 18** and click **Fit pins**. Select a pin to see the events recorded there. In **Map options and export**, set **Map title** to `Spanish monarchy`, clear **Detailed geography** and choose **SVG**, **PDF** or **PNG (350 dpi)** from **Save as**. Use English for the labels shown here.
 
 ### Follow five paths from Queen Victoria
 
@@ -368,7 +368,7 @@ The branches in exile include Vera Konstantinovna in the United States, Olga Ale
 
 The Bellmeres are a fictional family of eight across three generations. All the places, events and records are invented. The map pins are illustrative. Open **Details** on Leo Bellmere’s card to read his birth register entry. Select the marriage between Arthur Bellmere and Edith Harrow to read their 1906 entry. The biographies and family notes are available in all five languages.
 
-Select a portrait to see its creator, source and public domain or CC0 notice. The links open external sites only when you follow them. The credit lists for the [royal families](examples/royals/CREDITS.md), [Kennedys](examples/kennedy/CREDITS.md) and [Greek Mythology](examples/mythology/CREDITS.md) cover every image, including those on the opening screen. SVG metadata and the PDF subject preserve this information for readers.
+Select a portrait to see its creator, source and public domain or CC0 notice. The links open external sites only when you follow them. The credit lists for the [royal families](examples/royals/CREDITS.md), [Kennedys](examples/kennedy/CREDITS.md) and [Greek Mythology](examples/mythology/CREDITS.md) cover every image, including those on the opening screen. SVG and PNG metadata and the PDF subject preserve this information for readers.
 
 ## Language
 
@@ -675,9 +675,9 @@ Use **Font** beside **Tree width** to choose Arial, Georgia, Times New Roman or 
 
 SVG keeps text editable. You can search and select PDF text with any font. For custom fonts, Genealib pairs each high-resolution label image with a searchable text layer. The font choice also applies to **Tree by family (one page)**. **One page per family** and **Book of biographies** keep their own typography.
 
-PDF and SVG default to **As shown**. They include the portraits and shields visible on the cards. Choose **Tree only** to omit images, **Tree with portraits** for portraits without shields, or **Portraits and biographies** to include both kinds of images and the biographies.
+PDF, SVG and PNG default to **As shown**. They include the portraits and shields visible on the cards. Choose **Tree only** to omit images, **Tree with portraits** for portraits without shields, or **Portraits and biographies** to include both kinds of images and the biographies.
 
-Open **Save as** and choose **PDF**, **SVG** or **HTML**. In **Detailed** view with **As shown** or **Tree only** selected, you can check **Append biographies** before choosing **PDF** or **SVG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in both exports. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
+Open **Save as** and choose **PDF**, **SVG**, **PNG (350 dpi)** or **HTML**. In **Detailed** view with **As shown** or **Tree only** selected, you can check **Append biographies** before choosing **PDF**, **SVG** or **PNG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in all three formats. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
 
 ### Explore the offline map
 

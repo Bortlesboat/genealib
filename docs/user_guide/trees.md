@@ -4,6 +4,8 @@ Use **Copy code** in the viewer for a starting command or Python call. Keep the 
 
 ## Choose the output
 
+In the viewer, choose **Save as → PNG (350 dpi)** to save the entire diagram at print resolution. Zooming in or out on screen leaves the file size in pixels unchanged. The CLI and Python offer the following formats.
+
 | Format | What the recipient gets | Requirements |
 | --- | --- | --- |
 | `.html` | An interactive page. A normal page embeds the whole imported edition, even with a narrow starting view. | Open the page in a browser. Add `selection_only=True` to restrict the embedded records. |
@@ -129,7 +131,7 @@ To add your own shield, link a multimedia record from a person (`INDI`), a coupl
 
 In a GEDCOM 7 header, declare `2 TAG _GENEALIB_ROLE https://genealib.com/gedcom/role` under `1 SCHMA`. Open the folder containing the GEDCOM and its images. The first available shield gets a separate slot alongside up to three ordinary images. Pedigree symbols have no image slots.
 
-PDF and SVG default to **As shown**, which keeps the current card images. **Tree only** omits both kinds, **Tree with portraits** omits shields, and **Portraits and biographies** includes both. Hiding images on cards leaves the attachments in the interactive HTML and galleries.
+PDF, SVG and the viewer’s PNG export default to **As shown**, which keeps the current card images. **Tree only** omits both kinds, **Tree with portraits** omits shields, and **Portraits and biographies** includes both. Hiding images on cards leaves the attachments in the interactive HTML and galleries.
 
 ```python
 import genealib

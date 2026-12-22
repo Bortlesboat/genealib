@@ -258,6 +258,7 @@ const greekText = {
   'Tree with portraits':'Δέντρο με πορτρέτα',
   'Append biographies':'Προσθήκη βιογραφιών στο τέλος',
   'Portraits and biographies':'Πορτρέτα και βιογραφίες',
+  'PNG (350 dpi)':'PNG (350 dpi)',
   'Save as':'Αποθήκευση ως',
   'Zoom':'Εστίαση',
   'Zoom out':'Σμίκρυνση',

@@ -1454,7 +1454,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     const content = privateEdition ? print?.content || (isPedigree() ? 'tree' : exportContent.value) : 'tree';
     const {portraitMode, inCards, appendix} = treeExportOptions(format, content, viewPicker.value,
       !print && privateEdition && exportAppendix.checked);
-    const base = exportFilename(isPdf ? 'pdf-vector' : 'svg', content, appendix);
+    const base = exportFilename(isPdf ? 'pdf-vector' : format.toLowerCase(), content, appendix);
     const filename = print ? base.replace('_vector.pdf','_'+print.mode+'_'+print.paper+'.pdf') : base;
     const title = exportTitle();
     // Translation bindings point to this text node. Keep it across downloads.
@@ -1498,7 +1498,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       }
       const file = isPdf ? await makeTreePdf(source, images, print, legend, profiles)
         : makeTreeSvg(source, title, profiles, images, legend);
-      return deliver(file,filename);
+      return deliver(format === 'PNG' ? await svgToPng(file) : file,filename);
     } catch (error) {
       if (deliver !== downloadTree) throw error;
       console.error(error);
@@ -1512,6 +1512,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     }
   }
   document.getElementById('save-svg').onclick = () => saveTree('SVG', saveAs, svgStatus);
+  document.getElementById('save-png').onclick = () => saveTree('PNG', saveAs, svgStatus);
   document.getElementById('save-pdf').onclick = () => saveTree('PDF', saveAs, pdfStatus);
   const printSnapshot = () => ({
     title: exportTitle(), people:visiblePeople || allPersonIds,

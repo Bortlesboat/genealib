@@ -266,6 +266,7 @@ const catalanText = {
   'Tree with portraits':'Arbre amb retrats',
   'Append biographies':'Afegeix biografies',
   'Portraits and biographies':'Retrats i biografies',
+  'PNG (350 dpi)':'PNG (350 ppp)',
   'Save as':'Desa com a',
   'Zoom':'Escala',
   'Zoom out':'Allunya',

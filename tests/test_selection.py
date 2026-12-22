@@ -4,14 +4,17 @@ import ast
 from base64 import b64decode, b64encode
 from importlib.util import find_spec
 import json
+import math
 import os
 from pathlib import Path
 import re
 import shlex
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 
 import genealib
 from genealib._tree import _render_page
@@ -51,6 +54,24 @@ class SelectionTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.folder = Path(directory.name)
+
+    def check_png(self, data):
+        png = b64decode(data)
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        chunks = {}
+        offset = 8
+        while offset < len(png):
+            length, kind = struct.unpack_from(">I4s", png, offset)
+            end = offset + 8 + length
+            self.assertEqual(zlib.crc32(png[offset + 4:end]), struct.unpack_from(">I", png, end)[0])
+            chunks.setdefault(kind, []).append(png[offset + 8:end])
+            offset = end + 4
+        self.assertEqual(chunks[b"IEND"], [b""])
+        self.assertEqual(struct.unpack(">IIB", chunks[b"pHYs"][0]), (13780, 13780, 1))
+        width, height = struct.unpack_from(">II", chunks[b"IHDR"][0])
+        pixels = zlib.decompress(b"".join(chunks[b"IDAT"]))
+        self.assertEqual(len(pixels), height * (1 + width * 4))
+        return width, height, chunks, pixels
 
     def test_direction_and_individual_extensions_match_map_selection(self):
         report = genealib.tree_data(SPAIN, focus="Felipe VI", scope="ancestors")
@@ -406,6 +427,54 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["changed"], ["es", "es", "Tu árbol genealógico, pero mil formas de explorarlo."])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_png_print_size_pixels_and_credits(self):
+        page = genealib.export_tree(SPAIN, self.folder / "royals.html", focus="Felipe VI", scope="ancestors",
+                                    generations=1, selection_only=True, view="basic", arms=True,
+                                    portraits=True, language="es").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            let output;
+            downloadTree = (file, name) => { output = {file, name}; };
+            const save = async format => {
+              get('save-as').click();
+              await get('save-' + format).onclick();
+              return output;
+            };
+            const vector = await save('svg');
+            const doc = new DOMParser().parseFromString(await vector.file.text(), 'image/svg+xml');
+            const {width, height} = doc.documentElement.viewBox.baseVal;
+            get('plus').click();
+            const {file, name} = await save('png');
+            const reader = new FileReader();
+            reader.onload = () => send({name, width, height, data:reader.result.split(',')[1]});
+            reader.readAsDataURL(file);
+        """)
+        self.assertTrue(result["name"].endswith(".png"))
+        width, height, chunks, pixels = self.check_png(result["data"])
+        self.assertEqual((width, height), tuple(math.ceil(result[k] * 350 / 96) for k in ("width", "height")))
+        self.assertIn(b"curid=3955930", b"".join(chunks[b"iTXt"]))
+        self.assertGreater(len(set(pixels)), 32)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_png_preserves_pixels_across_tiles(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            // The blue block crosses both the horizontal and vertical tile boundaries.
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="96" viewBox="0 0 2400 96">' +
+              '<rect x="2208" y="48" width="96" height="48" fill="blue"/></svg>';
+            const png = await svgToPng(new Blob([svg], {type:'image/svg+xml'}));
+            const reader = new FileReader();
+            reader.onload = () => send(reader.result.split(',')[1]);
+            reader.readAsDataURL(png);
+        """)
+        width, height, _, pixels = self.check_png(result)
+        self.assertEqual((width, height), (8750, 350))
+        blank = bytes(1 + 4 * width)
+        stripe = bytes(1 + 4 * 8050) + b"\x00\x00\xff\xff" * 350 + bytes(4 * 350)
+        for y in range(height):
+            row = pixels[y * len(blank):(y + 1) * len(blank)]
+            self.assertEqual(row, blank if y < 175 else stripe, f"Unexpected pixels in row {y}")
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_kennedy_tour_uses_live_controls_and_restores_the_viewer(self):
         result = run_viewer((ROOT / "index.html").read_text(encoding="utf-8"), """
             get('language-options').querySelector('[lang=en]').click();
@@ -471,7 +540,7 @@ class SelectionTests(unittest.TestCase):
               if (key === 'mapExport' || key === 'save') {
                 const map = key === 'mapExport';
                 const trigger = get(map ? 'map-save-as' : 'save-as');
-                for (const format of ['pdf','svg']) {
+                for (const format of ['pdf','svg','png']) {
                   trigger.click();
                   const button = get((map ? 'map-' : 'save-') + format);
                   if (!get('tour-guide').contains(button) || !button.getClientRects().length)
@@ -517,7 +586,7 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(result["home"])
         self.assertTrue(result["exitHome"])
         self.assertIn("1950", result["year"])
-        self.assertEqual(result["files"], ["application/pdf", "image/svg+xml"] * 2)
+        self.assertEqual(result["files"], ["application/pdf", "image/svg+xml", "image/png"] * 2)
         self.assertEqual(result["misplaced"], [])
         self.assertTrue(result["restored"])
         self.assertEqual(result["menuWeight"], "550")

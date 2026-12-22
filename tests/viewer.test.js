@@ -4329,12 +4329,12 @@ test('family notes follow the selected relationships even without a clickable co
   assert.deepEqual(select([],{people:new Set(['siblings-3','d','e'])}),[siblings]);
 });
 
-test('PDF and SVG share the opt-in biography appendix for detailed trees', () => {
+test('PDF, SVG and PNG share the opt-in biography appendix for detailed trees', () => {
   const page = read('index.html');
   assert.ok(page.includes('<option value="shown" selected>As shown</option>'));
   assert.ok(page.includes('<option value="tree">Tree only</option>'));
   assert.doesNotMatch(page.match(/<input[^>]*id="export-appendix"[^>]*>/)[0], /checked/);
-  for (const format of ['PDF','SVG']) {
+  for (const format of ['PDF','SVG','PNG']) {
     const plain = api.treeExportOptions(format,'tree','detailed');
     assert.equal(plain.appendix,false);
     assert.equal(plain.inCards,false);
@@ -4354,6 +4354,7 @@ test('PDF and SVG share the opt-in biography appendix for detailed trees', () =>
   }
   const spec = {people:[], content:'tree', view:'detailed'};
   assert.equal(api.treeExportFilename(spec,'svg'),'family-tree_full_detailed.svg');
+  assert.equal(api.treeExportFilename(spec,'png'),'family-tree_full_detailed.png');
   assert.equal(api.treeExportFilename({...spec,appendix:true},'svg'),'family-tree_full_detailed_notes.svg');
   assert.equal(api.treeExportFilename({...spec,appendix:true},'pdf-vector'),'family-tree_full_detailed_notes_vector.pdf');
   const option = name => ({dataset:{name}});
