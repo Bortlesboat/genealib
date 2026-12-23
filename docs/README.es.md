@@ -681,7 +681,31 @@ Al exportar a PDF, SVG o PNG, **Vista actual** incluye por defecto los retratos 
 
 Abre **Guardar como** y elige **PDF**, **SVG**, **PNG (350 ppp)** o **HTML**. En la vista **Detallada**, con **Vista actual** o **Solo árbol**, puedes marcar **Añadir biografías** antes de elegir **PDF**, **SVG** o **PNG** para incluir las fichas biográficas y las notas debajo del árbol. La casilla empieza desmarcada y no afecta a **Imprimir en PDF**. La leyenda de parentesco se alinea con la ficha situada más a la izquierda tanto en pantalla como en los tres formatos. Aparece encima del árbol de forma predeterminada y debajo si activas **Antepasados abajo**. Revisa la selección, el nombre del archivo y su contenido antes de compartirlo.
 
+### Crea un gráfico
+
 Elige **Crear gráfico** para exportar una rama o comparación en PNG (350 ppp), SVG o PDF. En **Generaciones**, activa **Mostrar parejas** para seguir los dos apellidos. También puedes añadir a un tercer descendiente, contar las vías por familia o simplificar las ramas largas. Con **Presentar pruebas documentales** puedes mostrar imágenes de los documentos junto con tus explicaciones y las fuentes. Pulsa una ficha para cambiar el nombre o la miniatura. Con **Ocultar nombres e imágenes** puedes proteger tu identidad y la de tus antepasados hasta tus bisabuelos.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/graphic-generations.es.webp" alt="Dos primos con sus padres y sus madres" width="100%"><br><img src="screenshots/graphic-records.es.webp" alt="La Carta Magna y el gran sello de Juan con sus fuentes" width="100%"></td>
+<td width="50%"><img src="screenshots/graphic-paths.es.webp" alt="Dos vías de Sargent Shriver a Andrew Shriver" width="100%"></td>
+</tr>
+</table>
+
+En la visita guiada de los Kennedy, ve al paso **Crea un gráfico** para probar el primer ejemplo. **Guardar borrador** guarda los ajustes en un archivo JSON privado. Abre el mismo árbol con sus imágenes y en el mismo idioma, y pulsa **Abrir borrador**. También puedes crear el gráfico desde la [CLI](cli.md#graphic) o con [Python](api.md#export-graphic) si tienes Chrome o Chromium.
+
+```sh
+genealib graphic examples/kennedy/kennedy.ged --compare "Robert F. Kennedy Jr." "Maria Shriver" --partners --language es -o cousins.png
+```
+
+```python
+import genealib
+
+genealib.export_graphic(
+    "examples/kennedy/kennedy.ged", "cousins.png",
+    compare=("Robert F. Kennedy Jr.", "Maria Shriver"), partners=True, language="es",
+)
+```
 
 ### Explora el mapa sin conexión
 

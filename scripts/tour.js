@@ -31,6 +31,7 @@ function kennedySteps(byName) {
     {key:'map',state:map,map:true},
     {key:'decades',state:map,map:true,decade:1960},
     {key:'mapExport',state:map,map:true,decade:1960},
+    {key:'graphic',state:{...compare(junior,'Maria Shriver'),view:'detailed'},tools:['open-share']},
     {key:'save',state:{...compare(jfk,'Robert F. Kennedy'),partners:true,compact:false,view:'detailed'},
       tools:['export-content','tree-save','pdf-status','svg-status']},
     {key:'finish',state:{...ancestors,view:'detailed'},tools:[]}

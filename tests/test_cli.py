@@ -36,6 +36,24 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(result or 0, code, err.getvalue())
         return err.getvalue() if code else out.getvalue()
 
+    def test_graphic_cli_maps_editor_options_and_requires_separate_outputs(self):
+        result = self.folder / "figure.png"
+        with patch("genealib._cli.export_graphic", return_value=result) as render:
+            self.run_cli("graphic", self.source, "--compare", "Ada", "Robert", "--layout", "generations",
+                         "--me", "Ruth", "--mask", "0", "--include-me", "--third", "Clara", "--no-photos",
+                         "--partners", "--language", "ca", "--route", 2, "--title", "Cousins", "-o", result)
+            opts = render.call_args.kwargs
+            self.assertEqual(opts["compare"], ["Ada", "Robert"])
+            self.assertEqual([opts[k] for k in ("me", "mask", "include_me", "third", "photos", "partners",
+                                               "language", "route", "title")],
+                             ["Ruth", 0, True, "Clara", False, True, "ca", 2, "Cousins"])
+        draft = self.folder / "config.json"
+        draft.write_text('{"format":"genealib-graphic","version":1}')
+        self.assertIn("separate", self.run_cli("graphic", self.source, "--config", draft, "-o", draft, code=1))
+        self.run_cli("graphic", self.source, "--mask", 4, "-o", result, code=2)
+        self.run_cli("graphic", self.source, "--layout", "paths", "-o", result, code=1)
+        self.run_cli("graphic", self.source, code=2)
+
     @unittest.skipUnless(find_spec("py_mini_racer"), "Install the package to test record matching.")
     def test_match_all_and_none(self):
         other = self.folder / "second.ged"

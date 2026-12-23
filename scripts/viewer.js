@@ -1541,7 +1541,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
-  wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
+  const renderGraphic = wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
     first:comparison ? compareOptions[0].value : selected || branchOption?.value,
     second:comparison ? compareOptions[1].value : null,
     context:displayGraph || lineage,
@@ -1812,7 +1812,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
         await loadTreePdfFonts();
         Object.assign(print,makeFamilySheet(printSnapshot(),print.paper,preset.years));
       }
-      const blob = await saveTree(format,saveAs,svgStatus,print,file => file);
+      const blob = preset.graphic ? await renderGraphic(preset.graphic,format.toLowerCase())
+        : await saveTree(format,saveAs,svgStatus,print,file => file);
       const reader = new FileReader();
       reader.onload = () => { document.body.textContent = 'GenealibFile:' + reader.result.split(',')[1]; };
       reader.readAsDataURL(blob);

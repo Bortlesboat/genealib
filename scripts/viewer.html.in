@@ -696,6 +696,13 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   <form method="dialog"><h2 id="share-heading">Create graphic</h2><button>Close</button></form>
   <div class="share-body">
     <div id="share-fields">
+      <div class="share-drafts">
+        <button type="button" id="share-load">Open draft</button>
+        <button type="button" id="share-save">Save draft</button>
+        <input id="share-file" type="file" accept=".json,application/json" hidden>
+        <p>Keep the JSON private. It contains your text. Reopen it with the same tree and media.</p>
+        <p id="share-feedback" role="status"></p>
+      </div>
       <label>Layout
         <select id="share-layout">
           <option value="tree">Current tree</option>

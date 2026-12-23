@@ -6,6 +6,7 @@ Run `genealib COMMAND --help` for the installed version's syntax. Use `python -m
 | --- | --- | --- |
 | `validate` | Check links and print record counts | `validate` |
 | `tree` | Print a JSON report to standard output | `tree_data`, `export_tree` |
+| `graphic` | Render PNG, SVG, PDF or an editable draft | `export_graphic` |
 | `view` | Save an HTML tree and ask the default browser to open it | `view` |
 | `map` | Requires a destination or a prompt | `map_data`, `export_map`, `map_coordinate_prompt` |
 
@@ -50,6 +51,23 @@ genealib tree examples/kennedy/kennedy.ged \
 `--find` restricts the report only. With `-o` alone there is no report to filter. `--search` finds keywords and can initialize the interactive search field. Neither flag selects a branch for export. Use `--focus` or `--compare` for that. With no output diagram, display and print settings have no effect.
 
 Choose `.html` for an interactive tree and `.svg` or `.pdf` for a drawing. PDF and SVG tree rendering need Chrome or Chromium. Add `--print-mode` only for PDF. [Tree exports](user_guide/trees.md) covers media, paper and layout combinations.
+
+## graphic
+
+```text
+genealib graphic FILE [FILE ...] [selection] [graphic options] -o PATH
+```
+
+Use a local Chrome or Chromium installation. The same [graphic editor](user_guide/sharing.md#make-a-graphic-in-the-viewer) renders both the preview and the file. The first example follows both surnames. The second shows two routes from Sargent Shriver to Andrew Shriver. The last two commands create and reopen a draft.
+
+```sh
+genealib graphic examples/demo.ged --compare "Leo Bellmere" "Ruth Mercer" --partners -o local/cousins.png
+genealib graphic examples/kennedy/kennedy.ged --compare "Sargent Shriver" "Andrew Shriver" --layout paths -o local/routes.svg
+genealib graphic examples/demo.ged --focus "Leo Bellmere" --scope ancestors --width 125 -o local/branch.json
+genealib graphic examples/demo.ged --config local/branch.json --title "Leo’s ancestors" -o local/branch.pdf
+```
+
+For a draft prepared in the browser, pass the same GEDCOM files in order, repeat any matching and privacy choices and supply the media directory if needed. The draft supplies its language. See [graphic options](options.md#graphics) for masks, card edits and documents.
 
 ## view
 

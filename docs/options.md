@@ -7,14 +7,14 @@ Use this page to translate a viewer setting, command or Python call. The first c
 | CLI | Python | Applies to and default |
 | --- | --- | --- |
 | `FILE [FILE ...]` | `source` | A path or an ordered sequence of paths. Required except for a map prompt. |
-| `-o`, `--output` | `output` | Required by `export_tree` and `export_map`. Optional for `view`. CLI `tree` and `map` can write reports instead. |
+| `-o`, `--output` | `output` | Required by `export_tree`, `export_graphic` and `export_map`. Optional for `view`. CLI `tree` and `map` can write reports instead. |
 | `--data` | `tree_data` or `map_data` | Tree or map JSON destination. Python returns the report directly. |
 | `--no-open` | `open_browser=False` | `view` only. Opening defaults to true. |
 | `-h`, `--help` | `help(genealib.tree_data)` | Get usage or a function’s docstring. |
 
 ## Selection
 
-Use these with `tree`, `view` and `map` and the corresponding Python functions. Validation and coordinate prompts have no people selectors. A name must resolve to one person. Reuse a report ID only with the same inputs and import settings.
+Use these with `tree`, `view`, `graphic` and `map` and the corresponding Python functions. Validation and coordinate prompts have no people selectors. A name must resolve to one person. Reuse a report ID only with the same inputs and import settings.
 
 | CLI | Python | Meaning and default |
 | --- | --- | --- |
@@ -103,6 +103,28 @@ Only `tree` and `export_tree` offer print layouts. Set a PDF destination.
 | `--print-mode` | `print_mode` | None for a regular export. Choose `diagram`, `groups`, `families` or `book`. |
 | `--paper` | `paper` | `a4` or `a3`. Defaults to `a4`. |
 | `--years` | `years=True` | Off. Include birth and death years in `groups`. |
+
+## Graphics
+
+Use `genealib graphic` or `export_graphic` with local Chrome or Chromium. Choose a destination ending in `.png` (350 dpi), `.svg`, `.pdf` or `.json` (a private, editable draft). The [examples](cli.md#graphic) use public trees.
+
+| CLI | Python | Meaning and default |
+| --- | --- | --- |
+| `--layout` | `layout` | `tree` follows the viewer selection. With a pair, the default is `generations`. Use `paths` for all connections, `branches` to simplify one ancestral family, or `records` to show documentary evidence. Passing rows selects `records` by default. |
+| `--config DRAFT.json` | `config` | Reopen a draft with its original language, IDs and settings. Python also accepts a dictionary. Use the same input order, matching, privacy edition and media. Only the four text fields below can override the saved graphic. |
+| `--title`, `--subtitle`, `--summary`, `--note` | `title`, `subtitle`, `summary`, `note` | Replace the suggested title, subtitle, callout and source note. Up to 160 characters for the title and 360 for each other field. |
+| `--compare`, `--through` | `compare`, `through` | A pair is required for generations, paths and branches. Optionally restrict paths to a shared ancestor. Use a single focus or a pair for automatic record selection. |
+| `--route N` | `route` | One-based editor choice. Generations starts at the first path. Paths starts with all families (1), followed by individual families. Branches starts with the family with the most routes. |
+| `--partners`, `--no-partners` | `partners` | On for generations, off for paths and branches. Tree uses the selection default. |
+| `--third PERSON` | `third` | Optional third descendant of the same ancestors in generations. |
+| `--me PERSON`, `--mask N` | `me`, `mask` | Use together to replace names and hide images through yourself (0), your parents (1), grandparents (2) or great-grandparents (3). Off by default. Check your own text and scans separately. |
+| `--include-me` | `include_me` | Add yourself below your parent in generations. Requires a mask and a parent at the end of a path. Off by default. |
+| `--width N` | `width` | Branch spacing in tree, paths or branches, 60 to 500 in steps of 5. Default 100. |
+| `--media DIR`, `--photos`, `--no-photos` | `media`, `photos` | Use local linked images from this folder or the built-in images for unchanged examples. Photos default on in the full edition. Disabling them also disables automatic scan selection. |
+| `--cards FILE.json` | `cards` | Array of edits with a unique `person` and optional `name`, `caption` and `image`. Python also accepts the array directly. |
+| `--records FILE.json` | `records` | Array of rows with optional `heading`, `name`, `description`, `citation` and `images` (up to two). Python also accepts the array directly. Without rows the editor tries one linked scan per person. |
+
+Use an exact image title or one-based position in the relevant thumbnail menu. Zero means no image. A card uses its own media list. A document row uses the tree's image list. External URLs are never fetched. In the tree layout, selection options such as `scope`, `generations`, `expand` and `recent` work as in [tree selection](#selection).
 
 ## Map options
 

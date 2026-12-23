@@ -27,7 +27,7 @@ Open `http://127.0.0.1:8000/` and stop the server with Ctrl+C. The default canon
 
 ## Run the examples
 
-With Node.js 18+ available, run either of the following commands. The second also runs the tree PDF and SVG examples using local Chrome or Chromium.
+With Node.js 18+ available, run either of the following commands. The second also runs the graphics, tree PDF and tree SVG examples using local Chrome or Chromium.
 
 ```bash
 make -C docs check

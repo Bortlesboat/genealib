@@ -131,7 +131,7 @@ def check_file(path):
     else:
         with path.open("rb") as stream:
             start = stream.read(100).lower()
-        assert {".html": b"<html", ".svg": b"<svg", ".pdf": b"%pdf-"}[path.suffix] in start, path
+        assert {".html": b"<html", ".svg": b"<svg", ".pdf": b"%pdf-", ".png": b"\x89png"}[path.suffix] in start, path
 
 
 def run(work, language, source):
@@ -173,7 +173,8 @@ def main():
             print(f"Checking {page.relative_to(DOCS)}", flush=True)
             for language, source in examples(page):
                 tree = "genealib tree " in source or "export_tree(" in source
-                if tree and not RENDER and re.search(r"\.(pdf|svg)\b", source):
+                graphic = "genealib graphic " in source or "export_graphic(" in source
+                if not RENDER and (graphic or tree and re.search(r"\.(pdf|svg)\b", source)):
                     counts["skipped"] += 1
                     continue
                 run(work, language, source)

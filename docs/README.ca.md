@@ -683,7 +683,31 @@ En exportar a PDF, SVG o PNG, **Vista actual** inclou per defecte els retrats i 
 
 Obre **Desa com a** i tria **PDF**, **SVG**, **PNG (350 ppp)** o **HTML**. A la vista **Detallada**, amb **Vista actual** o **Només arbre**, pots marcar **Afegeix biografies** abans de triar **PDF**, **SVG** o **PNG** per incloure les fitxes biogràfiques i les notes sota l’arbre. La casella està desmarcada d’entrada i no afecta **Imprimeix en PDF**. La llegenda de parentiu s’alinea amb la fitxa de més a l’esquerra tant a la pantalla com en els tres formats. Per defecte, apareix damunt de l’arbre i, si actives **Avantpassats a baix**, a sota. Revisa la selecció, el nom del fitxer i el contingut abans de compartir-lo.
 
+### Crea un gràfic
+
 Tria **Crea un gràfic** per exportar una branca o comparació en PNG (350 ppp), SVG o PDF. A **Generacions**, activa **Mostra les parelles** per seguir els dos cognoms. També pots afegir un tercer descendent, comptar els camins per família o simplificar les branques llargues. Amb **Presenta proves documentals** pots mostrar imatges dels documents amb les teves explicacions i les fonts. Prem una fitxa per canviar el nom o la miniatura. Amb **Amaga els noms i les imatges** pots protegir la teva identitat i la dels teus avantpassats fins als besavis.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/graphic-generations.ca.webp" alt="Dos cosins amb els pares i les mares" width="100%"><br><img src="screenshots/graphic-records.ca.webp" alt="La Carta Magna i el gran segell de Joan amb les fonts" width="100%"></td>
+<td width="50%"><img src="screenshots/graphic-paths.ca.webp" alt="Dos camins de Sargent Shriver fins a Andrew Shriver" width="100%"></td>
+</tr>
+</table>
+
+A la visita guiada dels Kennedy, ves al pas **Crea un gràfic** per provar el primer exemple. **Desa l’esborrany** guarda la configuració en un fitxer JSON privat. Obre el mateix arbre amb les imatges i en el mateix idioma i tria **Obre l’esborrany**. També pots crear el gràfic des de la [CLI](cli.md#graphic) o amb [Python](api.md#export-graphic) si tens Chrome o Chromium.
+
+```sh
+genealib graphic examples/kennedy/kennedy.ged --compare "Robert F. Kennedy Jr." "Maria Shriver" --partners --language ca -o cousins.png
+```
+
+```python
+import genealib
+
+genealib.export_graphic(
+    "examples/kennedy/kennedy.ged", "cousins.png",
+    compare=("Robert F. Kennedy Jr.", "Maria Shriver"), partners=True, language="ca",
+)
+```
 
 ### Explora el mapa sense connexió
 

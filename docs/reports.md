@@ -2,6 +2,8 @@
 
 `tree_data` and `map_data` return dictionaries containing JSON values. The CLI writes the equivalent structure with `--data`. Use a report to answer a question or check an export. Keep the original GEDCOM for editing and exchange. These reports omit parts of the source and use generated identifiers.
 
+A `graphic` JSON output is an [editable draft](user_guide/sharing.md#save-and-reopen-a-draft). It stores the editor settings for one graphic. Use `tree_data` or `map_data` for record queries.
+
 ## Tree report
 
 ```python

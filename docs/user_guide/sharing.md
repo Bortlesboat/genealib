@@ -10,6 +10,7 @@ Choose what the recipient should be able to explore before choosing an output fo
 | Tree HTML with `--selection-only` | People in the selected diagram and associated records. The initial keyword is cleared. A selection of the full tree still contains the full tree. |
 | Tree PDF or SVG | The diagram includes visible portraits and shields by default. Choose **Tree only** (`--content tree`) to omit images. Review any appendix, credits and metadata too. |
 | **Create graphic** | The preview's labels, custom text, re-encoded images and any associated demo credits. No original GEDCOM, address fields or biography appendix. |
+| Graphic draft (JSON) | Local identifiers, layout, card edits, document text and image choices for one graphic. Keep this file private. |
 | Tree JSON | Matching records, relationships, facts, notes, citations and other [report fields](../reports.md). Keyword searches can reach outside a branch. Match suggestions can involve people beyond the results. |
 | Map HTML | Full imported tree with the initial map settings. Map bounds and filters only set the view. |
 | Map PDF or SVG | Rendered locations and counts. The title and points can disclose private information. |
@@ -40,6 +41,32 @@ Select a card in the preview or open **Edit person cards** to change its name, c
 For a family graphic, choose **Hide names and images**, set a generation and select yourself under **Me**. For example, **Through my grandparents** replaces your name and those of your parents and grandparents with relationship labels and removes their captions and thumbnails. In **Generations**, you can show yourself below a parent who is an endpoint.
 
 Check the preview before saving as **PNG (350 dpi)**, **SVG** or **PDF**. Other people, group photos, scans and text you type can still identify relatives. The masking control applies to person cards and generated text. Check the images and text in **Present documentary evidence** separately.
+
+### Save and reopen a draft
+
+Choose **Save draft** to download a local JSON file. It remembers one graphic, including your selections, card edits, layout, width, mask, document rows and text. It does not contain the original images or GEDCOM. Keep it private. IDs and connections can identify relatives and custom text can include names and citations.
+
+Reopen the same tree with the same language, privacy edition, file order, matching choices and media. Choose **Create graphic → Open draft** and select the JSON. Genealib checks the tree before applying the settings. Keep the original files together, since changing a tree or its images can invalidate a draft.
+
+You can also [render a draft from the command line](../cli.md#graphic) or [create one in Python](../api.md#export-graphic).
+
+### Three examples to try
+
+Start the Kennedy tour from the [home page](https://genealib.com/en/) and jump to **Create a graphic**. Turn **Show partners** off and on to see where each cousin's surname comes from.
+
+![Graphic editor showing the Kennedy cousins with partners and portraits](../screenshots/graphic-editor.en.webp)
+
+**Generations.** Robert F. Kennedy Jr. and Maria Shriver share Joseph P. Kennedy Sr. and Rose Fitzgerald Kennedy as grandparents.
+
+![Two lines of descent with the parents paired](../screenshots/graphic-generations.en.webp)
+
+**All paths to shared ancestors.** Compare Sargent Shriver with Andrew Shriver. One path goes through his father and one through his mother.
+
+![Two paths from Sargent Shriver to Andrew Shriver](../screenshots/graphic-paths.en.webp)
+
+**Present documentary evidence.** In the [Spanish monarchy](https://genealib.com/en/?demo=spain), choose John of England. Add a second record and select his Great Seal. The seal shown belongs to the Articles of the Barons, an earlier agreement.
+
+![Magna Carta and John’s Great Seal with the two British Library references](../screenshots/graphic-records.en.webp)
 
 ## Choose a tree edition
 

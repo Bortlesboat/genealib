@@ -1,4 +1,10 @@
 const catalanText = {
+  'Open draft':'Obre l’esborrany',
+  'Save draft':'Desa l’esborrany',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'El JSON inclou els teus textos. Desa’l en privat i obre’l amb el mateix arbre i les seves imatges.',
+  'Draft opened.':'Esborrany obert.',
+  'Open the same tree, language and media as the draft.':'Obre el mateix arbre amb l’idioma i les imatges de l’esborrany.',
+  'Choose a valid Genealib graphic draft.':'Tria un esborrany de gràfic vàlid de Genealib.',
   'Create graphic':'Crea un gràfic',
   'Key branches':'Branques principals',
   'Present documentary evidence':'Presenta proves documentals',

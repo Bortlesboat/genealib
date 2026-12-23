@@ -87,8 +87,17 @@ function batchInput(inputs, config, report) {
 
 // The diagram selection stays fixed even when a keyword finds people outside it.
 function batchTree(inputs,config,report) {
-  const {tree,name,visible,suggestions,graph,labelGraph,comparison,lineage,preset,drawing,options} = batchInput(inputs,config,report);
+  const {tree,name,visible,suggestions,graph,labelGraph,comparison,lineage,preset,drawing,options,resolve} = batchInput(inputs,config,report);
   if (!report) {
+    if (config.graphic) {
+      const settings = preset.graphic = config.graphic;
+      if (!settings.format) {
+        settings.first = preset.anchor;
+        settings.second = preset.compare?.[1];
+        for (const key of ['third','me']) if (settings[key]) settings[key] = resolve(settings[key]);
+        for (const card of settings.cards || []) card.person = resolve(card.person);
+      }
+    }
     if (!config.selection_only) return {tree,preset};
     return {tree:selectionTree(tree,visible || new Set(tree.people.map(p => p.id))),preset:selectionPreset(preset,visible)};
   }

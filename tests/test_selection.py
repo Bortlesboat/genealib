@@ -73,6 +73,96 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(len(pixels), height * (1 + width * 4))
         return width, height, chunks, pixels
 
+    def test_graphic_rejects_bad_options_before_rendering(self):
+        for kwargs in ({"layout": "generations"}, {"layout": "unknown"}, {"compare": ["Leo"]},
+                       {"layout": "records", "records": [{"images": [1, 2, 3]}]},
+                       {"route": 3}, {"third": "Ruth"}, {"mask": 0}, {"width": 73},
+                       {"config": {"format": "genealib-graphic", "version": 5}}, {"cards": [{}]},
+                       {"config": {"format": "genealib-graphic", "version": 1}, "layout": "tree"}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                genealib.export_graphic(DEMO, self.folder / "figure.svg", **kwargs)
+        config = self.folder / "draft.json"
+        config.write_text("{}")
+        with self.assertRaises(ValueError):
+            genealib.export_graphic(DEMO, config, config=config)
+        self.assertEqual(config.read_text(), "{}")
+        with self.assertRaises(ValueError):
+            genealib.export_graphic(DEMO, self.folder / "family.html")
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_graphic_drafts_round_trip_between_browser_python_and_cli(self):
+        draft = genealib.export_graphic(DEMO, self.folder / "family.json", compare=("Leo Bellmere", "Ruth Mercer"),
+                                       mask=1, me="Leo Bellmere", title="Our cousins", partners=True,
+                                       cards=[{"person": "Ruth Mercer", "name": "Ruth M.", "caption": "1938"},
+                                              {"person": "Leo Bellmere", "name": "PrivateCanary"}])
+        self.assertNotIn("PrivateCanary", draft.read_text())
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            const input = get('share-file');
+            const load = async draft => {
+              const data = new DataTransfer();
+              data.items.add(new File([JSON.stringify(draft)], 'graphic.json'));
+              input.files = data.files;
+              await input.onchange();
+            };
+            get('language-options').querySelector('[lang=en]').click();
+            await get('demo').onclick();
+            get('open-share').click();
+            const draft = DRAFT;
+            await load(draft);
+            const first = get('share-preview').textContent;
+            if (!first.includes('Ruth M.') || !first.includes('My dad') || first.includes('Leo Bellmere'))
+              throw Error('Draft failed: '+get('share-feedback').textContent+first);
+            for (const invalid of [{...draft,identity:'other'}, {...draft,version:2}, {...draft,route:999}]) {
+              await load(invalid);
+              if (first !== get('share-preview').textContent || !get('share-feedback').textContent ||
+                  get('share-feedback').textContent === 'Draft opened.') throw Error('Bad draft replaced preview');
+            }
+            get('share-note').value = 'From the browser';
+            get('share-note').oninput();
+            let saved;
+            downloadTree = file => saved = file;
+            await get('share-save').onclick();
+            send(JSON.parse(await saved.text()));
+        """.replace("DRAFT", draft.read_text()))
+        self.assertEqual(result["note"], "From the browser")
+        svg = genealib.export_graphic(DEMO, self.folder / "family.svg", config=result).read_text()
+        for value in ("Ruth M.", "My dad", "1938", "From the browser"):
+            self.assertIn(value, svg)
+        for value in ("PrivateCanary", "Leo Bellmere", "Martin Bellmere", "person-6"):
+            self.assertNotIn(value, svg)
+        output = self.folder / "image.png"
+        subprocess.run([sys.executable, "-m", "genealib", "graphic", str(DEMO), "--config", str(draft),
+                        "-o", str(output)], capture_output=True, check=True)
+        self.check_png(b64encode(output.read_bytes()))
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_graphic_records_paths_and_selected_tree(self):
+        case = self.folder / "graphic.json"
+        output = self.folder / "graphic.svg"
+        for layout in ("tree", "paths", "branches"):
+            selection = (dict(focus="Leo Bellmere", scope="ancestors", generations=1) if layout == "tree"
+                         else dict(compare=("Leo Bellmere", "Ruth Mercer"), route=1))
+            genealib.export_graphic(DEMO, case, layout=layout, width=170, language="es", **selection)
+            svg = genealib.export_graphic(DEMO, output, config=case, title="Prueba").read_text()
+            self.assertIn("Prueba", svg)
+            self.assertIn("Leo Bellmere", svg)
+            self.assertEqual("Ruth Mercer" in svg, layout != "tree")
+            if layout == "tree":
+                self.assertNotIn("Arthur Bellmere", svg)
+        genealib.export_graphic(SPAIN, case, records=[{"name": "Charter", "images": ["Magna Carta, 1215"]},
+                                                      {"citation": "British Library", "images": ["John’s Great Seal"]}])
+        self.assertNotIn("data:image", case.read_text())
+        self.assertNotIn(".webp", case.read_text())
+        svg = genealib.export_graphic(SPAIN, output, config=case).read_text()
+        self.assertEqual(svg.count("<image"), 2)
+        self.assertIn("British Library", svg)
+        self.assertIn("Charter", svg)
+        self.assertTrue(genealib.export_graphic(SPAIN, self.folder / "records.pdf", config=case).read_bytes().startswith(b"%PDF-"))
+        with self.assertRaisesRegex(RuntimeError, "same tree"):
+            genealib.export_graphic(DEMO, output, config=case)
+
+
     def test_direction_and_individual_extensions_match_map_selection(self):
         report = genealib.tree_data(SPAIN, focus="Felipe VI", scope="ancestors")
         self.assertEqual(report["generations"], 3)
@@ -678,7 +768,7 @@ class SelectionTests(unittest.TestCase):
         result = run_viewer((ROOT / "index.html").read_text(encoding="utf-8"), """
             get('language-options').querySelector('[lang=en]').click();
             const controls = ['person-search','filter-direct','compare-first','tree-layout',
-                'kinship-legend','tree','archive-panel','map-options','tree-save','save-pdf','save-selection'];
+                'kinship-legend','tree','archive-panel','map-options','tree-save','save-pdf','save-selection','open-share'];
             const parents = controls.map(id => get(id).parentNode);
             const next = () => get('tour-next').onclick();
             const report = {sizes:[],relationships:[],files:[]};
@@ -734,6 +824,17 @@ class SelectionTests(unittest.TestCase):
                 get('archive-list').querySelector('button').click();
                 report.preview = get('family-viewer').open && get('archive-panel').open;
                 get('family-viewer').close();
+              }
+              if (key === 'graphic') {
+                if (!tools.contains(get('open-share'))) throw Error('Missing graphic editor');
+                get('open-share').click();
+                const labels = () => [...get('share-preview').querySelectorAll('text')].map(t=>t.textContent).join(' ');
+                if (!get('share-panel').open || get('share-layout').value !== 'generations' ||
+                    !labels().includes('Maria Shriver') || !labels().includes('Ethel Kennedy'))
+                  throw Error('Wrong graphic example '+labels());
+                get('share-partner').click();
+                if (labels().includes('Ethel Kennedy')) throw Error('Partners not toggled');
+                get('share-panel').close();
               }
               if (key === 'mapExport') report.year = get('map-period').textContent;
               if (key === 'mapExport' || key === 'save') {

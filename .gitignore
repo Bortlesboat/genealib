@@ -245,6 +245,12 @@ _[pP][rR][iI][vV]/
 _[pP][rR][iI][vV][-_. ]*/
 _[pP][rR][iI][vV][aA][tT]*/
 /output/
+# Default names for graphic drafts can include personal captions and evidence.
+genealib-tree.json
+genealib-generations.json
+genealib-paths.json
+genealib-branches.json
+genealib-records.json
 *.[pP][dD][fF]
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
@@ -255,6 +261,22 @@ _[pP][rR][iI][vV][aA][tT]*/
 !/examples/royals/documents/[0-9]*.webp
 !/examples/kennedy/portraits/[0-9]*.webp
 !/examples/mythology/portraits/[0-9]*.webp
+!/docs/screenshots/graphic-editor.en.webp
+!/docs/screenshots/graphic-generations.ca.webp
+!/docs/screenshots/graphic-generations.el.webp
+!/docs/screenshots/graphic-generations.en.webp
+!/docs/screenshots/graphic-generations.es.webp
+!/docs/screenshots/graphic-generations.ru.webp
+!/docs/screenshots/graphic-paths.ca.webp
+!/docs/screenshots/graphic-paths.el.webp
+!/docs/screenshots/graphic-paths.en.webp
+!/docs/screenshots/graphic-paths.es.webp
+!/docs/screenshots/graphic-paths.ru.webp
+!/docs/screenshots/graphic-records.ca.webp
+!/docs/screenshots/graphic-records.el.webp
+!/docs/screenshots/graphic-records.en.webp
+!/docs/screenshots/graphic-records.es.webp
+!/docs/screenshots/graphic-records.ru.webp
 !/docs/screenshots/kennedy-family.webp
 !/docs/screenshots/72849897-161.webp
 !/docs/screenshots/72849897-162.webp

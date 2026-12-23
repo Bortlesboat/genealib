@@ -1,4 +1,10 @@
 const russianText = {
+  'Open draft':'Открыть черновик',
+  'Save draft':'Сохранить черновик',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'JSON содержит ваши тексты. Храните его в тайне и открывайте с тем же древом и изображениями.',
+  'Draft opened.':'Черновик открыт.',
+  'Open the same tree, language and media as the draft.':'Откройте то же древо с тем же языком и изображениями.',
+  'Choose a valid Genealib graphic draft.':'Выберите корректный черновик схемы Genealib.',
   'Create graphic':'Создать схему',
   'Key branches':'Основные ветви',
   'Present documentary evidence':'Показать документальные свидетельства',

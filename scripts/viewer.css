@@ -438,6 +438,11 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #share-fields details label{margin-top:10px}
 #share-fields fieldset,#share-cards{margin:0;padding:12px;border:1px solid #c3d1c6;border-radius:8px}
 #share-fields p{font-size:.82rem;margin:0;color:#526659}
+.share-drafts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.share-drafts button{font-size:.86rem;padding:7px 5px;white-space:normal}
+.share-drafts p{grid-column:1/-1;line-height:1.35}
+#share-feedback:empty{display:none}
+#share-fields #share-feedback{font-weight:600;color:#164c3c}
 .share-canvas{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#e1e8df}
 #share-preview{display:flex;overflow:auto;overscroll-behavior:contain;padding:16px}
 #share-preview svg{margin:auto;flex:none;width:auto;height:auto;max-height:100%;max-width:100%;box-shadow:0 2px 12px #1636251a}

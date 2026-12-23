@@ -681,7 +681,31 @@ PDF, SVG and PNG default to **As shown**. They include the portraits and shields
 
 Open **Save as** and choose **PDF**, **SVG**, **PNG (350 dpi)** or **HTML**. In **Detailed** view with **As shown** or **Tree only** selected, you can check **Append biographies** before choosing **PDF**, **SVG** or **PNG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in all three formats. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
 
+### Create a graphic
+
 Choose **Create graphic** to turn a branch or comparison into a PNG (350 dpi), SVG or PDF. Try **Generations** with **Show partners** to follow both surnames. You can add a third descendant, count paths by ancestral family or simplify long branches. Use **Present documentary evidence** to show scans alongside your explanations and sources. Click a card to change its label or thumbnail. **Hide names and images** can cover you and up to three generations of your ancestors. Review the [sharing guide](docs/user_guide/sharing.md#make-a-graphic-in-the-viewer) before publishing.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/graphic-generations.en.webp" alt="Two cousins with both sets of parents" width="100%"><br><img src="docs/screenshots/graphic-records.en.webp" alt="Magna Carta and John’s Great Seal with their sources" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/graphic-paths.en.webp" alt="Two paths from Sargent Shriver to Andrew Shriver" width="100%"></td>
+</tr>
+</table>
+
+In the Kennedy tour, jump to **Create a graphic** to try the first example. **Save draft** keeps the settings in a private JSON file. Reopen the same tree and media in the same language, then choose **Open draft**. You can also use Chrome or Chromium and [the CLI](docs/cli.md#graphic) or [Python](docs/api.md#export-graphic) to make the same graphic.
+
+```sh
+genealib graphic examples/kennedy/kennedy.ged --compare "Robert F. Kennedy Jr." "Maria Shriver" --partners --language en -o cousins.png
+```
+
+```python
+import genealib
+
+genealib.export_graphic(
+    "examples/kennedy/kennedy.ged", "cousins.png",
+    compare=("Robert F. Kennedy Jr.", "Maria Shriver"), partners=True, language="en",
+)
+```
 
 ### Explore the offline map
 

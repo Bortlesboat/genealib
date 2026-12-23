@@ -1,4 +1,10 @@
 const spanishText = {
+  'Open draft':'Abrir borrador',
+  'Save draft':'Guardar borrador',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'El JSON incluye tus textos. Guárdalo en privado y ábrelo con el mismo árbol y sus imágenes.',
+  'Draft opened.':'Borrador abierto.',
+  'Open the same tree, language and media as the draft.':'Abre el mismo árbol con el idioma y las imágenes del borrador.',
+  'Choose a valid Genealib graphic draft.':'Elige un borrador de gráfico válido de Genealib.',
   'Create graphic':'Crear gráfico',
   'Key branches':'Ramas principales',
   'Present documentary evidence':'Presentar pruebas documentales',

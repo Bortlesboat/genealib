@@ -162,17 +162,20 @@ function drawMapGeography(ctx, shapes, view) {
 
 // Pin symbols and labels have already claimed space. Draw background names
 // in priority order, with a halo for readability.
-function drawMapNames(ctx, atlas, view, reserve, labeled) {
+function drawMapNames(ctx, atlas, view, reserve, pinLabels) {
   const {width,height,dx,scale,lon,lat} = view;
   const {countries,regions,variants} = atlas.names;
   const {groups,name} = atlas.towns || {};
+  // Match typographic and straight apostrophes without changing the displayed spelling.
+  const labelKey = text => text.toLowerCase().replaceAll('’',"'");
+  const labeled = new Set(Array.from(pinLabels,labelKey));
   const x0 = width/2-lon*dx, y0 = height/2+lat*scale;
   const column = ['en','es','ru','ca','el'].indexOf(viewerLanguage);
   const display = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames([viewerLanguage],{type:'region',style:'short',fallback:'none'}) : null;
   function write(text,x,y,kind) {
     const town = kind === 'town', region = kind === 'region';
-    const key = text.toLowerCase();
+    const key = labelKey(text);
     if (labeled.has(key)) return;
     const w = ctx.measureText(text).width;
     let start = town ? x+6 : x-w/2;

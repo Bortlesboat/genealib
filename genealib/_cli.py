@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import webbrowser
 
+from ._graphic import GRAPHICS, export_graphic
 from ._map import export_map, map_coordinate_prompt, map_data
 from ._runtime import BRANCHES, COMPARISONS, LANGUAGES
 from ._viewer import write_page
@@ -127,10 +128,14 @@ def _selectors(command):
                        help="Omit event addresses and their citations. Places and coordinates remain visible.")
 
 
-def _display(command):
+def _privacy(command):
     privacy = command.add_mutually_exclusive_group()
     privacy.add_argument("--filtered", action="store_true", help="Limit the tree to names of deceased people.")
     privacy.add_argument("--anonymize", action="store_true", help="Replace living people with placeholders.")
+
+
+def _display(command):
+    _privacy(command)
     command.add_argument("--search", default="", help="Look for keywords in records or relationships.")
     command.add_argument("--search-scope", choices=SEARCH_SCOPES, default="all",
                          help="Search the whole tree (default) or only people in the current view.")
@@ -155,6 +160,41 @@ def _display(command):
         group.add_argument("--" + flag, action="store_true")
 
 
+def _graphic_options(command):
+    _privacy(command)
+    command.set_defaults(language=None)
+    command.add_argument("-o", "--output", required=True, type=Path,
+                         help="Save a .png (350 dpi), .svg, .pdf or editable .json draft.")
+    command.add_argument("--config", type=Path, help="Reopen a JSON draft with the same tree and media.")
+    command.add_argument("--layout", choices=GRAPHICS, help="Default is generations with --compare, tree otherwise.")
+    command.add_argument("--third", help="Third descendant in the generations layout.")
+    command.add_argument("--route", type=int, help="Path or family number, starting at 1 as in the editor.")
+    command.add_argument("--me", help="Reference person for masking.")
+    command.add_argument("--mask", type=int, choices=range(4), help="Hide through yourself (0), parents (1), grandparents (2) or great-grandparents (3).")
+    command.add_argument("--include-me", action="store_true", help="Show yourself below your parent in generations.")
+    command.add_argument("--width", type=int, help="Tree, path or branch spacing, 60 to 500 in steps of 5.")
+    command.add_argument("--photos", action=argparse.BooleanOptionalAction, help="Include available images (default on).")
+    command.add_argument("--media", type=Path, help="Local directory of linked images.")
+    command.add_argument("--cards", type=Path, help="JSON array of person card edits.")
+    command.add_argument("--records", type=Path, help="JSON array of documentary evidence rows.")
+    command.add_argument("--title", help="Graphic title.")
+    command.add_argument("--subtitle", help="Text under the title.")
+    command.add_argument("--summary", help="Short callout.")
+    command.add_argument("--note", help="Source note.")
+
+
+def _graphic(args):
+    result = export_graphic(args.files, args.output, config=args.config, layout=args.layout, third=args.third,
+                            route=args.route, me=args.me, mask=args.mask, include_me=args.include_me,
+                            width=args.width, photos=args.photos, media=args.media, cards=args.cards,
+                            records=args.records, title=args.title, subtitle=args.subtitle,
+                            summary=args.summary, note=args.note, filtered=args.filtered,
+                            anonymize=args.anonymize, **_selection(args))
+    print(f"Saved {result}.")
+    if result.suffix.lower() == ".json":
+        print("Keep the draft private. It includes your text and local identifiers.")
+
+
 def _parser():
     parser = argparse.ArgumentParser(prog="genealib", description="Work with local GEDCOM family trees.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -162,12 +202,14 @@ def _parser():
     trees = commands.add_parser("tree", help="Query a family tree or export it to SVG, PDF or HTML.")
     pages = commands.add_parser("view", help="Save and open an interactive HTML tree.")
     check = commands.add_parser("validate", help="Check GEDCOM structure and family links (Node.js 18+).")
-    for command in (trees, pages, maps, check):
+    graphics = commands.add_parser("graphic", help="Create a family graphic or reopen a draft using local Chrome or Chromium.")
+    for command in (trees, pages, maps, check, graphics):
         command.add_argument("files", type=Path, nargs="*" if command == maps else "+", metavar="FILE", help="One or more GEDCOM files.")
         if command != check:
             _selectors(command)
     for command in (pages, trees):
         _display(command)
+    _graphic_options(graphics)
     pages.add_argument("-o", "--output", type=Path, help="HTML destination (default: local/<tree>.html).")
     pages.add_argument("--no-open", action="store_true", help="Save the page without launching a browser.")
     pages.set_defaults(data=None)
@@ -212,6 +254,8 @@ def main(argv=None):
                 raise ValueError("Choose a .json file for data or missing locations.")
         if args.command == "map":
             _map(args)
+        elif args.command == "graphic":
+            _graphic(args)
         elif args.command == "validate":
             counts = validate(args.files)
             print(f"Validated {counts['people']} people and {counts['families']} family groups.")

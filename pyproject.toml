@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "genealib"
 dynamic = ["version"]
-description = "Explore GEDCOM records and export family trees and maps to SVG, PDF and offline HTML"
+description = "Explore GEDCOM family trees and maps. Create graphics in PNG, SVG and PDF or export offline HTML."
 license = "AGPL-3.0-only"
 requires-python = ">=3.9"
 dependencies = ["mini-racer>=0.12.4"]
@@ -21,7 +21,7 @@ content-type = "text/markdown"
 text = """
 # Genealib
 
-Explore GEDCOM family trees locally from Python or the command line. Compare relatives, trace lineages, and export interactive HTML, PDF or SVG trees and maps.
+Explore GEDCOM family trees locally from Python or the command line. Compare relatives, trace lineages, export interactive trees and maps, and create graphics with photos and documentary evidence.
 
 ## Install
 
@@ -47,7 +47,17 @@ import genealib
 genealib.export_tree("family.ged", "tree.html")
 ```
 
-Tree PDF and SVG exports require Chrome or Chromium. GEDCOM validation requires Node.js 18 or newer. Map exports and interactive HTML generation work with the Python package alone.
+## Make a graphic
+
+Use the same family file and names you see in the viewer. This example saves a 350 dpi PNG.
+
+```sh
+genealib graphic family.ged --compare "Alex Smith" "Sam Jones" --partners -o cousins.png
+```
+
+Save to a .json file to edit the graphic in the viewer later. Use the same input tree and images when reopening it.
+
+Graphics and tree PDF and SVG exports require Chrome or Chromium. GEDCOM validation requires Node.js 18 or newer. Map exports and interactive HTML generation work with the Python package alone.
 
 An interactive HTML file can include the entire family tree. See [Privacy and sharing](https://genealib.com/docs/user_guide/sharing.html) before sending it to someone.
 

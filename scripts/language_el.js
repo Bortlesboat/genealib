@@ -1,4 +1,10 @@
 const greekText = {
+  'Open draft':'Άνοιγμα προσχεδίου',
+  'Save draft':'Αποθήκευση προσχεδίου',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'Το JSON περιέχει τα κείμενά σας. Φυλάξτε το ιδιωτικά και ανοίξτε το με το ίδιο δέντρο και τις ίδιες εικόνες.',
+  'Draft opened.':'Το προσχέδιο άνοιξε.',
+  'Open the same tree, language and media as the draft.':'Ανοίξτε το ίδιο δέντρο με τη γλώσσα και τις εικόνες του προσχεδίου.',
+  'Choose a valid Genealib graphic draft.':'Επιλέξτε έγκυρο προσχέδιο γραφήματος του Genealib.',
   'Create graphic':'Δημιουργία γραφήματος',
   'Key branches':'Κύριοι κλάδοι',
   'Present documentary evidence':'Παρουσίαση τεκμηρίων',

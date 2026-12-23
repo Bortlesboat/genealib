@@ -89,7 +89,7 @@ def _renderer():
         exe = shutil.which(name)
         if exe:
             return exe
-    raise RuntimeError("Tree PDF and SVG exports require Chrome or Chromium. Set GENEALIB_CHROME to the executable.")
+    raise RuntimeError("Graphics and tree PDF and SVG exports require Chrome or Chromium. Set GENEALIB_CHROME to the executable.")
 
 
 def _render_page(page, fmt):
@@ -117,12 +117,13 @@ def _render_page(page, fmt):
             reason = error[1].decode("utf-8", "replace") if error else "Check your local Chrome or Chromium installation."
             raise RuntimeError("Could not render the tree. " + reason)
         content = b64decode(marker[1], validate=True)
-        if not content.startswith(b"<svg" if fmt == "SVG" else b"%PDF-"):
+        headers = {"SVG": b"<svg", "PDF": b"%PDF-", "PNG": b"\x89PNG\r\n\x1a\n", "JSON": b"{"}
+        if not content.startswith(headers[fmt]):
             raise RuntimeError("The local renderer did not return the requested format.")
         return content
 
 
-def _media(tree, folder, sources):
+def _media(tree, folder, sources, destination=None):
     root = Path(folder).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Choose a media directory.")
@@ -150,6 +151,8 @@ def _media(tree, folder, sources):
                 file = (base / path).resolve()
                 if file in found or not file.is_relative_to(root) or not file.is_file():
                     continue
+                if destination and destination.exists() and destination.samefile(file):
+                    raise ValueError("Choose a destination separate from linked media.")
                 if file not in keys:
                     key = f"media/{len(files)}{suffix}" if shared or len(sources) > 1 else raw
                     keys[file] = key
@@ -168,6 +171,26 @@ def _media(tree, folder, sources):
         for group in [record, *record.get("notes", [])]:
             group["media"] = [copy for item in group["media"] for copy in attachments(item)]
     return files
+
+
+def _prepare_tree(paths, options, media, destination=None):
+    """Resolve the same people, matching policy and attachments for both editors."""
+    inputs = _inputs(paths)
+    with _engine() as engine:
+        data = engine.call("batchTree", inputs, options, False)
+    tree = data["tree"]
+    preset = tree["preset"] = data["preset"]
+    source_info = _source_options(paths, inputs, options["matches"], private=tree["privateEdition"], media=media)
+    if tree["privateEdition"]:
+        if media:
+            preset["files"] = _media(tree, media, paths, destination)
+        elif source_info["demo"]:
+            preset["demo"] = True
+        elif options.get("selection_only"):
+            for record in tree["people"] + tree["families"]:
+                for group in [record, *record["notes"]]:
+                    group["media"] = []
+    return tree, source_info
 
 
 def export_tree(source, output, *, focus=None, compare=None, through=None, scope=None,
@@ -229,27 +252,14 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
                          filtered, anonymize, generations, expand, hide_addresses)
     options["selection_only"] = selection_only
     search_options = _search_options("" if selection_only else search, search_scope)
-    inputs = _inputs(paths)
-    with _engine() as engine:
-        data = engine.call("batchTree", inputs, options, False)
-    tree = data["tree"]
-    preset = tree["preset"] = data["preset"]
+    tree, source_info = _prepare_tree(paths, options, media, destination=output)
+    preset = tree["preset"]
     preset.update(layout=layout, view=view, width=width, font=FONTS[font], compact=compact,
                   rounded=rounded, diagonal=diagonal, junction_dots=junction_dots, align_tips=align_tips,
                   oldest_at_bottom=oldest_at_bottom, mirror=mirror, white_background=white_background,
                   kinship_colors=kinship_colors, all_relationships=all_relationships, content=content,
                   portraits=portraits, arms=arms,
                   appendix=appendix, print_mode=print_mode, paper=paper, years=years, **search_options)
-    source_info = _source_options(paths, inputs, options["matches"], private=tree["privateEdition"], media=media)
-    if tree["privateEdition"]:
-        if media:
-            preset["files"] = _media(tree, media, paths)
-        elif source_info["demo"]:
-            preset["demo"] = True
-        elif selection_only:
-            for record in tree["people"] + tree["families"]:
-                for group in [record, *record["notes"]]:
-                    group["media"] = []
     if fmt == "HTML":
         if not selection_only:
             tree["source"] = source_info

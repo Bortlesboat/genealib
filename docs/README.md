@@ -11,6 +11,12 @@
 | [![Three relatives highlighted by a search for Mercer](screenshots/bellmere-surname.en.webp) **Search by surname or keyword**](user_guide/search.md#try-a-surname-or-keyword-in-the-viewer) | [![Bobby Shriver’s paternal and maternal lines](screenshots/shriver-branches.webp) **Trace Y and mitochondrial lines**](user_guide/relationships.md#trace-y-and-mitochondrial-lines) | [![Births and deaths in the Spanish royal family in the 18th century](screenshots/spanish-monarchy-map.webp) **Map your family history**](user_guide/maps.md#recreate-the-spanish-monarchy-map) |
 | [![John’s biography with Magna Carta and his Great Seal](screenshots/john-biography.en.webp) **Explore biographies and documents**](user_guide/trees.md#include-portraits-and-documents) | [![Leo Bellmere and his relatives as pedigree symbols](screenshots/bellmere-pedigree.webp) **See one tree in three layouts**](user_guide/trees.md#reproduce-a-viewer-setup) | [![A print preview of 27 people grouped by family](screenshots/kennedy-print.en.webp) **Export a branch to PDF**](user_guide/trees.md#print-a-collection) |
 
+## Create a graphic
+
+Follow two cousins from their grandparents to the present. The [graphic editor](user_guide/sharing.md#make-a-graphic-in-the-viewer) can also [show two routes to the same ancestor and present original documents](user_guide/sharing.md#three-examples-to-try). Keep an editable draft or export a PNG, SVG or PDF from the viewer, [Python](api.md#export-graphic) or the [command line](cli.md#graphic).
+
+[![The graphic editor with the Kennedy cousins, their parents and their grandparents](screenshots/graphic-editor.en.webp)](user_guide/sharing.md#make-a-graphic-in-the-viewer)
+
 ## Install and run Genealib
 
 Install the command-line interface (CLI) and Python library together in a Python 3.9+ virtual environment.

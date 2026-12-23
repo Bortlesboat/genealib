@@ -6,6 +6,7 @@ Import the public functions from `genealib`. Pass a GEDCOM path as a string or `
 | --- | --- | --- |
 | Check an import | [validate](#validate) | |
 | Explore people | [tree_data](#tree-data) | [export_tree](#export-tree), [view](#view) |
+| Create a graphic | [Graphic layouts](options.md#graphics) | [export_graphic](#export-graphic) |
 | Explore places | [map_data](#map-data), [map_coordinate_prompt](#map-coordinate-prompt) | [export_map](#export-map) |
 
 The signatures below come from the installed package. See [report fields](reports.md) for the returned dictionaries. Examples use the [checkout](installation.md) as the working directory.
@@ -20,6 +21,42 @@ The signatures below come from the installed package. See [report fields](report
 | `find`, `search`, `search_scope`, `filtered`, `anonymize`, `selection_only` | [Tree query and privacy settings](options.md#tree-search-and-privacy). Text filters take strings. Use Python booleans for switches. |
 | Layout, content and printing | [Tree export options](options.md#tree-appearance-and-export) include an integer width percentage, case-sensitive font name, boolean switches and [print modes](options.md#print-layouts). |
 | `event`, `place`, `century`, `decade`, `reference`, `generation`, `person`, `bounds`, `coordinates` | [Map options](options.md#map-options) include signed generations, pairs of numeric coordinates and a JSON file or list of location dictionaries. |
+
+## export_graphic
+
+```{eval-rst}
+.. autofunction:: genealib.export_graphic
+```
+
+Compare the two cousins, label one as **Me**, and edit the other card. Reopen the draft to generate a 350 dpi PNG.
+
+```python
+import genealib
+
+source = "examples/demo.ged"
+draft = genealib.export_graphic(
+    source, "local/cousins.json", compare=("Leo Bellmere", "Ruth Mercer"),
+    partners=True, me="Leo Bellmere", mask=1, title="Our two branches",
+    cards=[{"person": "Ruth Mercer", "name": "Ruth"}],
+)
+genealib.export_graphic(source, "local/branches.png", config=draft)
+```
+
+Use an exact thumbnail title for a document. The graphic includes the selected image, caption and reference.
+
+```python
+import genealib
+
+genealib.export_graphic(
+    "examples/royals/spain.ged", "local/charter.svg", layout="records",
+    title="King John of England",
+    records=[{"heading": "Runnymede · 1215", "name": "Magna Carta",
+              "images": ["Magna Carta, 1215"],
+              "citation": "British Library · Cotton MS Augustus II 106"}],
+)
+```
+
+Check the [graphic options](options.md#graphics) and the [draft privacy guide](user_guide/sharing.md#save-and-reopen-a-draft) before sharing.
 
 ## validate
 

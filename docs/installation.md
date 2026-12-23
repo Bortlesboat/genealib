@@ -8,7 +8,7 @@ Activate a Python 3.9+ virtual environment and install the Python library and CL
 pip install genealib
 ```
 
-If you have Genealib 0.1.0, run `pip install --upgrade genealib`. Version 0.2.0 introduced the Python API and CLI.
+Run `pip install --upgrade genealib` to update an earlier installation. The graphic editor and `genealib graphic` require version 0.3.0 or later.
 
 For the CLI alone, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run the following command from any folder.
 
@@ -95,7 +95,7 @@ Use `python -m genealib` in scripts to select the same interpreter as the Python
 | Tree and map queries, suggestions, coordinate prompts | Python and the installed `mini-racer` dependency |
 | Write interactive tree or map HTML | Same. Open the resulting page in a browser when you want to explore it. |
 | Map PDF or SVG | Same. The map renderer uses bundled fonts and geography. |
-| Tree PDF, SVG and print layouts | Chrome or Chromium for measuring cards and rendering the diagram. No interactive window is required. |
+| Graphics (including drafts), tree PDF, SVG and print layouts | Chrome or Chromium for measuring cards and rendering the diagram. No interactive window is required. |
 | Strict validation | Node.js 18 or newer on `PATH` |
 | Build the docs | Optional `docs` extra. See [the build guide](building.md). |
 

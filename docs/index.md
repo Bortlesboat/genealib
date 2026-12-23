@@ -8,7 +8,7 @@ myst:
 
 To open your tree in [Genealib](https://genealib.com/), [create a file from your family notes](family-tree/en/start.md) or [download your tree from another site or program](family-tree/en/download.md). You can explore your tree in your browser without installing anything.
 
-Use the **command line** to turn a GEDCOM file into a diagram, a map or a JSON report. Use **Python** to check a selection, combine records and repeat an export across families. Both use the same genealogy code as the interactive viewer.
+Use the **command line** to turn a GEDCOM file into a diagram, a map, a [graphic](cli.md#graphic) or a JSON report. Use **Python** to check a selection, combine records and repeat an export across families. Both use the same genealogy code as the interactive viewer.
 
 ::::{grid} 1 1 2 2
 :gutter: 2

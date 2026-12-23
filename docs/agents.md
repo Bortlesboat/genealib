@@ -1,6 +1,6 @@
 # Guide for AI agents
 
-Start here when asked to inspect a GEDCOM, reproduce a viewer selection or prepare a file. Use the installed package directly. The CLI and Python API can run without opening a viewer. A tree PDF or SVG still uses a local headless browser for rendering.
+Start here when asked to inspect a GEDCOM, reproduce a viewer selection or prepare a file. Use the installed package directly. The CLI and Python API can run without opening a viewer. Graphics, drafts and tree PDF or SVG exports use a local headless browser for rendering.
 
 ## Pick the shortest route
 
@@ -10,6 +10,7 @@ Start here when asked to inspect a GEDCOM, reproduce a viewer selection or prepa
 | “Find a person or document.” | `tree_data(source, find=...)` for names, `search=...` for facts and text | Minimum relevant fields from the matching records |
 | “How are these two people related?” | Resolve each person, then `tree_data(source, compare=(a, b))` | `comparison.description` and any other recorded relationships, in the requested direction |
 | “Draw this branch.” | `tree_data(source, **selection)` | `export_tree(source, output, **selection)` |
+| “Make a shareable graphic.” | Resolve the pair or branch with `tree_data` | [`export_graphic`](api.md#export-graphic) to PNG, SVG or PDF. Use a separate JSON draft for later editing. Review custom text, masks and scans. |
 | “Plot places.” | `map_data(source, **filters)` | `export_map(source, output, **filters)` if the format can represent the result |
 | “Connect these two files.” | `tree_data(files, matches="none")` | Counts of automatic links and unresolved suggestions, then a new import with reviewed choices |
 | “Fill missing places.” | `map_data(source)["missing"]` | Reviewed rows for `coordinates`. Keep uncertain points empty. |

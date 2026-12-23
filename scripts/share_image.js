@@ -43,7 +43,7 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
   const sex = id => options.get(id)?.dataset.sex;
   const fullName = id => options.get(id)?.dataset.name || ui('Siblings');
   const media = new Map(), drafts = new Map(), archiveImages = [];
-  let records;
+  let records, pendingRoute;
   let snapshot, previous, comparison, aliases, saving = false;
   const fields = ['title','subtitle','summary','note'];
   function addPicker(key,host,label) {
@@ -141,12 +141,13 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
   };
   get('caption').oninput = get('name').oninput = photo.onchange = editCard;
 
-  function openRecords() {
+  function openRecords(savedRows) {
     // Never carry another pair's scans into an export, or automatically
     // reintroduce names and images that the user chose to hide.
     const ids = [...new Set([chosen.first,chosen.second].filter(Boolean))];
     const manual = get('mask').value !== '-1' || !get('photos').checked;
     const key = JSON.stringify([ids,manual]);
+    if (savedRows) drafts.set(key,{linked:0,rows:savedRows});
     if (!drafts.has(key)) {
       const rows = [];
       if (!manual) {
@@ -167,7 +168,7 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     }
     const draft = drafts.get(key);
     records = draft.rows;
-    get('record-help').textContent = manual && archiveImages.length ? ui('Automatic document selection is off while names or images are hidden.')
+    get('record-help').textContent = savedRows ? '' : manual && archiveImages.length ? ui('Automatic document selection is off while names or images are hidden.')
       : draft.linked === 1 && ids.length === 2 ? ui('Only one document was selected. Add another manually or choose someone else.')
       : draft.linked ? ui('One linked document image per person is selected when available. You can change the images and text.')
       : ui('No document images are linked to the selected people.');
@@ -245,6 +246,8 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
         route.selectedIndex = groups.findIndex(group => group.routes.length === most);
       }
     }
+    if (pendingRoute) route.selectedIndex = pendingRoute-1;
+    pendingRoute = null;
     route.parentElement.hidden = route.options.length < 2;
     const i = route.selectedIndex;
     if (generations) return {route:routes[i]};
@@ -375,8 +378,10 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     get('zoom').textContent = ui(active ? 'Zoom out' : 'Zoom in');
   };
   function open() {
-    snapshot = current();
-    if (!previous || previous.first !== snapshot.first || previous.second !== snapshot.second || previous.context !== snapshot.context) {
+    get('feedback').textContent = '';
+    const active = current();
+    if (!previous || previous.first !== active.first || previous.second !== active.second || previous.context !== active.context) {
+      snapshot = active;
       chosen.first = snapshot.first || model.options[0]?.value;
       chosen.second = snapshot.second;
       chosen.third = null;
@@ -392,8 +397,8 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
       route.replaceChildren();
       card.replaceChildren();
     }
-    snapshot.language = viewerLanguage;
-    previous = snapshot;
+    active.language = viewerLanguage;
+    previous = active;
     comparison = null;
     indexMedia();
     if (layout.value === 'records') openRecords();
@@ -402,6 +407,94 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     render();
   }
   document.getElementById('open-share').onclick = document.getElementById('save-image').onclick = open;
+  async function draft() {
+    const mode = layout.value, evidence = mode === 'records', tree = mode === 'tree';
+    const data = {format:'genealib-graphic',version:1,language:viewerLanguage,layout:mode,
+      first:chosen.first || null,second:chosen.second || null,partners:get('partner').checked,
+      photos:get('photos').checked,width:get('width').valueAsNumber,mask:Number(get('mask').value)};
+    if (data.mask >= 0) data.me = chosen.me;
+    if (mode === 'generations') {
+      if (get('third-on').checked) data.third = chosen.third;
+      data.include = get('include').checked;
+    }
+    if (!tree && !evidence && route.selectedIndex >= 0) data.route = route.selectedIndex+1;
+    const {first,second,selection} = snapshot;
+    if (tree || (selection.through && first === chosen.first && second === chosen.second)) {
+      data.selection = {first:first || null,second:second || null,people:[...selection.people],common:[...selection.common],
+        edges:selection.edges.map(([a,b,n]) => [a,b,n]),through:selection.through};
+    }
+    for (const key of fields) data[key] = get(key).value;
+    if (evidence) {
+      data.records = records.map(row => ({...row,images:Array.from(row.images,item =>
+        item ? 1+archiveImages.findIndex(i => thumbnail(i) === thumbnail(item)) : 0)}));
+    } else {
+      data.cards = [];
+      for (const {value:person} of card.options) {
+        const edit = edits.get(person);
+        if (!edit || aliases.has(person)) continue;
+        const item = {person,name:edit.name,caption:edit.detail};
+        if (edit.index != null && data.photos) item.image = edit.index === '' ? 0 : Number(edit.index)+1;
+        data.cards.push(item);
+      }
+    }
+    data.media = evidence ? data.records.some(r => r.images.some(Boolean)) : data.photos && !!archiveImages.length;
+    data.identity = await graphicIdentity(model,data.media && archiveImages);
+    return new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+  }
+  async function applyGraphic(data,saved) {
+    if (saved) {
+      if (data?.format !== 'genealib-graphic' || data.version !== 1 || typeof data.media !== 'boolean'
+          || data.layout === 'tree' && !data.selection || data.layout === 'records' && !Array.isArray(data.records))
+        throw new Error(ui('Choose a valid Genealib graphic draft.'));
+      if (data.language !== viewerLanguage || data.identity !== await graphicIdentity(model,data.media && archiveImages))
+        throw new Error(ui('Open the same tree, language and media as the draft.'));
+    }
+    const base = current();
+    if (saved && !data.selection) base.selection = {...base.selection,through:null};
+    const config = graphicSettings(data,{options,media,archiveImages,snapshot:base,graph});
+    snapshot = config.source;
+    Object.assign(chosen,config.chosen);
+    comparison = config.comparison;
+    route.replaceChildren();
+    pendingRoute = config.route;
+    card.replaceChildren();
+    edits.clear();
+    for (const [id,edit] of config.edits) edits.set(id,edit);
+    layout.value = config.layout;
+    if (Object.hasOwn(partners,layout.value)) partners[layout.value] = config.partners;
+    get('partner').checked = config.partners;
+    get('third-on').checked = Boolean(chosen.third);
+    get('include').checked = config.include;
+    get('mask').value = String(config.mask);
+    get('photos').checked = config.photos && (!saved || data.media || !archiveImages.length);
+    get('width').value = config.width;
+    for (const key of fields) get(key).value = config[key];
+    if (config.layout === 'records') openRecords(config.rows);
+    pickers.forEach(sync => sync());
+    render();
+  }
+  const fileInput = get('file'), feedback = get('feedback');
+  get('load').onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    const [file] = fileInput.files;
+    if (!file) return;
+    fileInput.value = '';
+    try {
+      await applyGraphic(JSON.parse(await file.text()),true);
+      feedback.textContent = ui('Draft opened.');
+    } catch (error) {
+      feedback.textContent = error.message === ui('Open the same tree, language and media as the draft.')
+        ? error.message : ui('Choose a valid Genealib graphic draft.');
+    }
+  };
+  get('save').onclick = async () => {
+    try {
+      feedback.textContent = '';
+      downloadTree(await draft(),'genealib-'+layout.value+'.json');
+    } catch {
+      feedback.textContent = uiMessage('Could not create {0}. Try again.','JSON');
+    }
+  };
   for (const format of formats) {
     get(format).onclick = async () => {
       if (saving || !preview.firstElementChild) return;
@@ -421,4 +514,14 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
       }
     };
   }
+  // Headless exports use exactly the same controls, drawing and image encoder.
+  return async (settings,format) => {
+    indexMedia();
+    panel.showModal();
+    await applyGraphic(settings,settings.format !== undefined);
+    if (!preview.firstElementChild) throw new Error(status.textContent);
+    if (!settings.format && settings.include && get('include').parentElement.hidden)
+      throw new Error('Choose a parent at the end of one of the paths to include yourself.');
+    return format === 'json' ? draft() : exportShareImage(preview.firstElementChild,format,model.portraitCredits);
+  };
 }

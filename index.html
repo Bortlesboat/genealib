@@ -526,6 +526,11 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #share-fields details label{margin-top:10px}
 #share-fields fieldset,#share-cards{margin:0;padding:12px;border:1px solid #c3d1c6;border-radius:8px}
 #share-fields p{font-size:.82rem;margin:0;color:#526659}
+.share-drafts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.share-drafts button{font-size:.86rem;padding:7px 5px;white-space:normal}
+.share-drafts p{grid-column:1/-1;line-height:1.35}
+#share-feedback:empty{display:none}
+#share-fields #share-feedback{font-weight:600;color:#164c3c}
 .share-canvas{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#e1e8df}
 #share-preview{display:flex;overflow:auto;overscroll-behavior:contain;padding:16px}
 #share-preview svg{margin:auto;flex:none;width:auto;height:auto;max-height:100%;max-width:100%;box-shadow:0 2px 12px #1636251a}
@@ -2325,6 +2330,13 @@ For more information on this, and how to apply and follow the GNU AGPL, see
   <form method="dialog"><h2 id="share-heading">Create graphic</h2><button>Close</button></form>
   <div class="share-body">
     <div id="share-fields">
+      <div class="share-drafts">
+        <button type="button" id="share-load">Open draft</button>
+        <button type="button" id="share-save">Save draft</button>
+        <input id="share-file" type="file" accept=".json,application/json" hidden>
+        <p>Keep the JSON private. It contains your text. Reopen it with the same tree and media.</p>
+        <p id="share-feedback" role="status"></p>
+      </div>
       <label>Layout
         <select id="share-layout">
           <option value="tree">Current tree</option>
@@ -3000,6 +3012,7 @@ const kennedyLessons = {
     map: ["Where did they live?", "The Map button opens this view. Current tree shows events for the people in JFK’s branch. A pin can hold several events.", "Select a pin, then a name to open that person’s profile. Try All records to include the rest of the family."],
     decades: ["Travel through the decades", "We’ve set the map to the 1960s. Each bar represents a decade. Taller bars mean more recorded events.", "Drag the slider below the map to the left or right. Choose All years to bring every decade back."],
     mapExport: ["Save your map", "Map options and export lets you give the map a title. You can save the area and period you’ve chosen.", "Drag the map or use + to zoom in. Open Save as and choose PDF for printing, SVG for editing or PNG for a 350 dpi image. You can skip saving."],
+    graphic: ["Create a graphic", "RFK Jr. and Maria Shriver are first cousins. Follow their two lines from their shared grandparents.", "Choose Create graphic. In Generations, toggle Show partners and try a title. Save a draft to edit later or download the image. Close the editor to continue."],
     save: ["Share a branch", "Save JFK and his brother Robert with their parents and wives. An HTML file lets someone explore just these six people offline.", "Under Export, choose Tree with portraits. Open Save as and choose PDF, SVG or PNG. Before sharing, check photos and notes for information about other people."],
     finish: ["Try your own tree", "A GEDCOM file stores your family tree, including names, dates and how people are related. Its name usually ends in .ged.", "Click Back to home. On the home page, click Choose files and select your .ged file."]
   },
@@ -3021,6 +3034,7 @@ const kennedyLessons = {
     map: ["¿Dónde vivían?", "El botón Mapa abre esta vista. Árbol actual muestra los acontecimientos de la rama de JFK. Cada punto puede reunir varios acontecimientos.", "Pulsa un punto y luego un nombre para ver la ficha de esa persona. Elige Todos los registros para incluir al resto de la familia."],
     decades: ["Recorre las décadas", "Estamos en los años sesenta. Cada barra representa una década. Cuanto más alta es, más acontecimientos hay registrados.", "Arrastra el control que hay debajo del mapa hacia la izquierda o la derecha. Pulsa Todos los años para volver a ver todas las décadas."],
     mapExport: ["Guarda el mapa", "En Opciones del mapa y exportación puedes ponerle un título. Se guardarán la zona y el período que hayas elegido.", "Arrastra el mapa o pulsa + para acercarte. En Guardar como, elige PDF para imprimir, SVG para editar o PNG para guardar una imagen a 350 ppp. También puedes seguir sin guardar."],
+    graphic: ["Crea un gráfico", "RFK Jr. y Maria Shriver son primos hermanos. Sigue las dos ramas desde sus abuelos comunes.", "Pulsa Crear gráfico. En Generaciones, prueba a desactivar Mostrar parejas y añade un título. Guarda un borrador para seguir otro día o descarga la imagen. Cierra el editor para continuar."],
     save: ["Comparte una rama", "Aquí están JFK y su hermano Robert con sus padres y sus esposas. Puedes elegir qué incluir en el PDF, el SVG o el PNG. Con un HTML, otra persona puede explorar solo esta rama sin conexión.", "En Exportar, elige la opción con retratos. Abre Guardar como y elige PDF, SVG o PNG. Antes de compartir, revisa si las fotos y las notas incluyen a otras personas."],
     finish: ["Prueba con tu árbol", "Un archivo GEDCOM guarda tu árbol genealógico con los nombres, las fechas y los parentescos. El nombre del archivo suele acabar en .ged.", "Pulsa Volver al inicio. En la pantalla de inicio, pulsa Elegir archivos y selecciona tu archivo .ged."]
   },
@@ -3042,6 +3056,7 @@ const kennedyLessons = {
     map: ["On vivien?", "El botó Mapa obre aquesta vista. Arbre actual mostra els esdeveniments de la branca d’en JFK. Cada punt pot aplegar diversos esdeveniments.", "Fes clic en un punt i després en un nom per veure la fitxa d’aquella persona. Tria Tots els registres per incloure la resta de la família."],
     decades: ["Recorre les dècades", "Som als anys seixanta. Cada barra representa una dècada. Com més alta és, més esdeveniments hi ha registrats.", "Arrossega el control de sota el mapa cap a l’esquerra o cap a la dreta. Prem Tots els anys per tornar a veure totes les dècades."],
     mapExport: ["Desa el mapa", "A Opcions del mapa i exportació pots posar-hi un títol. Es desaran la zona i el període que hagis triat.", "Arrossega el mapa o prem + per apropar-t’hi. A Desa com a, tria PDF per imprimir, SVG per editar o PNG per desar una imatge a 350 ppp. També pots continuar sense desar res."],
+    graphic: ["Crea un gràfic", "RFK Jr. i Maria Shriver són cosins germans. Segueix les dues branques des dels avis comuns.", "Prem Crea un gràfic. A Generacions, desactiva Mostra les parelles i afegeix un títol. Desa l’esborrany per continuar un altre dia o baixa la imatge. Tanca l’editor per continuar."],
     save: ["Comparteix una branca", "Aquí tens en JFK i el seu germà Robert amb els pares i les esposes. Pots triar què incloure al PDF, a l’SVG o al PNG. Amb un HTML, algú altre pot explorar només aquesta branca sense connexió.", "A Exporta, tria l’opció amb retrats. Obre Desa com a i tria PDF, SVG o PNG. Abans de compartir el fitxer, revisa si a les fotos i a les notes hi surt algú més."],
     finish: ["Prova-ho amb el teu arbre", "Un fitxer GEDCOM desa el teu arbre genealògic amb els noms, les dates i els parentius. El nom del fitxer sol acabar en .ged.", "Prem Torna a l’inici. A la pantalla d’inici, prem Tria fitxers i selecciona el teu fitxer .ged."]
   },
@@ -3063,6 +3078,7 @@ const kennedyLessons = {
     map: ["Πού ζούσαν;", "Το κουμπί «Χάρτης» ανοίγει αυτή την προβολή. Η επιλογή «Τρέχον δέντρο» δείχνει γεγονότα για τον κλάδο του JFK. Μία πινέζα μπορεί να αντιστοιχεί σε πολλά γεγονότα.", "Επιλέξτε μια πινέζα και μετά ένα όνομα για να ανοίξετε το προφίλ του προσώπου. Με την επιλογή «Όλες οι εγγραφές» θα δείτε και την υπόλοιπη οικογένεια."],
     decades: ["Από δεκαετία σε δεκαετία", "Βλέπετε τον χάρτη για τη δεκαετία του 1960. Κάθε στήλη αντιστοιχεί σε μία δεκαετία. Οι ψηλότερες στήλες δηλώνουν περισσότερα καταγεγραμμένα γεγονότα.", "Σύρετε το ρυθμιστικό κάτω από τον χάρτη αριστερά ή δεξιά. Επιλέξτε «Όλα τα έτη» για να δείτε ξανά όλες τις δεκαετίες."],
     mapExport: ["Αποθηκεύστε τον χάρτη σας", "Στις «Επιλογές χάρτη και εξαγωγή» μπορείτε να δώσετε τίτλο στον χάρτη. Μπορείτε να αποθηκεύσετε την περιοχή και την περίοδο που επιλέξατε.", "Σύρετε τον χάρτη ή πατήστε + για μεγέθυνση. Ανοίξτε την «Αποθήκευση ως» και επιλέξτε PDF για εκτύπωση, SVG για επεξεργασία ή PNG για εικόνα στα 350 dpi. Η αποθήκευση είναι προαιρετική."],
+    graphic: ["Δημιουργήστε ένα γράφημα", "Ο RFK Jr. και η Maria Shriver είναι πρώτα ξαδέλφια. Ακολουθήστε τους δύο κλάδους από τους κοινούς παππούδες τους.", "Επιλέξτε Δημιουργία γραφήματος. Στις Γενιές, δοκιμάστε την Εμφάνιση συντρόφων και προσθέστε τίτλο. Αποθηκεύστε το προσχέδιο ή κατεβάστε την εικόνα. Κλείστε το παράθυρο για να συνεχίσετε."],
     save: ["Μοιραστείτε έναν κλάδο", "Αποθηκεύστε τον JFK και τον αδελφό του Robert με τους γονείς και τις συζύγους τους. Σε ένα αρχείο HTML ο παραλήπτης μπορεί να εξερευνήσει εκτός σύνδεσης μόνο αυτά τα έξι πρόσωπα.", "Στην «Εξαγωγή» επιλέξτε «Δέντρο με πορτρέτα». Ανοίξτε την «Αποθήκευση ως» και διαλέξτε PDF, SVG ή PNG. Πριν κοινοποιήσετε το αρχείο, ελέγξτε μήπως οι φωτογραφίες και οι σημειώσεις αποκαλύπτουν στοιχεία άλλων προσώπων."],
     finish: ["Δοκιμάστε το δικό σας δέντρο", "Ένα αρχείο GEDCOM περιέχει το γενεαλογικό σας δέντρο με ονόματα, ημερομηνίες και συγγένειες. Το όνομα του αρχείου συνήθως τελειώνει σε .ged.", "Πατήστε «Επιστροφή στην αρχική». Στην αρχική σελίδα πατήστε «Επιλογή αρχείων» και επιλέξτε το δικό σας αρχείο .ged."]
   },
@@ -3084,6 +3100,7 @@ const kennedyLessons = {
     map: ["Где они жили?", "Кнопка «Карта» открывает этот вид. Режим «Текущий вид древа» показывает события в ветви Джона Кеннеди. Одна точка может обозначать несколько событий.", "Нажмите на точку, а затем на имя, чтобы открыть карточку человека. Выберите «Все записи», чтобы увидеть события всей семьи."],
     decades: ["От десятилетия к десятилетию", "Сейчас на карте 1960-е годы. Каждый столбик соответствует десятилетию. Чем он выше, тем больше событий записано.", "Перетащите ползунок под картой влево или вправо. Нажмите «Все годы», чтобы снова увидеть все десятилетия."],
     mapExport: ["Сохраните карту", "В разделе «Настройки и экспорт карты» можно дать карте название. В файл попадут выбранная область и период.", "Перетащите карту или нажмите + для увеличения. В меню «Сохранить как» выберите PDF для печати, SVG для редактирования или PNG для изображения с разрешением 350 т/д. Можно продолжить и без сохранения."],
+    graphic: ["Создайте схему", "Роберт Кеннеди-младший и Мария Шрайвер — двоюродные брат и сестра. Проследите обе ветви от их общих бабушки и дедушки.", "Нажмите «Создать схему». В режиме «Поколения» скройте партнёров и добавьте заголовок. Сохраните черновик или скачайте изображение. Закройте редактор, чтобы продолжить."],
     save: ["Поделитесь ветвью", "Здесь братья Джон и Роберт Кеннеди с родителями и жёнами. Выберите, что включить в PDF, SVG или PNG. В файле HTML другой человек сможет изучить только эту ветвь даже без интернета.", "В меню «Экспорт» выберите вариант с портретами. В меню «Сохранить как» выберите PDF, SVG или PNG. Перед отправкой проверьте, нет ли на фото и в заметках сведений о других людях."],
     finish: ["Откройте своё семейное древо", "В файле GEDCOM хранятся имена, даты и сведения о родственных связях в вашей семье. Имя файла обычно заканчивается на .ged.", "Нажмите «На главную». На главной странице нажмите «Выбрать файлы» и выберите свой файл .ged."]
   }
@@ -3122,6 +3139,7 @@ function kennedySteps(byName) {
     {key:'map',state:map,map:true},
     {key:'decades',state:map,map:true,decade:1960},
     {key:'mapExport',state:map,map:true,decade:1960},
+    {key:'graphic',state:{...compare(junior,'Maria Shriver'),view:'detailed'},tools:['open-share']},
     {key:'save',state:{...compare(jfk,'Robert F. Kennedy'),partners:true,compact:false,view:'detailed'},
       tools:['export-content','tree-save','pdf-status','svg-status']},
     {key:'finish',state:{...ancestors,view:'detailed'},tools:[]}
@@ -3341,6 +3359,12 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
 </script>
 <script>
 const spanishText = {
+  'Open draft':'Abrir borrador',
+  'Save draft':'Guardar borrador',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'El JSON incluye tus textos. Guárdalo en privado y ábrelo con el mismo árbol y sus imágenes.',
+  'Draft opened.':'Borrador abierto.',
+  'Open the same tree, language and media as the draft.':'Abre el mismo árbol con el idioma y las imágenes del borrador.',
+  'Choose a valid Genealib graphic draft.':'Elige un borrador de gráfico válido de Genealib.',
   'Create graphic':'Crear gráfico',
   'Key branches':'Ramas principales',
   'Present documentary evidence':'Presentar pruebas documentales',
@@ -3954,6 +3978,12 @@ const spanishText = {
 };
 
 const catalanText = {
+  'Open draft':'Obre l’esborrany',
+  'Save draft':'Desa l’esborrany',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'El JSON inclou els teus textos. Desa’l en privat i obre’l amb el mateix arbre i les seves imatges.',
+  'Draft opened.':'Esborrany obert.',
+  'Open the same tree, language and media as the draft.':'Obre el mateix arbre amb l’idioma i les imatges de l’esborrany.',
+  'Choose a valid Genealib graphic draft.':'Tria un esborrany de gràfic vàlid de Genealib.',
   'Create graphic':'Crea un gràfic',
   'Key branches':'Branques principals',
   'Present documentary evidence':'Presenta proves documentals',
@@ -4565,6 +4595,12 @@ const catalanText = {
 };
 
 const russianText = {
+  'Open draft':'Открыть черновик',
+  'Save draft':'Сохранить черновик',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'JSON содержит ваши тексты. Храните его в тайне и открывайте с тем же древом и изображениями.',
+  'Draft opened.':'Черновик открыт.',
+  'Open the same tree, language and media as the draft.':'Откройте то же древо с тем же языком и изображениями.',
+  'Choose a valid Genealib graphic draft.':'Выберите корректный черновик схемы Genealib.',
   'Create graphic':'Создать схему',
   'Key branches':'Основные ветви',
   'Present documentary evidence':'Показать документальные свидетельства',
@@ -5001,6 +5037,12 @@ const genitiveMonths = {
 };
 
 const greekText = {
+  'Open draft':'Άνοιγμα προσχεδίου',
+  'Save draft':'Αποθήκευση προσχεδίου',
+  'Keep the JSON private. It contains your text. Reopen it with the same tree and media.':'Το JSON περιέχει τα κείμενά σας. Φυλάξτε το ιδιωτικά και ανοίξτε το με το ίδιο δέντρο και τις ίδιες εικόνες.',
+  'Draft opened.':'Το προσχέδιο άνοιξε.',
+  'Open the same tree, language and media as the draft.':'Ανοίξτε το ίδιο δέντρο με τη γλώσσα και τις εικόνες του προσχεδίου.',
+  'Choose a valid Genealib graphic draft.':'Επιλέξτε έγκυρο προσχέδιο γραφήματος του Genealib.',
   'Create graphic':'Δημιουργία γραφήματος',
   'Key branches':'Κύριοι κλάδοι',
   'Present documentary evidence':'Παρουσίαση τεκμηρίων',
@@ -16185,17 +16227,20 @@ function drawMapGeography(ctx, shapes, view) {
 
 // Pin symbols and labels have already claimed space. Draw background names
 // in priority order, with a halo for readability.
-function drawMapNames(ctx, atlas, view, reserve, labeled) {
+function drawMapNames(ctx, atlas, view, reserve, pinLabels) {
   const {width,height,dx,scale,lon,lat} = view;
   const {countries,regions,variants} = atlas.names;
   const {groups,name} = atlas.towns || {};
+  // Match typographic and straight apostrophes without changing the displayed spelling.
+  const labelKey = text => text.toLowerCase().replaceAll('’',"'");
+  const labeled = new Set(Array.from(pinLabels,labelKey));
   const x0 = width/2-lon*dx, y0 = height/2+lat*scale;
   const column = ['en','es','ru','ca','el'].indexOf(viewerLanguage);
   const display = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames([viewerLanguage],{type:'region',style:'short',fallback:'none'}) : null;
   function write(text,x,y,kind) {
     const town = kind === 'town', region = kind === 'region';
-    const key = text.toLowerCase();
+    const key = labelKey(text);
     if (labeled.has(key)) return;
     const w = ctx.measureText(text).width;
     let start = town ? x+6 : x-w/2;
@@ -17946,6 +17991,101 @@ function shareDrawing(spec) {
   return svg;
 }
 
+// A draft contains a single graphic. Check the ordered identities before
+// resolving local IDs or thumbnail numbers. Never import URLs or image data.
+async function graphicIdentity(model, images) {
+  const values = [model.privateEdition,model.anonymized || false,
+    model.people.map(p => [p.id,p.name,p.sex,p.pickerName]),model.links,
+    model.families.map(f => [f.partners,f.children])];
+  if (images) values.push(images.map(i => [i.path,i.fileIndex,i.title,i.crop,i.role]));
+  const bytes = new TextEncoder().encode(JSON.stringify(values));
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),n => n.toString(16).padStart(2,'0')).join('');
+}
+
+function graphicSettings(data,{options,media,archiveImages,snapshot,graph}) {
+  const check = value => {
+    if (!value) throw new Error(ui('Choose a valid Genealib graphic draft.'));
+    return value;
+  };
+  const string = (s = '',limit = 160) => {
+    check(typeof s === 'string' && s.length <= limit);
+    return s;
+  };
+  const id = key => {
+    check(key == null || options.has(key));
+    return key || null;
+  };
+  const layout = data.layout;
+  check(['tree','generations','paths','branches','records'].includes(layout));
+  const {mask = -1,width = 100,photos = true,partners = layout === 'generations',include = false} = data;
+  check([photos,partners,include].every(v => typeof v === 'boolean'));
+  check(Number.isInteger(width) && width >= 60 && width <= 500 && width%5 === 0);
+  check([-1,0,1,2,3].includes(mask));
+  const chosen = {first:id(data.first),second:id(data.second),third:id(data.third),me:id(data.me)};
+  let source = snapshot;
+  // Preserve a tree's exact visible subset, including expanded lines and
+  // anonymous sibling junctions, without replacing the open viewer's tree.
+  if (data.selection) {
+    const {people,common,edges,through,first,second} = data.selection;
+    check(Array.isArray(people) && Array.isArray(common) && Array.isArray(edges));
+    const nodes = new Set(people);
+    check(people.every(k => options.has(k) || typeof k === 'string' && /^siblings-\d+$/.test(k)));
+    check(common.every(k => nodes.has(k)));
+    for (const edge of edges) {
+      check(Array.isArray(edge) && edge.length === 3 && nodes.has(edge[0]) && nodes.has(edge[1])
+        && edge[0] !== edge[1] && [0,1,2].includes(edge[2]));
+    }
+    source = {...snapshot,first:id(first),second:id(second),
+      selection:{people:nodes,common:new Set(common),edges,through:id(through)}};
+  }
+  let route, comparison;
+  if (['generations','paths','branches'].includes(layout) && chosen.first && chosen.second && chosen.first !== chosen.second) {
+    const {first,second} = chosen;
+    const through = first === source.first && second === source.second && source.selection.through;
+    const paths = through ? focusedKinshipGraph(graph,source.selection.edges) : graph;
+    comparison = shareConnections(first,second,paths,through);
+    const {routes,groups} = comparison;
+    const count = layout === 'generations' ? routes.length : groups.length + Number(layout === 'paths');
+    if (data.route != null) {
+      check(Number.isInteger(data.route) && data.route >= 1 && data.route <= count);
+      route = data.route;
+    }
+  } else check(data.route == null);
+  const imageIndex = (list,key) => {
+    if (typeof key === 'string') {
+      const match = list.filter(i => i.title === key);
+      check(match.length === 1);
+      return list.indexOf(match[0]);
+    }
+    check(Number.isInteger(key) && key >= 0 && key <= list.length);
+    return key-1;
+  };
+  const edits = new Map();
+  check(Array.isArray(data.cards || []));
+  for (const entry of data.cards || []) {
+    const person = check(id(entry.person));
+    check(!edits.has(person));
+    const edit = {name:string(entry.name,100),detail:string(entry.caption)};
+    if (entry.image != null) {
+      const index = imageIndex(media.get(person) || [],entry.image);
+      edit.index = index === -1 ? '' : String(index);
+    }
+    edits.set(person,edit);
+  }
+  let rows;
+  if (data.records != null) {
+    check(layout === 'records' && Array.isArray(data.records));
+    rows = data.records.map(({heading,name,description,citation,images = []}) => {
+      check(Array.isArray(images) && images.length <= 2);
+      return {heading:string(heading),name:string(name),description:string(description,500),citation:string(citation),
+        images:images.map(key => archiveImages[imageIndex(archiveImages,key)])};
+    });
+  }
+  return {source,chosen,layout,mask,width,photos,partners,include,route,comparison,edits,rows,
+    title:string(data.title),subtitle:string(data.subtitle,360),summary:string(data.summary,360),note:string(data.note,360)};
+}
+
 // Only render thumbnails that are actually in the preview. Re-encoding
 // also drops EXIF, filenames and material outside the selected crop.
 async function exportShareImage(preview, format, credits) {
@@ -17991,7 +18131,7 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
   const sex = id => options.get(id)?.dataset.sex;
   const fullName = id => options.get(id)?.dataset.name || ui('Siblings');
   const media = new Map(), drafts = new Map(), archiveImages = [];
-  let records;
+  let records, pendingRoute;
   let snapshot, previous, comparison, aliases, saving = false;
   const fields = ['title','subtitle','summary','note'];
   function addPicker(key,host,label) {
@@ -18089,12 +18229,13 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
   };
   get('caption').oninput = get('name').oninput = photo.onchange = editCard;
 
-  function openRecords() {
+  function openRecords(savedRows) {
     // Never carry another pair's scans into an export, or automatically
     // reintroduce names and images that the user chose to hide.
     const ids = [...new Set([chosen.first,chosen.second].filter(Boolean))];
     const manual = get('mask').value !== '-1' || !get('photos').checked;
     const key = JSON.stringify([ids,manual]);
+    if (savedRows) drafts.set(key,{linked:0,rows:savedRows});
     if (!drafts.has(key)) {
       const rows = [];
       if (!manual) {
@@ -18115,7 +18256,7 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     }
     const draft = drafts.get(key);
     records = draft.rows;
-    get('record-help').textContent = manual && archiveImages.length ? ui('Automatic document selection is off while names or images are hidden.')
+    get('record-help').textContent = savedRows ? '' : manual && archiveImages.length ? ui('Automatic document selection is off while names or images are hidden.')
       : draft.linked === 1 && ids.length === 2 ? ui('Only one document was selected. Add another manually or choose someone else.')
       : draft.linked ? ui('One linked document image per person is selected when available. You can change the images and text.')
       : ui('No document images are linked to the selected people.');
@@ -18193,6 +18334,8 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
         route.selectedIndex = groups.findIndex(group => group.routes.length === most);
       }
     }
+    if (pendingRoute) route.selectedIndex = pendingRoute-1;
+    pendingRoute = null;
     route.parentElement.hidden = route.options.length < 2;
     const i = route.selectedIndex;
     if (generations) return {route:routes[i]};
@@ -18323,8 +18466,10 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     get('zoom').textContent = ui(active ? 'Zoom out' : 'Zoom in');
   };
   function open() {
-    snapshot = current();
-    if (!previous || previous.first !== snapshot.first || previous.second !== snapshot.second || previous.context !== snapshot.context) {
+    get('feedback').textContent = '';
+    const active = current();
+    if (!previous || previous.first !== active.first || previous.second !== active.second || previous.context !== active.context) {
+      snapshot = active;
       chosen.first = snapshot.first || model.options[0]?.value;
       chosen.second = snapshot.second;
       chosen.third = null;
@@ -18340,8 +18485,8 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
       route.replaceChildren();
       card.replaceChildren();
     }
-    snapshot.language = viewerLanguage;
-    previous = snapshot;
+    active.language = viewerLanguage;
+    previous = active;
     comparison = null;
     indexMedia();
     if (layout.value === 'records') openRecords();
@@ -18350,6 +18495,94 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
     render();
   }
   document.getElementById('open-share').onclick = document.getElementById('save-image').onclick = open;
+  async function draft() {
+    const mode = layout.value, evidence = mode === 'records', tree = mode === 'tree';
+    const data = {format:'genealib-graphic',version:1,language:viewerLanguage,layout:mode,
+      first:chosen.first || null,second:chosen.second || null,partners:get('partner').checked,
+      photos:get('photos').checked,width:get('width').valueAsNumber,mask:Number(get('mask').value)};
+    if (data.mask >= 0) data.me = chosen.me;
+    if (mode === 'generations') {
+      if (get('third-on').checked) data.third = chosen.third;
+      data.include = get('include').checked;
+    }
+    if (!tree && !evidence && route.selectedIndex >= 0) data.route = route.selectedIndex+1;
+    const {first,second,selection} = snapshot;
+    if (tree || (selection.through && first === chosen.first && second === chosen.second)) {
+      data.selection = {first:first || null,second:second || null,people:[...selection.people],common:[...selection.common],
+        edges:selection.edges.map(([a,b,n]) => [a,b,n]),through:selection.through};
+    }
+    for (const key of fields) data[key] = get(key).value;
+    if (evidence) {
+      data.records = records.map(row => ({...row,images:Array.from(row.images,item =>
+        item ? 1+archiveImages.findIndex(i => thumbnail(i) === thumbnail(item)) : 0)}));
+    } else {
+      data.cards = [];
+      for (const {value:person} of card.options) {
+        const edit = edits.get(person);
+        if (!edit || aliases.has(person)) continue;
+        const item = {person,name:edit.name,caption:edit.detail};
+        if (edit.index != null && data.photos) item.image = edit.index === '' ? 0 : Number(edit.index)+1;
+        data.cards.push(item);
+      }
+    }
+    data.media = evidence ? data.records.some(r => r.images.some(Boolean)) : data.photos && !!archiveImages.length;
+    data.identity = await graphicIdentity(model,data.media && archiveImages);
+    return new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+  }
+  async function applyGraphic(data,saved) {
+    if (saved) {
+      if (data?.format !== 'genealib-graphic' || data.version !== 1 || typeof data.media !== 'boolean'
+          || data.layout === 'tree' && !data.selection || data.layout === 'records' && !Array.isArray(data.records))
+        throw new Error(ui('Choose a valid Genealib graphic draft.'));
+      if (data.language !== viewerLanguage || data.identity !== await graphicIdentity(model,data.media && archiveImages))
+        throw new Error(ui('Open the same tree, language and media as the draft.'));
+    }
+    const base = current();
+    if (saved && !data.selection) base.selection = {...base.selection,through:null};
+    const config = graphicSettings(data,{options,media,archiveImages,snapshot:base,graph});
+    snapshot = config.source;
+    Object.assign(chosen,config.chosen);
+    comparison = config.comparison;
+    route.replaceChildren();
+    pendingRoute = config.route;
+    card.replaceChildren();
+    edits.clear();
+    for (const [id,edit] of config.edits) edits.set(id,edit);
+    layout.value = config.layout;
+    if (Object.hasOwn(partners,layout.value)) partners[layout.value] = config.partners;
+    get('partner').checked = config.partners;
+    get('third-on').checked = Boolean(chosen.third);
+    get('include').checked = config.include;
+    get('mask').value = String(config.mask);
+    get('photos').checked = config.photos && (!saved || data.media || !archiveImages.length);
+    get('width').value = config.width;
+    for (const key of fields) get(key).value = config[key];
+    if (config.layout === 'records') openRecords(config.rows);
+    pickers.forEach(sync => sync());
+    render();
+  }
+  const fileInput = get('file'), feedback = get('feedback');
+  get('load').onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    const [file] = fileInput.files;
+    if (!file) return;
+    fileInput.value = '';
+    try {
+      await applyGraphic(JSON.parse(await file.text()),true);
+      feedback.textContent = ui('Draft opened.');
+    } catch (error) {
+      feedback.textContent = error.message === ui('Open the same tree, language and media as the draft.')
+        ? error.message : ui('Choose a valid Genealib graphic draft.');
+    }
+  };
+  get('save').onclick = async () => {
+    try {
+      feedback.textContent = '';
+      downloadTree(await draft(),'genealib-'+layout.value+'.json');
+    } catch {
+      feedback.textContent = uiMessage('Could not create {0}. Try again.','JSON');
+    }
+  };
   for (const format of formats) {
     get(format).onclick = async () => {
       if (saving || !preview.firstElementChild) return;
@@ -18369,6 +18602,16 @@ function wireShareImages(model, graph, options, wirePersonPicker, current) {
       }
     };
   }
+  // Headless exports use exactly the same controls, drawing and image encoder.
+  return async (settings,format) => {
+    indexMedia();
+    panel.showModal();
+    await applyGraphic(settings,settings.format !== undefined);
+    if (!preview.firstElementChild) throw new Error(status.textContent);
+    if (!settings.format && settings.include && get('include').parentElement.hidden)
+      throw new Error('Choose a parent at the end of one of the paths to include yourself.');
+    return format === 'json' ? draft() : exportShareImage(preview.firstElementChild,format,model.portraitCredits);
+  };
 }
 
 function setupSavePicker(picker) {
@@ -19914,7 +20157,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
-  wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
+  const renderGraphic = wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
     first:comparison ? compareOptions[0].value : selected || branchOption?.value,
     second:comparison ? compareOptions[1].value : null,
     context:displayGraph || lineage,
@@ -20185,7 +20428,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
         await loadTreePdfFonts();
         Object.assign(print,makeFamilySheet(printSnapshot(),print.paper,preset.years));
       }
-      const blob = await saveTree(format,saveAs,svgStatus,print,file => file);
+      const blob = preset.graphic ? await renderGraphic(preset.graphic,format.toLowerCase())
+        : await saveTree(format,saveAs,svgStatus,print,file => file);
       const reader = new FileReader();
       reader.onload = () => { document.body.textContent = 'GenealibFile:' + reader.result.split(',')[1]; };
       reader.readAsDataURL(blob);

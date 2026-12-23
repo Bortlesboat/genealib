@@ -90,6 +90,14 @@ test('nearby towns appear on zoom and defer to family labels', async () => {
   assert.ok(!far.includes('Térmens'));
 });
 
+test('a curly apostrophe on a pin suppresses the matching straight-apostrophe atlas label', async () => {
+  const town = "Ivars d'Urgell";
+  assert.ok((await labels('ca',.72,41.72,1350)).includes(town));
+  const drawn = await labels('ca',.72,41.72,1350,['ivars d’urgell']);
+  assert.ok(!drawn.includes(town));
+  assert.ok(drawn.includes('Balaguer'));
+});
+
 test('Spanish city and province labels agree on Lleida and Girona', async () => {
   const {names} = await atlas.loadMapAtlas();
   const drawn = await labels('es',1.7,41.9,180);
