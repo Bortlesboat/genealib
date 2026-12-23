@@ -83,9 +83,12 @@ function parseGedcom(text, strict = false) {
     stack.length = depth;
     const parent = stack.at(-1);
     if (key && (depth || key === '@VOID@' || records.has(key))) fail(line, 'Duplicate or misplaced identifier.');
-    // Some programs list or count record types in the header, under a tag of their own.
-    const recordType = ['INDI','FAM'].includes(tag) && stack[0]?.tag === 'HEAD' && parent.tag.startsWith('_');
-    if (depth && ['HEAD','TRLR','INDI','FAM'].includes(tag) && !recordType) fail(line, 'Invalid nested record.');
+    if (depth && ['HEAD','TRLR','INDI','FAM'].includes(tag)) {
+      // Family Tree Maker lists record types under _SCHEMA. My Family Tree counts them under _STS.
+      const headerType = depth === 2 && stack[0].tag === 'HEAD' && ['INDI','FAM'].includes(tag) &&
+        ((parent.tag === '_SCHEMA' && !payload.trim()) || (parent.tag === '_STS' && /^\d+$/.test(payload.trim())));
+      if (!headerType) fail(line, 'Invalid nested record.');
+    }
     if (tag === 'CONT' || tag === 'CONC') {
       if (!parent) fail(line, 'Missing text to continue.');
       parent.value += (tag === 'CONT' ? '\n' : '') + payload.replace(/@@/g, '@');
@@ -149,7 +152,7 @@ function parseGedcom(text, strict = false) {
       }
       if (!(family ? ['HUSB','WIFE','CHIL'] : ['FAMC','FAMS']).includes(link.tag)) continue;
       // Some programs write an empty line for a partner who isn't recorded.
-      if (!link.value && !strict) link.value = '@VOID@';
+      if (!strict && !link.value && ['HUSB','WIFE'].includes(link.tag)) link.value = '@VOID@';
       if (link.value === '@VOID@') continue;
       const target = records.get(link.value);
       if (target?.tag !== (family ? 'INDI' : 'FAM')) fail(link.line, 'Unresolved family relationship.');
