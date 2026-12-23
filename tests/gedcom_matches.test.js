@@ -176,6 +176,19 @@ test('ranking handles alternate names, accents, word order, spelling, places and
   assert.equal(compare('Maria /River/','Maria /Snow/',year,year),undefined);
 });
 
+test('only clear English birth dates supply evidence when selecting all matches', () => {
+  const birth = (name,date) => single(name,'1 BIRT\n2 DATE '+date);
+  for (const [typed,recorded,count] of [
+    ['May 14, 1839','14 MAY 1839',1], ['...1850','1850',2], ['185.','185',2],
+    ['14 May 1839...','14 MAY 1839',2], ['Abt. July 1843','JUL 1843',2],
+    ['30 February 1850','1850',2], ['30 FEB 1850','1850',2]
+  ]) {
+    const {review,finish} = prepare(birth('John /Smith/',typed),birth('Jon /Smith/',recorded));
+    review.selectAll(review.suggestions());
+    assert.equal(finish().people.length,count,typed);
+  }
+});
+
 test('new linked relatives supply evidence only while the corresponding pair is selected', () => {
   const {review,finish} = prepare(side('HUSB','Alex /River/','Sam /River/'),side('HUSB','Alex /Lane/','Sam /River/'));
   const [child] = review.suggestions();

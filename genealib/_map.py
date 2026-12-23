@@ -67,6 +67,8 @@ def map_data(source, *, coordinates=None, **filters):
     """Return filtered events, people, pins, bounds, decades and unlocated places.
 
     Accepts one GEDCOM path or a sequence and the filters of ``export_map``.
+    Event dates use the selected language, including recognized English dates
+    such as ``May 14, 1839``.
     The JSON-compatible result can include personal data. Use ``result["missing"]``
     for the locations-only rows. Pass ``exclude`` as one original place label
     or a list to omit rows from that template. Other results are unaffected.

@@ -31,8 +31,44 @@ const contributionLabels = new Map([
   ['SPERM_DONOR','sperm donor'], ['EGG_DONOR','egg donor'], ['SURROGATE','gestational carrier']
 ]);
 
+// Ancestry exports dates as people typed them. Read plain English ones such as
+// "14 May 1839" or "Abt. July 1850" like GEDCOM dates and leave other text alone.
+const dateWords = new Map([
+  ['ABOUT','ABT'], ['CA','ABT'], ['CIRCA','ABT'], ['BEFORE','BEF'], ['AFTER','AFT'], ['BETWEEN','BET'],
+  ['JANUARY','JAN'], ['FEBRUARY','FEB'], ['MARCH','MAR'], ['APRIL','APR'], ['JUNE','JUN'], ['JULY','JUL'],
+  ['AUGUST','AUG'], ['SEPT','SEP'], ['SEPTEMBER','SEP'], ['OCTOBER','OCT'], ['NOVEMBER','NOV'], ['DECEMBER','DEC']
+]);
+const dateMonths = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+
+// Use the same calendar checks for typed dates and for evidence from GEDCOM.
+function dateParts(value) {
+  const match = /^(?:(?:(\d{1,2}) )?([A-Z]{3}) )?(\d{3,4})$/.exec(value);
+  if (!match) return [];
+  const year = +match[3];
+  if (!match[2]) return [year];
+  const month = dateMonths.indexOf(match[2]) + 1;
+  if (!month) return [];
+  if (!match[1]) return [year,month];
+  const day = +match[1];
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31,leap ? 29 : 28,31,30,31,30,31,31,30,31,30,31];
+  return day >= 1 && day <= days[month-1] ? [year,month,day] : [];
+}
+
+function readDate(text) {
+  // Only consume punctuation in abbreviations and month-first dates. A dot
+  // next to a year can stand for a missing digit or an open end.
+  const date = text.toUpperCase().replace(/[ \t]+/g,' ')
+    .replace(/\b(ABT|CA|CAL|EST|BEF|AFT|BET|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEPT?|OCT|NOV|DEC)\. */g,'$1 ')
+    .replace(/[A-Z]+/g, word => dateWords.get(word) || word)
+    .replace(/\b([A-Z]{3}) (\d{1,2})(?:,? (?=\d{3,4}\b)|,(?=\d{4}\b))/g,'$2 $1 ');
+  const range = /^FROM (.+) TO (.+)$/.exec(date) || /^BET (.+) AND (.+)$/.exec(date);
+  const parts = range ? range.slice(1) : [date.replace(/^(?:ABT|CAL|EST|BEF|AFT|FROM|TO) /,'')];
+  return parts.every(part => dateParts(part).length) ? date : text;
+}
+
 function parseGedcom(text, strict = false) {
-  const roots = [], stack = [], records = new Map(), pointers = [];
+  const roots = [], stack = [], records = new Map(), pointers = [], dates = [];
   const fail = (line, reason) => { throw new Error('Line ' + line + ' – ' + reason); };
   const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
   for (const [i, raw] of lines.entries()) {
@@ -70,6 +106,7 @@ function parseGedcom(text, strict = false) {
     }
     if (!depth && ['INDI','FAM'].includes(tag) && !key) fail(line, 'Missing record identifier.');
     const node = {key, tag, value, line, children: []};
+    if (tag === 'DATE') dates.push(node);
     // Keep a translated field's own source language even if a merge moves
     // the field onto a person whose other records came from another file.
     if (tag === 'NAME') node.language = valueOfTag(roots[0],'LANG');
@@ -125,6 +162,8 @@ function parseGedcom(text, strict = false) {
       }
     }
   }
+  // Wait for any CONC or CONT lines before interpreting the whole field.
+  for (const date of dates) date.value = readDate(date.value);
   return records;
 }
 
@@ -331,12 +370,7 @@ function formatGedcomFacts(tree, translate = text => text, language = '') {
 
 // Compare only as much of two unqualified dates as both records establish.
 function recordedDate(event) {
-  const match = /^(?:(?:(\d{1,2}) )?([A-Z]{3}) )?(\d{3,4})$/.exec(valueOfTag(event,'DATE'));
-  if (!match) return [];
-  const month = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(match[2]) + 1;
-  if (!match[2]) return [+match[3]];
-  if (!month || (match[1] && (+match[1] < 1 || +match[1] > 31))) return [];
-  return [+match[3], month, ...(match[1] ? [+match[1]] : [])];
+  return dateParts(valueOfTag(event,'DATE'));
 }
 
 function eventOrder(a, b) {
