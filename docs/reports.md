@@ -103,6 +103,8 @@ Both reports use this structure. The example is the first mapped birth in `examp
 
 Use `tag` for language-independent filtering. `type` is the displayed event type. `date` and `place` are strings and can be empty. `coordinates` is a latitude/longitude pair or `null`. `imported` indicates a point supplied by a coordinate file or row list. `lines` and `sources` hold display strings and references. `people` includes the selected participants. A marriage involving two people can be a single event.
 
+With `--hide-addresses` or `hide_addresses=True`, event `lines` and record `facts` omit `ADDR`. For events with an address, `sources` is empty because a citation can repeat the street. Genealib also masks some street references in free text. Check `place`, `coordinates`, notes and media before sharing.
+
 The `date` field uses the selected display language. Genealib recognizes plain English dates in GEDCOM exports, including dates typed in Ancestry. In English, `May 14, 1839` appears as `14 MAY 1839` and `Abt. July 1843` as `≈ JUL 1843`. An exact birth date can support a match across files. An approximate date or an incomplete year such as `185.` supplies no birth date evidence.
 
 ## Possible matches

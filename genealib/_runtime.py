@@ -68,7 +68,7 @@ def _pair(values):
 
 
 def _selection(language, matches, focus, compare, through, scope, partners, recent,
-               filtered=False, anonymize=False, generations=None, expand=()):
+               filtered=False, anonymize=False, generations=None, expand=(), hide_addresses=False):
     if language not in LANGUAGES:
         raise ValueError("Language must be en, es, ca, ru or el.")
     if matches == "none":
@@ -97,5 +97,5 @@ def _selection(language, matches, focus, compare, through, scope, partners, rece
     if generations is not None and generations != "all" and (type(generations) is not int or generations < 1):
         raise ValueError("Use a positive number of generations or 'all'.")
     return dict(language=language, matches=matches, focus=focus, compare=compare, through=through,
-                generations=generations, expand=expand,
+                generations=generations, expand=expand, hide_addresses=hide_addresses,
                 scope=scope, partners=partners, recent=recent, filtered=filtered, anonymize=anonymize)

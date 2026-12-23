@@ -15,6 +15,68 @@ function runtime(extra = {}) {
 }
 const demos = ['britain','spain','romanov'].map(key => read('examples/royals/'+key+'.ged'));
 const languages = ['ca','el','en','es','ru'];
+test('hiding addresses covers personal and family events through language changes and saved selections', () => {
+  const c = runtime();
+  vm.runInContext(read('scripts/tree_selection.js'),c);
+  const tree = c.readGedcom(`0 HEAD
+0 @A@ INDI
+1 NAME Robin /Example/
+1 RESI
+2 DATE 1955
+2 PLAC Cedar Vale
+2 ADDR 42 Raven Street
+2 SOUR Local register
+3 PAGE House forty-two
+1 NOTE Lived at 42 Raven Street.
+2 TRAN Vivia a 42 Raven Street.
+3 LANG ca
+1 OBJE
+2 FILE scan.jpg
+3 TITL Home at 42 Raven Street
+1 FAMS @M@
+0 @B@ INDI
+1 NAME Lee /Example/
+1 BIRT
+2 PLAC Cedar Vale
+2 SOUR Birth register
+2 SOUR Census
+3 PAGE Domicili al carrer de la Prova, 12
+1 FAMS @M@
+0 @M@ FAM
+1 HUSB @A@
+1 WIFE @B@
+1 MARR
+2 PLAC Cedar Vale
+2 ADDR 76 Fox Avenue
+0 @C@ _COLLECTION
+1 TITL Local history
+1 OBJE
+2 FILE house.jpg
+3 TITL 22 Birch Avenue
+0 TRLR`);
+  const filter = c.gedcomAddressFilter(tree);
+  const original = JSON.stringify(tree);
+  assert.match(original,/Raven Street/);
+  assert.match(original,/Fox Avenue/);
+  assert.match(original,/Birch Avenue/);
+  for (const language of ['ca','en']) {
+    filter(true);
+    c.formatGedcomFacts(tree,c.ui,language);
+    const saved = c.selectionTree(tree,new Set(tree.people.map(p => p.id)));
+    for (const copy of [tree,saved]) {
+      assert.doesNotMatch(JSON.stringify(copy),/Raven|Fox|Birch|forty-two|Prova/);
+      assert.match(copy.people[0].facts[0],/1955, Cedar Vale/);
+      assert.match(copy.families[0].facts[0],/Cedar Vale/);
+      assert.deepEqual([...copy.archive.events.find(e => e.tag === 'BIRT').refs],['Birth register']);
+    }
+    filter(false);
+    c.formatGedcomFacts(tree,undefined,language);
+    assert.match(tree.people[0].notes[0].text,language === 'ca' ? /Vivia a 42 Raven/ : /Lived at 42 Raven/);
+  }
+  assert.equal(JSON.stringify(tree),original);
+  assert.equal(c.gedcomAddressFilter({archive:null}),null);
+});
+
 test('Greek Mythology keeps alternative genealogies visible without merging their parents', () => {
   const c = runtime();
   const source = read('examples/mythology/mythology.ged');

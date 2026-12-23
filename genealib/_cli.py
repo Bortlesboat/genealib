@@ -34,7 +34,7 @@ def _json(path, payload):
 def _selection(args):
     return dict(language=args.language, matches=args.match_mode or args.match, focus=args.focus, compare=args.compare,
                 through=args.through, partners=args.partners, recent=args.recent, scope=args.scope,
-                generations=args.generations, expand=args.expand)
+                generations=args.generations, expand=args.expand, hide_addresses=args.hide_addresses)
 
 
 def _map(args):
@@ -123,6 +123,8 @@ def _selectors(command):
     group.add_argument("--partners", action=argparse.BooleanOptionalAction,
                        help="Defaults off for ancestors, descendants and chromosome lines.")
     group.add_argument("--recent", action="store_true", help="Only people without recorded deaths and their connectors.")
+    group.add_argument("--hide-addresses", action="store_true",
+                       help="Omit event addresses and their citations. Places and coordinates remain visible.")
 
 
 def _display(command):

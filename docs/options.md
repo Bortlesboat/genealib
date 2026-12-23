@@ -27,6 +27,9 @@ Use these with `tree`, `view` and `map` and the corresponding Python functions. 
 | `--expand PERSON` | `expand` | Expand one visible person in the chosen direction. Repeat in order or pass a string, list or tuple. Default empty. |
 | `--partners`, `--no-partners` | `partners=True` or `False` | `None` lets the scope decide. Off for directional and chromosome views, on otherwise. |
 | `--recent` | `recent=True` | Off. Limit a full tree, `branch`, `blood-branch` or `direct` to people without recorded deaths and connecting ancestors. |
+| `--hide-addresses` | `hide_addresses=True` | Off. Omit event addresses (`ADDR`) and their citations from searches, reports and exports, including embedded HTML data. Place names (`PLAC`) and coordinates remain. |
+
+In the viewer, **Hide addresses** in **Tree options** and **Map options and export** controls the same setting. It also masks some street references in free text. Check notes, place names, map pins and media before sharing. Open the original GEDCOM to restore addresses omitted from an HTML export.
 
 ### Accepted scopes
 

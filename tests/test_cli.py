@@ -50,6 +50,30 @@ class CommandTests(unittest.TestCase):
         self.run_cli("tree", *files, "--match-all", "--anonymize", code=1)
         self.run_cli("tree", *files, "--match-none", "--filtered")
 
+    @unittest.skipUnless(find_spec("py_mini_racer"), "Install the package to test interactive exports.")
+    def test_hide_addresses_omits_fields_from_reports_and_embedded_trees(self):
+        self.source.write_text(
+            "0 HEAD\n0 @A@ INDI\n1 NAME Ada /Example/\n1 RESI\n2 DATE 1955\n2 PLAC Cedar Vale\n"
+            "3 MAP\n4 LATI N41.73\n4 LONG E0.82\n2 ADDR 42 Raven Street\n2 SOUR AddressCanary\n0 TRLR\n"
+        )
+        report = self.folder / "result.json"
+        target = self.folder / "result.html"
+        for command in ("tree", "map"):
+            with self.subTest(command=command):
+                self.run_cli(command, self.source, "--hide-addresses", "--data", report, "-o", target)
+                for path in (report, target):
+                    text = path.read_text(encoding="utf-8")
+                    self.assertIn("Cedar Vale", text)
+                    self.assertNotIn("42 Raven Street", text)
+                    self.assertNotIn("AddressCanary", text)
+                row = next(e for e in json.loads(report.read_text())["events"] if e["tag"] == "RESI")
+                self.assertEqual(row["lines"], ["Residence 1955, Cedar Vale"])
+                self.assertEqual(row["coordinates"], [41.73, 0.82])
+                self.assertEqual(row["sources"], [])
+        self.run_cli("tree", self.source, "--data", report)
+        self.assertIn("42 Raven Street", report.read_text())
+        self.assertIn("AddressCanary", report.read_text())
+
     def test_validate_combined_and_failure(self):
         self.assertIn("1074 people and 571 family groups", self.run_cli("validate", SPAIN, SPAIN.with_name("britain.ged")))
         self.source.write_text("0 HEAD\n1 GEDC\n2 VERS 7.0\n0 @A@ INDI\n1 FAMC @missing@\n0 TRLR\n")

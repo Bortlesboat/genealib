@@ -44,7 +44,7 @@ def _search_options(search, search_scope):
 
 def tree_data(source, *, language="en", matches=(), filtered=False, anonymize=False,
               focus=None, scope=None, compare=None, through=None, partners=None, recent=False,
-              generations=None, expand=(), find="", search="", search_scope="all"):
+              generations=None, expand=(), find="", search="", search_scope="all", hide_addresses=False):
     """Return the selection, relationships, events, biographies and match suggestions.
 
     Pass a path or an ordered sequence of paths. Set ``language`` to ``en``,
@@ -58,14 +58,16 @@ def tree_data(source, *, language="en", matches=(), filtered=False, anonymize=Fa
     The result is a JSON-compatible dictionary. A keyword search covers the
     whole privacy edition and marks each match with ``in_view``. Set
     ``search_scope="visible"`` to limit it to the current diagram. A report
-    can contain personal names, notes and citations. No files are written.
+    can contain personal names, notes and citations. Set ``hide_addresses=True``
+    to omit event addresses and their citations while keeping places and
+    coordinates. No files are written.
 
     Raises:
         ValueError: Invalid input, incompatible selectors or an ambiguous person.
         OSError: An input file cannot be read.
     """
     options = _selection(language, matches, focus, compare, through, scope, partners, recent,
-                         filtered, anonymize, generations, expand)
+                         filtered, anonymize, generations, expand, hide_addresses)
     options.update(_search_options(search, search_scope))
     with _engine() as engine:
         return engine.call("batchTree", _inputs(_paths(source)), dict(options, find=find), True)
@@ -175,7 +177,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
                 oldest_at_bottom=False, mirror=False, white_background=False, kinship_colors=True,
                 all_relationships=False, content=None, portraits=None, arms=True, appendix=False, media=None, print_mode=None,
                 paper="a4", years=False, search="", search_scope="all",
-                generations=None, expand=(), selection_only=False):
+                generations=None, expand=(), selection_only=False, hide_addresses=False):
     """Save a standalone .html, a vector .svg or a .pdf of a selected tree.
 
     Pass one path or an ordered sequence as ``source``. The output extension
@@ -184,6 +186,8 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
     percentage from 60 to 500 in steps of 5 to adjust branch spacing.
 
     HTML includes the whole privacy edition unless ``selection_only=True``.
+    Set ``hide_addresses=True`` to omit event addresses and their citations
+    from the output, including embedded data. Places and coordinates remain.
     Selected records can contain notes or photos mentioning other people.
     Use ``media`` to load referenced files from a local directory. Coats of
     arms appear on cards by default. Portraits follow the detailed view
@@ -222,7 +226,7 @@ def export_tree(source, output, *, focus=None, compare=None, through=None, scope
     if print_mode == "families" and content == "profiles":
         raise ValueError("Family pages support tree, shown or portraits.")
     options = _selection(language, matches, focus, compare, through, scope, partners, recent,
-                         filtered, anonymize, generations, expand)
+                         filtered, anonymize, generations, expand, hide_addresses)
     options["selection_only"] = selection_only
     search_options = _search_options("" if selection_only else search, search_scope)
     inputs = _inputs(paths)

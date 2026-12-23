@@ -228,6 +228,9 @@ const catalanText = {
   'Recent only':'Generacions recents',
   'Show partners':'Mostra les parelles',
   'Show portraits':'Mostra els retrats',
+  'Hide addresses':'Amaga les adreces',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Amaga les adreces dels esdeveniments i les citacions corresponents. Els topònims, les coordenades, les notes i les imatges encara poden revelar ubicacions.',
   'Show coats of arms':'Mostra els escuts d’armes',
   'Coat of arms':'Escut d’armes',
   'As shown':'Vista actual',

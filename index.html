@@ -1976,6 +1976,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
     <label hidden><input type="checkbox" id="show-portraits" aria-controls="tree" checked> Show portraits</label>
     <label hidden><input type="checkbox" id="show-arms" aria-controls="tree" checked> Show coats of arms</label>
+    <label hidden title="Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations."><input type="checkbox" id="hide-addresses" aria-controls="tree archive-panel"> Hide addresses</label>
     <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
     <label hidden><input type="checkbox" id="all-card-relationships" aria-controls="tree"> All relationships on cards</label>
     <label><input type="checkbox" id="rounded-branches" aria-controls="tree"> Rounded branches</label>
@@ -2159,6 +2160,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
         </div>
         <label>Map title<input id="map-title" type="text" maxlength="120" placeholder="Family events"></label>
         <label class="map-detail"><input id="map-detail" type="checkbox" checked> Detailed geography</label>
+        <label hidden class="map-detail" title="Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations."><input id="map-hide-addresses" type="checkbox" aria-controls="archive-list tree"> Hide addresses</label>
         <div class="map-tools map-save">
           <div class="save-picker">
             <button type="button" class="save-button" id="map-save-as" aria-expanded="false" aria-controls="map-save-options">Save as</button>
@@ -3461,6 +3463,9 @@ const spanishText = {
   'Recent only':'Generaciones recientes',
   'Show partners':'Mostrar parejas',
   'Show portraits':'Mostrar retratos',
+  'Hide addresses':'Ocultar direcciones',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Oculta las direcciones de los eventos y sus citas. Los topónimos, las coordenadas, las notas y las imágenes aún pueden revelar ubicaciones.',
   'Show coats of arms':'Mostrar escudos de armas',
   'Coat of arms':'Escudo de armas',
   'As shown':'Vista actual',
@@ -4019,6 +4024,9 @@ const catalanText = {
   'Recent only':'Generacions recents',
   'Show partners':'Mostra les parelles',
   'Show portraits':'Mostra els retrats',
+  'Hide addresses':'Amaga les adreces',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Amaga les adreces dels esdeveniments i les citacions corresponents. Els topònims, les coordenades, les notes i les imatges encara poden revelar ubicacions.',
   'Show coats of arms':'Mostra els escuts d’armes',
   'Coat of arms':'Escut d’armes',
   'As shown':'Vista actual',
@@ -4545,6 +4553,9 @@ const russianText = {
   'All relationships on cards':'Все связи на карточках',
   'Tree options':'Параметры древа', 'Recent only':'Последние поколения', 'Show partners':'Показывать партнёров',
   'Show portraits':'Показывать портреты',
+  'Hide addresses':'Скрыть адреса',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Скрыть адреса событий и ссылки на их источники. Названия мест, координаты, заметки и изображения могут по-прежнему раскрывать местоположение.',
   'Show coats of arms':'Показывать гербы',
   'Coat of arms':'Герб',
   'As shown':'Как на экране',
@@ -4952,6 +4963,9 @@ const greekText = {
   'Recent only':'Μόνο πρόσφατες γενιές',
   'Show partners':'Εμφάνιση συντρόφων',
   'Show portraits':'Εμφάνιση πορτρέτων',
+  'Hide addresses':'Απόκρυψη διευθύνσεων',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Απόκρυψη διευθύνσεων γεγονότων και των παραπομπών τους. Τα τοπωνύμια, οι συντεταγμένες, οι σημειώσεις και οι εικόνες μπορούν ακόμη να αποκαλύψουν τοποθεσίες.',
   'Show coats of arms':'Εμφάνιση οικοσήμων',
   'Coat of arms':'Οικόσημο',
   'As shown':'Όπως φαίνεται',
@@ -6048,6 +6062,68 @@ function dateText(raw, translate) {
       return prefix + (prefix.endsWith('’') ? '' : ' ') + date;
     })
     .replace(/^BET (.+) AND (.+)$/, (_,a,b) => translate('between') + ' ' + a + translate(' and ') + b);
+}
+
+// Free text can repeat an address using a different spelling, even on a
+// different event. Recognize common street labels in the viewer languages.
+function mentionsStreet(text) {
+  return /(?:^|[\s(])c\//i.test(text)
+    || /(?:^|[^\p{L}])(?:carrer|avinguda|passeig|travess?era|travess?[íi]a|passatge|calle|avenida|paseo)(?!\p{L})/iu.test(text)
+    || /(?:^|[^\p{L}])(?:ул\.|улица|проспект|οδός|οδού|λεωφόρος)(?!\p{L})/iu.test(text)
+    || /\b(?:plaça|plaza)\s+[^.\n;]{0,60}\d/iu.test(text)
+    || /\b\d+\w?\s+[\p{L}\d .’'-]{1,60}\s(?:street|st|avenue|ave|road|rd|lane|ln|drive|dr|boulevard|blvd)\b/iu.test(text);
+}
+
+// Apply before formatting cards, search indexes and exports. Keep originals
+// in this closure, outside the tree serialized into a saved HTML file.
+function gedcomAddressFilter(tree) {
+  if (!tree.archive) return null;
+  const changes = [], addresses = new Map();
+  function replace(item, key, value) {
+    if (value !== item[key]) changes.push([item,key,item[key],value]);
+  }
+  for (const event of tree.archive.events) {
+    if (!event.address) continue;
+    if (!addresses.has(event.owner)) addresses.set(event.owner,new Set());
+    addresses.get(event.owner).add(event.address);
+    replace(event,'address','');
+    // A census citation can spell out the same street in a different way.
+    if (event.refs.length) replace(event,'refs',[]);
+  }
+  // Catch literal repeats on the same record, including translated notes.
+  // Don't infer addresses from place hierarchies, names or coordinates.
+  function mask(item, owner, fields) {
+    const values = addresses.get(owner) || [];
+    function clean(text) {
+      for (const address of values) {
+        if (text === address) return '…';
+        if (/\s/.test(address)) text = text.replaceAll(address,'…');
+      }
+      return mentionsStreet(text) ? '…' : text;
+    }
+    for (const key of fields) {
+      if (item[key]) replace(item,key,clean(item[key]));
+      for (const form of item.translations?.[key] || []) replace(form,'value',clean(form.value));
+    }
+    if (!item.address && item.refs?.length) {
+      const refs = item.refs.map(clean);
+      if (refs.some((ref,i) => ref !== item.refs[i])) replace(item,'refs',refs.filter(ref => ref !== '…'));
+    }
+  }
+  for (const event of tree.archive.events) {
+    mask(event,event.owner,event.tag === 'NAME' ? [] : ['value']);
+  }
+  for (const record of [...tree.people,...tree.families,...tree.collections]) {
+    const notes = record.notes || [];
+    for (const note of notes) mask(note,record.id,['text']);
+    for (const media of [...record.media,...notes.flatMap(note => note.media)]) {
+      mask(media,record.id,['title','caption']);
+    }
+  }
+  if (!changes.length) return null;
+  return hidden => {
+    for (const [item,key,original,masked] of changes) item[key] = hidden ? masked : original;
+  };
 }
 
 // Keep the source fields separate from generated text, also across the JSON
@@ -15380,6 +15456,7 @@ function wireExportCode(model, source, settings) {
     const preset = settings(), name = commandNames(model.people);
     const flags = map ? {...selectionFlags(map.current ? preset : {scope:'full',language:viewerLanguage},name),
       ...map.filters} : treeFlags(model,preset,name,print);
+    if (preset.hide_addresses) flags.hide_addresses = true;
     if (map?.people.length) flags.person = map.people.map(name);
     if (map?.reference) flags.reference = name(map.reference);
     coordinates.hidden = !map?.imported.size;
@@ -16173,7 +16250,7 @@ function mapVector(pins, atlas, font, options, format) {
   return new Uint8Array(pdf.output('arraybuffer'));
 }
 
-function wireArchive(archive, name, select, visible, reference, kinship, personOptions, copyMap) {
+function wireArchive(archive, name, select, visible, reference, kinship, personOptions, copyMap, setHideAddresses) {
   const get = id => document.getElementById(id);
   const panel = get('archive-panel'), scope = get('archive-scope'), query = get('archive-query');
   const event = get('map-event'), century = get('map-century'), generation = get('map-generation');
@@ -16316,16 +16393,26 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
     map.update(mapEventPlaces(filtered,point).pins,keepView);
     showArea(selected);
   }
+  function refreshItems() {
+    mapItems = mapArchiveItems(archive);
+    const choices = personOptions().map(option => [option.value,option.textContent]);
+    const anchor = anchorChoice.value;
+    options(anchorChoice,ui('Reference person'),choices);
+    anchorChoice.value = anchor;
+    options(person,ui('Everyone'),choices);
+  }
+  get('map-hide-addresses').onchange = async function () {
+    await setHideAddresses(this.checked);
+    refreshItems();
+    changeScope(true);
+  };
   function open(settings, previewPerson = null) {
     // An inline map can preview a person without navigating away from the guide.
     preview = previewPerson;
     query.value = '';
     query.placeholder = ui('Place, person or event…');
-    mapItems = mapArchiveItems(archive);
-    const choices = personOptions().map(option => [option.value,option.textContent]);
-    options(anchorChoice,ui('Reference person'),choices);
+    refreshItems();
     anchorChoice.value = reference() || '';
-    options(person,ui('Everyone'),choices);
     people.clear();
     get('map-people').replaceChildren();
     if (settings) {
@@ -17431,6 +17518,24 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const showPartners = document.querySelector('#show-partners');
   const showPortraits = document.querySelector('#show-portraits');
   const showArms = document.querySelector('#show-arms');
+  const hideAddresses = document.getElementById('hide-addresses');
+  const mapHideAddresses = document.getElementById('map-hide-addresses');
+  const filterAddresses = gedcomAddressFilter(model);
+  for (const control of [hideAddresses,mapHideAddresses]) {
+    control.parentElement.hidden = !filterAddresses;
+    control.checked = Boolean(model.preset?.hide_addresses || model.initialMap?.hide_addresses);
+  }
+  async function setHideAddresses(hidden) {
+    hideAddresses.checked = mapHideAddresses.checked = hidden;
+    hideAddresses.disabled = mapHideAddresses.disabled = true;
+    try {
+      filterAddresses(hidden);
+      await refreshViewer();
+    } finally {
+      hideAddresses.disabled = mapHideAddresses.disabled = false;
+    }
+  }
+  hideAddresses.onchange = () => setHideAddresses(hideAddresses.checked);
   const imageTypes = new Set();
   for (const record of [...model.people,...model.families]) {
     for (const item of record.media) {
@@ -18795,6 +18900,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       scope:comparison ? compareScope.value : expandedDirect ? 'direct-'+directDegree : branchOption ? scope : 'full',
       ...(directionalScope(scope) && {generations:generationLimit,expand:expandedLines}),
       recent:recent.checked, partners:showPartners.checked, layout:layoutPicker.value, view:viewPicker.value,
+      hide_addresses:hideAddresses.checked,
       portraits:portraitPreference, arms:showArms.checked,
       font:fontPicker.value, width:widthSlider.valueAsNumber, compact:compactLayout.checked,
       rounded:roundedBranches.checked, diagonal:diagonalBranches.checked, junction_dots:junctionDots.checked,
@@ -18808,7 +18914,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   wireSelection(model,template,currentPeople,currentSettings,() => exportFilename('html','tree',false));
   const copyMap = wireExportCode(model,source,currentSettings);
   const openMap = archive && wireArchive(archive, personName, wordSearch.select, currentPeople,
-    () => branchOption?.value || selected, () => diagramView.graph, () => options, copyMap);
+    () => branchOption?.value || selected, () => diagramView.graph, () => options, copyMap, setHideAddresses);
   // A generated page starts with the same controls and rendering paths as
   // an interactive selection. All input names were resolved to internal IDs.
   const preset = model.preset;
@@ -18911,9 +19017,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
       viewport.scrollBy(next.x - offset.x, next.y - offset.y);
     }
   }
-  return async function refreshLanguage() {
+  async function refreshViewer() {
     const frame = currentFrame();
-    // Translated cards can wrap differently and move whole branches. Hold
+    // Changes to fact text can move whole branches. Hold
     // the card nearest the center in place, even if the user panned away.
     const center = !frame.overview && nearestCard(viewport.getBoundingClientRect());
     const offset = center && cardOffset(center);
@@ -18938,7 +19044,8 @@ async function mountViewer(model, edition, source, template, guided = false) {
     if (center) restoreCardOffset(center, offset);
     if (activeCollection) document.getElementById(activeCollection)?.classList.add('branch-collection');
     await tour?.translate();
-  };
+  }
+  return refreshViewer;
 }
 
 // Resolve media only against the user's selection. Never fetch a GEDCOM path.

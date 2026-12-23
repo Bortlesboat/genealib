@@ -196,6 +196,9 @@ const russianText = {
   'All relationships on cards':'Все связи на карточках',
   'Tree options':'Параметры древа', 'Recent only':'Последние поколения', 'Show partners':'Показывать партнёров',
   'Show portraits':'Показывать портреты',
+  'Hide addresses':'Скрыть адреса',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Скрыть адреса событий и ссылки на их источники. Названия мест, координаты, заметки и изображения могут по-прежнему раскрывать местоположение.',
   'Show coats of arms':'Показывать гербы',
   'Coat of arms':'Герб',
   'As shown':'Как на экране',

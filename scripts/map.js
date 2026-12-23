@@ -1,4 +1,4 @@
-function wireArchive(archive, name, select, visible, reference, kinship, personOptions, copyMap) {
+function wireArchive(archive, name, select, visible, reference, kinship, personOptions, copyMap, setHideAddresses) {
   const get = id => document.getElementById(id);
   const panel = get('archive-panel'), scope = get('archive-scope'), query = get('archive-query');
   const event = get('map-event'), century = get('map-century'), generation = get('map-generation');
@@ -141,16 +141,26 @@ function wireArchive(archive, name, select, visible, reference, kinship, personO
     map.update(mapEventPlaces(filtered,point).pins,keepView);
     showArea(selected);
   }
+  function refreshItems() {
+    mapItems = mapArchiveItems(archive);
+    const choices = personOptions().map(option => [option.value,option.textContent]);
+    const anchor = anchorChoice.value;
+    options(anchorChoice,ui('Reference person'),choices);
+    anchorChoice.value = anchor;
+    options(person,ui('Everyone'),choices);
+  }
+  get('map-hide-addresses').onchange = async function () {
+    await setHideAddresses(this.checked);
+    refreshItems();
+    changeScope(true);
+  };
   function open(settings, previewPerson = null) {
     // An inline map can preview a person without navigating away from the guide.
     preview = previewPerson;
     query.value = '';
     query.placeholder = ui('Place, person or event…');
-    mapItems = mapArchiveItems(archive);
-    const choices = personOptions().map(option => [option.value,option.textContent]);
-    options(anchorChoice,ui('Reference person'),choices);
+    refreshItems();
     anchorChoice.value = reference() || '';
-    options(person,ui('Everyone'),choices);
     people.clear();
     get('map-people').replaceChildren();
     if (settings) {

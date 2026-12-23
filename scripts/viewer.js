@@ -355,6 +355,24 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const showPartners = document.querySelector('#show-partners');
   const showPortraits = document.querySelector('#show-portraits');
   const showArms = document.querySelector('#show-arms');
+  const hideAddresses = document.getElementById('hide-addresses');
+  const mapHideAddresses = document.getElementById('map-hide-addresses');
+  const filterAddresses = gedcomAddressFilter(model);
+  for (const control of [hideAddresses,mapHideAddresses]) {
+    control.parentElement.hidden = !filterAddresses;
+    control.checked = Boolean(model.preset?.hide_addresses || model.initialMap?.hide_addresses);
+  }
+  async function setHideAddresses(hidden) {
+    hideAddresses.checked = mapHideAddresses.checked = hidden;
+    hideAddresses.disabled = mapHideAddresses.disabled = true;
+    try {
+      filterAddresses(hidden);
+      await refreshViewer();
+    } finally {
+      hideAddresses.disabled = mapHideAddresses.disabled = false;
+    }
+  }
+  hideAddresses.onchange = () => setHideAddresses(hideAddresses.checked);
   const imageTypes = new Set();
   for (const record of [...model.people,...model.families]) {
     for (const item of record.media) {
@@ -1719,6 +1737,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
       scope:comparison ? compareScope.value : expandedDirect ? 'direct-'+directDegree : branchOption ? scope : 'full',
       ...(directionalScope(scope) && {generations:generationLimit,expand:expandedLines}),
       recent:recent.checked, partners:showPartners.checked, layout:layoutPicker.value, view:viewPicker.value,
+      hide_addresses:hideAddresses.checked,
       portraits:portraitPreference, arms:showArms.checked,
       font:fontPicker.value, width:widthSlider.valueAsNumber, compact:compactLayout.checked,
       rounded:roundedBranches.checked, diagonal:diagonalBranches.checked, junction_dots:junctionDots.checked,
@@ -1732,7 +1751,7 @@ async function mountViewer(model, edition, source, template, guided = false) {
   wireSelection(model,template,currentPeople,currentSettings,() => exportFilename('html','tree',false));
   const copyMap = wireExportCode(model,source,currentSettings);
   const openMap = archive && wireArchive(archive, personName, wordSearch.select, currentPeople,
-    () => branchOption?.value || selected, () => diagramView.graph, () => options, copyMap);
+    () => branchOption?.value || selected, () => diagramView.graph, () => options, copyMap, setHideAddresses);
   // A generated page starts with the same controls and rendering paths as
   // an interactive selection. All input names were resolved to internal IDs.
   const preset = model.preset;
@@ -1835,9 +1854,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
       viewport.scrollBy(next.x - offset.x, next.y - offset.y);
     }
   }
-  return async function refreshLanguage() {
+  async function refreshViewer() {
     const frame = currentFrame();
-    // Translated cards can wrap differently and move whole branches. Hold
+    // Changes to fact text can move whole branches. Hold
     // the card nearest the center in place, even if the user panned away.
     const center = !frame.overview && nearestCard(viewport.getBoundingClientRect());
     const offset = center && cardOffset(center);
@@ -1862,5 +1881,6 @@ async function mountViewer(model, edition, source, template, guided = false) {
     if (center) restoreCardOffset(center, offset);
     if (activeCollection) document.getElementById(activeCollection)?.classList.add('branch-collection');
     await tour?.translate();
-  };
+  }
+  return refreshViewer;
 }

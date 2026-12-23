@@ -17,6 +17,7 @@ function batchMap(inputs, config, locations, report) {
     const {language,event,century,decade,generation,place,search,detailed,title} = config;
     tree.initialMap = {language,event,century,decade,generation,place,search,detailed,title,
       reference,bounds,people:ids ? [...ids] : [],imported:[...imported]};
+    if (config.hide_addresses) tree.initialMap.hide_addresses = true;
     return tree;
   }
   const {pins} = mapEventPlaces(events,point);

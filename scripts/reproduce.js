@@ -179,6 +179,7 @@ function wireExportCode(model, source, settings) {
     const preset = settings(), name = commandNames(model.people);
     const flags = map ? {...selectionFlags(map.current ? preset : {scope:'full',language:viewerLanguage},name),
       ...map.filters} : treeFlags(model,preset,name,print);
+    if (preset.hide_addresses) flags.hide_addresses = true;
     if (map?.people.length) flags.person = map.people.map(name);
     if (map?.reference) flags.reference = name(map.reference);
     coordinates.hidden = !map?.imported.size;

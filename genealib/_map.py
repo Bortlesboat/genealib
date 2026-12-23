@@ -11,9 +11,9 @@ from ._runtime import LANGUAGES, SCRIPTS, VENDOR, _engine, _paths, _selection, _
 def _options(*, century=None, decade=None, event=None, language="en", bounds=None,
              person=None, reference=None, generation=None, search="", place=None,
              matches=(), exclude=(), detailed=True, focus=None, compare=None, through=None,
-             scope=None, partners=None, recent=False, generations=None, expand=()):
+             scope=None, partners=None, recent=False, generations=None, expand=(), hide_addresses=False):
     selection = _selection(language, matches, focus, compare, through, scope, partners, recent,
-                           generations=generations, expand=expand)
+                           generations=generations, expand=expand, hide_addresses=hide_addresses)
     if century == "unknown":
         century = "?"
     if century not in (None, "?") and (type(century) is not int or not 1 <= century <= 100):
@@ -68,7 +68,8 @@ def map_data(source, *, coordinates=None, **filters):
 
     Accepts one GEDCOM path or a sequence and the filters of ``export_map``.
     Event dates use the selected language, including recognized English dates
-    such as ``May 14, 1839``.
+    such as ``May 14, 1839``. Set ``hide_addresses=True`` to omit event
+    addresses and their citations while keeping places and coordinates.
     The JSON-compatible result can include personal data. Use ``result["missing"]``
     for the locations-only rows. Pass ``exclude`` as one original place label
     or a list to omit rows from that template. Other results are unaffected.
@@ -106,7 +107,7 @@ def export_map(source, output, *, title=None, bounds=None, century=None, decade=
                event=None, person=None, reference=None, generation=None, place=None,
                search="", language="en", coordinates=None, matches=(), detailed=True,
                focus=None, compare=None, through=None, scope=None, partners=None, recent=False,
-               generations=None, expand=()):
+               generations=None, expand=(), hide_addresses=False):
     """Write a local .svg, .pdf or interactive .html page from one GEDCOM or a sequence of GEDCOMs.
 
     Returns the output as a ``pathlib.Path``. The extension selects the
@@ -117,6 +118,8 @@ def export_map(source, output, *, title=None, bounds=None, century=None, decade=
     string. Use ``person`` for one name or ID or a list. Negative generations
     select ancestors of ``reference``. Supply ``coordinates`` as a JSON path or
     row list. Set ``detailed=False`` to hide rivers, regions and town labels.
+    Set ``hide_addresses=True`` to omit event addresses and their citations
+    from embedded data. Places and coordinates remain visible.
 
     Raises:
         ValueError: Invalid options, no matching events or no plottable pins
@@ -133,7 +136,7 @@ def export_map(source, output, *, title=None, bounds=None, century=None, decade=
                        bounds=bounds, person=person, reference=reference, generation=generation,
                        search=search, place=place, matches=matches, detailed=detailed,
                        focus=focus, compare=compare, through=through, scope=scope, partners=partners, recent=recent,
-                       generations=generations, expand=expand)
+                       generations=generations, expand=expand, hide_addresses=hide_addresses)
     inputs = _inputs(paths)
     with _engine() as engine:
         if title is None:

@@ -382,6 +382,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     <label><input type="checkbox" id="show-partners" aria-controls="tree" checked> Show partners</label>
     <label hidden><input type="checkbox" id="show-portraits" aria-controls="tree" checked> Show portraits</label>
     <label hidden><input type="checkbox" id="show-arms" aria-controls="tree" checked> Show coats of arms</label>
+    <label hidden title="Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations."><input type="checkbox" id="hide-addresses" aria-controls="tree archive-panel"> Hide addresses</label>
     <label><input type="checkbox" id="kinship-colors" aria-controls="tree" checked> Kinship colors</label>
     <label hidden><input type="checkbox" id="all-card-relationships" aria-controls="tree"> All relationships on cards</label>
     <label><input type="checkbox" id="rounded-branches" aria-controls="tree"> Rounded branches</label>
@@ -565,6 +566,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
         </div>
         <label>Map title<input id="map-title" type="text" maxlength="120" placeholder="Family events"></label>
         <label class="map-detail"><input id="map-detail" type="checkbox" checked> Detailed geography</label>
+        <label hidden class="map-detail" title="Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations."><input id="map-hide-addresses" type="checkbox" aria-controls="archive-list tree"> Hide addresses</label>
         <div class="map-tools map-save">
           <div class="save-picker">
             <button type="button" class="save-button" id="map-save-as" aria-expanded="false" aria-controls="map-save-options">Save as</button>

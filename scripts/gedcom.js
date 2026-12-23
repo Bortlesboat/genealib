@@ -296,6 +296,68 @@ function dateText(raw, translate) {
     .replace(/^BET (.+) AND (.+)$/, (_,a,b) => translate('between') + ' ' + a + translate(' and ') + b);
 }
 
+// Free text can repeat an address using a different spelling, even on a
+// different event. Recognize common street labels in the viewer languages.
+function mentionsStreet(text) {
+  return /(?:^|[\s(])c\//i.test(text)
+    || /(?:^|[^\p{L}])(?:carrer|avinguda|passeig|travess?era|travess?[íi]a|passatge|calle|avenida|paseo)(?!\p{L})/iu.test(text)
+    || /(?:^|[^\p{L}])(?:ул\.|улица|проспект|οδός|οδού|λεωφόρος)(?!\p{L})/iu.test(text)
+    || /\b(?:plaça|plaza)\s+[^.\n;]{0,60}\d/iu.test(text)
+    || /\b\d+\w?\s+[\p{L}\d .’'-]{1,60}\s(?:street|st|avenue|ave|road|rd|lane|ln|drive|dr|boulevard|blvd)\b/iu.test(text);
+}
+
+// Apply before formatting cards, search indexes and exports. Keep originals
+// in this closure, outside the tree serialized into a saved HTML file.
+function gedcomAddressFilter(tree) {
+  if (!tree.archive) return null;
+  const changes = [], addresses = new Map();
+  function replace(item, key, value) {
+    if (value !== item[key]) changes.push([item,key,item[key],value]);
+  }
+  for (const event of tree.archive.events) {
+    if (!event.address) continue;
+    if (!addresses.has(event.owner)) addresses.set(event.owner,new Set());
+    addresses.get(event.owner).add(event.address);
+    replace(event,'address','');
+    // A census citation can spell out the same street in a different way.
+    if (event.refs.length) replace(event,'refs',[]);
+  }
+  // Catch literal repeats on the same record, including translated notes.
+  // Don't infer addresses from place hierarchies, names or coordinates.
+  function mask(item, owner, fields) {
+    const values = addresses.get(owner) || [];
+    function clean(text) {
+      for (const address of values) {
+        if (text === address) return '…';
+        if (/\s/.test(address)) text = text.replaceAll(address,'…');
+      }
+      return mentionsStreet(text) ? '…' : text;
+    }
+    for (const key of fields) {
+      if (item[key]) replace(item,key,clean(item[key]));
+      for (const form of item.translations?.[key] || []) replace(form,'value',clean(form.value));
+    }
+    if (!item.address && item.refs?.length) {
+      const refs = item.refs.map(clean);
+      if (refs.some((ref,i) => ref !== item.refs[i])) replace(item,'refs',refs.filter(ref => ref !== '…'));
+    }
+  }
+  for (const event of tree.archive.events) {
+    mask(event,event.owner,event.tag === 'NAME' ? [] : ['value']);
+  }
+  for (const record of [...tree.people,...tree.families,...tree.collections]) {
+    const notes = record.notes || [];
+    for (const note of notes) mask(note,record.id,['text']);
+    for (const media of [...record.media,...notes.flatMap(note => note.media)]) {
+      mask(media,record.id,['title','caption']);
+    }
+  }
+  if (!changes.length) return null;
+  return hidden => {
+    for (const [item,key,original,masked] of changes) item[key] = hidden ? masked : original;
+  };
+}
+
 // Keep the source fields separate from generated text, also across the JSON
 // round trip for a preloaded tree. Only the presentation changes with language.
 function formatGedcomFacts(tree, translate = text => text, language = '') {

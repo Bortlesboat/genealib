@@ -23,6 +23,7 @@ function batchInput(inputs, config, report) {
     }));
   }
   const tree = prepared.read(review?.pairs());
+  if (config.hide_addresses) gedcomAddressFilter(tree)?.(true);
   formatGedcomFacts(tree,ui,viewerLanguage);
   const names = new Map(tree.people.map(p => [p.id,p.name]));
   const byId = new Map(tree.people.map(p => [p.id,p]));
@@ -50,6 +51,7 @@ function batchInput(inputs, config, report) {
   const direction = directionalScope(scope);
   const recent = config.recent, partners = config.partners ?? !(line || direction);
   const preset = {anchor,compare,scope,recent,partners,language:config.language};
+  if (config.hide_addresses) preset.hide_addresses = true;
   if (direction) {
     preset.generations = config.generations ?? 3;
     preset.expand = (config.expand || []).map(resolve);

@@ -230,6 +230,9 @@ const spanishText = {
   'Recent only':'Generaciones recientes',
   'Show partners':'Mostrar parejas',
   'Show portraits':'Mostrar retratos',
+  'Hide addresses':'Ocultar direcciones',
+  'Hide event addresses and their citations. Places, coordinates, notes and images can still reveal locations.':
+    'Oculta las direcciones de los eventos y sus citas. Los topónimos, las coordenadas, las notas y las imágenes aún pueden revelar ubicaciones.',
   'Show coats of arms':'Mostrar escudos de armas',
   'Coat of arms':'Escudo de armas',
   'As shown':'Vista actual',

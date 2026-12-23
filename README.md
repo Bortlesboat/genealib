@@ -735,6 +735,10 @@ Labels use neutral wording when sex is unspecified. If there’s no term for a r
 
 ## Privacy
 
+Choose **Hide addresses** in **Tree options** or **Map options and export** to keep dates and towns visible while hiding GEDCOM event addresses and their citations. The two checkboxes stay in sync. Clear either one to restore the details. This setting also applies to keyword searches and new exports. A saved HTML copy omits the hidden fields, so reopen the original tree to recover them.
+
+Use `--hide-addresses` with `tree`, `view` or `map`, or pass `hide_addresses=True` in Python. Genealib also masks some street references in notes, citations and media descriptions. Review free text, place names, exact coordinates and attached files before sharing. They can still identify a home.
+
 Both genealib.com and the downloaded viewer process your files locally in your browser. By default you see the full tree, including living people and restricted records. For a limited view, check **Limit the view to names of deceased people** before opening a file.
 
 The filter keeps primary names and their translations for named people with an explicit or dated death in every matched record. It omits conflicting death assertions, restricted people and families, disputed child links, alternate names, separate nicknames, dates, notes, media and citations. Eligible family connections remain visible without adoption labels, events or conflict warnings. Names and connections can still identify relatives. Review every export before sharing it.
