@@ -2040,6 +2040,23 @@ test('reports malformed data and supports one-sided family exports in the viewer
   assert.equal(readGedcom(partial).people.at(-1).mother,fern);
 });
 
+test('opens indented files, tag lists in the header, pasted text and empty partner lines', () => {
+  const indented = sample.replace(/^\d/gm,level => '  '.repeat(level)+level);
+  assert.deepEqual(readGedcom(indented,{strict:true}),tree);
+  // Family Tree Maker lists its own tags this way, and My Family Tree counts its records.
+  const schema = '1 _SCHEMA\n2 INDI\n3 _FA1\n4 LABL Fact 1\n2 FAM\n3 _FA1\n4 LABL Fact 1\n1 _STS\n2 INDI 5\n2 FAM 2\n';
+  assert.deepEqual(readGedcom(sample.replace('0 HEAD\n','$&'+schema),{strict:true}),tree);
+  for (const nested of ['1 INDI','1 _CUSTOM\n2 INDI\n3 NAME Lost /Person/','1 _CUSTOM\n2 TRLR']) {
+    assert.throws(() => readGedcom(sample.replace('1 SEX M\n','$&'+nested+'\n')),/nested/);
+  }
+  // Copied text can contain Unicode line separators. They don't end a line.
+  const pasted = readGedcom(sample.replace('only on rainy','only\u2028on rainy'),{strict:true});
+  assert.equal(pasted.people[0].notes[0].text,'Pine built a clock that chimed only\u2028on rainy days.');
+  const single = sample.replace('1 WIFE @FERN@\n','1 HUSB\n$&');
+  assert.deepEqual(readGedcom(single),tree);
+  assert.throws(() => readGedcom(single,{strict:true}),/Unresolved/);
+});
+
 test('filtered serialization contains only eligible names and links', () => {
   const text = sample.replace('1 SEX F','1 SEX F\n2 RESN PRIVACY')
     .replace('1 DEAT\n2 DATE 1970','1 NO DEAT\n1 DEAT\n2 DATE 1970')

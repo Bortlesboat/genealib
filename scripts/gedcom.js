@@ -73,7 +73,8 @@ function parseGedcom(text, strict = false) {
   const lines = text.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
   for (const [i, raw] of lines.entries()) {
     if (!raw.trim()) continue;
-    const match = /^(\d+)\s+(?:(@[^@\s]+@)\s+)?([_\w]+)(?:[ \t](.*))?$/.exec(raw);
+    // GEDCOM 5.5.1 asks readers to ignore white space before a line.
+    const match = /^\s*(\d+)\s+(?:(@[^@\s]+@)\s+)?([_\w]+)(?:[ \t]([^]*))?$/.exec(raw);
     const line = i + 1;
     if (!match || /[\x00-\x08\x0B-\x1F\x7F]/.test(raw)) fail(line, 'Invalid GEDCOM line.');
     const [, level, key, name, payload = ''] = match;
@@ -82,7 +83,9 @@ function parseGedcom(text, strict = false) {
     stack.length = depth;
     const parent = stack.at(-1);
     if (key && (depth || key === '@VOID@' || records.has(key))) fail(line, 'Duplicate or misplaced identifier.');
-    if (depth && ['HEAD','TRLR','INDI','FAM'].includes(tag)) fail(line, 'Invalid nested record.');
+    // Some programs list or count record types in the header, under a tag of their own.
+    const recordType = ['INDI','FAM'].includes(tag) && stack[0]?.tag === 'HEAD' && parent.tag.startsWith('_');
+    if (depth && ['HEAD','TRLR','INDI','FAM'].includes(tag) && !recordType) fail(line, 'Invalid nested record.');
     if (tag === 'CONT' || tag === 'CONC') {
       if (!parent) fail(line, 'Missing text to continue.');
       parent.value += (tag === 'CONT' ? '\n' : '') + payload.replace(/@@/g, '@');
@@ -145,6 +148,8 @@ function parseGedcom(text, strict = false) {
         }
       }
       if (!(family ? ['HUSB','WIFE','CHIL'] : ['FAMC','FAMS']).includes(link.tag)) continue;
+      // Some programs write an empty line for a partner who isn't recorded.
+      if (!link.value && !strict) link.value = '@VOID@';
       if (link.value === '@VOID@') continue;
       const target = records.get(link.value);
       if (target?.tag !== (family ? 'INDI' : 'FAM')) fail(link.line, 'Unresolved family relationship.');
