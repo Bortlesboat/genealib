@@ -103,6 +103,8 @@ Both reports use this structure. The example is the first mapped birth in `examp
 
 Use `tag` for language-independent filtering. `type` is the displayed event type. `date` and `place` are strings and can be empty. `coordinates` is a latitude/longitude pair or `null`. `imported` indicates a point supplied by a coordinate file or row list. `lines` and `sources` hold display strings and references. `people` includes the selected participants. A marriage involving two people can be a single event.
 
+The `date` field uses the selected display language. Genealib recognizes plain English dates in GEDCOM exports, including dates typed in Ancestry. In English, `May 14, 1839` appears as `14 MAY 1839` and `Abt. July 1843` as `≈ JUL 1843`. An exact birth date can support a match across files. An approximate date or an incomplete year such as `185.` supplies no birth date evidence.
+
 ## Possible matches
 
 A suggestion has `pair` (two file-qualified record keys), `names` (two display names), `confidence` (`Possible`, `High` or `Very high`), `reasons` (an array of strings) and `conflict` (a boolean for conflicting birth details). These entries describe candidates for review across the import. The [two-file example](user_guide/matching.md) shows how to use a reviewed pair in a new query. A high label alone cannot establish identity.
