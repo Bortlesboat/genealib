@@ -2040,6 +2040,41 @@ test('reports malformed data and supports one-sided family exports in the viewer
   assert.equal(readGedcom(partial).people.at(-1).mother,fern);
 });
 
+test('opens indented files and keeps Unicode line separators in pasted text', () => {
+  const indented = sample.replace(/^\d/gm,level => '  '.repeat(level)+level);
+  assert.deepEqual(readGedcom(indented,{strict:true}),tree);
+  const pasted = readGedcom(sample.replace('only on rainy','only\u2028on rainy'),{strict:true});
+  assert.equal(pasted.people[0].notes[0].text,'Pine built a clock that chimed only\u2028on rainy days.');
+});
+
+test('allows nested record types only in header tag lists and record counts', () => {
+  // Family Tree Maker lists its own tags this way, and My Family Tree counts its records.
+  const schema = '1 _SCHEMA\n2 INDI\n3 _FA1\n4 LABL Fact 1\n2 FAM\n3 _FA1\n4 LABL Fact 1\n1 _STS\n2 INDI 7\n2 FAM 3\n';
+  assert.deepEqual(readGedcom(sample.replace('0 HEAD\n','$&'+schema),{strict:true}),tree);
+  for (const nested of ['1 _CUSTOM\n2 INDI\n3 NAME Lost /Person/','1 _SCHEMA\n2 FAM 3',
+      '1 _STS\n2 INDI','1 _STS\n2 FAM unknown','1 _CUSTOM\n2 _SCHEMA\n3 INDI','1 _SCHEMA\n2 TRLR']) {
+    const text = sample.replace('0 HEAD\n','$&'+nested+'\n');
+    for (const strict of [false,true]) assert.throws(() => readGedcom(text,{strict}),/nested/);
+  }
+  for (const nested of ['1 INDI','1 _SCHEMA\n2 INDI','1 _STS\n2 FAM 3']) {
+    assert.throws(() => readGedcom(sample.replace('1 SEX M\n','$&'+nested+'\n')),/nested/);
+  }
+});
+
+test('non-strict imports allow blank partner slots but require other family pointers', () => {
+  for (const [known,empty] of [['WIFE','HUSB'],['HUSB','WIFE']]) {
+    const single = sample.replace('1 WIFE @FERN@','1 '+known+' @FERN@');
+    const blank = single.replace('0 @HOUSE_C@ FAM\n','$&1 '+empty+'\n');
+    assert.deepEqual(readGedcom(blank),readGedcom(single,{strict:true}));
+    assert.throws(() => readGedcom(blank,{strict:true}),/Unresolved/);
+  }
+  // Losing the family pointer would discard the adoption and imply a biological parent.
+  for (const [line,blank] of [['1 FAMC @HOUSE_C@','1 FAMC\n2 PEDI ADOPTED'],
+      ['1 CHIL @MOSS@','1 CHIL'],['1 FAMS @HOUSE_C@','1 FAMS']]) {
+    assert.throws(() => readGedcom(sample.replace(line,blank)),/Unresolved/);
+  }
+});
+
 test('filtered serialization contains only eligible names and links', () => {
   const text = sample.replace('1 SEX F','1 SEX F\n2 RESN PRIVACY')
     .replace('1 DEAT\n2 DATE 1970','1 NO DEAT\n1 DEAT\n2 DATE 1970')
