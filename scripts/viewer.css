@@ -113,7 +113,7 @@ padding-block:12px;font-size:1rem}
 #tree-controls #tree-width,#tree-controls #generations{width:10rem;min-width:3rem;height:1.75rem;padding:0;background:transparent;cursor:pointer}
 #tree-controls #generations{accent-color:#315b46}
 #generation-value{min-width:3ch;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
-#tree-width-value{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums;color:#315b46;font-weight:600}
+#tree-width-value,#share-width-value{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums;color:#315b46;font-weight:600}
 .display-row .legend{margin:0;font-size:.81rem}
 .view-row,.view-actions,.output-tools{flex-wrap:wrap;gap:8px clamp(12px,1vw,18px)}
 .view-actions,.output-tools{flex:auto}
@@ -386,7 +386,7 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 }
 #tree-controls.collapsed :is(.archive-actions,.view-row,.output-tools){display:contents}
 #tree-controls.collapsed .archive-actions>div+div{width:auto;flex:none}
-#tree-controls.collapsed :is(.search-row,#compare-controls,.display-row,.view-actions,.export-actions,#demo-paths,#open-print),
+#tree-controls.collapsed :is(.search-row,#compare-controls,.display-row,.view-actions,.export-actions,#demo-paths,#open-print,#open-share),
 #tree-controls.collapsed ~ #word-results{display:none}
 #tree-controls.collapsed .zoom{margin-inline-start:auto}
 @media(max-width:60rem){
@@ -423,6 +423,41 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tool-panel form{justify-content:space-between;padding:14px 20px;z-index:2}
 .tool-panel h2{font:normal 1.55rem/1.15 Georgia,serif;margin:0}
 #archive-heading{font-family:inherit}
+#share-panel[open]{display:flex;flex-direction:column;width:min(75rem,96vw);height:min(58rem,94dvh);overflow:hidden}
+#share-heading{font:650 1.24rem/1.2 Inter,sans-serif}
+.share-body{display:grid;grid-template-columns:minmax(19rem,31%) minmax(0,1fr);flex:1;min-height:0}
+#share-fields{overflow:auto;overscroll-behavior:contain;padding:0 18px 24px}
+#share-fields,#share-fields :is(#share-pair,#share-pickers,#share-privacy,#share-records,#share-rows,fieldset){
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;min-width:0}
+#share-fields :is(input[type=text],textarea){min-width:0;width:100%;resize:vertical;font:400 .9rem/1.4 Inter,sans-serif;
+  background:white;color:inherit;padding:8px 10px;border:1px solid #a8b9ac;border-radius:6px}
+#share-fields .share-check{display:flex;align-items:center;font-weight:450;gap:7px}
+#share-width-control{display:grid;grid-template-columns:1fr auto;align-items:center}
+#share-width{grid-column:1/-1;width:100%;margin:0;cursor:pointer;accent-color:#185b47}
+#share-fields :is(summary,legend){font-weight:650;cursor:pointer}
+#share-fields details label{margin-top:10px}
+#share-fields fieldset,#share-cards{margin:0;padding:12px;border:1px solid #c3d1c6;border-radius:8px}
+#share-fields p{font-size:.82rem;margin:0;color:#526659}
+.share-canvas{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#e1e8df}
+#share-preview{display:flex;overflow:auto;overscroll-behavior:contain;padding:16px}
+#share-preview svg{margin:auto;flex:none;width:auto;height:auto;max-height:100%;max-width:100%;box-shadow:0 2px 12px #1636251a}
+#share-preview.enlarged svg{width:150%;min-width:864px;max-width:none;max-height:none}
+#share-preview [data-card-index]{cursor:pointer}
+#share-preview [data-card-index]:hover rect{stroke:#b46b30;stroke-width:3}
+#share-status{font-size:.9rem;text-align:center;padding:0 14px}
+#share-status:empty{display:none}
+#share-preview:empty{display:none}
+#share-preview:empty+.share-message{place-self:center;max-width:44ch;line-height:1.55;color:#23483f;text-align:center}
+.share-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;flex-wrap:wrap}
+#share-zoom{margin-right:auto}
+#share-panel #share-png{background:#185b47;color:white}
+@media(max-width:720px){
+  .share-body{grid-template-columns:minmax(0,1fr);grid-template-rows:42% 1fr;gap:10px}
+  .share-canvas{grid-row:1}
+  #share-preview{padding:8px}
+  .share-actions{padding:8px;gap:5px}
+  .share-actions button{font-size:.8rem;padding:8px 6px}
+}
 #selection-panel,#code-panel{width:min(94vw,38rem);max-height:90vh;overflow:auto}
 #selection-panel .panel-body,#code-panel .panel-body{display:block;padding:0 20px 20px}
 #selection-panel p,#code-panel p{line-height:1.5;overflow-wrap:anywhere}

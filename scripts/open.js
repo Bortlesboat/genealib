@@ -3,14 +3,14 @@ function selectedMedia(files, gedcoms) {
   const directories = gedcoms.map(file => (file.webkitRelativePath || '').split('/').slice(0,-1).join('/'));
   const index = new Map();
   for (const file of files) {
-    const path = file.webkitRelativePath || file.name;
+    const path = (file.webkitRelativePath || file.name).normalize('NFC');
     index.set(path, index.has(path) ? null : file);
   }
   return (raw,fileIndex = 0) => {
     const directory = directories[fileIndex];
     const path = raw.replaceAll('\\','/').replace(/^(\.\/)+/,'');
     if (/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(path) || path.split('/').includes('..')) return null;
-    return index.get(directory ? directory+'/'+path : path.split('/').at(-1));
+    return index.get((directory ? directory+'/'+path : path.split('/').at(-1)).normalize('NFC'));
   };
 }
 
@@ -66,13 +66,19 @@ async function attachMedia(tree, lookup) {
     for (const item of group.media) {
       let file = lookup(item.path,item.fileIndex);
       for (const index of item.otherFiles || []) file ||= lookup(item.path,index);
-      if (!file || !/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(file.type)) continue;
-      if (!urls.has(file)) urls.set(file,URL.createObjectURL(file));
+      if (!file) continue;
+      // These originals can accompany a display copy. Never interpret their contents
+      // as a web page or offer an active URL with a user-supplied content type.
+      const download = /\.(docx?|xlsx?|heic|jp2|json|zip)$/i.exec(file.name);
+      if (!download && !/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(file.type)) continue;
+      if (download) item.downloadOnly = download[1].toLowerCase();
+      if (!urls.has(file)) urls.set(file,URL.createObjectURL(download
+        ? file.slice(0,file.size,'application/octet-stream') : file));
       attachmentFiles.set(item,file);
       item.url = urls.get(file);
       item.filename = file.name;
-      item.pdf = file.type === 'application/pdf';
-      if (item.pdf) continue;
+      item.pdf = !download && file.type === 'application/pdf';
+      if (item.pdf || item.downloadOnly) continue;
       await registerPhoto(tree, item);
     }
   }

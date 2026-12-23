@@ -743,7 +743,7 @@ function routeComparison(people, edges, cards, partners, familyCards, options = 
     for (const row of rows) row.sort((a,b) => a.x-b.x);
     centerFamilyRows(rows,families.routes,position,cards,familyCards,padding,width-padding,options);
     const routed = routeComparisonLinks(orderedEdges, cards, position, rank, partners,
-      {width, padding, min, max, compact, ancestry:options.ancestry}, families, familyCards);
+      {width, padding, min, max, compact, ancestry:options.ancestry, spacing:options.spacing}, families, familyCards);
     const candidate = {...routed, position};
     const crossings = people.size > 700 || options.ancestry ? 0 : liftComparisonLeaves(candidate, cards, orderedEdges);
     const length = candidate.wires.reduce((total, {x1, y1, x2, y2}) => total + Math.abs(x1 - x2) + Math.abs(y1 - y2), 0);
@@ -791,7 +791,7 @@ function comparisonFamilies(edges, cards, rank, spanRows = false, parentGroups, 
   return {routes: [...families.values()], parentsByChild};
 }
 
-function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards = null, compact = false) {
+function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards = null, compact = false, spacing = 1) {
   const neighbours = new Map(Array.from(rank.keys(), id => [id, new Set()]));
   const pairs = routes.filter(({parents: [a, b]}) => b && partners.get(a)?.has(b))
     .sort((a, b) => b.children.length - a.children.length).map(route => route.parents);
@@ -816,7 +816,7 @@ function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards 
       const width = cards.get(id)?.width ?? 48;
       if (offsets.size) {
         const famW = prev && familyCards ? (familyCards.get([prev, id].sort().join(','))?.width || 0) : 0;
-        block.width += compact ? Math.max(26, famW + 8) : Math.max(44, famW + 16);
+        block.width += compact ? Math.max(26, famW + 8) : Math.max(44*spacing, famW + 16);
       }
       offsets.set(id, block.width + width / 2);
       block.width += width;
@@ -915,9 +915,9 @@ function comparisonDetour(exit, entry, blocked) {
 }
 
 function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, familyCards = null, compact = false,
-  {partnerWeight = 0, balancePartners} = {}) {
-  const gap = compact ? 18 : 64;
-  const {rows, household, pairs} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact);
+  {partnerWeight = 0, balancePartners, spacing = 1} = {}) {
+  const gap = compact ? 18 : 64*spacing;
+  const {rows, household, pairs} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact, spacing);
   const blocks = Array.from(rows.values()).flat();
   const cardX = id => household.get(id).x + household.get(id).offsets.get(id);
   // A card has room for only two adjacent partners. Count each additional
@@ -1239,7 +1239,7 @@ function centerParentJoins(routes, rows, order, position, rank, cards, partners,
   return right-left+2*padding;
 }
 
-function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing, ancestry},
+function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing, ancestry, spacing:branchSpacing = 1},
   {routes, parentsByChild} = comparisonFamilies(edges, cards, rank), familyCards = null) {
   const tracks = new Map(), occupied = new Map();
   const connectionWidths = new Map(), railPorts = new Map(), cardPorts = new Map();
@@ -1319,7 +1319,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     row.forEach((id, index) => order.set(id, index));
   }
   if (wildwood) alignWildwoodRelays(routes, rows, order, position, cards, partners);
-  width = centerParentJoins(routes,rows,order,position,rank,cards,partners,pedigree ? 8 : compact ? 18 : 64,width,padding);
+  width = centerParentJoins(routes,rows,order,position,rank,cards,partners,pedigree ? 8 : compact ? 18 : 64*branchSpacing,width,padding);
   // Only household neighbors are guaranteed a gap wide enough for the facts.
   // Other partners get a separate connector below the row, with its own label.
   const rails = [], joined = new Set();

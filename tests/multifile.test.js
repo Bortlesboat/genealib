@@ -324,6 +324,112 @@ test('identical inline paths resolve in every contributing directory, including 
   }
 });
 
+test('folder paths accept canonically equivalent accents and reject ambiguous matches', () => {
+  const api = importer();
+  const tree = input('Données/test.ged','');
+  const photo = input('Données/média/été.jpg'.normalize('NFD'),'','image/jpeg');
+  const second = input(photo.webkitRelativePath.normalize('NFC'),'','image/jpeg');
+  assert.equal(api.selectedMedia([tree,photo],[tree])('média/été.jpg'),photo);
+  assert.equal(api.selectedMedia([tree,photo,second],[tree])('média/été.jpg'),null);
+});
+
+test('a citation selects its sheet, retains the collection notes and keeps scans out of portraits', async () => {
+  const api = importer();
+  const source = ged(`0 @I@ INDI
+1 NAME Ada
+1 DEAT Y
+1 BIRT
+2 SOUR @S@
+3 OBJE @A@
+1 RESI
+2 SOUR @S@
+3 OBJE @A@
+1 OBJE @B@
+2 _PROFILE_ONLY Y
+2 CROP
+3 LEFT 10
+3 TOP 20
+3 HEIGHT 60
+3 WIDTH 40
+0 @A@ OBJE
+1 FILE a.jpg
+0 @B@ OBJE
+1 _GENEALIB_ROLE DOCUMENT
+1 FILE b.jpg
+0 @S@ SOUR
+1 TITL Register
+1 OBJE @A@
+1 OBJE @B@
+0 @G@ _COLLECTION
+1 TITL Research
+1 NOTE Compare both sheets.
+2 SOUR @S@
+3 OBJE @B@`);
+  const files = [input('tree.ged',source),input('a.jpg','','image/jpeg'),input('b.jpg','','image/jpeg')];
+  const opened = await api.openGedcomFiles(files,false);
+  const [person] = opened.people;
+  assert.equal(person.media.length,2);
+  const [face,sheet] = person.media;
+  assert.equal(face.profileOnly,true);
+  assert.equal(face.role,undefined);
+  assert.equal(sheet.path,'a.jpg');
+  assert.equal(sheet.role,'document');
+  const [note] = opened.collections[0].notes;
+  assert.equal(note.text,'Compare both sheets.');
+  assert.equal(note.media[0].url,'blob:b.jpg');
+  assert.equal((await api.openGedcomFiles(files,true)).collections.length,0);
+  const cards = fs.readFileSync(path.join(__dirname,'../scripts/cards.js'),'utf8');
+  const {cardImages,uniqueFigures,hasBiography} = vm.runInNewContext(cards+'\n;({cardImages,uniqueFigures,hasBiography})');
+  assert.deepEqual(Array.from(cardImages(person,true,false),m=>m.path),['b.jpg']);
+  assert.equal(hasBiography({notes:[],media:[face]}),false);
+  assert.equal([sheet,{...sheet},face,{...face,title:'Second'},{...face,crop:[0,0,1,1]}].filter(uniqueFigures()).length,4);
+});
+
+test('archive originals are download-only, with their PDF alongside and no HTML preview', async () => {
+  const api = importer();
+  const source = ged(`0 @I@ INDI
+1 NAME Ada
+1 OBJE @O@
+0 @O@ OBJE
+1 FILE book.docx
+1 FILE book.pdf
+1 FILE book.html`);
+  const doc = input('book.docx','book','');
+  doc.slice = (start,end,type) => {
+    assert.equal(type,'application/octet-stream');
+    return {webkitRelativePath:'download'};
+  };
+  const opened = await api.openGedcomFiles([input('tree.ged',source),doc,
+    input('book.pdf','pdf','application/pdf'),input('book.html','html','text/html')],false);
+  const [original,pdf,html] = opened.people[0].media;
+  assert.equal(original.downloadOnly,'docx');
+  assert.equal(original.url,'blob:download');
+  assert.equal(pdf.pdf,true);
+  assert.equal(html.url,undefined);
+  assert.equal(opened.photos.size,0);
+});
+
+test('reference sheets stay at their source until a citation selects them', () => {
+  const result = tree([ged(`0 @I@ INDI
+1 NAME Ada
+1 BIRT
+2 SOUR @S@
+1 NOTE Residence
+2 SOUR @S@
+3 OBJE @A@
+0 @A@ OBJE
+1 FILE sheet.jpg
+0 @B@ OBJE
+1 FILE index.jpg
+0 @S@ SOUR
+1 TITL Register
+1 OBJE @A@
+2 _GENEALIB_ROLE REFERENCE
+1 OBJE @B@`)]);
+  assert.deepEqual(result.people[0].media.map(m=>m.path),['index.jpg']);
+  assert.deepEqual(result.people[0].notes[0].media.map(m=>m.path),['sheet.jpg']);
+});
+
 test('citation images stay on their own biography, marriage or family note', async () => {
   const api = importer();
   const source = ged(`0 @P@ INDI

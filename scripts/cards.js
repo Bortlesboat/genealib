@@ -26,10 +26,13 @@ function demoCredit(ref) {
 
 function photoFigure(item, original = false, inline = false) {
   const figure = htmlElement('figure'), caption = htmlElement('figcaption');
-  const title = item.title || ui(item.pdf ? 'Document' : item.role === 'arms' ? 'Coat of arms' : 'Photograph');
-  if (item.url && !item.pdf) {
+  const documentFile = item.pdf || item.downloadOnly;
+  const title = item.title || ui(documentFile || item.role === 'document' ? 'Document'
+    : item.role === 'arms' ? 'Coat of arms' : 'Photograph');
+  if (item.url && !documentFile) {
     const image = htmlElement('img');
     image.alt = title;
+    if (!original) image.loading = 'lazy';
     image.src = !original && item.preview && !item.crop ? item.preview : item.url;
     if (original) figure.append(image);
     else {
@@ -59,8 +62,15 @@ function photoFigure(item, original = false, inline = false) {
     caption.append(credits);
   } else if (!item.demo && item.refs.length) caption.append(htmlElement('p',item.refs.join(' – '),'photo-sources'));
   if (!item.url) caption.append(htmlElement('small',ui(' – File unavailable')));
-  else if (!item.demo && (item.pdf || original)) {
-    const download = htmlElement('a',ui('Download original'));
+  else if (!item.demo && (documentFile || original)) {
+    if (item.pdf) {
+      const pdf = htmlElement('a','PDF');
+      pdf.href = item.url;
+      pdf.target = '_blank';
+      pdf.rel = 'noopener noreferrer';
+      caption.append(' – ',pdf);
+    }
+    const download = htmlElement('a',ui('Download original') + (item.downloadOnly ? ' ('+item.downloadOnly.toUpperCase()+')' : ''));
     download.href = item.url;
     download.download = item.filename;
     const action = htmlElement('span',' – ','card-action');
@@ -71,13 +81,31 @@ function photoFigure(item, original = false, inline = false) {
   return figure;
 }
 
-function addNotes(container, notes) {
+// A scan may illustrate several claims. Keep every citation and display the
+// same scan once per panel. A different crop, caption or file is a new figure.
+function uniqueFigures() {
+  const shown = new Set();
+  return item => {
+    if (!item.url) return true;
+    const key = JSON.stringify([item.url,item.crop,item.title,item.caption,item.refs]);
+    if (shown.has(key)) return false;
+    shown.add(key);
+    return true;
+  };
+}
+
+function hasBiography(record) {
+  return record.notes.length || record.media.some(item => !item.profileOnly);
+}
+
+function addNotes(container, notes, include = uniqueFigures()) {
   for (const note of notes) {
     const p = htmlElement('p',note.text,'description');
     if (note.refs.length) p.append(htmlElement('small',note.refs.join(' – ')));
-    if (!note.media.length) { container.append(p); continue; }
+    const figures = note.media.filter(include);
+    if (!figures.length) { container.append(p); continue; }
     const row = htmlElement('div','','illustrated-note'), images = htmlElement('div','','note-photos');
-    for (const item of note.media) images.append(photoFigure(item,false,true));
+    for (const item of figures) images.append(photoFigure(item,false,true));
     row.append(p,images);
     container.append(row);
   }
@@ -86,10 +114,12 @@ function addNotes(container, notes) {
 function addDetails(record, title, body, id) {
   const group = htmlElement('details');
   group.id = id;
-  addNotes(body,record.notes);
-  if (record.media.length) {
+  const include = uniqueFigures();
+  addNotes(body,record.notes,include);
+  const attachments = record.media.filter(item => !item.profileOnly && include(item));
+  if (attachments.length) {
     const gallery = htmlElement('div','','photos');
-    for (const item of record.media) gallery.append(photoFigure(item));
+    for (const item of attachments) gallery.append(photoFigure(item));
     body.append(gallery);
   }
   group.append(htmlElement('summary',title),body);
@@ -107,7 +137,7 @@ function renderGroups(tree) {
   document.getElementById('collections').replaceChildren();
   const unlinked = new Set(names.keys());
   for (const person of people) {
-    if (!person.notes.length && !person.media.length) continue;
+    if (!hasBiography(person)) continue;
     const profile = addDetails(person,person.name,htmlElement('div'),'profile-'+person.id);
     profile.dataset.person = person.id;
     profiles.append(profile);
@@ -147,7 +177,9 @@ function renderGroups(tree) {
     if (collection.place) section.dataset.place = collection.place;
     const grid = htmlElement('div','','collection-grid');
     for (const item of collection.media) grid.append(photoFigure(item));
-    section.append(htmlElement('h2',collection.title),grid,localLink(ui('Back to tree'),'tree','back-to-tree'));
+    section.append(htmlElement('h2',collection.title));
+    addNotes(section,collection.notes || []);
+    section.append(grid,localLink(ui('Back to tree'),'tree','back-to-tree'));
     document.getElementById('collections').append(section);
     nav.append(localLink(collection.title,section.id,'collection-jump'));
     nav.hidden = false;
@@ -212,7 +244,7 @@ function pedigreeCard(person, context, font) {
 // A shield has its own slot. Attaching arms never displaces a third photograph.
 function cardImages(record, portraits, arms) {
   if (!portraits && !arms) return [];
-  const available = record.media.filter(item => item.url && !item.pdf);
+  const available = record.media.filter(item => item.url && !item.pdf && !item.downloadOnly && item.role !== 'document');
   const photos = portraits ? available.filter(item => item.role !== 'arms').slice(0,3) : [];
   const shield = arms && available.find(item => item.role === 'arms');
   if (shield) photos.push(shield);
@@ -261,7 +293,7 @@ function cardFactory(incoming, font, images) {
     for (const fact of facts) rows.push(...lines(fact, false, factLimit));
     const photos = view === 'pedigree' ? [] : cardImages(record, images?.portraits ?? detailed, images?.arms ?? detailed);
     const photoHeight = photos.length ? 76 : 0;
-    const info = detailed && person && (record.notes.length || record.media.length);
+    const info = detailed && person && hasBiography(record);
     const minimum = compact ? (person ? 82 : 32) : (person ? 152 : 70);
     const width = Math.max(minimum, ...[...ancestors, ...rows].map(row => row.width + (compact ? 16 : 26)),
       info ? (compact ? 138 : 250) : 0, photos.length * 76);

@@ -545,8 +545,9 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         valueOfTag(first(link,'DATA'),'TEXT')].filter(Boolean).join(', ');
     }).filter(Boolean))];
   }
-  function media(node, includeCitations = false) {
+  function media(node, includeCitations = false, gallery) {
     const links = tagged(node,'OBJE');
+    const direct = new Set(links);
     if (includeCitations) {
       // Keep illustrations on the note or event that cites them. A merged
       // note may cite the same media record in more than one source.
@@ -555,8 +556,11 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         const attachments = tagged(citation,'OBJE');
         // Events also display images on the source record. Notes only show
         // the images chosen for that particular passage.
-        if (citation.reference && Object.hasOwn(eventNames,node.tag)) {
-          attachments.push(...tagged(resolve(citation),'OBJE'));
+        if (!attachments.length && citation.reference && Object.hasOwn(eventNames,node.tag)) {
+          // A complete volume can be catalogued at the source without
+          // inserting all its sheets into every relative's biography.
+          attachments.push(...tagged(resolve(citation),'OBJE').filter(link =>
+            valueOfTag(link,'_GENEALIB_ROLE') !== 'REFERENCE'));
         }
         for (const link of attachments) {
           const object = resolve(link);
@@ -567,6 +571,12 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
     }
     return links.flatMap(link => {
       const object = resolve(link), crop = first(link,'CROP');
+      // Events often cite the same register on several facts. Deduplicate
+      // inherited attachments by object identity within this record only.
+      if (gallery && !crop) {
+        if (!direct.has(link) && gallery.has(object)) return [];
+        gallery.add(object);
+      }
       const role = valueOfTag(link,'_GENEALIB_ROLE') || valueOfTag(object,'_GENEALIB_ROLE');
       return tagged(object,'FILE').map(file => {
         const title = first(link,'TITL') || first(file,'TITL') || first(object,'TITL');
@@ -575,6 +585,8 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         const item = {path:file.value, title:title?.value || '', caption:caption?.value || '', refs:citations(object),
           crop:crop && ['LEFT','TOP','WIDTH','HEIGHT'].map(tag => Number(valueOfTag(crop,tag)))};
         if (role === 'ARMS') item.role = 'arms';
+        else if (!crop && (role === 'DOCUMENT' || !direct.has(link))) item.role = 'document';
+        if (valueOfTag(link,'_PROFILE_ONLY') === 'Y') item.profileOnly = true;
         if (file.fileIndex !== undefined) item.fileIndex = file.fileIndex;
         if (file.otherFiles) {
           if (link.reference) item.otherFiles = file.otherFiles;
@@ -589,7 +601,8 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
   function details(record, ids, owner = ids[0]) {
     const result = {basic:[], places:[], facts:[], notes:[], media:[]};
     if (filtered) return result;
-    result.media = media(record);
+    const gallery = new Set();
+    result.media = media(record,false,gallery);
     function note(item) {
       const source = resolve(item);
       if (source.value) {
@@ -620,7 +633,7 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
       if (tag === 'ADOP') adoptionEvents.set(node,event);
       events.push(event);
       for (const child of node.children) if (child.tag === 'NOTE' || child.tag === 'SNOTE') note(child);
-      result.media.push(...media(node,true));
+      result.media.push(...media(node,true,gallery));
     }
     return result;
   }
@@ -815,8 +828,9 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
   for (const record of records.values()) {
     if (!filtered && record.tag === '_COLLECTION') {
       const title = first(record,'TITL') || first(record,'NAME');
+      const {media:items,notes} = details(record,[]);
       const collection = {title:title?.value || 'Collection', untitled:!title?.value,
-        place:valueOfTag(record,'PLAC'), media:media(record)};
+        place:valueOfTag(record,'PLAC'), media:items, notes};
       translatedField(collection,'title',title);
       translatedField(collection,'place',first(record,'PLAC'));
       collections.push(collection);

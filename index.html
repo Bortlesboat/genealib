@@ -201,7 +201,7 @@ padding-block:12px;font-size:1rem}
 #tree-controls #tree-width,#tree-controls #generations{width:10rem;min-width:3rem;height:1.75rem;padding:0;background:transparent;cursor:pointer}
 #tree-controls #generations{accent-color:#315b46}
 #generation-value{min-width:3ch;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
-#tree-width-value{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums;color:#315b46;font-weight:600}
+#tree-width-value,#share-width-value{min-width:4ch;text-align:end;font-variant-numeric:tabular-nums;color:#315b46;font-weight:600}
 .display-row .legend{margin:0;font-size:.81rem}
 .view-row,.view-actions,.output-tools{flex-wrap:wrap;gap:8px clamp(12px,1vw,18px)}
 .view-actions,.output-tools{flex:auto}
@@ -474,7 +474,7 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 }
 #tree-controls.collapsed :is(.archive-actions,.view-row,.output-tools){display:contents}
 #tree-controls.collapsed .archive-actions>div+div{width:auto;flex:none}
-#tree-controls.collapsed :is(.search-row,#compare-controls,.display-row,.view-actions,.export-actions,#demo-paths,#open-print),
+#tree-controls.collapsed :is(.search-row,#compare-controls,.display-row,.view-actions,.export-actions,#demo-paths,#open-print,#open-share),
 #tree-controls.collapsed ~ #word-results{display:none}
 #tree-controls.collapsed .zoom{margin-inline-start:auto}
 @media(max-width:60rem){
@@ -511,6 +511,41 @@ display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .tool-panel form{justify-content:space-between;padding:14px 20px;z-index:2}
 .tool-panel h2{font:normal 1.55rem/1.15 Georgia,serif;margin:0}
 #archive-heading{font-family:inherit}
+#share-panel[open]{display:flex;flex-direction:column;width:min(75rem,96vw);height:min(58rem,94dvh);overflow:hidden}
+#share-heading{font:650 1.24rem/1.2 Inter,sans-serif}
+.share-body{display:grid;grid-template-columns:minmax(19rem,31%) minmax(0,1fr);flex:1;min-height:0}
+#share-fields{overflow:auto;overscroll-behavior:contain;padding:0 18px 24px}
+#share-fields,#share-fields :is(#share-pair,#share-pickers,#share-privacy,#share-records,#share-rows,fieldset){
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;min-width:0}
+#share-fields :is(input[type=text],textarea){min-width:0;width:100%;resize:vertical;font:400 .9rem/1.4 Inter,sans-serif;
+  background:white;color:inherit;padding:8px 10px;border:1px solid #a8b9ac;border-radius:6px}
+#share-fields .share-check{display:flex;align-items:center;font-weight:450;gap:7px}
+#share-width-control{display:grid;grid-template-columns:1fr auto;align-items:center}
+#share-width{grid-column:1/-1;width:100%;margin:0;cursor:pointer;accent-color:#185b47}
+#share-fields :is(summary,legend){font-weight:650;cursor:pointer}
+#share-fields details label{margin-top:10px}
+#share-fields fieldset,#share-cards{margin:0;padding:12px;border:1px solid #c3d1c6;border-radius:8px}
+#share-fields p{font-size:.82rem;margin:0;color:#526659}
+.share-canvas{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#e1e8df}
+#share-preview{display:flex;overflow:auto;overscroll-behavior:contain;padding:16px}
+#share-preview svg{margin:auto;flex:none;width:auto;height:auto;max-height:100%;max-width:100%;box-shadow:0 2px 12px #1636251a}
+#share-preview.enlarged svg{width:150%;min-width:864px;max-width:none;max-height:none}
+#share-preview [data-card-index]{cursor:pointer}
+#share-preview [data-card-index]:hover rect{stroke:#b46b30;stroke-width:3}
+#share-status{font-size:.9rem;text-align:center;padding:0 14px}
+#share-status:empty{display:none}
+#share-preview:empty{display:none}
+#share-preview:empty+.share-message{place-self:center;max-width:44ch;line-height:1.55;color:#23483f;text-align:center}
+.share-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;flex-wrap:wrap}
+#share-zoom{margin-right:auto}
+#share-panel #share-png{background:#185b47;color:white}
+@media(max-width:720px){
+  .share-body{grid-template-columns:minmax(0,1fr);grid-template-rows:42% 1fr;gap:10px}
+  .share-canvas{grid-row:1}
+  #share-preview{padding:8px}
+  .share-actions{padding:8px;gap:5px}
+  .share-actions button{font-size:.8rem;padding:8px 6px}
+}
 #selection-panel,#code-panel{width:min(94vw,38rem);max-height:90vh;overflow:auto}
 #selection-panel .panel-body,#code-panel .panel-body{display:block;padding:0 20px 20px}
 #selection-panel p,#code-panel p{line-height:1.5;overflow-wrap:anywhere}
@@ -1827,9 +1862,10 @@ For more information on this, and how to apply and follow the GNU AGPL, see
   </div>
   <div role="group" aria-label="Tools">
     <button type="button" id="demo-controls" aria-expanded="true"
-            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print word-results">Tree controls</button>
+            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print open-share word-results">Tree controls</button>
     <button type="button" id="demo-paths" aria-controls="compare-controls tree" hidden>Five paths from Queen Victoria</button>
     <button type="button" id="open-print" aria-haspopup="dialog">Print PDF</button>
+    <button type="button" id="open-share" aria-haspopup="dialog">Create graphic</button>
   </div>
 </div>
 <div class="search-row" id="tree-search">
@@ -2044,6 +2080,7 @@ For more information on this, and how to apply and follow the GNU AGPL, see
             <button type="button" id="save-pdf">PDF</button>
             <button type="button" id="save-svg">SVG</button>
             <button type="button" id="save-png">PNG (350 dpi)</button>
+            <button type="button" id="save-image" aria-haspopup="dialog">Create graphic</button>
             <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
           </div>
         </div>
@@ -2282,6 +2319,78 @@ For more information on this, and how to apply and follow the GNU AGPL, see
     <p data-full>Review notes, sources and photos before sharing. They can mention or show other people.</p>
     <button type="button" id="selection-go">Save HTML</button>
     <span id="selection-status" role="status"></span>
+  </div>
+</dialog>
+<dialog id="share-panel" class="tool-panel" aria-labelledby="share-heading">
+  <form method="dialog"><h2 id="share-heading">Create graphic</h2><button>Close</button></form>
+  <div class="share-body">
+    <div id="share-fields">
+      <label>Layout
+        <select id="share-layout">
+          <option value="tree">Current tree</option>
+          <option value="generations">Generations</option>
+          <option value="paths">All paths to shared ancestors</option>
+          <option value="branches">Key branches</option>
+          <option value="records">Present documentary evidence</option>
+        </select>
+      </label>
+      <div id="share-pair">
+        <div id="share-pickers"></div>
+        <label><span id="share-route-label">Path</span><select id="share-route"></select></label>
+        <label class="share-check"><input type="checkbox" id="share-partner" checked> Show partners</label>
+        <label class="share-check"><input type="checkbox" id="share-third-on"> Add a third person</label>
+        <div id="share-extra" hidden></div>
+      </div>
+      <div id="share-width-control">
+        <label for="share-width">Tree width</label>
+        <output id="share-width-value" for="share-width">100%</output>
+        <input type="range" min="60" max="500" step="5" value="100" id="share-width" aria-controls="share-preview">
+      </div>
+      <div id="share-records" hidden>
+        <p id="share-record-help"></p>
+        <div id="share-rows"></div>
+        <button type="button" id="share-add">Add record</button>
+      </div>
+      <label>Title<input id="share-title" type="text" maxlength="160"></label>
+      <label>Subtitle<textarea id="share-subtitle" rows="2" maxlength="360"></textarea></label>
+      <div id="share-privacy">
+        <label>Hide names and images
+          <select id="share-mask">
+            <option value="-1">No masking</option>
+            <option value="0">Me</option>
+            <option value="1">Through my parents</option>
+            <option value="2">Through my grandparents</option>
+            <option value="3">Through my great-grandparents</option>
+          </select>
+        </label>
+        <div id="share-reference" hidden></div>
+        <label class="share-check"><input type="checkbox" id="share-include"> Show me below my parent</label>
+        <label class="share-check"><input type="checkbox" id="share-photos" checked> Photos and documents</label>
+        <details id="share-cards">
+          <summary>Edit person cards</summary>
+          <label>Person<select id="share-card"></select></label>
+          <label>Display name<input id="share-name" type="text" maxlength="100"></label>
+          <label>Caption<input id="share-caption" type="text" maxlength="160"></label>
+          <label>Thumbnail<select id="share-photo"></select></label>
+        </details>
+      </div>
+      <label>Callout<textarea id="share-summary" rows="2" maxlength="360"></textarea></label>
+      <label>Source note<textarea id="share-note" rows="2" maxlength="360"></textarea></label>
+      <p>Check names, custom text and images before sharing. Addresses and biographies are left out.</p>
+    </div>
+    <div class="share-canvas">
+      <div id="share-preview"></div>
+      <div class="share-message">
+        <p id="share-status" role="status"></p>
+        <button type="button" id="share-start" hidden>Add record</button>
+      </div>
+    </div>
+  </div>
+  <div class="share-actions">
+    <button type="button" id="share-zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="share-svg">SVG</button>
+    <button type="button" id="share-pdf">PDF</button>
+    <button type="button" id="share-png">PNG (350 dpi)</button>
   </div>
 </dialog>
 <dialog id="code-panel" class="tool-panel" aria-labelledby="code-heading">
@@ -3232,6 +3341,56 @@ async function startKennedyTour({byName, openMap, show, focus, fit, swap, leave}
 </script>
 <script>
 const spanishText = {
+  'Create graphic':'Crear gráfico',
+  'Key branches':'Ramas principales',
+  'Present documentary evidence':'Presentar pruebas documentales',
+  'Documentary evidence':'Pruebas documentales',
+  'Automatic document selection is off while names or images are hidden.':'Al ocultar nombres o imágenes, los documentos se eligen manualmente.',
+  'One linked document image per person is selected when available. You can change the images and text.':'Se selecciona una imagen de documento por persona si la hay. Puedes cambiar las imágenes y los textos.',
+  'No document images are linked to the selected people.':'Las personas seleccionadas no tienen imágenes de documentos vinculadas.',
+  'Choose a thumbnail or enter record details to see the preview.':'Elige una miniatura o escribe los datos de un documento para ver la vista previa.',
+  'No images are loaded. Enter record details or open the folder containing your tree and images.':'No se han cargado imágenes. Escribe los datos de un documento o abre la carpeta que contiene el árbol y las imágenes.',
+  'Path':'Vía',
+  'Add a third person':'Añadir una tercera persona',
+  'Title':'Título',
+  'Subtitle':'Subtítulo',
+  'Add record':'Añadir documento',
+  'Hide names and images':'Ocultar nombres e imágenes',
+  'No masking':'Mostrar todo',
+  'Me':'Yo',
+  'Through my parents':'Hasta mis padres',
+  'Through my grandparents':'Hasta mis abuelos',
+  'Through my great-grandparents':'Hasta mis bisabuelos',
+  'Show me below my parent':'Mostrarme debajo de mi padre o madre',
+  'Edit person cards':'Editar fichas de personas',
+  'Display name':'Nombre que se muestra',
+  'Caption':'Texto al pie',
+  'Thumbnail':'Miniatura',
+  'Callout':'Texto destacado',
+  'Source note':'Nota sobre las fuentes',
+  'Check names, custom text and images before sharing. Addresses and biographies are left out.':'Revisa los nombres, textos e imágenes antes de compartir. Se omiten las direcciones y biografías.',
+  'Person 3':'Persona 3',
+  'My dad':'Mi padre',
+  'My mom':'Mi madre',
+  'My parent':'Mi progenitor',
+  'My grandpa':'Mi abuelo',
+  'My grandma':'Mi abuela',
+  'My grandparent':'Mi abuelo o abuela',
+  'My great-grandpa':'Mi bisabuelo',
+  'My great-grandma':'Mi bisabuela',
+  'My great-grandparent':'Mi bisabuelo o bisabuela',
+  'No image':'Sin imagen',
+  'Record':'Documento',
+  'Person, date or type':'Persona, fecha o tipo',
+  'Only one document was selected. Add another manually or choose someone else.':'Solo se ha seleccionado un documento. Puedes añadir otro manualmente o elegir a otra persona.',
+  'Description':'Descripción',
+  'Remove':'Quitar',
+  'Choose who you are in the tree.':'Elige quién eres en el árbol.',
+  'Choose two different people.':'Elige a dos personas distintas.',
+  'No shared ancestry found. Try the current tree layout.':'No se han encontrado antepasados comunes. Prueba con la vista del árbol actual.',
+  'Choose a third descendant of the same ancestors.':'Elige a una tercera persona que descienda de los mismos antepasados.',
+  'Dashed lines skip generations.':'Las líneas discontinuas omiten generaciones.',
+  'Choose a smaller branch or compare through one ancestor.':'Elige una rama más pequeña o compara a través de un solo antepasado.',
   'See how it works':'Ver cómo funciona',
   'A guided tour with the Kennedy family':'Una visita guiada con la familia Kennedy',
   'No file yet?':'¿Aún no tienes un archivo?',
@@ -3795,6 +3954,56 @@ const spanishText = {
 };
 
 const catalanText = {
+  'Create graphic':'Crea un gràfic',
+  'Key branches':'Branques principals',
+  'Present documentary evidence':'Presenta proves documentals',
+  'Documentary evidence':'Proves documentals',
+  'Automatic document selection is off while names or images are hidden.':'Quan s’amaguen noms o imatges, els documents es trien manualment.',
+  'One linked document image per person is selected when available. You can change the images and text.':'Se selecciona una imatge de document per persona si n’hi ha. Pots canviar les imatges i els textos.',
+  'No document images are linked to the selected people.':'Les persones seleccionades no tenen imatges de documents vinculades.',
+  'Choose a thumbnail or enter record details to see the preview.':'Tria una miniatura o escriu les dades d’un document per veure la previsualització.',
+  'No images are loaded. Enter record details or open the folder containing your tree and images.':'No s’han carregat imatges. Escriu les dades d’un document o obre la carpeta que conté l’arbre i les imatges.',
+  'Path':'Camí',
+  'Add a third person':'Afegeix una tercera persona',
+  'Title':'Títol',
+  'Subtitle':'Subtítol',
+  'Add record':'Afegeix un document',
+  'Hide names and images':'Amaga els noms i les imatges',
+  'No masking':'Mostra-ho tot',
+  'Me':'Jo',
+  'Through my parents':'Fins als meus pares',
+  'Through my grandparents':'Fins als meus avis',
+  'Through my great-grandparents':'Fins als meus besavis',
+  'Show me below my parent':'Mostra’m sota el pare o la mare',
+  'Edit person cards':'Edita les fitxes personals',
+  'Display name':'Nom que es mostra',
+  'Caption':'Peu de foto',
+  'Thumbnail':'Miniatura',
+  'Callout':'Text destacat',
+  'Source note':'Nota sobre les fonts',
+  'Check names, custom text and images before sharing. Addresses and biographies are left out.':'Revisa els noms, textos i imatges abans de compartir. S’ometen les adreces i les biografies.',
+  'Person 3':'Persona 3',
+  'My dad':'El meu pare',
+  'My mom':'La meva mare',
+  'My parent':'El meu progenitor',
+  'My grandpa':'El meu avi',
+  'My grandma':'La meva àvia',
+  'My grandparent':'El meu avi o àvia',
+  'My great-grandpa':'El meu besavi',
+  'My great-grandma':'La meva besàvia',
+  'My great-grandparent':'El meu besavi o besàvia',
+  'No image':'Sense imatge',
+  'Record':'Document',
+  'Person, date or type':'Persona, data o tipus',
+  'Only one document was selected. Add another manually or choose someone else.':'Només s’ha seleccionat un document. Pots afegir-ne un altre manualment o triar una altra persona.',
+  'Description':'Descripció',
+  'Remove':'Treu',
+  'Choose who you are in the tree.':'Tria qui ets a l’arbre.',
+  'Choose two different people.':'Tria dues persones diferents.',
+  'No shared ancestry found. Try the current tree layout.':'No s’han trobat avantpassats comuns. Prova la vista de l’arbre actual.',
+  'Choose a third descendant of the same ancestors.':'Tria una tercera persona que descendeixi dels mateixos avantpassats.',
+  'Dashed lines skip generations.':'Les línies discontínues ometen generacions.',
+  'Choose a smaller branch or compare through one ancestor.':'Tria una branca més petita o compara a través d’un sol avantpassat.',
   'See how it works':'Veure com funciona',
   'A guided tour with the Kennedy family':'Una visita guiada amb la família Kennedy',
   'No file yet?':'Encara no tens cap fitxer?',
@@ -4356,6 +4565,56 @@ const catalanText = {
 };
 
 const russianText = {
+  'Create graphic':'Создать схему',
+  'Key branches':'Основные ветви',
+  'Present documentary evidence':'Показать документальные свидетельства',
+  'Documentary evidence':'Документальные свидетельства',
+  'Automatic document selection is off while names or images are hidden.':'Если имена или изображения скрыты, документы нужно выбрать вручную.',
+  'One linked document image per person is selected when available. You can change the images and text.':'Для каждого человека по возможности выбрано одно изображение документа. Изображения и текст можно изменить.',
+  'No document images are linked to the selected people.':'С выбранными людьми не связаны изображения документов.',
+  'Choose a thumbnail or enter record details to see the preview.':'Выберите миниатюру или введите сведения о документе для предварительного просмотра.',
+  'No images are loaded. Enter record details or open the folder containing your tree and images.':'Изображения не загружены. Введите сведения о документе или откройте папку с деревом и изображениями.',
+  'Path':'Путь',
+  'Add a third person':'Добавить третьего человека',
+  'Title':'Заголовок',
+  'Subtitle':'Подзаголовок',
+  'Add record':'Добавить документ',
+  'Hide names and images':'Скрыть имена и изображения',
+  'No masking':'Показывать всё',
+  'Me':'Я',
+  'Through my parents':'До родителей включительно',
+  'Through my grandparents':'До бабушек и дедушек включительно',
+  'Through my great-grandparents':'До прабабушек и прадедушек включительно',
+  'Show me below my parent':'Показать меня под отцом или матерью',
+  'Edit person cards':'Изменить карточки людей',
+  'Display name':'Отображаемое имя',
+  'Caption':'Подпись',
+  'Thumbnail':'Миниатюра',
+  'Callout':'Выделенный текст',
+  'Source note':'Примечание об источниках',
+  'Check names, custom text and images before sharing. Addresses and biographies are left out.':'Перед публикацией проверьте имена, текст и изображения. Адреса и биографии не включаются.',
+  'Person 3':'Человек 3',
+  'My dad':'Мой папа',
+  'My mom':'Моя мама',
+  'My parent':'Мой родитель',
+  'My grandpa':'Мой дедушка',
+  'My grandma':'Моя бабушка',
+  'My grandparent':'Мой дедушка или бабушка',
+  'My great-grandpa':'Мой прадедушка',
+  'My great-grandma':'Моя прабабушка',
+  'My great-grandparent':'Мой прадедушка или прабабушка',
+  'No image':'Без изображения',
+  'Record':'Документ',
+  'Person, date or type':'Человек, дата или тип',
+  'Only one document was selected. Add another manually or choose someone else.':'Выбран только один документ. Добавьте второй вручную или выберите другого человека.',
+  'Description':'Описание',
+  'Remove':'Удалить',
+  'Choose who you are in the tree.':'Выберите себя в дереве.',
+  'Choose two different people.':'Выберите двух разных людей.',
+  'No shared ancestry found. Try the current tree layout.':'Общих предков не найдено. Попробуйте вид «Текущее дерево».',
+  'Choose a third descendant of the same ancestors.':'Выберите третьего потомка тех же предков.',
+  'Dashed lines skip generations.':'Пунктирные линии обозначают пропущенные поколения.',
+  'Choose a smaller branch or compare through one ancestor.':'Выберите меньшую ветвь или сравните через одного предка.',
   'See how it works':'Как это работает',
   'A guided tour with the Kennedy family':'Знакомство с Genealib на примере семьи Кеннеди',
   'No file yet?':'Ещё нет файла?',
@@ -4742,6 +5001,56 @@ const genitiveMonths = {
 };
 
 const greekText = {
+  'Create graphic':'Δημιουργία γραφήματος',
+  'Key branches':'Κύριοι κλάδοι',
+  'Present documentary evidence':'Παρουσίαση τεκμηρίων',
+  'Documentary evidence':'Τεκμήρια',
+  'Automatic document selection is off while names or images are hidden.':'Όταν αποκρύπτονται ονόματα ή εικόνες, επιλέγετε τα έγγραφα χειροκίνητα.',
+  'One linked document image per person is selected when available. You can change the images and text.':'Επιλέγεται μία εικόνα εγγράφου ανά άτομο, εφόσον υπάρχει. Μπορείτε να αλλάξετε τις εικόνες και το κείμενο.',
+  'No document images are linked to the selected people.':'Δεν υπάρχουν εικόνες εγγράφων που να συνδέονται με τα επιλεγμένα άτομα.',
+  'Choose a thumbnail or enter record details to see the preview.':'Επιλέξτε μια μικρογραφία ή εισαγάγετε στοιχεία εγγράφου για να δείτε την προεπισκόπηση.',
+  'No images are loaded. Enter record details or open the folder containing your tree and images.':'Δεν έχουν φορτωθεί εικόνες. Εισαγάγετε στοιχεία εγγράφου ή ανοίξτε τον φάκελο με το δέντρο και τις εικόνες.',
+  'Path':'Διαδρομή',
+  'Add a third person':'Προσθήκη τρίτου προσώπου',
+  'Title':'Τίτλος',
+  'Subtitle':'Υπότιτλος',
+  'Add record':'Προσθήκη εγγράφου',
+  'Hide names and images':'Απόκρυψη ονομάτων και εικόνων',
+  'No masking':'Εμφάνιση όλων',
+  'Me':'Εγώ',
+  'Through my parents':'Μέχρι τους γονείς μου',
+  'Through my grandparents':'Μέχρι τους παππούδες μου',
+  'Through my great-grandparents':'Μέχρι τους προπαππούδες μου',
+  'Show me below my parent':'Εμφάνισή μου κάτω από τον γονέα μου',
+  'Edit person cards':'Επεξεργασία καρτών προσώπων',
+  'Display name':'Εμφανιζόμενο όνομα',
+  'Caption':'Λεζάντα',
+  'Thumbnail':'Μικρογραφία',
+  'Callout':'Επισήμανση',
+  'Source note':'Σημείωση πηγών',
+  'Check names, custom text and images before sharing. Addresses and biographies are left out.':'Ελέγξτε τα ονόματα, τα κείμενα και τις εικόνες πριν τα μοιραστείτε. Οι διευθύνσεις και οι βιογραφίες παραλείπονται.',
+  'Person 3':'Πρόσωπο 3',
+  'My dad':'Ο μπαμπάς μου',
+  'My mom':'Η μαμά μου',
+  'My parent':'Ο γονέας μου',
+  'My grandpa':'Ο παππούς μου',
+  'My grandma':'Η γιαγιά μου',
+  'My grandparent':'Ο παππούς ή η γιαγιά μου',
+  'My great-grandpa':'Ο προπάππους μου',
+  'My great-grandma':'Η προγιαγιά μου',
+  'My great-grandparent':'Ο προπάππους ή η προγιαγιά μου',
+  'No image':'Χωρίς εικόνα',
+  'Record':'Έγγραφο',
+  'Person, date or type':'Άτομο, ημερομηνία ή τύπος',
+  'Only one document was selected. Add another manually or choose someone else.':'Επιλέχθηκε μόνο ένα έγγραφο. Προσθέστε άλλο ένα χειροκίνητα ή επιλέξτε άλλο άτομο.',
+  'Description':'Περιγραφή',
+  'Remove':'Αφαίρεση',
+  'Choose who you are in the tree.':'Επιλέξτε τον εαυτό σας στο δέντρο.',
+  'Choose two different people.':'Επιλέξτε δύο διαφορετικά πρόσωπα.',
+  'No shared ancestry found. Try the current tree layout.':'Δεν βρέθηκαν κοινοί πρόγονοι. Δοκιμάστε τη διάταξη του τρέχοντος δέντρου.',
+  'Choose a third descendant of the same ancestors.':'Επιλέξτε τρίτο απόγονο των ίδιων προγόνων.',
+  'Dashed lines skip generations.':'Οι διακεκομμένες γραμμές παραλείπουν γενιές.',
+  'Choose a smaller branch or compare through one ancestor.':'Επιλέξτε μικρότερο κλάδο ή συγκρίνετε μέσω ενός προγόνου.',
   'See how it works':'Δείτε πώς λειτουργεί',
   'A guided tour with the Kennedy family':'Ξενάγηση με την οικογένεια Κένεντι',
   'No file yet?':'Δεν έχετε ακόμη αρχείο;',
@@ -6313,8 +6622,9 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         valueOfTag(first(link,'DATA'),'TEXT')].filter(Boolean).join(', ');
     }).filter(Boolean))];
   }
-  function media(node, includeCitations = false) {
+  function media(node, includeCitations = false, gallery) {
     const links = tagged(node,'OBJE');
+    const direct = new Set(links);
     if (includeCitations) {
       // Keep illustrations on the note or event that cites them. A merged
       // note may cite the same media record in more than one source.
@@ -6323,8 +6633,11 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         const attachments = tagged(citation,'OBJE');
         // Events also display images on the source record. Notes only show
         // the images chosen for that particular passage.
-        if (citation.reference && Object.hasOwn(eventNames,node.tag)) {
-          attachments.push(...tagged(resolve(citation),'OBJE'));
+        if (!attachments.length && citation.reference && Object.hasOwn(eventNames,node.tag)) {
+          // A complete volume can be catalogued at the source without
+          // inserting all its sheets into every relative's biography.
+          attachments.push(...tagged(resolve(citation),'OBJE').filter(link =>
+            valueOfTag(link,'_GENEALIB_ROLE') !== 'REFERENCE'));
         }
         for (const link of attachments) {
           const object = resolve(link);
@@ -6335,6 +6648,12 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
     }
     return links.flatMap(link => {
       const object = resolve(link), crop = first(link,'CROP');
+      // Events often cite the same register on several facts. Deduplicate
+      // inherited attachments by object identity within this record only.
+      if (gallery && !crop) {
+        if (!direct.has(link) && gallery.has(object)) return [];
+        gallery.add(object);
+      }
       const role = valueOfTag(link,'_GENEALIB_ROLE') || valueOfTag(object,'_GENEALIB_ROLE');
       return tagged(object,'FILE').map(file => {
         const title = first(link,'TITL') || first(file,'TITL') || first(object,'TITL');
@@ -6343,6 +6662,8 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
         const item = {path:file.value, title:title?.value || '', caption:caption?.value || '', refs:citations(object),
           crop:crop && ['LEFT','TOP','WIDTH','HEIGHT'].map(tag => Number(valueOfTag(crop,tag)))};
         if (role === 'ARMS') item.role = 'arms';
+        else if (!crop && (role === 'DOCUMENT' || !direct.has(link))) item.role = 'document';
+        if (valueOfTag(link,'_PROFILE_ONLY') === 'Y') item.profileOnly = true;
         if (file.fileIndex !== undefined) item.fileIndex = file.fileIndex;
         if (file.otherFiles) {
           if (link.reference) item.otherFiles = file.otherFiles;
@@ -6357,7 +6678,8 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
   function details(record, ids, owner = ids[0]) {
     const result = {basic:[], places:[], facts:[], notes:[], media:[]};
     if (filtered) return result;
-    result.media = media(record);
+    const gallery = new Set();
+    result.media = media(record,false,gallery);
     function note(item) {
       const source = resolve(item);
       if (source.value) {
@@ -6388,7 +6710,7 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
       if (tag === 'ADOP') adoptionEvents.set(node,event);
       events.push(event);
       for (const child of node.children) if (child.tag === 'NOTE' || child.tag === 'SNOTE') note(child);
-      result.media.push(...media(node,true));
+      result.media.push(...media(node,true,gallery));
     }
     return result;
   }
@@ -6583,8 +6905,9 @@ function gedcomTree(records, filtered, language, multiple, anonymize) {
   for (const record of records.values()) {
     if (!filtered && record.tag === '_COLLECTION') {
       const title = first(record,'TITL') || first(record,'NAME');
+      const {media:items,notes} = details(record,[]);
       const collection = {title:title?.value || 'Collection', untitled:!title?.value,
-        place:valueOfTag(record,'PLAC'), media:media(record)};
+        place:valueOfTag(record,'PLAC'), media:items, notes};
       translatedField(collection,'title',title);
       translatedField(collection,'place',first(record,'PLAC'));
       collections.push(collection);
@@ -7920,6 +8243,10 @@ async function makeTreePdf(source, images, print, legend, profiles = []) {
   await loadTreePdfFonts();
   const font = source.getAttribute('font-family');
   const {drawing: chart, width, height} = treeExportDrawing(source, images, legend, font || 'tree-sans', profiles);
+  return treeDrawingPdf(chart,width,height,font,images,print);
+}
+
+async function treeDrawingPdf(chart,width,height,font,images,print) {
   if (print) {
     // Fit the final vector drawing, including the legend and expanded content.
     const {orientation,box} = fitTreePage({width,height},print.paper);
@@ -9115,7 +9442,7 @@ function alignCompactRows(rows, routes, width) {
 // Work back from the final child positions, after wrapping and horizontal
 // spacing. Keep a household together and move its connecting point over
 // the children. When two unions share a person, favor the sibling fork.
-function centerFamilyRows(rows, routes, position, cards, familyCards, left, right, {pedigree, wildwood}) {
+function centerFamilyRows(rows, routes, position, cards, familyCards, left, right, {pedigree, wildwood, spacing = 1}) {
   const outgoing = new Map();
   for (const route of routes) {
     const id = route.parents[0];
@@ -9126,7 +9453,7 @@ function centerFamilyRows(rows, routes, position, cards, familyCards, left, righ
   const half = id => cards.get(id).width/2;
   for (let i=rows.length-1; i>=0; i--) {
     const row = rows[i];
-    const gap = pedigree ? 8 : 64;
+    const gap = pedigree ? 8 : 64*spacing;
     const slots = row.map(block => {
       const ids = [...block.offsets.keys()];
       const lo = Math.min(...ids.map(id => x(id)-half(id)));
@@ -9243,7 +9570,7 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
   const byYear = shared || wildwood;
   const adjustable = Boolean((compact || wildwood || options.ancestry) && people.size > 1);
   const treeWidth = adjustable ? options.treeWidth ?? 100 : 100;
-  const gap = compact ? 18 : 64;
+  const gap = compact ? 18 : 64*(options.spacing ?? 1);
   const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
   const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,compact,options);
   const groups = networkHouseholds(edges,initial,partners,plan,gap,families.routes);
@@ -9357,8 +9684,8 @@ function fitFamilyColumn(rows, limit, gap) {
 }
 
 function packFamilyColumns(panels, cards, partners, familyCards, padding, options) {
-  const {compact,wildwood,birthYears} = options;
-  const gap = compact ? 18 : 64;
+  const {compact,wildwood,birthYears,spacing = 1} = options;
+  const gap = compact ? 18 : 64*spacing;
   // A wholly undated family has no calendar anchor. Keep its own row order.
   const dated = new Set();
   if (panels.length > 1 && birthYears?.size) {
@@ -9400,7 +9727,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
     const span = fitFamilyColumn(occupied,limit,gap);
     const {routes} = comparisonFamilies(local,sizes,rank,false,options.parentGroups);
     if (!wildwood) alignCompactRows(occupied,routes,span);
-    if (width) width += 2*padding+32;
+    if (width) width += 2*padding+32*spacing;
     for (const row of occupied) for (const slot of row) {
       for (const [id,dx] of slot.offsets) position.set(id,{x:slot.x+dx});
     }
@@ -9412,7 +9739,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
   }
   const branches = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const routed = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry},
+    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry, spacing},
     branches, familyCards);
   for (const id of relays) position.delete(id);
   return {...routed,position,adjustable:columns.some(column => column.adjustable)};
@@ -11290,7 +11617,7 @@ function routeComparison(people, edges, cards, partners, familyCards, options = 
     for (const row of rows) row.sort((a,b) => a.x-b.x);
     centerFamilyRows(rows,families.routes,position,cards,familyCards,padding,width-padding,options);
     const routed = routeComparisonLinks(orderedEdges, cards, position, rank, partners,
-      {width, padding, min, max, compact, ancestry:options.ancestry}, families, familyCards);
+      {width, padding, min, max, compact, ancestry:options.ancestry, spacing:options.spacing}, families, familyCards);
     const candidate = {...routed, position};
     const crossings = people.size > 700 || options.ancestry ? 0 : liftComparisonLeaves(candidate, cards, orderedEdges);
     const length = candidate.wires.reduce((total, {x1, y1, x2, y2}) => total + Math.abs(x1 - x2) + Math.abs(y1 - y2), 0);
@@ -11338,7 +11665,7 @@ function comparisonFamilies(edges, cards, rank, spanRows = false, parentGroups, 
   return {routes: [...families.values()], parentsByChild};
 }
 
-function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards = null, compact = false) {
+function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards = null, compact = false, spacing = 1) {
   const neighbours = new Map(Array.from(rank.keys(), id => [id, new Set()]));
   const pairs = routes.filter(({parents: [a, b]}) => b && partners.get(a)?.has(b))
     .sort((a, b) => b.children.length - a.children.length).map(route => route.parents);
@@ -11363,7 +11690,7 @@ function comparisonHouseholds(edges, cards, rank, partners, routes, familyCards 
       const width = cards.get(id)?.width ?? 48;
       if (offsets.size) {
         const famW = prev && familyCards ? (familyCards.get([prev, id].sort().join(','))?.width || 0) : 0;
-        block.width += compact ? Math.max(26, famW + 8) : Math.max(44, famW + 16);
+        block.width += compact ? Math.max(26, famW + 8) : Math.max(44*spacing, famW + 16);
       }
       offsets.set(id, block.width + width / 2);
       block.width += width;
@@ -11462,9 +11789,9 @@ function comparisonDetour(exit, entry, blocked) {
 }
 
 function placeComparisonCards(edges, cards, rank, partners, {routes}, padding, familyCards = null, compact = false,
-  {partnerWeight = 0, balancePartners} = {}) {
-  const gap = compact ? 18 : 64;
-  const {rows, household, pairs} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact);
+  {partnerWeight = 0, balancePartners, spacing = 1} = {}) {
+  const gap = compact ? 18 : 64*spacing;
+  const {rows, household, pairs} = comparisonHouseholds(edges, cards, rank, partners, routes, familyCards, compact, spacing);
   const blocks = Array.from(rows.values()).flat();
   const cardX = id => household.get(id).x + household.get(id).offsets.get(id);
   // A card has room for only two adjacent partners. Count each additional
@@ -11786,7 +12113,7 @@ function centerParentJoins(routes, rows, order, position, rank, cards, partners,
   return right-left+2*padding;
 }
 
-function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing, ancestry},
+function routeComparisonLinks(edges, cards, position, rank, partners, {width, padding, min, max, compact, wildwood, offsets, pedigree, diagonal, tipSpacing, ancestry, spacing:branchSpacing = 1},
   {routes, parentsByChild} = comparisonFamilies(edges, cards, rank), familyCards = null) {
   const tracks = new Map(), occupied = new Map();
   const connectionWidths = new Map(), railPorts = new Map(), cardPorts = new Map();
@@ -11866,7 +12193,7 @@ function routeComparisonLinks(edges, cards, position, rank, partners, {width, pa
     row.forEach((id, index) => order.set(id, index));
   }
   if (wildwood) alignWildwoodRelays(routes, rows, order, position, cards, partners);
-  width = centerParentJoins(routes,rows,order,position,rank,cards,partners,pedigree ? 8 : compact ? 18 : 64,width,padding);
+  width = centerParentJoins(routes,rows,order,position,rank,cards,partners,pedigree ? 8 : compact ? 18 : 64*branchSpacing,width,padding);
   // Only household neighbors are guaranteed a gap wide enough for the facts.
   // Other partners get a separate connector below the row, with its own label.
   const rails = [], joined = new Set();
@@ -13501,7 +13828,7 @@ function parentPaths(path) {
   return next;
 }
 
-function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
+function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded, limit = Infinity) {
   const start = node => ({node, order:'', trail:[], depth:0, lastStep:0});
   if (first.cyclic || second.cyclic) {
     // Inconsistent or circular family records have no topological order.
@@ -13589,6 +13916,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
   while (pending.length) {
     const [left, right] = pending.pop();
     if (left.node.id === right.node.id) {
+      if (matches.length >= limit) throw new RangeError('Too many ancestry paths');
       matches.push([left.node.id, left, right]);
       continue;
     }
@@ -13610,7 +13938,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
   yield* matches;
 }
 
-function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, graph), second = ancestryPaths(person, graph), labelsOnly = false, excluded) {
+function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, graph), second = ancestryPaths(person, graph), labelsOnly = false, excluded, limit = Infinity) {
   const routes = new Map();
   function labelKey(left,right,kind) {
     // Equivalent prefixes may reach the two members of one ancestral
@@ -13624,7 +13952,7 @@ function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, grap
       left.trail.at(-1),right.trail.at(-1),left.lastStep,right.lastStep,intermediate,
       excluded && (left.trail.includes(excluded) || right.trail.includes(excluded))]);
   }
-  for (const [id, left, right] of sharedAncestryPaths(first, second, graph, labelsOnly, excluded)) {
+  for (const [id, left, right] of sharedAncestryPaths(first, second, graph, labelsOnly, excluded, limit)) {
     const family = familyLine(left.kind) && familyLine(right.kind);
     if (!family && left.kind && right.kind && (left.kind !== right.kind || left.kind === 'step')) continue;
     const kind = right.kind === 'adoptive' ? right.kind : left.kind || right.kind;
@@ -15300,7 +15628,7 @@ async function selectionPage(template, model, ids, settings) {
     } else {
       const file = attachmentFiles.get(item);
       if (!file) return null;
-      if (!files.has(file)) files.set(file,'media/'+files.size+'.'+file.type.split('/')[1]);
+      if (!files.has(file)) files.set(file,'media/'+files.size+'.'+(item.downloadOnly || file.type.split('/')[1]));
       copy.path = files.get(file);
     }
     return copy;
@@ -16802,10 +17130,13 @@ function demoCredit(ref) {
 
 function photoFigure(item, original = false, inline = false) {
   const figure = htmlElement('figure'), caption = htmlElement('figcaption');
-  const title = item.title || ui(item.pdf ? 'Document' : item.role === 'arms' ? 'Coat of arms' : 'Photograph');
-  if (item.url && !item.pdf) {
+  const documentFile = item.pdf || item.downloadOnly;
+  const title = item.title || ui(documentFile || item.role === 'document' ? 'Document'
+    : item.role === 'arms' ? 'Coat of arms' : 'Photograph');
+  if (item.url && !documentFile) {
     const image = htmlElement('img');
     image.alt = title;
+    if (!original) image.loading = 'lazy';
     image.src = !original && item.preview && !item.crop ? item.preview : item.url;
     if (original) figure.append(image);
     else {
@@ -16835,8 +17166,15 @@ function photoFigure(item, original = false, inline = false) {
     caption.append(credits);
   } else if (!item.demo && item.refs.length) caption.append(htmlElement('p',item.refs.join(' – '),'photo-sources'));
   if (!item.url) caption.append(htmlElement('small',ui(' – File unavailable')));
-  else if (!item.demo && (item.pdf || original)) {
-    const download = htmlElement('a',ui('Download original'));
+  else if (!item.demo && (documentFile || original)) {
+    if (item.pdf) {
+      const pdf = htmlElement('a','PDF');
+      pdf.href = item.url;
+      pdf.target = '_blank';
+      pdf.rel = 'noopener noreferrer';
+      caption.append(' – ',pdf);
+    }
+    const download = htmlElement('a',ui('Download original') + (item.downloadOnly ? ' ('+item.downloadOnly.toUpperCase()+')' : ''));
     download.href = item.url;
     download.download = item.filename;
     const action = htmlElement('span',' – ','card-action');
@@ -16847,13 +17185,31 @@ function photoFigure(item, original = false, inline = false) {
   return figure;
 }
 
-function addNotes(container, notes) {
+// A scan may illustrate several claims. Keep every citation and display the
+// same scan once per panel. A different crop, caption or file is a new figure.
+function uniqueFigures() {
+  const shown = new Set();
+  return item => {
+    if (!item.url) return true;
+    const key = JSON.stringify([item.url,item.crop,item.title,item.caption,item.refs]);
+    if (shown.has(key)) return false;
+    shown.add(key);
+    return true;
+  };
+}
+
+function hasBiography(record) {
+  return record.notes.length || record.media.some(item => !item.profileOnly);
+}
+
+function addNotes(container, notes, include = uniqueFigures()) {
   for (const note of notes) {
     const p = htmlElement('p',note.text,'description');
     if (note.refs.length) p.append(htmlElement('small',note.refs.join(' – ')));
-    if (!note.media.length) { container.append(p); continue; }
+    const figures = note.media.filter(include);
+    if (!figures.length) { container.append(p); continue; }
     const row = htmlElement('div','','illustrated-note'), images = htmlElement('div','','note-photos');
-    for (const item of note.media) images.append(photoFigure(item,false,true));
+    for (const item of figures) images.append(photoFigure(item,false,true));
     row.append(p,images);
     container.append(row);
   }
@@ -16862,10 +17218,12 @@ function addNotes(container, notes) {
 function addDetails(record, title, body, id) {
   const group = htmlElement('details');
   group.id = id;
-  addNotes(body,record.notes);
-  if (record.media.length) {
+  const include = uniqueFigures();
+  addNotes(body,record.notes,include);
+  const attachments = record.media.filter(item => !item.profileOnly && include(item));
+  if (attachments.length) {
     const gallery = htmlElement('div','','photos');
-    for (const item of record.media) gallery.append(photoFigure(item));
+    for (const item of attachments) gallery.append(photoFigure(item));
     body.append(gallery);
   }
   group.append(htmlElement('summary',title),body);
@@ -16883,7 +17241,7 @@ function renderGroups(tree) {
   document.getElementById('collections').replaceChildren();
   const unlinked = new Set(names.keys());
   for (const person of people) {
-    if (!person.notes.length && !person.media.length) continue;
+    if (!hasBiography(person)) continue;
     const profile = addDetails(person,person.name,htmlElement('div'),'profile-'+person.id);
     profile.dataset.person = person.id;
     profiles.append(profile);
@@ -16923,7 +17281,9 @@ function renderGroups(tree) {
     if (collection.place) section.dataset.place = collection.place;
     const grid = htmlElement('div','','collection-grid');
     for (const item of collection.media) grid.append(photoFigure(item));
-    section.append(htmlElement('h2',collection.title),grid,localLink(ui('Back to tree'),'tree','back-to-tree'));
+    section.append(htmlElement('h2',collection.title));
+    addNotes(section,collection.notes || []);
+    section.append(grid,localLink(ui('Back to tree'),'tree','back-to-tree'));
     document.getElementById('collections').append(section);
     nav.append(localLink(collection.title,section.id,'collection-jump'));
     nav.hidden = false;
@@ -16988,7 +17348,7 @@ function pedigreeCard(person, context, font) {
 // A shield has its own slot. Attaching arms never displaces a third photograph.
 function cardImages(record, portraits, arms) {
   if (!portraits && !arms) return [];
-  const available = record.media.filter(item => item.url && !item.pdf);
+  const available = record.media.filter(item => item.url && !item.pdf && !item.downloadOnly && item.role !== 'document');
   const photos = portraits ? available.filter(item => item.role !== 'arms').slice(0,3) : [];
   const shield = arms && available.find(item => item.role === 'arms');
   if (shield) photos.push(shield);
@@ -17037,7 +17397,7 @@ function cardFactory(incoming, font, images) {
     for (const fact of facts) rows.push(...lines(fact, false, factLimit));
     const photos = view === 'pedigree' ? [] : cardImages(record, images?.portraits ?? detailed, images?.arms ?? detailed);
     const photoHeight = photos.length ? 76 : 0;
-    const info = detailed && person && (record.notes.length || record.media.length);
+    const info = detailed && person && hasBiography(record);
     const minimum = compact ? (person ? 82 : 32) : (person ? 152 : 70);
     const width = Math.max(minimum, ...[...ancestors, ...rows].map(row => row.width + (compact ? 16 : 26)),
       info ? (compact ? 138 : 250) : 0, photos.length * 76);
@@ -17159,6 +17519,856 @@ function viewerModel(tree) {
     return result;
   }
   return {...tree,options,cards,refreshLanguage,familyCards};
+}
+
+// The text comparison can merge equivalent labels. An image needs the actual
+// trails, stopping at the first meeting and counting a couple only once.
+function shareConnections(first, second, graph, through) {
+  const left = ancestryPaths(first,graph), right = ancestryPaths(second,graph);
+  if (left.cyclic || right.cyclic) throw new RangeError('Circular ancestry');
+  const routes = kinshipRoutes(first,second,graph,left,right,false,undefined,4096)
+    .filter(route => !through || route.ancestors.has(through));
+  const families = new Map();
+  for (const route of routes) {
+    const key = JSON.stringify([...route.ancestors].sort());
+    if (!families.has(key)) families.set(key,{roots:[...route.ancestors],routes:[]});
+    families.get(key).routes.push(route);
+  }
+  return {routes,groups:[...families.values()]};
+}
+
+function sharePathCount(routes) {
+  const sides = ['first','second'].map(side => new Set(routes.map(r => JSON.stringify(r[side]))).size);
+  return sides[0]*sides[1] === routes.length && routes.length > 1
+    ? sides.join(' × ') + ' = ' + countLabel(routes.length,'path') : '';
+}
+
+function shareStep(graph, parent, child) {
+  return graph.parents.get(child)?.find(([id]) => id === parent)?.[1] || 1;
+}
+
+// A single vertical line has no horizontal gaps to adjust.
+function shareHasBranches({people,edges}) {
+  if (people.size < 2) return false;
+  if (edges.length !== people.size-1) return true;
+  const parents = new Set(), children = new Set();
+  for (const [a,b,steps] of edges) {
+    if (!steps || parents.has(a) || children.has(b)) return true;
+    parents.add(a);
+    children.add(b);
+  }
+  return false;
+}
+
+// Draw the union of the selected trails. In a summary retain the junctions,
+// their immediate branches and the endpoints. A dash always denotes a gap.
+function shareNetwork(routes, graph, simplify, partners = false) {
+  const common = new Set(), parents = new Map(), children = new Map();
+  function connect(parent,child) {
+    if (!parents.has(child)) parents.set(child,new Set());
+    if (!children.has(parent)) children.set(parent,new Set());
+    parents.get(child).add(parent);
+    children.get(parent).add(child);
+  }
+  for (const {ancestors,first,second} of routes) {
+    for (const id of ancestors) common.add(id);
+    for (const path of [first,second]) {
+      if (!path.length) continue;
+      for (const id of ancestors) connect(id,path.at(-1));
+      for (let i=1;i<path.length;i++) connect(path[i],path[i-1]);
+    }
+  }
+  const people = new Set([...common,...parents.keys()]);
+  if (simplify) {
+    for (const id of people) {
+      const up = parents.get(id), down = children.get(id);
+      if (common.has(id) || up?.size !== 1 || down?.size !== 1) continue;
+      const [above] = up, [below] = down;
+      if (common.has(above) || children.get(above).size > 1 || parents.get(below).size > 1) continue;
+      people.delete(id);
+    }
+  }
+  const edges = [];
+  for (const id of people) {
+    for (let parent of parents.get(id) || []) {
+      const step = people.has(parent) ? shareStep(graph,parent,id) : 2;
+      while (!people.has(parent)) parent = parents.get(parent).values().next().value;
+      edges.push([parent,id,step]);
+    }
+  }
+  if (partners) {
+    const pairs = new Set();
+    for (const [parent,child,step] of edges.slice()) {
+      if (step !== 1 || pairs.has(child)) continue;
+      const partner = shareOtherParent(graph,parent,child);
+      if (!partner || parents.get(child).has(partner)) continue;
+      pairs.add(child);
+      people.add(partner);
+      edges.push([partner,child,1]);
+    }
+  }
+  return {people,common,edges};
+}
+
+function shareOtherParent(graph,parent,child) {
+  const parents = graph.birthParents.get(child);
+  if (parents?.length === 2 && parents.includes(parent)) return parents.find(id => id !== parent);
+}
+
+// A third line must descend from the same ancestor(s). In particular,
+// don't attach a half sibling to both members of a couple.
+function shareDescent(person, roots, graph) {
+  const queue = [person], next = new Map([[person,null]]);
+  for (const child of queue) {
+    const parents = graph.parents.get(child) || [];
+    if (roots.every(root => parents.some(([id]) => id === root))) {
+      const line = [];
+      for (let id=child;id;id=next.get(id)) line.push(id);
+      return line;
+    }
+    for (const [id] of parents) {
+      if (next.has(id) || roots.includes(id)) continue;
+      next.set(id,child);
+      queue.push(id);
+    }
+  }
+  return null;
+}
+
+function shareGenerations(route, graph, third, me, includePartner) {
+  const roots = [...route.ancestors];
+  const lines = [route.first,route.second].filter(line => line.length).map(line => [...line].reverse());
+  if (includePartner && lines.length === 1 && roots.length === 1) {
+    const partner = shareOtherParent(graph,roots[0],lines[0][0]);
+    if (partner) roots.push(partner);
+  }
+  if (third) {
+    const line = shareDescent(third,roots,graph);
+    if (!line) return null;
+    lines.push(line);
+  }
+  if (me && !lines.some(line => line.includes(me)) && !roots.includes(me)) {
+    const line = lines.find(path => graph.birthParents.get(me)?.includes(path.at(-1)));
+    if (line) line.push(me);
+  }
+  // Resolve partners per parent-child link. A person's other marriages
+  // must not introduce an unrelated surname into the line of descent.
+  const partners = lines.map(line => line.map((parent,i) => {
+    if (!includePartner) return;
+    return shareOtherParent(graph,parent,line[i+1]);
+  }));
+  const people = new Set([...roots,...lines.flat(),...partners.flat().filter(Boolean)]);
+  return {roots,lines,people,partners};
+}
+
+// Mask the reference person's own ancestors only, even when the image
+// includes a public figure in the same generation. Never edit the model.
+function shareAliases(me, depth, graph, sex) {
+  const labels = new Map();
+  if (!me || depth < 0) return labels;
+  const terms = [
+    ['Me','Me','Me'],
+    ['My dad','My mom','My parent'],
+    ['My grandpa','My grandma','My grandparent'],
+    ['My great-grandpa','My great-grandma','My great-grandparent']
+  ];
+  // Walk in generation order so an explicit grandparent link cannot
+  // override a nearer relationship. Protect other recorded parents too.
+  const levels = terms.map(() => new Map());
+  levels[0].set(me,true);
+  for (let n=0;n<=depth;n++) {
+    for (const [id,known] of levels[n]) {
+      if (labels.has(id)) continue;
+      labels.set(id,known ? ui(kinshipForm(sex(id),...terms[n])) : ui('Private'));
+      if (n === depth) continue;
+      for (const [parent,steps] of graph.parents.get(id) || []) {
+        if (n+steps <= depth) levels[n+steps].set(parent,known || levels[n+steps].get(parent));
+      }
+      for (const [parent,kind] of graph.familyParents.get(id) || []) {
+        levels[n+1].set(parent,levels[n+1].get(parent) || (known && familyLine(kind)));
+      }
+    }
+  }
+  return labels;
+}
+
+// Compose the preview and the export from the same small set of public
+// fields. No profile markup, GEDCOM identifiers or original URLs are needed.
+function shareDrawing(spec) {
+  const {title,subtitle,note,mode,people,ends,me,network,columns,groups,records,summary} = spec;
+  const make = treeSvgElement, paper = '#faf8f1', ink = '#103f33', green = '#185b47';
+  const colors = [['#dceefa','#195783'],['#ceecdf','#006451'],['#fae7d4','#943910'],['#eee1f6','#71467c']];
+  const width = 864, pad = 36, span = width-2*pad;
+  const svg = make('svg',{'font-family':'Inter, sans-serif',role:'img','aria-label':title});
+  const context = document.createElement('canvas').getContext('2d');
+  function wrap(value,size,weight,max) {
+    if (!value) return [];
+    context.font = weight+' '+size+'px Inter, sans-serif';
+    const fits = word => context.measureText(word).width <= max-3;
+    const lines = [];
+    for (const paragraph of value.trim().split('\n')) {
+      let line = '';
+      for (let word of paragraph.split(/\s+/)) {
+        if (line && !fits(line+' '+word)) {
+          lines.push(line);
+          line = '';
+        }
+        if (!fits(word)) {
+          let part = '';
+          for (const char of word) {
+            if (part && !fits(part+char)) {
+              lines.push(part);
+              part = '';
+            }
+            part += char;
+          }
+          word = part;
+        }
+        line += (line ? ' ' : '') + word;
+      }
+      lines.push(line);
+    }
+    return lines;
+  }
+  function text(parent,x,y,value,size,weight=450,fill=ink,anchor='start') {
+    parent.append(make('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor},value));
+  }
+  function block(parent,x,y,value,size,weight,max,fill=ink,anchor='start') {
+    for (const line of wrap(value,size,weight,max)) {
+      text(parent,x,y+size,line,size,weight,fill,anchor);
+      y += size*1.25;
+    }
+    return y;
+  }
+  function rect(parent,x,y,width,height,fill,stroke='none',rx=10) {
+    parent.append(make('rect',{x,y,width,height,fill,stroke,rx,'stroke-width':1.5}));
+  }
+  function image(parent,href,x,y,width,height) {
+    parent.append(make('image',{x,y,width,height,href,preserveAspectRatio:'xMidYMid meet'}));
+  }
+  function wire(parent,d,gap=false) {
+    parent.append(make('path',{d,stroke:green,'stroke-width':2.4,fill:'none','stroke-dasharray':gap?'8 6':'none'}));
+  }
+  const brand = make('g',{transform:'translate('+(width-pad-150)+' 22)'});
+  wire(brand,'M4 4V12H22V4M13 12V20');
+  for (const [cx,cy] of [[4,4],[22,4],[13,20]]) brand.append(make('circle',{cx,cy,r:4,fill:green}));
+  text(brand,150,18,'genealib.com',18,750,green,'end');
+  svg.append(brand);
+  let y = block(svg,pad,49,title,43,750,span);
+  if (subtitle) y = block(svg,pad,y+8,subtitle,21,450,span);
+  y += 30;
+
+  const accents = new Map();
+  if (groups?.length) {
+    const cols = Math.min(4,groups.length), w = (span+10)/cols-10;
+    for (let row=0; row<groups.length; row+=cols) {
+      let bottom = y;
+      const boxes = [];
+      for (const [i,group] of groups.slice(row,row+cols).entries()) {
+        const [bg,fg] = colors[(row+i)%colors.length];
+        for (const id of group.roots) accents.set(id,[bg,fg]);
+        const x = pad + i*(w+10), tile = make('g');
+        const size = cols > 2 ? 15 : 17;
+        const end = block(tile,x+14,y+35,group.label,size,620,w-28,fg);
+        text(tile,x+14,y+26,countLabel(group.routes.length,'path'),17,760,fg);
+        bottom = Math.max(bottom,end+12);
+        boxes.push({x,bg,tile});
+      }
+      for (const {x,bg,tile} of boxes) {
+        rect(svg,x,y,w,bottom-y,bg);
+        svg.append(tile);
+      }
+      y = bottom+10;
+    }
+    y += 8;
+  }
+
+  function card(id,w,size,common=false) {
+    const {name,detail,photo} = people.get(id);
+    const accent = accents.get(id);
+    const [bg,border,fg=border] = common ? accent || ['#e7f0e5',green,ink]
+      : me === id ? ['#ffecdb','#bb511c','#943910']
+      : ends.includes(id) ? ['#104938','#104938','#ffffff'] : ['#fffefa','#91ad9f',ink];
+    const thumb = photo ? Math.round(size*2.7) : 0;
+    const stack = thumb && w-thumb-32 < size*5;
+    const top = stack ? thumb*1.25+8 : 0;
+    const max = w - (stack || w < 140 ? 14 : thumb ? thumb+32 : 28), small = Math.round(size*.72);
+    const names = wrap(name,size,700,max), notes = wrap(detail,small,450,max);
+    const height = names.length*size*1.18 + notes.length*small*1.25 + (notes.length ? 6 : 0);
+    return {h:Math.ceil(Math.max(size*3.6,top+height+24,thumb*1.25+14)),draw(h) {
+      const node = make('g');
+      if (spec.editable.has(id)) node.dataset.cardIndex = spec.editable.get(id);
+      rect(node,-w/2,-h/2,w,h,bg,border);
+      if (stack) image(node,photo,-thumb/2,-(height+top)/2,thumb,thumb*1.25);
+      else if (photo) image(node,photo,-w/2+10,-thumb*.625,thumb,thumb*1.25);
+      const x = thumb && !stack ? -w/2+thumb+20 : 0, anchor = x ? 'start':'middle';
+      let baseline = (top-height)/2 + size*.92;
+      for (const line of names) {
+        text(node,x,baseline,line,size,700,fg,anchor);
+        baseline += size*1.18;
+      }
+      baseline += 6 - (size-small)*.92;
+      for (const line of notes) {
+        text(node,x,baseline,line,small,450,fg,anchor);
+        baseline += small*1.25;
+      }
+      return node;
+    }};
+  }
+
+  if (columns) {
+    // Pack common prefixes together. Number generations by actual edge
+    // length, including any documented gaps between known relatives.
+    const {roots,lines,partners} = columns, tree = {children:[],depth:0};
+    for (const [j,line] of lines.entries()) {
+      let parent = tree;
+      for (const [i,id] of line.entries()) {
+        const partner = partners[j][i];
+        let node = parent.children.find(n => n.id === id && n.partner === partner);
+        if (!node) {
+          const step = shareStep(spec.graph,parent.id || roots[0],id);
+          node = {id,partner,children:[],depth:parent.depth+step,step};
+          parent.children.push(node);
+        }
+        parent = node;
+      }
+    }
+    const rows = new Map(), gutter = 42, gap = 26;
+    const n = Math.max(2,lines.length,roots.length);
+    const w = (span-gutter+gap)/n-gap, size = n === 2 ? 23 : 19;
+    let leaf = 0;
+    function pack(node) {
+      if (node.children.length) {
+        node.children.forEach(pack);
+        node.x = (node.children[0].x+node.children.at(-1).x)/2;
+      } else node.x = leaf++;
+      if (node === tree) return;
+      const pair = node.partner ? [node.id,node.partner] : [node.id];
+      node.cards = pair.map(id => node.partner ? card(id,(w-16)/2,n === 2 ? 17 : 14) : card(id,w,size));
+      rows.set(node.depth,Math.max(...node.cards.map(c => c.h),rows.get(node.depth) || 0));
+    }
+    pack(tree);
+    const middle = (width+gutter)/2;
+    const rootCards = roots.map(id => card(id,w,size,true));
+    const top = Math.max(...rootCards.map(c => c.h));
+    const edges = make('g');
+    svg.append(edges);
+    function place(c,h,x,cy) {
+      const node = c.draw(h);
+      node.setAttribute('transform','translate('+x+' '+cy+')');
+      svg.append(node);
+    }
+    for (const [i,c] of rootCards.entries()) place(c,top,middle+(i-(roots.length-1)/2)*(w+gap),y+top/2);
+    if (roots.length > 1) wire(edges,'M'+(middle-(w+gap)/2)+' '+(y+top/2)+'h'+(w+gap));
+    tree.bottom = y+(roots.length > 1 ? top/2 : top);
+    tree.cx = middle;
+    y += top;
+    const levels = new Map();
+    for (const [depth,h] of [...rows].sort(([a],[b]) => a-b)) {
+      y += 30;
+      levels.set(depth,y);
+      const cx = pad+13, cy = y+h/2;
+      svg.append(make('circle',{cx,cy,r:16,fill:'#ebe9de'}));
+      text(svg,cx,cy+6,depth,16,650,green,'middle');
+      y += h;
+    }
+    function descend(parent) {
+      for (const node of parent.children) {
+        const h = rows.get(node.depth), start = levels.get(node.depth);
+        node.cx = middle+(node.x-(leaf-1)/2)*(w+gap);
+        const offset = node.partner ? (w+16)/4 : 0;
+        node.bottom = start+(node.partner ? h/2 : h);
+        wire(edges,'M'+parent.cx+' '+parent.bottom+'V'+(start-15)+'H'+(node.cx-offset)+'V'+start,node.step>1);
+        if (node.partner) wire(edges,'M'+(node.cx-offset)+' '+node.bottom+'h'+(offset*2));
+        node.cards.forEach((c,i) => place(c,h,node.cx+(i ? offset : -offset),start+h/2));
+        descend(node);
+      }
+    }
+    descend(tree);
+  }
+
+  if (network) {
+    const cards = new Map();
+    for (const id of network.people) {
+      if (!people.has(id)) continue;
+      const c = card(id,234,17,network.common.has(id));
+      cards.set(id,c.draw(c.h));
+    }
+    // Ancestor columns use treeWidth. The standard layout keeps its rows
+    // and changes the space between households and partners instead.
+    const diagram = renderComparison(network,ends[0],ends[1],cards,null,'',spec.graph.partners,null,
+      {treeWidth:spec.treeWidth,spacing:spec.treeWidth/100,junctionDots:true});
+    const w = Number(diagram.getAttribute('width')), h = Number(diagram.getAttribute('height'));
+    const scale = Math.min(span/w,1.35);
+    const panel = make('g',{transform:'translate('+((width-w*scale)/2)+' '+y+') scale('+scale+')'});
+    for (const link of diagram.querySelectorAll('.link,.bridge-gap')) {
+      const gap = link.classList.contains('bridge-gap');
+      link.setAttribute('stroke',gap ? paper : green);
+      link.setAttribute('stroke-width',gap ? 8 : 2);
+      link.setAttribute('fill','none');
+      if (link.classList.contains('grandparent')) link.setAttribute('stroke-dasharray','7 5');
+    }
+    for (const dot of diagram.querySelectorAll('.joint')) dot.setAttribute('fill',green);
+    for (const node of diagram.querySelectorAll('*')) {
+      for (const key of node.getAttributeNames()) if (/^(class$|id$|data-)/.test(key) && key !== 'data-card-index') node.removeAttribute(key);
+    }
+    panel.append(...diagram.childNodes);
+    svg.append(panel);
+    y += h*scale;
+  }
+
+  for (const row of records || []) {
+    const x = row.photos.length ? pad+215 : pad;
+    const end = block(svg,x,y,row.heading,17,650,width-pad-x,green);
+    let next = block(svg,x,end+5,row.name,26,720,width-pad-x);
+    next = block(svg,x,next+6,row.description,20,450,width-pad-x);
+    next = block(svg,x,next+6,row.citation,16,470,width-pad-x,'#4e695e');
+    const height = Math.max(row.photos.length ? 152 : 0,next-y);
+    row.photos.forEach((photo,i) => {
+      const w = 196/row.photos.length;
+      image(svg,photo,pad+i*w,y+(height-152)/2,w-8,152);
+    });
+    y += height+32;
+  }
+  if (summary) {
+    const box = make('g');
+    const end = block(box,width/2,y+26,summary,22,670,span-36,ink,'middle');
+    rect(svg,pad,y+12,span,end-y+4,mode === 'records' ? '#fae7d4' : '#e8efe4');
+    svg.append(box);
+    y = end+16;
+  }
+  if (note) y = block(svg,pad,y+24,note,15,450,span,'#496558');
+  const height = Math.ceil(y+32);
+  svg.prepend(make('rect',{width,height,fill:paper}));
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  svg.setAttribute('width',width);
+  svg.setAttribute('height',height);
+  return svg;
+}
+
+// Only render thumbnails that are actually in the preview. Re-encoding
+// also drops EXIF, filenames and material outside the selected crop.
+async function exportShareImage(preview, format, credits) {
+  const drawing = preview.cloneNode(true), images = new Map();
+  for (const node of drawing.querySelectorAll('[data-card-index]')) node.removeAttribute('data-card-index');
+  for (const node of drawing.querySelectorAll('image')) {
+    const url = node.getAttribute('href');
+    if (!images.has(url)) {
+      const photo = new Image();
+      await new Promise((resolve,reject) => {
+        photo.onload = resolve;
+        photo.onerror = reject;
+        photo.src = url;
+      });
+      const scale = Math.min(1,768/Math.max(photo.naturalWidth,photo.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1,Math.round(photo.naturalWidth*scale));
+      canvas.height = Math.max(1,Math.round(photo.naturalHeight*scale));
+      canvas.getContext('2d').drawImage(photo,0,0,canvas.width,canvas.height);
+      images.set(url,{credit:credits?.get(url),data:canvas.toDataURL('image/png')});
+    }
+    node.setAttribute('href',images.get(url).data);
+  }
+  if (format === 'pdf') {
+    const {width,height} = drawing.viewBox.baseVal;
+    return treeDrawingPdf(drawing,width,height,drawing.getAttribute('font-family'),images);
+  }
+  const notices = JSON.parse(document.getElementById('third-party-notices').textContent);
+  const css = '/* '+notices['inter/Inter.LICENSE']+' */\n'+document.getElementById('inter-font').textContent;
+  drawing.prepend(treeSvgElement('title',{},drawing.getAttribute('aria-label')),treeSvgElement('style',{},css));
+  const metadata = treeImageCredits(images);
+  if (metadata) drawing.append(treeSvgElement('metadata',{},metadata));
+  const svg = new Blob([new XMLSerializer().serializeToString(drawing)],{type:'image/svg+xml;charset=utf-8'});
+  return format === 'svg' ? svg : svgToPng(svg);
+}
+
+function wireShareImages(model, graph, options, wirePersonPicker, current) {
+  const get = key => document.getElementById('share-'+key);
+  const panel = get('panel'), layout = get('layout'), preview = get('preview'), status = get('status');
+  const route = get('route'), card = get('card'), photo = get('photo');
+  const formats = ['svg','png','pdf'];
+  const chosen = {}, pickers = [], edits = new Map();
+  const sex = id => options.get(id)?.dataset.sex;
+  const fullName = id => options.get(id)?.dataset.name || ui('Siblings');
+  const media = new Map(), drafts = new Map(), archiveImages = [];
+  let records;
+  let snapshot, previous, comparison, aliases, saving = false;
+  const fields = ['title','subtitle','summary','note'];
+  function addPicker(key,host,label) {
+    const group = document.querySelector('#compare-first').closest('.person-search').cloneNode(true);
+    const input = group.querySelector('input'), list = group.querySelector('ul'), button = group.querySelector('button');
+    group.querySelector('label').htmlFor = input.id = 'share-'+key;
+    list.id = input.id+'-results';
+    list.replaceChildren();
+    for (const control of [input,button]) {
+      control.setAttribute('aria-controls',list.id);
+      control.setAttribute('aria-expanded','false');
+    }
+    group.querySelector('.person-suggestions').hidden = true;
+    get(host).append(group);
+    const picker = wirePersonPicker(group,() => options.get(chosen[key]),option => {
+      chosen[key] = option.value;
+      if (key === 'first' || key === 'second') {
+        comparison = null;
+        route.replaceChildren();
+        if (layout.value === 'records') openRecords();
+      }
+      render();
+    });
+    pickers.push(() => {
+      for (const control of [button,list]) control.setAttribute('aria-label',ui(label));
+      group.querySelector('label').textContent = ui(label);
+      picker.close();
+    });
+  }
+  addPicker('first','pickers','Person 1');
+  addPicker('second','pickers','Person 2');
+  addPicker('third','extra','Person 3');
+  addPicker('me','reference','Me');
+
+  function indexMedia() {
+    media.clear();
+    archiveImages.length = 0;
+    const seen = new Map();
+    for (const record of [...model.people,...model.families,...model.collections || []]) {
+      const items = [...record.media || [],...(record.notes || []).flatMap(n => n.media || [])]
+        .filter(item => item.url && !item.pdf && !item.downloadOnly && (!item.crop || item.preview));
+      for (const item of items) {
+        const url = thumbnail(item);
+        // A scan can occur both in a gallery and on a citation. Keep one
+        // choice and prefer the version identified as a document.
+        if (!seen.has(url) || item.role === 'document') seen.set(url,item);
+      }
+      for (const id of record.partners || [record.id]) {
+        if (!media.has(id)) media.set(id,[]);
+        media.get(id).push(...items.filter(item => !record.partners || item.role === 'document'));
+      }
+    }
+    archiveImages.push(...seen.values());
+    archiveImages.sort((a,b) => Number(b.role === 'document')-Number(a.role === 'document'));
+    get('photos').parentElement.hidden = !archiveImages.length;
+  }
+  function thumbnail(item) {
+    return item && (item.preview || item.url);
+  }
+  function photoOptions(select,items,value) {
+    select.replaceChildren(new Option(ui('No image'),''));
+    items.forEach((item,i) => select.add(new Option(item.title || item.filename || '#'+(i+1),String(i))));
+    select.value = value ?? '';
+  }
+  function cardData(id) {
+    if (aliases.has(id)) return {name:aliases.get(id)};
+    const custom = edits.get(id), items = media.get(id) || [];
+    const index = custom?.index ?? (items.length ? '0' : '');
+    const image = get('photos').checked && index !== '' ? thumbnail(items[index]) : null;
+    return {name:custom?.name || fullName(id),detail:custom?.detail,photo:image,index};
+  }
+  function updateCard() {
+    const id = card.value, data = cardData(id);
+    const hidden = aliases.has(id);
+    for (const control of [get('name'),get('caption'),photo]) control.disabled = hidden;
+    get('name').value = hidden ? data.name : edits.get(id)?.name || '';
+    get('name').placeholder = data.name;
+    get('caption').value = data.detail || '';
+    photoOptions(photo,hidden ? [] : media.get(id) || [],data.index);
+    photo.parentElement.hidden = !get('photos').checked || photo.options.length < 2;
+  }
+  function editCard() {
+    edits.set(card.value,{name:get('name').value.trim(),detail:get('caption').value.trim(),index:photo.value});
+    render();
+  }
+  card.onchange = updateCard;
+  preview.onclick = event => {
+    const target = event.target.closest('[data-card-index]');
+    if (!target) return;
+    card.selectedIndex = Number(target.dataset.cardIndex);
+    updateCard();
+    get('cards').open = true;
+    get('name').focus();
+    get('cards').scrollIntoView({block:'nearest'});
+  };
+  get('caption').oninput = get('name').oninput = photo.onchange = editCard;
+
+  function openRecords() {
+    // Never carry another pair's scans into an export, or automatically
+    // reintroduce names and images that the user chose to hide.
+    const ids = [...new Set([chosen.first,chosen.second].filter(Boolean))];
+    const manual = get('mask').value !== '-1' || !get('photos').checked;
+    const key = JSON.stringify([ids,manual]);
+    if (!drafts.has(key)) {
+      const rows = [];
+      if (!manual) {
+        const docs = ids.map(id => media.get(id)?.filter(item => item.role === 'document') || []);
+        // If they share a scan, leave it for the person with no alternative.
+        const used = new Set();
+        for (const [i,items] of docs.entries()) {
+          const other = docs[1-i];
+          const doc = items.find(item => !used.has(thumbnail(item)) &&
+            !other?.some(peer => thumbnail(peer) === thumbnail(item)))
+            || items.find(item => !used.has(thumbnail(item)));
+          if (!doc) continue;
+          used.add(thumbnail(doc));
+          rows.push({heading:cardData(ids[i]).name, name:doc.title, images:[doc]});
+        }
+      }
+      drafts.set(key,{linked:rows.length,rows:rows.length ? rows : [{images:[]}]});
+    }
+    const draft = drafts.get(key);
+    records = draft.rows;
+    get('record-help').textContent = manual && archiveImages.length ? ui('Automatic document selection is off while names or images are hidden.')
+      : draft.linked === 1 && ids.length === 2 ? ui('Only one document was selected. Add another manually or choose someone else.')
+      : draft.linked ? ui('One linked document image per person is selected when available. You can change the images and text.')
+      : ui('No document images are linked to the selected people.');
+    recordEditor();
+  }
+  function recordEditor() {
+    const rows = get('rows');
+    rows.replaceChildren();
+    const images = archiveImages;
+    for (const [i,row] of records.entries()) {
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = ui('Record')+' '+(i+1);
+      group.append(legend);
+      function field(label,control) {
+        const wrapper = document.createElement('label');
+        wrapper.append(ui(label),control);
+        group.append(wrapper);
+      }
+      const inputs = {};
+      if (images.length) for (const j of [0,1]) {
+        const select = document.createElement('select');
+        const index = images.findIndex(item => thumbnail(item) === thumbnail(row.images[j]));
+        photoOptions(select,images,index < 0 ? '' : index);
+        select.onchange = () => {
+          const previous = row.images[j];
+          row.images[j] = images[select.value];
+          if (!j && previous?.title && row.name === previous.title) {
+            inputs.name.value = row.name = row.images[j]?.title || '';
+          }
+          render();
+        };
+        field(ui('Thumbnail')+' '+(j+1),select);
+      }
+      for (const [key,label] of [['heading','Person, date or type'],['name','Title'],['description','Description'],['citation','Source note']]) {
+        const input = document.createElement(key === 'description' ? 'textarea' : 'input');
+        inputs[key] = input;
+        if (input.tagName === 'INPUT') input.type = 'text';
+        input.maxLength = key === 'description' ? 500 : 160;
+        input.value = row[key] || '';
+        input.oninput = () => { row[key] = input.value; render(); };
+        field(label,input);
+      }
+      const remove = document.createElement('button');
+      remove.textContent = ui('Remove');
+      remove.onclick = () => { records.splice(i,1); recordEditor(); render(); };
+      group.append(remove);
+      rows.append(group);
+    }
+  }
+  get('add').onclick = () => {
+    records.push({images:[]});
+    recordEditor();
+    get('rows').lastElementChild.querySelector('select, input').focus();
+    render();
+  };
+  get('start').onclick = () => {
+    if (!records.length) get('add').click();
+    else get('rows').querySelector('select, input').focus();
+  };
+
+  function routesFor(mode,first,second,graph,through) {
+    if (!comparison) comparison = shareConnections(first,second,graph,through);
+    const {routes,groups} = comparison;
+    if (!routes.length) return null;
+    const generations = mode === 'generations';
+    if (route.dataset.mode !== mode || !route.options.length) {
+      const choices = generations ? routes.map(r => describeKinship(r,first,graph,sex(second),fullName).description)
+        : groups.map(g => uiNames(g.roots.map(fullName))+' – '+countLabel(g.routes.length,'path'));
+      if (mode === 'paths') choices.unshift(ui('All paths'));
+      route.replaceChildren(...choices.map((s,i) => new Option((i+1)+'. '+s,String(i))));
+      route.dataset.mode = mode;
+      if (mode === 'branches') {
+        const most = Math.max(...groups.map(group => group.routes.length));
+        route.selectedIndex = groups.findIndex(group => group.routes.length === most);
+      }
+    }
+    route.parentElement.hidden = route.options.length < 2;
+    const i = route.selectedIndex;
+    if (generations) return {route:routes[i]};
+    if (mode === 'paths' && !i) return {groups};
+    return {groups:[groups[mode === 'paths' ? i-1 : i]]};
+  }
+
+  function build() {
+    const mode = layout.value, tree = mode === 'tree', evidence = mode === 'records', generations = mode === 'generations';
+    const {first,second} = chosen;
+    const focused = first === snapshot.first && second === snapshot.second && snapshot.selection.through;
+    const paths = focused ? focusedKinshipGraph(graph,snapshot.selection.edges) : graph;
+    const third = generations && get('third-on').checked ? chosen.third : null;
+    const me = get('mask').value === '-1' || evidence ? null : chosen.me;
+    get('pair').hidden = tree;
+    get('partner').parentElement.hidden = evidence;
+    route.parentElement.hidden = true;
+    get('extra').hidden = !generations || !get('third-on').checked;
+    get('third-on').parentElement.hidden = !generations;
+    get('reference').hidden = get('mask').value === '-1';
+    get('include').parentElement.hidden = !generations || !me
+      || !graph.birthParents.get(me)?.some(parent => [first,second,third].includes(parent));
+    get('privacy').hidden = evidence;
+    get('records').hidden = !evidence;
+    get('width-control').hidden = generations || evidence;
+    get('width-value').value = get('width').value+'%';
+    if (!evidence && !get('reference').hidden && !me) return ui('Choose who you are in the tree.');
+    aliases = shareAliases(me,Number(get('mask').value),graph,sex);
+    const name = id => cardData(id).name;
+    const spec = {mode,graph,me,ends:[],treeWidth:get('width').valueAsNumber};
+    if (tree) {
+      spec.network = snapshot.selection;
+      spec.ends = [snapshot.first,snapshot.second].filter(Boolean);
+      spec.title = ui('Family tree');
+    } else if (evidence) {
+      spec.records = records.map(row => ({...row,photos:row.images.filter(Boolean).map(item =>
+        item.demo && item.role === 'document' ? item.url : thumbnail(item))}))
+        .filter(r => r.photos.length || [r.heading,r.name,r.description,r.citation].some(value => value?.trim()));
+      spec.title = ui('Documentary evidence');
+    } else {
+      if (!first || !second || first === second) return ui('Choose two different people.');
+      const result = routesFor(mode,first,second,paths,focused);
+      if (!result) return ui('No shared ancestry found. Try the current tree layout.');
+      spec.ends = [first,second];
+      if (generations) {
+        const path = result.route;
+        if (get('third-on').checked && (!third || spec.ends.includes(third))) return ui('Choose a third descendant of the same ancestors.');
+        const extension = !get('include').parentElement.hidden && get('include').checked && me;
+        spec.columns = shareGenerations(path,graph,third,extension,get('partner').checked);
+        if (!spec.columns) return ui('Choose a third descendant of the same ancestors.');
+        if (third) {
+          spec.ends.push(third);
+          spec.subtitle = ui('Ancestors')+' – '+uiNames(spec.columns.roots.map(name));
+        } else {
+          const label = describeKinship(path,first,graph,sex(second),name);
+          spec.subtitle = label.description[0].toLocaleUpperCase(viewerLanguage)+label.description.slice(1);
+        }
+      } else {
+        const routes = result.groups.flatMap(group => group.routes);
+        spec.network = shareNetwork(routes,graph,mode === 'branches',get('partner').checked);
+        spec.groups = result.groups.map(group => ({...group,label:uiNames(group.roots.map(name))}));
+        spec.subtitle = countLabel(routes.length,'path')+' – '+countLabel(result.groups.length,'family');
+        if (mode === 'branches') spec.summary = sharePathCount(routes);
+      }
+      spec.title = uiNames(spec.ends.map(name));
+    }
+    if (spec.network) get('width-control').hidden = !shareHasBranches(spec.network);
+    const ids = [...(spec.columns || spec.network)?.people || []];
+    const skipped = spec.network?.edges.some(edge => edge[2] === 2)
+      || spec.columns?.lines.some(line => line.some((id,i) => shareStep(graph,i ? line[i-1] : spec.columns.roots[0],id) === 2));
+    spec.people = new Map(ids.map(id => [id,cardData(id)]));
+    const visible = ids.filter(id => options.has(id));
+    spec.editable = new Map(visible.map((id,i) => [id,i]).filter(([id]) => !aliases.has(id)));
+    if (visible.length !== card.options.length || visible.some((id,i) => id !== card.options[i].value)) {
+      const old = card.value;
+      card.replaceChildren(...visible.map(id => new Option(fullName(id),id)));
+      if (visible.includes(old)) card.value = old;
+    }
+    get('cards').hidden = !visible.length;
+    if (visible.length && ![get('name'),get('caption'),photo].includes(document.activeElement)) updateCard();
+    for (const key of fields) {
+      get(key).placeholder = spec[key] || '';
+      spec[key] = get(key).value.trim() || spec[key] || '';
+    }
+    if (skipped) spec.note = [ui('Dashed lines skip generations.'),spec.note].filter(Boolean).join(' ');
+    if (evidence && !spec.records.length) {
+      return archiveImages.length ? ui('Choose a thumbnail or enter record details to see the preview.')
+        : ui('No images are loaded. Enter record details or open the folder containing your tree and images.');
+    }
+    return spec;
+  }
+  function buttons() {
+    for (const format of formats) get(format).disabled = saving || !preview.firstElementChild;
+    get('zoom').disabled = !preview.firstElementChild;
+    get('start').hidden = layout.value !== 'records' || !!preview.firstElementChild;
+  }
+  function render() {
+    if (!panel.open) return;
+    preview.replaceChildren();
+    status.textContent = '';
+    try {
+      const spec = build();
+      if (typeof spec === 'string') status.textContent = spec;
+      else preview.append(shareDrawing(spec));
+    } catch (error) {
+      console.error(error);
+      status.textContent = error instanceof RangeError ? ui('Choose a smaller branch or compare through one ancestor.')
+        : uiMessage('Could not create {0}. Try again.',ui('Family tree'));
+    }
+    buttons();
+  }
+  for (const key of fields.concat('width')) get(key).oninput = render;
+  for (const key of ['route','mask','photos','third-on','include']) get(key).onchange = render;
+  // Keep the overview compact by default, independently of the columns.
+  const partners = {generations:true,paths:false,branches:false};
+  get('partner').onchange = () => {
+    partners[layout.value] = get('partner').checked;
+    render();
+  };
+  layout.onchange = () => {
+    get('partner').checked = Boolean(partners[layout.value]);
+    if (layout.value === 'records') openRecords();
+    render();
+  };
+  get('zoom').onclick = () => {
+    const active = preview.classList.toggle('enlarged');
+    get('zoom').setAttribute('aria-pressed',String(active));
+    get('zoom').textContent = ui(active ? 'Zoom out' : 'Zoom in');
+  };
+  function open() {
+    snapshot = current();
+    if (!previous || previous.first !== snapshot.first || previous.second !== snapshot.second || previous.context !== snapshot.context) {
+      chosen.first = snapshot.first || model.options[0]?.value;
+      chosen.second = snapshot.second;
+      chosen.third = null;
+      get('third-on').checked = get('include').checked = false;
+      layout.value = snapshot.second ? 'generations' : 'tree';
+      get('partner').checked = Boolean(partners[layout.value]);
+      get('width').value = snapshot.width;
+      if (!previous) get('photos').checked = snapshot.portraits;
+      route.replaceChildren();
+      card.replaceChildren();
+      for (const key of fields) get(key).value = '';
+    } else if (previous.language !== viewerLanguage) {
+      route.replaceChildren();
+      card.replaceChildren();
+    }
+    snapshot.language = viewerLanguage;
+    previous = snapshot;
+    comparison = null;
+    indexMedia();
+    if (layout.value === 'records') openRecords();
+    pickers.forEach(sync => sync());
+    panel.showModal();
+    render();
+  }
+  document.getElementById('open-share').onclick = document.getElementById('save-image').onclick = open;
+  for (const format of formats) {
+    get(format).onclick = async () => {
+      if (saving || !preview.firstElementChild) return;
+      saving = true;
+      buttons();
+      status.textContent = '';
+      const filename = 'genealib-'+layout.value+'.'+format;
+      try {
+        const file = await exportShareImage(preview.firstElementChild,format,model.portraitCredits);
+        downloadTree(file,filename);
+      } catch (error) {
+        console.error(error);
+        status.textContent = uiMessage('Could not create {0}. Try again.',format.toUpperCase());
+      } finally {
+        saving = false;
+        buttons();
+      }
+    };
+  }
 }
 
 function setupSavePicker(picker) {
@@ -17539,7 +18749,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const imageTypes = new Set();
   for (const record of [...model.people,...model.families]) {
     for (const item of record.media) {
-      if (item.url && !item.pdf) imageTypes.add(item.role === 'arms' ? 'arms' : 'portraits');
+      if (item.url && !item.pdf && !item.downloadOnly && item.role !== 'document') {
+        imageTypes.add(item.role === 'arms' ? 'arms' : 'portraits');
+      }
     }
   }
   // Follow the view's default until the reader chooses a portrait setting.
@@ -18702,6 +19914,13 @@ async function mountViewer(model, edition, source, template, guided = false) {
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
+  wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
+    first:comparison ? compareOptions[0].value : selected || branchOption?.value,
+    second:comparison ? compareOptions[1].value : null,
+    context:displayGraph || lineage,
+    selection:displayGraph || (lineage ? lineageGraph(lineage) : computeBranch(null,'branch',false)),
+    width:widthSlider.value, portraits:document.getElementById('show-portraits').checked
+  }));
   plus.onclick=()=>step(1.5); minus.onclick=()=>step(1/1.5);
   fitButton.onclick=fit;
   viewport.addEventListener('wheel',e=>{
@@ -19053,14 +20272,14 @@ function selectedMedia(files, gedcoms) {
   const directories = gedcoms.map(file => (file.webkitRelativePath || '').split('/').slice(0,-1).join('/'));
   const index = new Map();
   for (const file of files) {
-    const path = file.webkitRelativePath || file.name;
+    const path = (file.webkitRelativePath || file.name).normalize('NFC');
     index.set(path, index.has(path) ? null : file);
   }
   return (raw,fileIndex = 0) => {
     const directory = directories[fileIndex];
     const path = raw.replaceAll('\\','/').replace(/^(\.\/)+/,'');
     if (/^(?:\/|[a-z][a-z\d+.-]*:)/i.test(path) || path.split('/').includes('..')) return null;
-    return index.get(directory ? directory+'/'+path : path.split('/').at(-1));
+    return index.get((directory ? directory+'/'+path : path.split('/').at(-1)).normalize('NFC'));
   };
 }
 
@@ -19116,13 +20335,19 @@ async function attachMedia(tree, lookup) {
     for (const item of group.media) {
       let file = lookup(item.path,item.fileIndex);
       for (const index of item.otherFiles || []) file ||= lookup(item.path,index);
-      if (!file || !/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(file.type)) continue;
-      if (!urls.has(file)) urls.set(file,URL.createObjectURL(file));
+      if (!file) continue;
+      // These originals can accompany a display copy. Never interpret their contents
+      // as a web page or offer an active URL with a user-supplied content type.
+      const download = /\.(docx?|xlsx?|heic|jp2|json|zip)$/i.exec(file.name);
+      if (!download && !/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(file.type)) continue;
+      if (download) item.downloadOnly = download[1].toLowerCase();
+      if (!urls.has(file)) urls.set(file,URL.createObjectURL(download
+        ? file.slice(0,file.size,'application/octet-stream') : file));
       attachmentFiles.set(item,file);
       item.url = urls.get(file);
       item.filename = file.name;
-      item.pdf = file.type === 'application/pdf';
-      if (item.pdf) continue;
+      item.pdf = !download && file.type === 'application/pdf';
+      if (item.pdf || item.downloadOnly) continue;
       await registerPhoto(tree, item);
     }
   }

@@ -233,9 +233,10 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
   </div>
   <div role="group" aria-label="Tools">
     <button type="button" id="demo-controls" aria-expanded="true"
-            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print word-results">Tree controls</button>
+            aria-controls="tree-search compare-controls tree-options view-actions export-actions demo-paths open-print open-share word-results">Tree controls</button>
     <button type="button" id="demo-paths" aria-controls="compare-controls tree" hidden>Five paths from Queen Victoria</button>
     <button type="button" id="open-print" aria-haspopup="dialog">Print PDF</button>
+    <button type="button" id="open-share" aria-haspopup="dialog">Create graphic</button>
   </div>
 </div>
 <div class="search-row" id="tree-search">
@@ -450,6 +451,7 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
             <button type="button" id="save-pdf">PDF</button>
             <button type="button" id="save-svg">SVG</button>
             <button type="button" id="save-png">PNG (350 dpi)</button>
+            <button type="button" id="save-image" aria-haspopup="dialog">Create graphic</button>
             <button type="button" id="save-selection" aria-haspopup="dialog">HTML</button>
           </div>
         </div>
@@ -688,6 +690,78 @@ svg.monochrome .joint,svg.monochrome text{fill:#222}
     <p data-full>Review notes, sources and photos before sharing. They can mention or show other people.</p>
     <button type="button" id="selection-go">Save HTML</button>
     <span id="selection-status" role="status"></span>
+  </div>
+</dialog>
+<dialog id="share-panel" class="tool-panel" aria-labelledby="share-heading">
+  <form method="dialog"><h2 id="share-heading">Create graphic</h2><button>Close</button></form>
+  <div class="share-body">
+    <div id="share-fields">
+      <label>Layout
+        <select id="share-layout">
+          <option value="tree">Current tree</option>
+          <option value="generations">Generations</option>
+          <option value="paths">All paths to shared ancestors</option>
+          <option value="branches">Key branches</option>
+          <option value="records">Present documentary evidence</option>
+        </select>
+      </label>
+      <div id="share-pair">
+        <div id="share-pickers"></div>
+        <label><span id="share-route-label">Path</span><select id="share-route"></select></label>
+        <label class="share-check"><input type="checkbox" id="share-partner" checked> Show partners</label>
+        <label class="share-check"><input type="checkbox" id="share-third-on"> Add a third person</label>
+        <div id="share-extra" hidden></div>
+      </div>
+      <div id="share-width-control">
+        <label for="share-width">Tree width</label>
+        <output id="share-width-value" for="share-width">100%</output>
+        <input type="range" min="60" max="500" step="5" value="100" id="share-width" aria-controls="share-preview">
+      </div>
+      <div id="share-records" hidden>
+        <p id="share-record-help"></p>
+        <div id="share-rows"></div>
+        <button type="button" id="share-add">Add record</button>
+      </div>
+      <label>Title<input id="share-title" type="text" maxlength="160"></label>
+      <label>Subtitle<textarea id="share-subtitle" rows="2" maxlength="360"></textarea></label>
+      <div id="share-privacy">
+        <label>Hide names and images
+          <select id="share-mask">
+            <option value="-1">No masking</option>
+            <option value="0">Me</option>
+            <option value="1">Through my parents</option>
+            <option value="2">Through my grandparents</option>
+            <option value="3">Through my great-grandparents</option>
+          </select>
+        </label>
+        <div id="share-reference" hidden></div>
+        <label class="share-check"><input type="checkbox" id="share-include"> Show me below my parent</label>
+        <label class="share-check"><input type="checkbox" id="share-photos" checked> Photos and documents</label>
+        <details id="share-cards">
+          <summary>Edit person cards</summary>
+          <label>Person<select id="share-card"></select></label>
+          <label>Display name<input id="share-name" type="text" maxlength="100"></label>
+          <label>Caption<input id="share-caption" type="text" maxlength="160"></label>
+          <label>Thumbnail<select id="share-photo"></select></label>
+        </details>
+      </div>
+      <label>Callout<textarea id="share-summary" rows="2" maxlength="360"></textarea></label>
+      <label>Source note<textarea id="share-note" rows="2" maxlength="360"></textarea></label>
+      <p>Check names, custom text and images before sharing. Addresses and biographies are left out.</p>
+    </div>
+    <div class="share-canvas">
+      <div id="share-preview"></div>
+      <div class="share-message">
+        <p id="share-status" role="status"></p>
+        <button type="button" id="share-start" hidden>Add record</button>
+      </div>
+    </div>
+  </div>
+  <div class="share-actions">
+    <button type="button" id="share-zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="share-svg">SVG</button>
+    <button type="button" id="share-pdf">PDF</button>
+    <button type="button" id="share-png">PNG (350 dpi)</button>
   </div>
 </dialog>
 <dialog id="code-panel" class="tool-panel" aria-labelledby="code-heading">

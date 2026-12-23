@@ -293,7 +293,7 @@ function parentPaths(path) {
   return next;
 }
 
-function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
+function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded, limit = Infinity) {
   const start = node => ({node, order:'', trail:[], depth:0, lastStep:0});
   if (first.cyclic || second.cyclic) {
     // Inconsistent or circular family records have no topological order.
@@ -381,6 +381,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
   while (pending.length) {
     const [left, right] = pending.pop();
     if (left.node.id === right.node.id) {
+      if (matches.length >= limit) throw new RangeError('Too many ancestry paths');
       matches.push([left.node.id, left, right]);
       continue;
     }
@@ -402,7 +403,7 @@ function* sharedAncestryPaths(first, second, graph, labelsOnly, excluded) {
   yield* matches;
 }
 
-function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, graph), second = ancestryPaths(person, graph), labelsOnly = false, excluded) {
+function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, graph), second = ancestryPaths(person, graph), labelsOnly = false, excluded, limit = Infinity) {
   const routes = new Map();
   function labelKey(left,right,kind) {
     // Equivalent prefixes may reach the two members of one ancestral
@@ -416,7 +417,7 @@ function kinshipRoutes(anchor, person, graph, first = ancestryPaths(anchor, grap
       left.trail.at(-1),right.trail.at(-1),left.lastStep,right.lastStep,intermediate,
       excluded && (left.trail.includes(excluded) || right.trail.includes(excluded))]);
   }
-  for (const [id, left, right] of sharedAncestryPaths(first, second, graph, labelsOnly, excluded)) {
+  for (const [id, left, right] of sharedAncestryPaths(first, second, graph, labelsOnly, excluded, limit)) {
     const family = familyLine(left.kind) && familyLine(right.kind);
     if (!family && left.kind && right.kind && (left.kind !== right.kind || left.kind === 'step')) continue;
     const kind = right.kind === 'adoptive' ? right.kind : left.kind || right.kind;

@@ -31,7 +31,8 @@ MODULES = (
     "language_es", "language_ca", "language_ru", "language_el", "language",
     "gedcom_merge", "gedcom", "gedcom_matches", "match_dialog", "tree_export", "png_export", "tree_pdf", "family_sheet", "tree_print",
     "compact", "wildwood", "pedigree", "lineage", "kinship_es_ca", "kinship_ru", "kinship_el", "tree_kinship",
-    "tree_search", "tree_history", "tree_selection", "reproduce", "map_places", "map_atlas", "map_core", "map_export", "map", "cards", "viewer", "open",
+    "tree_search", "tree_history", "tree_selection", "reproduce", "map_places", "map_atlas", "map_core", "map_export", "map", "cards",
+    "share_paths", "share_drawing", "share_image", "viewer", "open",
 )
 # A replaced example must never silently become part of the distributable page.
 EXAMPLE_SHA256 = "a16ed6e04c06e724e1b896633af4f5582ed85bf553ce820ad37b110a0ab673af"

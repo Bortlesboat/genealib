@@ -6,7 +6,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 const {readGedcom} = require('../scripts/gedcom.js');
 const api = vm.createContext({});
-for (const name of ['language_es','language_ca','language_ru','language_el','language','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','tree_search']) {
+for (const name of ['language_es','language_ca','language_ru','language_el','language','kinship_es_ca','kinship_ru','kinship_el','tree_kinship','tree_search','share_paths']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../scripts', name + '.js'),'utf8'), api);
 }
 
@@ -48,6 +48,59 @@ function fixture(people, families = [], filtered = false) {
 const M = '1 SEX M', F = '1 SEX F', U = '1 SEX U';
 const wedding = '1 MARR\n2 DATE 1980';
 const divorced = wedding+'\n1 DIV Y';
+
+test('graphic width is available only where there are horizontal gaps', () => {
+  const canSpread = (people,edges) => api.shareHasBranches({people:new Set(people),edges});
+  assert.equal(canSpread('a',[]),false);
+  assert.equal(canSpread('abc',[['a','b',1],['b','c',2]]),false);
+  assert.equal(canSpread('ab',[['a','b',0]]),true);
+  assert.equal(canSpread('ab',[]),true);
+  assert.equal(canSpread('abc',[['a','b',1],['a','c',1]]),true);
+  assert.equal(canSpread('abc',[['a','c',1],['b','c',1]]),true);
+});
+
+test('generation graphics show the other parent of each child, including a third line', () => {
+  const {graph,id} = fixture({A:M,B:F,P:M,Q:F,R:F,S:F,T:M,X:F,Y:M,Z:M,Child:F},[
+    ['A','B',['P','Q']],['P','R',['X']],['P','S',['Y']],['T','Q',['Z']],['Y',null,['Child']]
+  ]);
+  const {routes} = api.shareConnections(id('Y'),id('Z'),graph);
+  const bare = api.shareGenerations(routes[0],graph,null,null,false);
+  assert.deepEqual(new Set(bare.people),new Set(['A','B','P','Q','Y','Z'].map(id)));
+  const pair = api.shareGenerations(routes[0],graph,null,id('Child'),true);
+  assert.equal(pair.partners[0][0],id('S'));
+  assert.equal(pair.partners[1][0],id('T'));
+  assert.equal(pair.people.has(id('R')),false);
+  assert.equal(pair.lines[0].at(-1),id('Child'));
+  const network = api.shareNetwork(routes,graph,false,true);
+  assert.equal(network.people.has(id('S')),true);
+  assert.equal(network.people.has(id('T')),true);
+  assert.equal(network.people.has(id('R')),false);
+  assert.equal(api.shareGenerations(routes[0],graph,id('R'),null,true),null);
+  const third = api.shareGenerations(routes[0],graph,id('X'),null,true);
+  assert.equal(third.partners[2][0],id('R'));
+  const direct = api.shareConnections(id('A'),id('Y'),graph);
+  assert.deepEqual(new Set(api.shareGenerations(direct.routes[0],graph,null,null,true).roots),new Set([id('A'),id('B')]));
+  const labels = api.shareAliases(id('Child'),2,graph,person => graph.parentRoles(person)?.sex);
+  assert.deepEqual(new Set(labels.values()),new Set(['Me','My dad','My grandpa','My grandma']));
+  assert.equal(labels.has(id('T')),false);
+});
+
+test('a repeated couple gives four distinct paths, including after folding linear stretches', () => {
+  const {graph,id} = fixture({A:M,B:F,C:M,D:F,E:M,F:F,G:M,H:M,I:M,J:M,K:F,L:F},[
+    ['A','B',['C','D','E','F']],['C','D',['G']],['E','F',['H']],
+    ['G',null,['I']],['H',null,['J']],['I',null,['K']],['J',null,['L']]
+  ]);
+  const {routes,groups} = api.shareConnections(id('K'),id('L'),graph);
+  assert.equal(groups.length,1);
+  assert.deepEqual(new Set(groups[0].roots),new Set([id('A'),id('B')]));
+  assert.equal(api.sharePathCount(routes),'2 × 2 = 4 paths');
+  assert.equal(api.sharePathCount(routes.slice(1)),'');
+  const all = api.shareNetwork(routes,graph,false), short = api.shareNetwork(routes,graph,true);
+  assert.equal(all.people.size,12);
+  assert.equal(short.people.size,10);
+  assert.equal(short.edges.filter(([, ,steps]) => steps === 2).length,2);
+  assert.throws(() => api.kinshipRoutes(id('K'),id('L'),graph,undefined,undefined,false,undefined,2),/Too many/);
+});
 
 const role = (p, type) => '\n1 _GENEALIB_PARENT @'+p+'@\n2 ROLE '+type;
 

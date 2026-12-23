@@ -673,7 +673,7 @@ function alignCompactRows(rows, routes, width) {
 // Work back from the final child positions, after wrapping and horizontal
 // spacing. Keep a household together and move its connecting point over
 // the children. When two unions share a person, favor the sibling fork.
-function centerFamilyRows(rows, routes, position, cards, familyCards, left, right, {pedigree, wildwood}) {
+function centerFamilyRows(rows, routes, position, cards, familyCards, left, right, {pedigree, wildwood, spacing = 1}) {
   const outgoing = new Map();
   for (const route of routes) {
     const id = route.parents[0];
@@ -684,7 +684,7 @@ function centerFamilyRows(rows, routes, position, cards, familyCards, left, righ
   const half = id => cards.get(id).width/2;
   for (let i=rows.length-1; i>=0; i--) {
     const row = rows[i];
-    const gap = pedigree ? 8 : 64;
+    const gap = pedigree ? 8 : 64*spacing;
     const slots = row.map(block => {
       const ids = [...block.offsets.keys()];
       const lo = Math.min(...ids.map(id => x(id)-half(id)));
@@ -801,7 +801,7 @@ function planFamilyColumn(panel, cards, partners, familyCards, padding, options,
   const byYear = shared || wildwood;
   const adjustable = Boolean((compact || wildwood || options.ancestry) && people.size > 1);
   const treeWidth = adjustable ? options.treeWidth ?? 100 : 100;
-  const gap = compact ? 18 : 64;
+  const gap = compact ? 18 : 64*(options.spacing ?? 1);
   const families = comparisonFamilies(edges,cards,initial,true,options.parentGroups,partners);
   const plan = placeComparisonCards(edges,cards,initial,partners,families,padding,familyCards,compact,options);
   const groups = networkHouseholds(edges,initial,partners,plan,gap,families.routes);
@@ -915,8 +915,8 @@ function fitFamilyColumn(rows, limit, gap) {
 }
 
 function packFamilyColumns(panels, cards, partners, familyCards, padding, options) {
-  const {compact,wildwood,birthYears} = options;
-  const gap = compact ? 18 : 64;
+  const {compact,wildwood,birthYears,spacing = 1} = options;
+  const gap = compact ? 18 : 64*spacing;
   // A wholly undated family has no calendar anchor. Keep its own row order.
   const dated = new Set();
   if (panels.length > 1 && birthYears?.size) {
@@ -958,7 +958,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
     const span = fitFamilyColumn(occupied,limit,gap);
     const {routes} = comparisonFamilies(local,sizes,rank,false,options.parentGroups);
     if (!wildwood) alignCompactRows(occupied,routes,span);
-    if (width) width += 2*padding+32;
+    if (width) width += 2*padding+32*spacing;
     for (const row of occupied) for (const slot of row) {
       for (const [id,dx] of slot.offsets) position.set(id,{x:slot.x+dx});
     }
@@ -970,7 +970,7 @@ function packFamilyColumns(panels, cards, partners, familyCards, padding, option
   }
   const branches = comparisonFamilies(links,sizes,rank,false,options.parentGroups);
   const routed = routeComparisonLinks(links,sizes,position,rank,partners,
-    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry},
+    {width:width+2*padding, padding, min:0, max, compact, wildwood, offsets, ancestry:options.ancestry, spacing},
     branches, familyCards);
   for (const id of relays) position.delete(id);
   return {...routed,position,adjustable:columns.some(column => column.adjustable)};

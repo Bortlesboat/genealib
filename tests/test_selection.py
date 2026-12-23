@@ -427,6 +427,205 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(result["changed"], ["es", "es", "Tu árbol genealógico, pero mil formas de explorarlo."])
 
     @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_graphic_width_changes_live_geometry_and_saved_drawing(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            await get('demo').onclick();
+            get('open-share').click();
+            const preview = get('share-preview'), width = get('share-width');
+            const layout = mode => {
+              get('share-layout').value = mode;
+              get('share-layout').onchange();
+            };
+            const choose = async (id,name) => {
+              get(id).value = name;
+              get(id).oninput();
+              get(id+'-results').querySelector('li').click();
+              await pause();
+            };
+            layout('generations');
+            await choose('share-first','Leo Bellmere');
+            await choose('share-second','Ruth');
+            const report = {hidden:get('share-width-control').hidden, widths:[]};
+            const geometry = root => [...root.querySelectorAll('g[transform]')].map(g => g.getAttribute('transform'));
+            let file;
+            downloadTree = blob => { file = blob; };
+            for (const mode of ['tree','paths','branches']) {
+              layout(mode);
+              const spreads = [60,100,105,250,500].map(percent => {
+                width.value = percent;
+                width.dispatchEvent(new Event('input',{bubbles:true}));
+                if (width.closest('[hidden]') || get('share-width-value').value !== percent+'%') throw Error(mode);
+                const cards = [...preview.querySelectorAll('[data-card-index] rect')].map(r=>r.getBoundingClientRect());
+                const lefts = cards.map(r=>r.left);
+                return (Math.max(...lefts)-Math.min(...lefts))/cards[0].width;
+              });
+              await get('share-svg').onclick();
+              const saved = new DOMParser().parseFromString(await file.text(),'image/svg+xml');
+              report.widths.push([mode,spreads,JSON.stringify(geometry(saved)) === JSON.stringify(geometry(preview))]);
+            }
+            layout('records');
+            report.empty = [preview.childElementCount,get('share-status').textContent,get('share-start').hidden,
+              ...['png','svg','pdf','zoom'].map(k=>get('share-'+k).disabled)];
+            get('share-start').click();
+            const input = document.activeElement;
+            input.value = 'Ledger entry';
+            input.dispatchEvent(new Event('input'));
+            report.manual = preview.textContent.includes('Ledger entry') && !get('share-svg').disabled;
+            send(report);
+        """)
+        self.assertTrue(result["hidden"])
+        for mode, spreads, matches in result["widths"]:
+            self.assertTrue(all(b > a for a, b in zip(spreads, spreads[1:])), (mode, spreads))
+            self.assertTrue(matches, mode)
+        self.assertEqual(result["empty"][0], 0)
+        self.assertIn("No images", result["empty"][1])
+        self.assertEqual(result["empty"][2:], [False, True, True, True, True])
+        self.assertTrue(result["manual"])
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_graphic_records_follow_people_and_omit_portraits_and_masked_data(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, r"""
+            const ged = ['0 HEAD','1 GEDC','2 VERS 7.0','1 SCHMA',
+              '2 TAG _GENEALIB_ROLE https://genealib.com/gedcom/role',
+              '0 @A@ INDI','1 NAME Clara','1 OBJE @P@','1 OBJE @D@','1 FAMC @F@',
+              '0 @B@ INDI','1 NAME Ada','1 BIRT','2 DATE 1910','2 SOUR @S@','3 OBJE @E@','1 FAMC @F@',
+              '0 @C@ INDI','1 NAME Alex','1 OBJE @P@','1 FAMS @F@',
+              '0 @F@ FAM','1 HUSB @C@','1 CHIL @A@','1 CHIL @B@',
+              '0 @P@ OBJE','1 FILE photo.png','2 FORM image/png','2 TITL Portrait only',
+              '0 @D@ OBJE','1 _GENEALIB_ROLE DOCUMENT','1 FILE doc1.png','2 FORM image/png','2 TITL Census',
+              '0 @E@ OBJE','1 FILE doc2.png','2 FORM image/png','2 TITL Birth record',
+              '0 @S@ SOUR','1 TITL Book','0 TRLR'].join('\n');
+            const files = new DataTransfer(), canvas = document.createElement('canvas');
+            files.items.add(new File([ged],'test.ged'));
+            for (const name of ['photo','doc1','doc2']) {
+              const blob = await new Promise(resolve=>canvas.toBlob(resolve));
+              files.items.add(new File([blob],name+'.png',{type:'image/png'}));
+            }
+            get('files').files = files.files;
+            get('files').onchange();
+            for (let i=0; i<80 && !get('open-share').onclick; i++) await pause();
+            const choose = async (id,name) => {
+              get(id).value = name;
+              get(id).oninput();
+              get(id+'-results').querySelector('li').click();
+              await pause();
+            };
+            const select = (id,value) => { get(id).value = value; get(id).onchange(); };
+            get('compare-toggle').click();
+            await choose('compare-first','Clara');
+            await choose('compare-second','Ada');
+            get('open-share').click();
+            select('share-layout','records');
+            const preview = get('share-preview');
+            const read = () => [preview.textContent,preview.querySelectorAll('image').length];
+            const both = read();
+            await choose('share-first','Alex');
+            const one = read();
+            await choose('share-first','Clara');
+            const restored = read();
+            select('share-layout','paths');
+            select('share-mask','1');
+            select('share-layout','records');
+            send({both,one,restored,hidden:read(),disabled:get('share-svg').disabled});
+        """)
+        self.assertEqual(result["both"][1], 2)
+        self.assertIn("Census", result["both"][0])
+        self.assertIn("Birth record", result["both"][0])
+        self.assertNotIn("Portrait", result["both"][0])
+        self.assertEqual(result["one"][1], 1)
+        self.assertNotIn("Clara", result["one"][0])
+        self.assertEqual(result["restored"], result["both"])
+        self.assertEqual(result["hidden"], ["", 0])
+        self.assertTrue(result["disabled"])
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
+    def test_share_image_partners_masking_and_downloads(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        result = run_viewer(page, """
+            await get('demo-spain').onclick();
+            const choose = async (id, name) => {
+              const input = get(id);
+              input.value = name;
+              input.oninput();
+              get(id+'-results').querySelector('li').click();
+              await pause();
+            };
+            const select = (id, value) => {
+              get(id).value = value;
+              get(id).onchange();
+            };
+            get('compare-toggle').click();
+            await choose('compare-first','Princess of Asturias');
+            await choose('compare-second','Froilán');
+            get('save-as').click();
+            get('save-image').click();
+            const preview = get('share-preview'), text = () => preview.textContent;
+            const original = text();
+            const card = Array.from(preview.querySelectorAll('[data-card-index]')).find(c => c.textContent.includes('Leonor'));
+            card.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+            get('share-caption').value = 'CaptionCanary';
+            get('share-caption').oninput();
+            const edited = get('share-cards').open && text().includes('CaptionCanary');
+            get('share-partner').click();
+            const single = text();
+            get('share-partner').click();
+            select('share-mask','1');
+            await choose('share-me','Princess of Asturias');
+            const masked = text();
+            let output;
+            downloadTree = (file, name) => { output = {file,name}; };
+            const save = async format => {
+              output = null;
+              await get('share-'+format).onclick();
+              if (!output) throw Error(get('share-status').textContent);
+              return output.file;
+            };
+            const xml = await (await save('svg')).text();
+            const doc = new DOMParser().parseFromString(xml,'image/svg+xml');
+            const pdf = await save('pdf');
+            const png = await save('png');
+            const bytes = new Uint8Array(await png.slice(0,54).arrayBuffer());
+            select('share-layout','paths');
+            const paths = text();
+            select('share-layout','branches');
+            const branches = text();
+            select('share-layout','records');
+            const row = get('share-rows').firstElementChild;
+            const title = row.querySelectorAll('input')[1];
+            title.value = 'Register <one>';
+            title.oninput();
+            const image = row.querySelector('select');
+            image.value = '0';
+            image.onchange();
+            send({original,edited,single,masked,paths,branches,records:text(),
+              recordsImages:preview.querySelectorAll('image').length,
+              svg:doc.documentElement.localName,
+              safe:!/Leonor|Letizia|Felipe VI|CaptionCanary|data-card-index|person-|blob:|<foreignObject/.test(xml),
+              credits:xml.includes('curid='), images:doc.querySelectorAll('image').length,
+              pdf:await pdf.slice(0,4).text(),png:Array.from(bytes.slice(0,4)),
+              dpi:new DataView(bytes.buffer).getUint32(41)});
+        """)
+        self.assertIn("Letizia", result["original"])
+        self.assertTrue(result["edited"])
+        self.assertNotIn("Letizia", result["single"])
+        self.assertIn("My dad", result["masked"])
+        self.assertIn("My mom", result["masked"])
+        self.assertIn("Froilán", result["masked"])
+        self.assertIn("5 paths", result["paths"])
+        self.assertIn("4 paths", result["branches"])
+        self.assertIn("Register <one>", result["records"])
+        self.assertEqual(result["recordsImages"], 1)
+        self.assertEqual(result["svg"], "svg")
+        self.assertTrue(result["safe"])
+        self.assertTrue(result["credits"])
+        self.assertGreater(result["images"], 0)
+        self.assertEqual(result["pdf"], "%PDF")
+        self.assertEqual(result["png"], [137, 80, 78, 71])
+        self.assertEqual(result["dpi"], 13780)
+
+    @unittest.skipUnless(os.getenv("GENEALIB_TEST_RENDER"), "Requires Chrome or Chromium")
     def test_png_print_size_pixels_and_credits(self):
         page = genealib.export_tree(SPAIN, self.folder / "royals.html", focus="Felipe VI", scope="ancestors",
                                     generations=1, selection_only=True, view="basic", arms=True,

@@ -149,6 +149,10 @@ async function makeTreePdf(source, images, print, legend, profiles = []) {
   await loadTreePdfFonts();
   const font = source.getAttribute('font-family');
   const {drawing: chart, width, height} = treeExportDrawing(source, images, legend, font || 'tree-sans', profiles);
+  return treeDrawingPdf(chart,width,height,font,images,print);
+}
+
+async function treeDrawingPdf(chart,width,height,font,images,print) {
   if (print) {
     // Fit the final vector drawing, including the legend and expanded content.
     const {orientation,box} = fitTreePage({width,height},print.paper);

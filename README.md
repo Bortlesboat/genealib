@@ -413,7 +413,9 @@ Leo’s father and Ruth’s mother are siblings, so Leo and Ruth are first cousi
 ## Open your own tree
 
 - Drop one or more UTF-8 `.ged` or `.gedcom` files together, or select them with **Choose files**. The importer understands common GEDCOM 7.0, 5.5.1 and 5.5 records. Unzip compressed exports and convert older encodings to UTF-8 first.
-- For photos and documents, use **Open folder** with the GEDCOM files and their linked media. Relative paths are resolved from each GEDCOM file’s own directory, including subfolders. For a flat selection, include the files together and use unique filenames. Ambiguous filenames stay unavailable. JPEG, PNG, WebP, GIF and PDF are supported. External links and absolute paths are never fetched.
+- For photos and documents, use **Open folder** with the GEDCOM files and their linked media. Relative paths are resolved from each GEDCOM file’s own directory, including subfolders. For a flat selection, include the files together and use unique filenames. Ambiguous filenames stay unavailable. External links and absolute paths are never fetched.
+- Genealib displays JPEG, PNG, WebP and GIF images. You can open a linked PDF in a separate tab or download it. Word and Excel files (DOC, DOCX, XLS, XLSX), HEIC, JPEG 2000 (JP2), JSON and ZIP originals are available for download only. An `OBJE` record can include both an original and a PDF or image for reading.
+- Attach an `OBJE` to a citation to show the page that supports a specific event. When an event citation has no attachment, Genealib also checks its source record. On the source’s `OBJE` link, use `_GENEALIB_ROLE REFERENCE` for material that should appear only when linked explicitly. Use `_GENEALIB_ROLE DOCUMENT` on a scan to keep it in the gallery and out of the portrait slots. An explicit `CROP` on a portrait link can still select a face from the scan.
 - Use **Close tree** to clear the current session and choose another file. The viewer keeps navigation in memory. It does not edit your files or store your tree in the browser.
 
 ### Use one group photo on several cards
@@ -678,6 +680,8 @@ SVG keeps text editable. You can search and select PDF text with any font. For c
 PDF, SVG and PNG default to **As shown**. They include the portraits and shields visible on the cards. Choose **Tree only** to omit images, **Tree with portraits** for portraits without shields, or **Portraits and biographies** to include both kinds of images and the biographies.
 
 Open **Save as** and choose **PDF**, **SVG**, **PNG (350 dpi)** or **HTML**. In **Detailed** view with **As shown** or **Tree only** selected, you can check **Append biographies** before choosing **PDF**, **SVG** or **PNG** to include profiles and notes below the tree. This checkbox starts off and does not affect **Print PDF**. The kinship legend aligns with the leftmost card on screen and in all three formats. It sits above the tree by default and below it when **Oldest at bottom** is on. Check the selection, filename and contents before sharing.
+
+Choose **Create graphic** to turn a branch or comparison into a PNG (350 dpi), SVG or PDF. Try **Generations** with **Show partners** to follow both surnames. You can add a third descendant, count paths by ancestral family or simplify long branches. Use **Present documentary evidence** to show scans alongside your explanations and sources. Click a card to change its label or thumbnail. **Hide names and images** can cover you and up to three generations of your ancestors. Review the [sharing guide](docs/user_guide/sharing.md#make-a-graphic-in-the-viewer) before publishing.
 
 ### Explore the offline map
 

@@ -376,7 +376,9 @@ async function mountViewer(model, edition, source, template, guided = false) {
   const imageTypes = new Set();
   for (const record of [...model.people,...model.families]) {
     for (const item of record.media) {
-      if (item.url && !item.pdf) imageTypes.add(item.role === 'arms' ? 'arms' : 'portraits');
+      if (item.url && !item.pdf && !item.downloadOnly && item.role !== 'document') {
+        imageTypes.add(item.role === 'arms' ? 'arms' : 'portraits');
+      }
     }
   }
   // Follow the view's default until the reader chooses a portrait setting.
@@ -1539,6 +1541,13 @@ async function mountViewer(model, edition, source, template, guided = false) {
     pedigree:isPedigree()
   });
   wirePrintPanel(printSnapshot, exportContent, saveTree);
+  wireShareImages(model,fullGraph,peopleOptions,wirePersonPicker,() => ({
+    first:comparison ? compareOptions[0].value : selected || branchOption?.value,
+    second:comparison ? compareOptions[1].value : null,
+    context:displayGraph || lineage,
+    selection:displayGraph || (lineage ? lineageGraph(lineage) : computeBranch(null,'branch',false)),
+    width:widthSlider.value, portraits:document.getElementById('show-portraits').checked
+  }));
   plus.onclick=()=>step(1.5); minus.onclick=()=>step(1/1.5);
   fitButton.onclick=fit;
   viewport.addEventListener('wheel',e=>{
